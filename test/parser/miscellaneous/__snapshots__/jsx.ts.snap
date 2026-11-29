@@ -13,9 +13,9 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) >  > ; 1`] = `
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > (<a/>) = 1 1`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | (<a/>) = 1
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > ({ ...<a/> } = b) 1`] = `
@@ -133,9 +133,9 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <><//> 2`] = `
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <></> = 1 1`] = `
-"SyntaxError [1:6-1:7]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:5]: Invalid left-hand side in assignment
 > 1 | <></> = 1
-    |       ^ Invalid left-hand side in assignment"
+    | ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <{...b} {...a }>{...b}</{...b}> 1`] = `
@@ -229,15 +229,15 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a/! 1`] = `
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a/> += 1 1`] = `
-"SyntaxError [1:5-1:7]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | <a/> += 1
-    |      ^^ Invalid left-hand side in assignment"
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a/> = 1 1`] = `
-"SyntaxError [1:5-1:6]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | <a/> = 1
-    |      ^ Invalid left-hand side in assignment"
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a/>++ 1`] = `
@@ -583,9 +583,9 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > [...<a/>] = b 1`] = 
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > [<a/> = 1] = b 1`] = `
-"SyntaxError [1:6-1:7]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:5]: Invalid left-hand side in assignment
 > 1 | [<a/> = 1] = b
-    |       ^ Invalid left-hand side in assignment"
+    |  ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > [<a/>] = b 1`] = `

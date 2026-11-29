@@ -439,9 +439,9 @@ exports[`Statements - For of > Statements - For of (fail) > for(const x of [], [
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(f() = 0 of {}); 1`] = `
-"SyntaxError [1:8-1:9]: Invalid left-hand side in assignment
+"SyntaxError [1:4-1:7]: Invalid left-hand side in assignment
 > 1 | for(f() = 0 of {});
-    |         ^ Invalid left-hand side in assignment"
+    |     ^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(let [,] = 0 of {}); 1`] = `

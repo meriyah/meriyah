@@ -677,9 +677,9 @@ exports[`Statements - For > Statements - For (pass) > for ([a.b]\`foo\` of c) d 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([x + y] = z;;); 1`] = `
-"SyntaxError [1:13-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:5-1:12]: Invalid left-hand side in assignment
 > 1 | for ([x + y] = z;;);
-    |              ^ Invalid left-hand side in assignment"
+    |      ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (\`<\${new arguments(++r.function[eval], () => {}, function () {""}, (a)in this, true)}\`; x ^= arguments;) {} 1`] = `
@@ -1081,9 +1081,9 @@ exports[`Statements - For > Statements - For (pass) > for ({a: b.c}-- of d) e 1`
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: x + y} = z;;); 1`] = `
-"SyntaxError [1:16-1:17]: Invalid left-hand side in assignment
+"SyntaxError [1:5-1:15]: Invalid left-hand side in assignment
 > 1 | for ({a: x + y} = z;;);
-    |                 ^ Invalid left-hand side in assignment"
+    |      ^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({x = y} = (z);;) {} 1`] = `

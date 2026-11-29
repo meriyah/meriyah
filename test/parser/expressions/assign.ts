@@ -5,6 +5,14 @@ import { fail, pass } from '../../test-utils.ts';
 
 describe('Expressions - Assign', () => {
   fail('Expressions - Assign (fail)', [
+    'x + y = 1',
+    'a || b && c = 1',
+    '(a + b) = 1',
+    'x = function() {} = 1',
+    '() => {} = 1',
+    'async () => {} = 1',
+    'a +\nb = 1',
+    'function* g() { void yield; }',
     'a = b + c = d',
     '(({a})=0);',
     '(([a])=0);',

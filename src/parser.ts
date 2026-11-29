@@ -3543,11 +3543,15 @@ function parseAssignmentExpression(
   const token = parser.getToken();
 
   if ((token & Token.IsAssignOp) === Token.IsAssignOp) {
-    if (parser.assignable & AssignmentTargetKind.Invalid) parser.report(Errors.CantAssignTo);
+    // Point at the target, not at the operator
+    if (parser.assignable & AssignmentTargetKind.Invalid) {
+      throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+    }
     // B.3.9
     // ||=, &&=, and ??= ignores WebCompat left side
-    if ((token & Token.IsLogical) === Token.IsLogical && parser.assignable & AssignmentTargetKind.WebCompat)
-      parser.report(Errors.CantAssignTo);
+    if ((token & Token.IsLogical) === Token.IsLogical && parser.assignable & AssignmentTargetKind.WebCompat) {
+      throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+    }
     if (
       (!isPattern && token === Token.Assign && ((left as ESTree.Expression).type as string) === 'ArrayExpression') ||
       ((left as ESTree.Expression).type as string) === 'ObjectExpression'
@@ -3761,7 +3765,11 @@ function parseBinaryExpression(
     );
   }
 
-  if (parser.getToken() === Token.Assign) parser.report(Errors.CantAssignTo);
+  // Report from the outermost call (the callers pass 4, the operands a real
+  // precedence), so the error covers the whole target of `a + b = 1`
+  if (minPrecedence === 4 && parser.getToken() === Token.Assign) {
+    throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+  }
 
   return left;
 }
@@ -3910,7 +3918,7 @@ function parseYieldExpressionOrIdentifier(
   if (context & Context.InYieldContext) {
     nextToken(parser, context | Context.AllowRegExp);
     if (context & Context.InArgumentList) throw new ParseError(start, parser.startPosition, Errors.YieldInParameter);
-    if (!canAssign) parser.report(Errors.CantAssignTo);
+    if (!canAssign) throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
     if (parser.getToken() === Token.QuestionMark) parser.report(Errors.InvalidTernaryYield);
 
     let argument: ESTree.Expression | null = null;
@@ -4140,8 +4148,6 @@ function parseFunctionBody(
   );
 
   parser.flags &= ~(Flags.NonSimpleParameterList | Flags.Octal | Flags.EightAndNine);
-
-  if (parser.getToken() === Token.Assign) parser.report(Errors.CantAssignTo);
 
   return parser.finishNode<ESTree.BlockStatement>(
     {

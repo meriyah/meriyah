@@ -19,9 +19,9 @@ exports[`Expressions - Async > Expressions - Async (fail) > (async function(...x
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > ;async => a ?? b >>>= 1 1`] = `
-"SyntaxError [1:17-1:21]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:16]: Invalid left-hand side in assignment
 > 1 | ;async => a ?? b >>>= 1
-    |                  ^^^^ Invalid left-hand side in assignment"
+    |  ^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async
@@ -57,9 +57,9 @@ function f(){await x} 4`] = `
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async (a, ...b+b=c) => a; 1`] = `
-"SyntaxError [1:16-1:17]: Invalid left-hand side in assignment
+"SyntaxError [1:13-1:16]: Invalid left-hand side in assignment
 > 1 | async (a, ...b+b=c) => a;
-    |                 ^ Invalid left-hand side in assignment"
+    |              ^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async (a, ...b=fail) => a; 1`] = `
@@ -93,33 +93,33 @@ exports[`Expressions - Async > Expressions - Async (fail) > async (a, ...true=b)
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async => {} += 1 1`] = `
-"SyntaxError [1:12-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:11]: Invalid left-hand side in assignment
 > 1 | async => {} += 1
-    |             ^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async => a * b += 1 1`] = `
-"SyntaxError [1:15-1:17]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:14]: Invalid left-hand side in assignment
 > 1 | async => a * b += 1
-    |                ^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async => a || b ||= 1 1`] = `
-"SyntaxError [1:16-1:19]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:15]: Invalid left-hand side in assignment
 > 1 | async => a || b ||= 1
-    |                 ^^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async => a - b **= 1 1`] = `
-"SyntaxError [1:15-1:18]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:14]: Invalid left-hand side in assignment
 > 1 | async => a - b **= 1
-    |                ^^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async => await -async **= 1 1`] = `
-"SyntaxError [1:22-1:25]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:21]: Invalid left-hand side in assignment
 > 1 | async => await -async **= 1
-    |                       ^^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async > Expressions - Async (fail) > async function f(){ return await => {}; } 1`] = `

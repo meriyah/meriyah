@@ -13,9 +13,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > ([a, b] = 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ([x.y = a] = ([x.y = a?.y] = ([x.y?.y = a] = z))) 1`] = `
-"SyntaxError [1:38-1:39]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:37]: Invalid left-hand side in assignment
 > 1 | ([x.y = a] = ([x.y = a?.y] = ([x.y?.y = a] = z)))
-    |                                       ^ Invalid left-hand side in assignment"
+    |                                ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ({..."x"?.x} = x); 1`] = `
@@ -25,9 +25,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > ({..."x"?.
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ({...[][x?.y]} = (x?.i) = (y)); 1`] = `
-"SyntaxError [1:24-1:25]: Invalid left-hand side in assignment
+"SyntaxError [1:17-1:23]: Invalid left-hand side in assignment
 > 1 | ({...[][x?.y]} = (x?.i) = (y));
-    |                         ^ Invalid left-hand side in assignment"
+    |                  ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ({0: x?.a, 1: x} = 0) 1`] = `
@@ -55,9 +55,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > ({x: [y]?.
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > (a?.()) = b 1`] = `
-"SyntaxError [1:8-1:9]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:7]: Invalid left-hand side in assignment
 > 1 | (a?.()) = b
-    |         ^ Invalid left-hand side in assignment"
+    | ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ?. ?[] ?() ?: 1`] = `
@@ -115,21 +115,21 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > [x?.?.y = 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > [x?.x?.y = 1] 1`] = `
-"SyntaxError [1:9-1:10]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:8]: Invalid left-hand side in assignment
 > 1 | [x?.x?.y = 1]
-    |          ^ Invalid left-hand side in assignment"
+    |  ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > [x?.y = 1] 1`] = `
-"SyntaxError [1:6-1:7]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:5]: Invalid left-hand side in assignment
 > 1 | [x?.y = 1]
-    |       ^ Invalid left-hand side in assignment"
+    |  ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > [x?.y = 1] 2`] = `
-"SyntaxError [1:6-1:7]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:5]: Invalid left-hand side in assignment
 > 1 | [x?.y = 1]
-    |       ^ Invalid left-hand side in assignment"
+    |  ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > {a: 44}?.a 1`] = `
@@ -157,9 +157,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, [{ set 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, [x?.y = 42] = [23]; 1`] = `
-"SyntaxError [1:9-1:10]: Invalid left-hand side in assignment
+"SyntaxError [1:4-1:8]: Invalid left-hand side in assignment
 > 1 | 0, [x?.y = 42] = [23];
-    |          ^ Invalid left-hand side in assignment"
+    |     ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, [x?.y] = [23]; 1`] = `
@@ -187,15 +187,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: { 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: y?.z = 42 } = { x: 23 }; 1`] = `
-"SyntaxError [1:13-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:12]: Invalid left-hand side in assignment
 > 1 | 0, { x: y?.z = 42 } = { x: 23 };
-    |              ^ Invalid left-hand side in assignment"
+    |         ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: y?.z = 42 } = { x: 23 }; 2`] = `
-"SyntaxError [1:13-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:12]: Invalid left-hand side in assignment
 > 1 | 0, { x: y?.z = 42 } = { x: 23 };
-    |              ^ Invalid left-hand side in assignment"
+    |         ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: y?.z } = { x: 23 }; 1`] = `
@@ -289,9 +289,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > a.?b.?() 1
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.() += c 1`] = `
-"SyntaxError [1:6-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:5]: Invalid left-hand side in assignment
 > 1 | a?.() += c
-    |       ^^ Invalid left-hand side in assignment"
+    | ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.()++ 1`] = `
@@ -301,15 +301,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.()++ 1`
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.(a) = c 1`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | a?.(a) = c
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.(a) = c 2`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | a?.(a) = c
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.{a} = c 1`] = `
@@ -325,9 +325,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.{a} = c
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b = c 1`] = `
-"SyntaxError [1:5-1:6]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | a?.b = c
-    |      ^ Invalid left-hand side in assignment"
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b => (a == null ? a : a.b) 1`] = `
@@ -343,15 +343,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b => (a
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b.c = d 1`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | a?.b.c = d
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b.c() = d 1`] = `
-"SyntaxError [1:9-1:10]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:8]: Invalid left-hand side in assignment
 > 1 | a?.b.c() = d
-    |          ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b.c()-- 1`] = `
@@ -367,9 +367,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b.c++ 1
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b[c] = d 1`] = `
-"SyntaxError [1:8-1:9]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:7]: Invalid left-hand side in assignment
 > 1 | a?.b[c] = d
-    |         ^ Invalid left-hand side in assignment"
+    | ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > a?.b[c]++ 1`] = `
@@ -397,9 +397,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > async(x?.x
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > async?.() = foo 1`] = `
-"SyntaxError [1:10-1:11]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:9]: Invalid left-hand side in assignment
 > 1 | async?.() = foo
-    |           ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > async?.(async?.(), async?.[]) 1`] = `
@@ -409,15 +409,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > async?.(as
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > async?.[x] = foo 1`] = `
-"SyntaxError [1:11-1:12]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:10]: Invalid left-hand side in assignment
 > 1 | async?.[x] = foo
-    |            ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > async?.await = foo 1`] = `
-"SyntaxError [1:13-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:12]: Invalid left-hand side in assignment
 > 1 | async?.await = foo
-    |              ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > class A{ b(){ return super?.b; } } 1`] = `
@@ -535,15 +535,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([{ se
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([{ set y(val) {}}?.y = 42] in [[23]]) ; 1`] = `
-"SyntaxError [1:26-1:27]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:25]: Invalid left-hand side in assignment
 > 1 | for ([{ set y(val) {}}?.y = 42] in [[23]]) ;
-    |                           ^ Invalid left-hand side in assignment"
+    |       ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([{ set y(val) {}}?.y = 42] of [[23]]) ; 1`] = `
-"SyntaxError [1:26-1:27]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:25]: Invalid left-hand side in assignment
 > 1 | for ([{ set y(val) {}}?.y = 42] of [[23]]) ;
-    |                           ^ Invalid left-hand side in assignment"
+    |       ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([{ set y(val) {}}?.y] in [[23]]) ; 1`] = `
@@ -553,21 +553,21 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([{ se
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([x?.y = 42] in [[23]]) ; 1`] = `
-"SyntaxError [1:11-1:12]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:10]: Invalid left-hand side in assignment
 > 1 | for ([x?.y = 42] in [[23]]) ;
-    |            ^ Invalid left-hand side in assignment"
+    |       ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([x?.y = 42] in [[23]]) ; 2`] = `
-"SyntaxError [1:11-1:12]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:10]: Invalid left-hand side in assignment
 > 1 | for ([x?.y = 42] in [[23]]) ;
-    |            ^ Invalid left-hand side in assignment"
+    |       ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([x?.y = 42] of [[23]]) ; 1`] = `
-"SyntaxError [1:11-1:12]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:10]: Invalid left-hand side in assignment
 > 1 | for ([x?.y = 42] of [[23]]) ;
-    |            ^ Invalid left-hand side in assignment"
+    |       ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([x?.y] in [[23]]) ; 1`] = `
@@ -613,15 +613,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: y?.z = 42 } in [{ x: 23 }]) ; 1`] = `
-"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
+"SyntaxError [1:10-1:14]: Invalid left-hand side in assignment
 > 1 | for ({ x: y?.z = 42 } in [{ x: 23 }]) ;
-    |                ^ Invalid left-hand side in assignment"
+    |           ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: y?.z = 42 } of [{ x: 23 }]) ; 1`] = `
-"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
+"SyntaxError [1:10-1:14]: Invalid left-hand side in assignment
 > 1 | for ({ x: y?.z = 42 } of [{ x: 23 }]) ;
-    |                ^ Invalid left-hand side in assignment"
+    |           ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: y?.z } in [{ x: 23 }]) ; 1`] = `
@@ -781,9 +781,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > obj?.[expr
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > obj?.a = 33; 1`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | obj?.a = 33;
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > try {} catch ([e?.a, ...a]) {} 1`] = `
@@ -805,15 +805,15 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > var b = co
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > x?.[y] = foo 1`] = `
-"SyntaxError [1:7-1:8]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:6]: Invalid left-hand side in assignment
 > 1 | x?.[y] = foo
-    |        ^ Invalid left-hand side in assignment"
+    | ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > yield?.await = foo 1`] = `
-"SyntaxError [1:13-1:14]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:12]: Invalid left-hand side in assignment
 > 1 | yield?.await = foo
-    |              ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Optional chaining (pass) > ({})?.a["b"] 1`] = `

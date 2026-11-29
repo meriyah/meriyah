@@ -307,9 +307,9 @@ exports[`Private methods > Private methods (fail) > class C { static async *#gen
 `;
 
 exports[`Private methods > Private methods (fail) > class C { static async *#gen() { void yield; } } 1`] = `
-"SyntaxError [1:43-1:44]: Invalid left-hand side in assignment
+"SyntaxError [1:38-1:43]: Invalid left-hand side in assignment
 > 1 | class C { static async *#gen() { void yield; } }
-    |                                            ^ Invalid left-hand side in assignment"
+    |                                       ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Private methods > Private methods (fail) > class C { static async *#gen() { yield: ; } } 1`] = `

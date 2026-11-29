@@ -13,9 +13,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > "use strict"; functi
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > ("string" = ({x} = (function* y(z) { (yield) }))) => (p); 1`] = `
-"SyntaxError [1:10-1:11]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:9]: Invalid left-hand side in assignment
 > 1 | ("string" = ({x} = (function* y(z) { (yield) }))) => (p);
-    |           ^ Invalid left-hand side in assignment"
+    |  ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > ([yield] = x) 1`] = `
@@ -97,9 +97,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > (x = x + yield); 1`]
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > (x = x) = x; 1`] = `
-"SyntaxError [1:8-1:9]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:7]: Invalid left-hand side in assignment
 > 1 | (x = x) = x;
-    |         ^ Invalid left-hand side in assignment"
+    | ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > (yield = 1) {} 1`] = `
@@ -187,9 +187,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > { (x = y = yield z);
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > { (x = yield) = {}; } 1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:2-1:13]: Invalid left-hand side in assignment
 > 1 | { (x = yield) = {}; }
-    |               ^ Invalid left-hand side in assignment"
+    |   ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > 5 + yield x + y 1`] = `
@@ -217,9 +217,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > async (yield x) 1`] 
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > async (yield) = f 1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:13]: Invalid left-hand side in assignment
 > 1 | async (yield) = f
-    |               ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > async function f(){ yield a,b; } 1`] = `
@@ -267,21 +267,21 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *a(){yield*
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return !yield;  } 1`] = `
-"SyntaxError [1:30-1:31]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *f() {  return !yield;  }
-    |                               ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return +yield;  } 1`] = `
-"SyntaxError [1:30-1:31]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *f() {  return +yield;  }
-    |                               ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return --yield;  } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:26-1:31]: Invalid left-hand side in assignment
 > 1 | function *f() {  return --yield;  }
-    |                                ^ Invalid left-hand side in assignment"
+    |                           ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return await yield foo;  } 1`] = `
@@ -291,39 +291,39 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  ret
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return delete yield foo;  } 1`] = `
-"SyntaxError [1:37-1:40]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f() {  return delete yield foo;  }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return delete yield;  } 1`] = `
-"SyntaxError [1:36-1:37]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f() {  return delete yield;  }
-    |                                     ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return typeof yield foo;  } 1`] = `
-"SyntaxError [1:37-1:40]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f() {  return typeof yield foo;  }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return typeof yield;  } 1`] = `
-"SyntaxError [1:36-1:37]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f() {  return typeof yield;  }
-    |                                     ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return void yield foo;  } 1`] = `
-"SyntaxError [1:35-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:29-1:34]: Invalid left-hand side in assignment
 > 1 | function *f() {  return void yield foo;  }
-    |                                    ^^^ Invalid left-hand side in assignment"
+    |                              ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() {  return void yield;  } 1`] = `
-"SyntaxError [1:34-1:35]: Invalid left-hand side in assignment
+"SyntaxError [1:29-1:34]: Invalid left-hand side in assignment
 > 1 | function *f() {  return void yield;  }
-    |                                   ^ Invalid left-hand side in assignment"
+    |                              ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f() { yield ? 1 : 1 ; } 1`] = `
@@ -345,9 +345,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){  ({*g
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){  class x extends yield y{}  } 1`] = `
-"SyntaxError [1:38-1:39]: Invalid left-hand side in assignment
+"SyntaxError [1:32-1:37]: Invalid left-hand side in assignment
 > 1 | function *f(){  class x extends yield y{}  }
-    |                                       ^ Invalid left-hand side in assignment"
+    |                                 ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){  class x{*foo(a=yield x){}}  } 1`] = `
@@ -459,9 +459,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){ ({x} 
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){ (yield) = 1; } 1`] = `
-"SyntaxError [1:23-1:24]: Invalid left-hand side in assignment
+"SyntaxError [1:15-1:22]: Invalid left-hand side in assignment
 > 1 | function *f(){ (yield) = 1; }
-    |                        ^ Invalid left-hand side in assignment"
+    |                ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){ async (x = (yield y)) => {} } 1`] = `
@@ -507,9 +507,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){ retur
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(){ yield = 1; } 1`] = `
-"SyntaxError [1:21-1:22]: Invalid left-hand side in assignment
+"SyntaxError [1:15-1:20]: Invalid left-hand side in assignment
 > 1 | function *f(){ yield = 1; }
-    |                      ^ Invalid left-hand side in assignment"
+    |                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(x = (yield) = f) {} 1`] = `
@@ -543,39 +543,39 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *f(yield){}
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = u + yield z) => {}; } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = u + yield z) => {}; }
-    |                                ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y + yield y) => x; } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = y + yield y) => x; }
-    |                                ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y + yield y); } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = y + yield y); }
-    |                                ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y + yield z) => {}; } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = y + yield z) => {}; }
-    |                                ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y + yield) => x; } 1`] = `
-"SyntaxError [1:30-1:31]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = y + yield) => x; }
-    |                               ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y + yield); } 1`] = `
-"SyntaxError [1:30-1:31]: Invalid left-hand side in assignment
+"SyntaxError [1:25-1:30]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = y + yield); }
-    |                               ^ Invalid left-hand side in assignment"
+    |                          ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = y = yield z) => {}; } 1`] = `
@@ -585,9 +585,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x =
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = yield) = {}; } 1`] = `
-"SyntaxError [1:28-1:29]: Invalid left-hand side in assignment
+"SyntaxError [1:16-1:27]: Invalid left-hand side in assignment
 > 1 | function *g() { (x = yield) = {}; }
-    |                             ^ Invalid left-hand side in assignment"
+    |                 ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { (x = yield) => {}; } 1`] = `
@@ -603,33 +603,33 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { asyn
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y + yield y) => x; } 1`] = `
-"SyntaxError [1:37-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = y + yield y) => x; }
-    |                                      ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y + yield y); } 1`] = `
-"SyntaxError [1:37-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = y + yield y); }
-    |                                      ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y + yield z) => {}; } 1`] = `
-"SyntaxError [1:37-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = y + yield z) => {}; }
-    |                                      ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y + yield) => x; } 1`] = `
-"SyntaxError [1:36-1:37]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = y + yield) => x; }
-    |                                     ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y + yield); } 1`] = `
-"SyntaxError [1:36-1:37]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = y + yield); }
-    |                                     ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = y = yield z) => {}; } 1`] = `
@@ -639,9 +639,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { asyn
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = yield) = {}; } 1`] = `
-"SyntaxError [1:34-1:35]: Invalid left-hand side in assignment
+"SyntaxError [1:16-1:33]: Invalid left-hand side in assignment
 > 1 | function *g() { async (x = yield) = {}; }
-    |                                   ^ Invalid left-hand side in assignment"
+    |                 ^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { async (x = yield) => {}; } 1`] = `
@@ -681,15 +681,15 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { func
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { new yield } 1`] = `
-"SyntaxError [1:26-1:27]: Invalid left-hand side in assignment
+"SyntaxError [1:20-1:25]: Invalid left-hand side in assignment
 > 1 | function *g() { new yield }
-    |                           ^ Invalid left-hand side in assignment"
+    |                     ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { new yield foo} 1`] = `
-"SyntaxError [1:26-1:29]: Invalid left-hand side in assignment
+"SyntaxError [1:20-1:25]: Invalid left-hand side in assignment
 > 1 | function *g() { new yield foo}
-    |                           ^^^ Invalid left-hand side in assignment"
+    |                     ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { return yield.x; } 1`] = `
@@ -699,9 +699,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { retu
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { yield = {}; } 1`] = `
-"SyntaxError [1:22-1:23]: Invalid left-hand side in assignment
+"SyntaxError [1:16-1:21]: Invalid left-hand side in assignment
 > 1 | function *g() { yield = {}; }
-    |                       ^ Invalid left-hand side in assignment"
+    |                 ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function *g() { yield => {}; } 1`] = `
@@ -897,21 +897,21 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function f(){ yield 
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* f(){ 5 + yield } 1`] = `
-"SyntaxError [1:25-1:26]: Invalid left-hand side in assignment
+"SyntaxError [1:19-1:24]: Invalid left-hand side in assignment
 > 1 | function* f(){ 5 + yield }
-    |                          ^ Invalid left-hand side in assignment"
+    |                    ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* f(){ 5 + yield x + y; } 1`] = `
-"SyntaxError [1:25-1:26]: Invalid left-hand side in assignment
+"SyntaxError [1:19-1:24]: Invalid left-hand side in assignment
 > 1 | function* f(){ 5 + yield x + y; }
-    |                          ^ Invalid left-hand side in assignment"
+    |                    ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* f(){ 5 + yield x; } 1`] = `
-"SyntaxError [1:25-1:26]: Invalid left-hand side in assignment
+"SyntaxError [1:19-1:24]: Invalid left-hand side in assignment
 > 1 | function* f(){ 5 + yield x; }
-    |                          ^ Invalid left-hand side in assignment"
+    |                    ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* foo() { class x extends (async yield* (e = "x") => {}) {} } 1`] = `
@@ -987,15 +987,15 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { yiel
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { yield 3 + yield 4; } 1`] = `
-"SyntaxError [1:32-1:33]: Invalid left-hand side in assignment
+"SyntaxError [1:26-1:31]: Invalid left-hand side in assignment
 > 1 | function* g() { yield 3 + yield 4; }
-    |                                 ^ Invalid left-hand side in assignment"
+    |                           ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { yield 3 + yield; } 1`] = `
-"SyntaxError [1:31-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:26-1:31]: Invalid left-hand side in assignment
 > 1 | function* g() { yield 3 + yield; }
-    |                                ^ Invalid left-hand side in assignment"
+    |                           ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { yield?.x } 1`] = `
@@ -1005,9 +1005,9 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { yiel
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { (yield) = 10; } 1`] = `
-"SyntaxError [1:25-1:26]: Invalid left-hand side in assignment
+"SyntaxError [1:17-1:24]: Invalid left-hand side in assignment
 > 1 | function* gf() { (yield) = 10; }
-    |                          ^ Invalid left-hand side in assignment"
+    |                  ^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { (yield)++; } 1`] = `
@@ -1017,39 +1017,39 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { (yi
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { +yield 2; } 1`] = `
-"SyntaxError [1:24-1:25]: Invalid left-hand side in assignment
+"SyntaxError [1:18-1:23]: Invalid left-hand side in assignment
 > 1 | function* gf() { +yield 2; }
-    |                         ^ Invalid left-hand side in assignment"
+    |                   ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { +yield; } 1`] = `
-"SyntaxError [1:23-1:24]: Invalid left-hand side in assignment
+"SyntaxError [1:18-1:23]: Invalid left-hand side in assignment
 > 1 | function* gf() { +yield; }
-    |                        ^ Invalid left-hand side in assignment"
+    |                   ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { +yield; } 2`] = `
-"SyntaxError [1:23-1:24]: Invalid left-hand side in assignment
+"SyntaxError [1:18-1:23]: Invalid left-hand side in assignment
 > 1 | function* gf() { +yield; }
-    |                        ^ Invalid left-hand side in assignment"
+    |                   ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { 1 + yield 2; } 1`] = `
-"SyntaxError [1:27-1:28]: Invalid left-hand side in assignment
+"SyntaxError [1:21-1:26]: Invalid left-hand side in assignment
 > 1 | function* gf() { 1 + yield 2; }
-    |                            ^ Invalid left-hand side in assignment"
+    |                      ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { 1 + yield* "foo"; } 1`] = `
-"SyntaxError [1:26-1:27]: Invalid left-hand side in assignment
+"SyntaxError [1:21-1:26]: Invalid left-hand side in assignment
 > 1 | function* gf() { 1 + yield* "foo"; }
-    |                           ^ Invalid left-hand side in assignment"
+    |                      ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { 1 + yield; } 1`] = `
-"SyntaxError [1:26-1:27]: Invalid left-hand side in assignment
+"SyntaxError [1:21-1:26]: Invalid left-hand side in assignment
 > 1 | function* gf() { 1 + yield; }
-    |                           ^ Invalid left-hand side in assignment"
+    |                      ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* gf() { class yield { } } 1`] = `

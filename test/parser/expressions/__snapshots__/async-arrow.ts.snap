@@ -173,9 +173,9 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async (
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async (x) => {}) /= 1 1`] = `
-"SyntaxError [1:18-1:20]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:17]: Invalid left-hand side in assignment
 > 1 | (async (x) => {}) /= 1
-    |                   ^^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async function foo3() { } () => 1) 1`] = `
