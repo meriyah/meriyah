@@ -1585,7 +1585,9 @@ function parseDoWhileStatement(
   // The previous token is ) and the inserted semicolon would then be parsed as the terminating semicolon of a do-while statement (13.7.2).
   // This cannot be implemented in matchOrInsertSemicolon() because it doesn't know
   // this RightParen is the end of a do-while statement.
-  consumeOpt(parser, context | Context.AllowRegExp, Token.Semicolon);
+  if (!consumeOpt(parser, context | Context.AllowRegExp, Token.Semicolon)) {
+    parser.options.onInsertedSemicolon?.(parser.startIndex);
+  }
   return parser.finishNode<ESTree.DoWhileStatement>(
     {
       type: 'DoWhileStatement',
