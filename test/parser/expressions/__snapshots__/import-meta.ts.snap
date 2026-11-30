@@ -55,9 +55,9 @@ exports[`Import Meta > Expressions - Import Meta (fail) > ({a: import.meta} = {}
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > (import.meta([1 = ()](x = 123))) 1`] = `
-"SyntaxError [1:16-1:17]: Invalid left-hand side in assignment
+"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
 > 1 | (import.meta([1 = ()](x = 123)))
-    |                 ^ Invalid left-hand side in assignment"
+    |               ^ Invalid left-hand side in assignment"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > (import?.meta) 1`] = `
@@ -187,9 +187,9 @@ exports[`Import Meta > Expressions - Import Meta (fail) > import.m\\u0065ta; 1`]
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > import.meta = 0; 1`] = `
-"SyntaxError [1:12-1:13]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:11]: Invalid left-hand side in assignment
 > 1 | import.meta = 0;
-    |             ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > import.meta++; 1`] = `
@@ -205,9 +205,9 @@ exports[`Import Meta > Expressions - Import Meta (fail) > import.meta++; 2`] = `
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > import.meta[0]() = 123 1`] = `
-"SyntaxError [1:17-1:18]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:16]: Invalid left-hand side in assignment
 > 1 | import.meta[0]() = 123
-    |                  ^ Invalid left-hand side in assignment"
+    | ^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > import.meta2; 1`] = `
@@ -259,9 +259,9 @@ exports[`Import Meta > Expressions - Import Meta (fail) > var x, y, z; ( { impor
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > var x, y, z; ( { x: import.meta = 1 } = {}); 1`] = `
-"SyntaxError [1:32-1:33]: Invalid left-hand side in assignment
+"SyntaxError [1:20-1:31]: Invalid left-hand side in assignment
 > 1 | var x, y, z; ( { x: import.meta = 1 } = {});
-    |                                 ^ Invalid left-hand side in assignment"
+    |                     ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > var x, y, z; ( { x: import.meta } = {}); 1`] = `

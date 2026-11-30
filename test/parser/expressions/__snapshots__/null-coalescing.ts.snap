@@ -73,15 +73,15 @@ exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a.??(nil
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a??x = (true?.(123)) 1`] = `
-"SyntaxError [1:5-1:6]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | a??x = (true?.(123))
-    |      ^ Invalid left-hand side in assignment"
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a??x = true?.(123) 1`] = `
-"SyntaxError [1:5-1:6]: Invalid left-hand side in assignment
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | a??x = true?.(123)
-    |      ^ Invalid left-hand side in assignment"
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > c && d ?? e 1`] = `

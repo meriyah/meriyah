@@ -2795,15 +2795,15 @@ exports[`Declarations - Function > Declarations - Functions (fail) > function *f
 `;
 
 exports[`Declarations - Function > Declarations - Functions (fail) > function *f(){ class x extends yield { }  } 1`] = `
-"SyntaxError [1:37-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f(){ class x extends yield { }  }
-    |                                      ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Declarations - Function > Declarations - Functions (fail) > function *f(){ class x extends yield y { }  } 1`] = `
-"SyntaxError [1:37-1:38]: Invalid left-hand side in assignment
+"SyntaxError [1:31-1:36]: Invalid left-hand side in assignment
 > 1 | function *f(){ class x extends yield y { }  }
-    |                                      ^ Invalid left-hand side in assignment"
+    |                                ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Declarations - Function > Declarations - Functions (fail) > function *f(){ class yield { }  } 1`] = `
@@ -3065,9 +3065,9 @@ exports[`Declarations - Function > Declarations - Functions (fail) > function f(
 `;
 
 exports[`Declarations - Function > Declarations - Functions (fail) > function f([x=x()=x]){} 1`] = `
-"SyntaxError [1:17-1:18]: Invalid left-hand side in assignment
+"SyntaxError [1:14-1:17]: Invalid left-hand side in assignment
 > 1 | function f([x=x()=x]){}
-    |                  ^ Invalid left-hand side in assignment"
+    |               ^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Declarations - Function > Declarations - Functions (fail) > function f({"a": b = 1}) { let b } 1`] = `

@@ -14670,9 +14670,9 @@ exports[`Expressions - Class > Expressions - Class > function () { class A exten
 `;
 
 exports[`Expressions - Class > Expressions - Class > function *f(){   class x extends yield {}    } 1`] = `
-"SyntaxError [1:39-1:40]: Invalid left-hand side in assignment
+"SyntaxError [1:33-1:38]: Invalid left-hand side in assignment
 > 1 | function *f(){   class x extends yield {}    }
-    |                                        ^ Invalid left-hand side in assignment"
+    |                                  ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Class > Expressions - Class > function *f(){  class x { foo(x=new (yield)()){} }  } 1`] = `
@@ -14700,15 +14700,15 @@ exports[`Expressions - Class > Expressions - Class > function *f(){  class x { f
 `;
 
 exports[`Expressions - Class > Expressions - Class > function *f(){  class x extends yield { }  } 1`] = `
-"SyntaxError [1:38-1:39]: Invalid left-hand side in assignment
+"SyntaxError [1:32-1:37]: Invalid left-hand side in assignment
 > 1 | function *f(){  class x extends yield { }  }
-    |                                       ^ Invalid left-hand side in assignment"
+    |                                 ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Class > Expressions - Class > function *f(){  class x extends yield y { }  } 1`] = `
-"SyntaxError [1:38-1:39]: Invalid left-hand side in assignment
+"SyntaxError [1:32-1:37]: Invalid left-hand side in assignment
 > 1 | function *f(){  class x extends yield y { }  }
-    |                                       ^ Invalid left-hand side in assignment"
+    |                                 ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Class > Expressions - Class > function *f(){  class yield { }  } 1`] = `

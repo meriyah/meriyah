@@ -95,9 +95,9 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > delete (((((foo(yiel
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((((true)))=x) 1`] = `
-"SyntaxError [1:18-1:19]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:18]: Invalid left-hand side in assignment
 > 1 | delete ((((true)))=x)
-    |                   ^ Invalid left-hand side in assignment"
+    |         ^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((()=b)) 1`] = `
@@ -145,9 +145,9 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((true)++) 1`
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((true)=x) 1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:14]: Invalid left-hand side in assignment
 > 1 | delete ((true)=x)
-    |               ^ Invalid left-hand side in assignment"
+    |         ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ()=>bar 1`] = `
@@ -325,9 +325,9 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > delete yield.foo 1`]
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > function *f() { delete yield; } 1`] = `
-"SyntaxError [1:28-1:29]: Invalid left-hand side in assignment
+"SyntaxError [1:23-1:28]: Invalid left-hand side in assignment
 > 1 | function *f() { delete yield; }
-    |                             ^ Invalid left-hand side in assignment"
+    |                        ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > function f(){ return a

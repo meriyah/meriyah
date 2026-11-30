@@ -559,9 +559,9 @@ exports[`Declarations - Let > Declarations - Let (fail) > let [((a)] = []; 2`] =
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let [({x: 1}) = y] = []; 1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:5-1:13]: Invalid left-hand side in assignment
 > 1 | let [({x: 1}) = y] = [];
-    |               ^ Invalid left-hand side in assignment"
+    |      ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let [({x: 1})] = []; 1`] = `
@@ -1165,9 +1165,9 @@ exports[`Declarations - Let > Declarations - Let (fail) > let: foo 1`] = `
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > var [({x: 1}) = y] = []; 1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:5-1:13]: Invalid left-hand side in assignment
 > 1 | var [({x: 1}) = y] = [];
-    |               ^ Invalid left-hand side in assignment"
+    |      ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > var [({x: 1})] = []; 1`] = `
