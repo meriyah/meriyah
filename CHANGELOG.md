@@ -1,3 +1,19 @@
+## [7.4.4](https://github.com/meriyah/meriyah/compare/v7.4.3...v7.4.4) (2026-11-30)
+
+### Bug Fixes
+
+* **parser:** declare a binding with a default under a string, number or computed key ([#725](https://github.com/meriyah/meriyah/issues/725)) ([864b577](https://github.com/meriyah/meriyah/commit/864b5776ec1c7605137556f00eef71f984189bcf))
+* **parser:** don't apply outer parameter names to a strict function in a default value ([#729](https://github.com/meriyah/meriyah/issues/729)) ([9c77ce2](https://github.com/meriyah/meriyah/commit/9c77ce2af74a46e5637402ff7d44406e7ed742af))
+* **parser:** give a class static block its own var scope ([#723](https://github.com/meriyah/meriyah/issues/723)) ([4f57b7f](https://github.com/meriyah/meriyah/commit/4f57b7fbd05536027f9dfd72e9a58a1e04b86212))
+* **parser:** keep the flags of earlier elements and properties in a destructuring target ([#728](https://github.com/meriyah/meriyah/issues/728)) ([18badb3](https://github.com/meriyah/meriyah/commit/18badb3148e069b3bcc66e36a4beefe9946f15de))
+* **parser:** only treat a string literal that is the whole statement as a directive ([#722](https://github.com/meriyah/meriyah/issues/722)) ([0556055](https://github.com/meriyah/meriyah/commit/0556055fa986ec222cedec142efe46e8c688887e))
+* **parser:** point 'Invalid left-hand side in assignment' at the target ([#730](https://github.com/meriyah/meriyah/issues/730)) ([5d2962f](https://github.com/meriyah/meriyah/commit/5d2962fa74c5defa7635a4fd148b20a338e01a93))
+* **parser:** reject a member target that starts with a literal in an array binding pattern ([#726](https://github.com/meriyah/meriyah/issues/726)) ([430eeb0](https://github.com/meriyah/meriyah/commit/430eeb035c4de9c93147dc2d06403e68506cce1d))
+* **parser:** reject a parenthesized or member target with a default in a binding pattern ([#724](https://github.com/meriyah/meriyah/issues/724)) ([7c8eab9](https://github.com/meriyah/meriyah/commit/7c8eab97bcba7bf79d8b57e8de43f49c933473d1))
+* **parser:** reject a strict directive in an arrow with a bare let parameter ([#727](https://github.com/meriyah/meriyah/issues/727)) ([43f390f](https://github.com/meriyah/meriyah/commit/43f390fc0702b8186bb81622a36052937fbd407b))
+* **parser:** report semicolon insertion after do-while ([#731](https://github.com/meriyah/meriyah/issues/731)) ([815ac57](https://github.com/meriyah/meriyah/commit/815ac572ce2f085e031f66044925109665b4b3b1))
+* **parser:** scan a regular expression after a binding identifier or `continue` ([#721](https://github.com/meriyah/meriyah/issues/721)) ([ee2ff48](https://github.com/meriyah/meriyah/commit/ee2ff48d77a2fb2520248a7950336c58bcd4859d))
+
 ## [7.4.3](https://github.com/meriyah/meriyah/compare/v7.4.2...v7.4.3) (2026-11-20)
 
 ### Bug Fixes
