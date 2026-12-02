@@ -681,10 +681,30 @@ describe('Declarations - Let', () => {
     { code: 'let {x} = a, {y} = obj;', options: { ranges: true } },
   ]);
 
-  pass('Use let as identifier', ['let in x', 'let instanceof x']);
+  pass('Use let as identifier', [
+    'let in x',
+    'let instanceof x',
+    'if (1) let => 1',
+    'if (1) let => {}\nelse let => let',
+    'while (0) let => 1',
+    'L: let => 1',
+    'with (a) let => 1, 2',
+    'if (1) let = 1',
+    'if (1) let += 1',
+    'if (1) let++',
+  ]);
 
   fail('let cannot be used as identifier in strict mode', [
     { code: 'let in x', context: Context.Strict },
     { code: 'let instanceof x', options: { module: true } },
+    { code: 'if (1) let => 1', context: Context.Strict },
+    { code: 'if (1) let = 1', options: { module: true } },
+  ]);
+
+  fail('let arrow in a single-statement position', [
+    'if (1) let\n=> 1',
+    'L: let\n=> 1',
+    'if (1) let => {}(1)',
+    'if (1) let => { "use strict" }',
   ]);
 });
