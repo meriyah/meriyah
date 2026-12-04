@@ -4696,8 +4696,9 @@ function parsePrimaryExpression(
       !(context & Context.InMethodOrFunction) &&
       !(context & Context.InArgumentList) &&
       // Use tokenValue instead of token === Token.Arguments
-      // because "arguments" maybe escaped like argument\u0073
-      parser.tokenValue === 'arguments' &&
+      // because "arguments" maybe escaped like argument\u0073.
+      // It is the value saved before `parseIdentifier`, `parser.tokenValue` is the next token's.
+      tokenValue === 'arguments' &&
       // `arguments:` at the start of a statement is a label, not a reference
       !(origin & Origin.Statement && parser.getToken() === Token.Colon)
     )

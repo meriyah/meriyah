@@ -18,6 +18,9 @@ describe('Public fields', () => {
     'class C { static { a ? arguments : 1; } }',
     'class C { static { switch (a) { case arguments: } } }',
     'class C { static { arguments: arguments; } }',
+    'class C { x = () => arguments\n y }',
+    'class C { static { arguments\n x } }',
+    'class C { x = argument\\u0073\n y }',
     'class C { async x }',
     'class C { async x; }',
     'class C { async x = 1 }',
@@ -232,6 +235,10 @@ describe('Public fields', () => {
   }
 
   pass('Public fields (pass)', [
+    'class C { x = y\n arguments }',
+    "class C { x = y\n 'arguments' }",
+    'class C { x = y\n arguments() {} }',
+    'class C { static { x\n arguments: 1 } }',
     'class C { async\n x }',
     'class C { static async\n x = 1 }',
     'class C { static x\n prototype() {} }',
