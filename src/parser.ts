@@ -484,6 +484,17 @@ function parseExpressionOrLabelledStatement(
       // However, ASI may insert a line break before an identifier or a brace.
       if (parser.getToken() === Token.LeftBracket) parser.report(Errors.RestrictedLetProduction);
 
+      // `if (1) let = 1`: `let` is a plain identifier here
+      parser.assignable = AssignmentTargetKind.Simple;
+
+      // `if (1) let => 1`: `let` is the parameter of an arrow function
+      if (parser.getToken() === Token.Arrow) {
+        // `let => { 'use strict' }`: `let` is reserved in strict mode code
+        parser.flags |= Flags.HasStrictReserved;
+        parser.strictReservedRange ??= [tokenStart, parser.currentLocation];
+        expr = parseArrowFromIdentifier(parser, context, privateScope, tokenValue, expr, 0, 1, 0, tokenStart);
+      }
+
       break;
 
     default:

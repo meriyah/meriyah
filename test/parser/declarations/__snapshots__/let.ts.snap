@@ -4288,6 +4288,225 @@ exports[`Declarations - Let > Declarations - Let (pass) > var let; 1`] = `
 }
 `;
 
+exports[`Declarations - Let > Use let as identifier > L: let => 1 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "async": false,
+          "body": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "let",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "label": {
+        "name": "L",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > if (1) let += 1 1`] = `
+{
+  "body": [
+    {
+      "alternate": null,
+      "consequent": {
+        "expression": {
+          "left": {
+            "name": "let",
+            "type": "Identifier",
+          },
+          "operator": "+=",
+          "right": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "AssignmentExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 1,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > if (1) let = 1 1`] = `
+{
+  "body": [
+    {
+      "alternate": null,
+      "consequent": {
+        "expression": {
+          "left": {
+            "name": "let",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "AssignmentExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 1,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > if (1) let => {}
+else let => let 1`] = `
+{
+  "body": [
+    {
+      "alternate": {
+        "expression": {
+          "async": false,
+          "body": {
+            "name": "let",
+            "type": "Identifier",
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "let",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "consequent": {
+        "expression": {
+          "async": false,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "expression": false,
+          "generator": false,
+          "params": [
+            {
+              "name": "let",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 1,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > if (1) let => 1 1`] = `
+{
+  "body": [
+    {
+      "alternate": null,
+      "consequent": {
+        "expression": {
+          "async": false,
+          "body": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "let",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 1,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > if (1) let++ 1`] = `
+{
+  "body": [
+    {
+      "alternate": null,
+      "consequent": {
+        "expression": {
+          "argument": {
+            "name": "let",
+            "type": "Identifier",
+          },
+          "operator": "++",
+          "prefix": false,
+          "type": "UpdateExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 1,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Declarations - Let > Use let as identifier > let in x 1`] = `
 {
   "body": [
@@ -4334,6 +4553,125 @@ exports[`Declarations - Let > Use let as identifier > let instanceof x 1`] = `
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Declarations - Let > Use let as identifier > while (0) let => 1 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "async": false,
+          "body": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "let",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": 0,
+      },
+      "type": "WhileStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Use let as identifier > with (a) let => 1, 2 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "expressions": [
+            {
+              "async": false,
+              "body": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "name": "let",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            {
+              "type": "Literal",
+              "value": 2,
+            },
+          ],
+          "type": "SequenceExpression",
+        },
+        "type": "ExpressionStatement",
+      },
+      "object": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "WithStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > let arrow in a single-statement position > L: let
+=> 1 1`] = `
+"SyntaxError [2:0-2:2]: No line break is allowed after '=>'
+  1 | L: let
+> 2 | => 1
+    | ^^ No line break is allowed after '=>'"
+`;
+
+exports[`Declarations - Let > let arrow in a single-statement position > if (1) let
+=> 1 1`] = `
+"SyntaxError [2:0-2:2]: No line break is allowed after '=>'
+  1 | if (1) let
+> 2 | => 1
+    | ^^ No line break is allowed after '=>'"
+`;
+
+exports[`Declarations - Let > let arrow in a single-statement position > if (1) let => { "use strict" } 1`] = `
+"SyntaxError [1:7-1:13]: Unexpected strict mode reserved word
+> 1 | if (1) let => { "use strict" }
+    |        ^^^^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Declarations - Let > let arrow in a single-statement position > if (1) let => {}(1) 1`] = `
+"SyntaxError [1:16-1:17]: Block body arrows can not be immediately invoked without a group
+> 1 | if (1) let => {}(1)
+    |                 ^ Block body arrows can not be immediately invoked without a group"
+`;
+
+exports[`Declarations - Let > let cannot be used as identifier in strict mode > if (1) let = 1 1`] = `
+"SyntaxError [1:11-1:12]: \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode
+> 1 | if (1) let = 1
+    |            ^ \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode"
+`;
+
+exports[`Declarations - Let > let cannot be used as identifier in strict mode > if (1) let => 1 1`] = `
+"SyntaxError [1:11-1:13]: \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode
+> 1 | if (1) let => 1
+    |            ^^ \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode"
 `;
 
 exports[`Declarations - Let > let cannot be used as identifier in strict mode > let in x 1`] = `
