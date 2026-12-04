@@ -216,8 +216,6 @@ describe('Expressions - Arrow', () => {
     '(a, ...b - 10) => b',
     '()=>{}++',
     '()=>{}--',
-    '()=>{}\n++x',
-    '()=>{}\n--x',
     '(a.b, c) => {}',
     "(a['b'], c) => {}",
     "(c, a['b']) => {}",
@@ -496,6 +494,24 @@ describe('Expressions - Arrow', () => {
     });
   }
 
+  for (const text of ['()=>{}\n++x', '()=>{}\n--x']) {
+    for (const code of [`x = ${text};`, `bar, ${text};`, `${text}, bar;`]) {
+      it(code, () => {
+        t.doesNotThrow(() => {
+          parseSource(code);
+        });
+      });
+    }
+
+    for (const code of [`bar ? (${text}) : baz;`, `bar ? baz : (${text});`, `bar[${text}];`]) {
+      it(code, () => {
+        t.throws(() => {
+          parseSource(code);
+        });
+      });
+    }
+  }
+
   fail('Expressions - Array (fail)', [
     '-static => 1',
     '!yield => 1',
@@ -554,8 +570,8 @@ describe('Expressions - Arrow', () => {
     '()=>{}+a',
     '()=>{}++',
     '()=>{}--',
-    '()=>{}\n++x',
-    '()=>{}\n--x',
+    '(()=>{}\n++x)',
+    'bar[()=>{}\n--x];',
     'a?c:d=>{}=>{};',
     '(...a)`template-head${c}`=>{}',
     '(...a)?c:d=>{}=>{};',
@@ -1207,6 +1223,10 @@ describe('Expressions - Arrow', () => {
     { code: 'a => x[foo]', options: { ranges: true } },
     { code: 'a => x()', options: { ranges: true } },
     '() => {}\n+function(){}',
+    '()=>{}\n++x',
+    '()=>{}\n--x',
+    'x = async a => {}\n++b;',
+    '()=>{} /*\n*/ ++x',
     { code: 'fn = (a, b, ...c) => c;', options: { ranges: true } },
     { code: '(interface)', options: { ranges: true } },
     { code: '({}) => {}', options: { ranges: true } },
