@@ -7178,7 +7178,7 @@ function parseObjectLiteralOrPattern(
         parser.report(Errors.UnexpectedToken, KeywordDescTable[token & Token.Type]);
       }
 
-      destructible |= parser.destructible & DestructuringKind.Await ? DestructuringKind.Await : 0;
+      destructible |= parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
 
       parser.destructible = destructible;
 
@@ -7470,6 +7470,9 @@ function parseParenthesizedExpression(
           expr = parseAssignmentExpression(parser, context, privateScope, 1, 0, tokenStart, expr);
         }
       }
+
+      // `(a = yield, {b}) => 1`: a later pattern resets parser.destructible
+      destructible |= parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
     } else if ((token & Token.IsPatternStart) === Token.IsPatternStart) {
       expr =
         token === Token.LeftBrace
@@ -8431,6 +8434,9 @@ function parseAsyncArrowOrCallExpression(
           expr = parseAssignmentExpression(parser, context, privateScope, 1, 0, tokenStart, expr as ESTree.Expression);
         }
       }
+
+      // `async (a = yield, {b}) => 1`: a later pattern resets parser.destructible
+      destructible |= parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
     } else if (token & Token.IsPatternStart) {
       expr = (
         token === Token.LeftBrace
