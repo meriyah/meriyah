@@ -1,21 +1,21 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > ({a:let??foo} = 0); 1`] = `
-"SyntaxError [1:16-1:17]: Invalid left-hand side in assignment
+"SyntaxError [1:4-1:12]: Invalid left-hand side in assignment
 > 1 | ({a:let??foo} = 0);
-    |                 ^ Invalid left-hand side in assignment"
+    |     ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > [a ?? b, c] = f(() => {  });  1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:1-1:7]: Invalid left-hand side in assignment
 > 1 | [a ?? b, c] = f(() => {  }); 
-    |               ^ Invalid left-hand side in assignment"
+    |  ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; });  1`] = `
-"SyntaxError [1:14-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:4-1:10]: Invalid left-hand side in assignment
 > 1 | [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; }); 
-    |               ^ Invalid left-hand side in assignment"
+    |     ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 && 1 ?? 2 1`] = `
