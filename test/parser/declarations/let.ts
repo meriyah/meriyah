@@ -706,5 +706,6 @@ describe('Declarations - Let', () => {
     'L: let\n=> 1',
     'if (1) let => {}(1)',
     'if (1) let => { "use strict" }',
+    'L: let => { "use strict" }',
   ]);
 });
