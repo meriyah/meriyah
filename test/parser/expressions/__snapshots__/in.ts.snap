@@ -251,10 +251,10 @@ class C { #x; m() { typeof #x; } } 1`] = `
 
 exports[`Expressions -In > Private identifiers outside in expressions (module with directive) > 'use strict';
 class C { #x; m(obj) { [#x in obj] = obj; } } 1`] = `
-"SyntaxError [2:37-2:40]: Invalid left-hand side in assignment
+"SyntaxError [2:24-2:33]: Invalid left-hand side in assignment
   1 | 'use strict';
 > 2 | class C { #x; m(obj) { [#x in obj] = obj; } }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                         ^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions -In > Private identifiers outside in expressions (module) > class C { #field; m() { #field in #field in this; } } 1`] = `
@@ -306,9 +306,9 @@ exports[`Expressions -In > Private identifiers outside in expressions (module) >
 `;
 
 exports[`Expressions -In > Private identifiers outside in expressions (module) > class C { #x; m(obj) { [#x in obj] = obj; } } 1`] = `
-"SyntaxError [1:37-1:40]: Invalid left-hand side in assignment
+"SyntaxError [1:24-1:33]: Invalid left-hand side in assignment
 > 1 | class C { #x; m(obj) { [#x in obj] = obj; } }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                         ^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions -In > Private identifiers outside in expressions (script sloppy) > class C { #field; m() { #field in #field in this; } } 1`] = `
@@ -360,9 +360,9 @@ exports[`Expressions -In > Private identifiers outside in expressions (script sl
 `;
 
 exports[`Expressions -In > Private identifiers outside in expressions (script sloppy) > class C { #x; m(obj) { [#x in obj] = obj; } } 1`] = `
-"SyntaxError [1:37-1:40]: Invalid left-hand side in assignment
+"SyntaxError [1:24-1:33]: Invalid left-hand side in assignment
 > 1 | class C { #x; m(obj) { [#x in obj] = obj; } }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                         ^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions -In > Private identifiers outside in expressions (script strict) > 'use strict';
@@ -431,8 +431,8 @@ class C { #x; m() { typeof #x; } } 1`] = `
 
 exports[`Expressions -In > Private identifiers outside in expressions (script strict) > 'use strict';
 class C { #x; m(obj) { [#x in obj] = obj; } } 1`] = `
-"SyntaxError [2:37-2:40]: Invalid left-hand side in assignment
+"SyntaxError [2:24-2:33]: Invalid left-hand side in assignment
   1 | 'use strict';
 > 2 | class C { #x; m(obj) { [#x in obj] = obj; } }
-    |                                      ^^^ Invalid left-hand side in assignment"
+    |                         ^^^^^^^^^ Invalid left-hand side in assignment"
 `;

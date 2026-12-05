@@ -5780,6 +5780,7 @@ function parseArrayExpressionOrPattern(
 
   const elements: (ESTree.Identifier | ESTree.AssignmentExpression | null)[] = [];
   let destructible = DestructuringKind.None;
+  let invalidTargetRange: [Location, Location] | null = null;
 
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
@@ -5792,6 +5793,7 @@ function parseArrayExpressionOrPattern(
       const { tokenStart, tokenValue, currentLocation } = parser;
       const token = parser.getToken();
       const previousDestructible = destructible;
+      parser.invalidTargetRange = null;
 
       if (token & Token.IsIdentifier) {
         left = parsePrimaryExpression(parser, context, privateScope, kind, 0, 1, inGroup, 1, tokenStart);
@@ -5946,6 +5948,13 @@ function parseArrayExpressionOrPattern(
       // but not those of the elements before it, `[a(), [b].c] = d`
       destructible |= previousDestructible;
 
+      if (
+        destructible & DestructuringKind.CannotDestruct &&
+        !(previousDestructible & DestructuringKind.CannotDestruct)
+      ) {
+        invalidTargetRange = invalidTargetRangeOf(parser, left, tokenStart);
+      }
+
       elements.push(left);
 
       if (consumeOpt(parser, context | Context.AllowRegExp, Token.Comma)) {
@@ -5964,6 +5973,8 @@ function parseArrayExpressionOrPattern(
     start,
   );
 
+  parser.invalidTargetRange = invalidTargetRange;
+
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(
       parser,
@@ -5980,6 +5991,29 @@ function parseArrayExpressionOrPattern(
   parser.destructible = destructible;
 
   return node;
+}
+
+/**
+ * Range to report for an element of an array or object literal that can't be an
+ * assignment target. A nested array or object reports its own element instead,
+ * `[[a + b]] = c` and `[...[a + b]] = c` point at `a + b`.
+ *
+ * @param parser Parser object
+ * @param node The element, or the value of a property
+ * @param start Start of the element or value
+ */
+function invalidTargetRangeOf(parser: Parser, node: any, start: Location): [Location, Location] {
+  const target = node.type === 'SpreadElement' || node.type === 'RestElement' ? node.argument : node;
+  if (
+    parser.invalidTargetRange &&
+    (target.type === 'ArrayExpression' ||
+      target.type === 'ArrayPattern' ||
+      target.type === 'ObjectExpression' ||
+      target.type === 'ObjectPattern')
+  ) {
+    return parser.invalidTargetRange;
+  }
+  return [start, parser.startPosition];
 }
 
 /**
@@ -6013,7 +6047,13 @@ function parseArrayOrObjectAssignmentPattern(
 
   nextToken(parser, context | Context.AllowRegExp);
 
-  if (destructible & DestructuringKind.CannotDestruct) parser.report(Errors.CantAssignTo);
+  if (destructible & DestructuringKind.CannotDestruct) {
+    // `[a, b + c] = d`: point at `b + c`
+    if (parser.invalidTargetRange) {
+      throw new ParseError(parser.invalidTargetRange[0], parser.invalidTargetRange[1], Errors.CantAssignTo);
+    }
+    parser.report(Errors.CantAssignTo);
+  }
 
   if (!isPattern) reinterpretToPattern(parser, node);
 
@@ -6466,6 +6506,7 @@ function parseObjectLiteralOrPattern(
   const properties: (ESTree.Property | ESTree.SpreadElement | ESTree.RestElement)[] = [];
   let destructible = DestructuringKind.None;
   let prototypeCount = 0;
+  let invalidTargetRange: [Location, Location] | null = null;
 
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
@@ -6473,6 +6514,9 @@ function parseObjectLiteralOrPattern(
     const { tokenValue, tokenStart, currentLocation } = parser;
     const token = parser.getToken();
     const previousDestructible = destructible;
+    // Start of the value in `key: value`, an error in the value is reported there
+    let valueStart = tokenStart;
+    parser.invalidTargetRange = null;
 
     if (token === Token.Ellipsis) {
       properties.push(
@@ -6563,6 +6607,7 @@ function parseObjectLiteralOrPattern(
           }
         } else if (consumeOpt(parser, context | Context.AllowRegExp, Token.Colon)) {
           const { tokenStart, currentLocation } = parser;
+          valueStart = tokenStart;
 
           if (tokenValue === '__proto__') prototypeCount++;
 
@@ -6804,6 +6849,7 @@ function parseObjectLiteralOrPattern(
           consume(parser, context | Context.AllowRegExp, Token.Colon);
 
           const { tokenStart } = parser;
+          valueStart = tokenStart;
 
           if (tokenValue === '__proto__') prototypeCount++;
 
@@ -6968,6 +7014,7 @@ function parseObjectLiteralOrPattern(
           nextToken(parser, context | Context.AllowRegExp); // skip ':'
 
           const { tokenStart, tokenValue, currentLocation } = parser;
+          valueStart = tokenStart;
           const tokenAfterColon = parser.getToken();
 
           if (parser.getToken() & Token.IsIdentifier) {
@@ -7200,6 +7247,16 @@ function parseObjectLiteralOrPattern(
     }
 
     destructible |= previousDestructible | parser.destructible;
+
+    if (destructible & DestructuringKind.CannotDestruct && !(previousDestructible & DestructuringKind.CannotDestruct)) {
+      const property = properties[properties.length - 1];
+      invalidTargetRange = invalidTargetRangeOf(
+        parser,
+        property.type === 'Property' ? property.value : property,
+        valueStart,
+      );
+    }
+
     if (parser.getToken() !== Token.Comma) break;
     nextToken(parser, context);
   }
@@ -7215,6 +7272,8 @@ function parseObjectLiteralOrPattern(
     } as ESTree.ObjectExpression | ESTree.ObjectPattern,
     start,
   );
+
+  parser.invalidTargetRange = invalidTargetRange;
 
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(

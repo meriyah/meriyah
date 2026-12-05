@@ -139,6 +139,12 @@ export class Parser {
   strictReservedRange: [Location, Location] | null = null;
 
   /**
+   * Range of the first element of an array or object literal that can't be an
+   * assignment target, innermost first. Used to report `[a, b + c] = d` at `b + c`.
+   */
+  invalidTargetRange: [Location, Location] | null = null;
+
+  /**
    * Location of the first 'await' keyword seen. Used to report deferred errors in async arrow parameters.
    */
   firstAwaitLocation: { start: Location; end: Location } | null = null;
