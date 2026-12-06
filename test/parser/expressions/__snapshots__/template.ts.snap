@@ -387,9 +387,9 @@ exports[`Expressions - Template > Expressions - Template (fail) > a\`x\`(\`\\8\`
 `;
 
 exports[`Expressions - Template > Expressions - Template (fail) > for (\`\${a}\` of b); 1`] = `
-"SyntaxError [1:12-1:14]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:11]: Invalid left-hand side in for-of
 > 1 | for (\`\${a}\` of b);
-    |             ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Expressions - Template > Expressions - Template (fail) > x = \`1 \${ yield } 2 \${ 3 } 4\` 1`] = `

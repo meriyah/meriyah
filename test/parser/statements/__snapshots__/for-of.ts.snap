@@ -1,15 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Statements - For of > Statements - For of (fail) > for (({x}) of [{x:1}]) {} 1`] = `
-"SyntaxError [1:11-1:13]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:10]: Invalid left-hand side in for-of
 > 1 | for (({x}) of [{x:1}]) {}
-    |            ^^ Invalid left-hand side in for-of"
+    |      ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for ((this) of []) {} 1`] = `
-"SyntaxError [1:12-1:14]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:11]: Invalid left-hand side in for-of
 > 1 | for ((this) of []) {}
-    |             ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for ([...[a]] = 0 of {}); 1`] = `
@@ -18,16 +18,40 @@ exports[`Statements - For of > Statements - For of (fail) > for ([...[a]] = 0 of
     |                   ^^ Expected ';'"
 `;
 
+exports[`Statements - For of > Statements - For of (fail) > for ([[a + b].c, (d, e)] of f); 1`] = `
+"SyntaxError [1:17-1:23]: Invalid left-hand side in for-of
+> 1 | for ([[a + b].c, (d, e)] of f);
+    |                  ^^^^^^ Invalid left-hand side in for-of"
+`;
+
 exports[`Statements - For of > Statements - For of (fail) > for ([] = 0 of {}); 1`] = `
 "SyntaxError [1:12-1:14]: Expected ';'
 > 1 | for ([] = 0 of {});
     |             ^^ Expected ';'"
 `;
 
+exports[`Statements - For of > Statements - For of (fail) > for ([a + b] in c); 1`] = `
+"SyntaxError [1:6-1:11]: Invalid left-hand side in for-in
+> 1 | for ([a + b] in c);
+    |       ^^^^^ Invalid left-hand side in for-in"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ([a + b] of c); 1`] = `
+"SyntaxError [1:6-1:11]: Invalid left-hand side in for-of
+> 1 | for ([a + b] of c);
+    |       ^^^^^ Invalid left-hand side in for-of"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({ a: [b + c] } of d); 1`] = `
+"SyntaxError [1:11-1:16]: Invalid left-hand side in for-of
+> 1 | for ({ a: [b + c] } of d);
+    |            ^^^^^ Invalid left-hand side in for-of"
+`;
+
 exports[`Statements - For of > Statements - For of (fail) > for ({...rest, b} of [{}]) ; 1`] = `
-"SyntaxError [1:18-1:20]: Invalid left-hand side in for-of
+"SyntaxError [1:6-1:13]: Invalid left-hand side in for-of
 > 1 | for ({...rest, b} of [{}]) ;
-    |                   ^^ Invalid left-hand side in for-of"
+    |       ^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for ({p: x = 0} = 0 of {}); 1`] = `
@@ -85,9 +109,9 @@ exports[`Statements - For of > Statements - For of (fail) > for (const x = 1 of 
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (function(){} of x); 1`] = `
-"SyntaxError [1:18-1:20]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:17]: Invalid left-hand side in for-of
 > 1 | for (function(){} of x);
-    |                   ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (let [...{ x } = []] of [[]]) {} 1`] = `
@@ -193,21 +217,21 @@ exports[`Statements - For of > Statements - For of (fail) > for (let[a+b] of x);
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (this of []) {} 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-of
 > 1 | for (this of []) {}
-    |           ^^ Invalid left-hand side in for-of"
+    |      ^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (this of []); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-of
 > 1 | for (this of []);
-    |           ^^ Invalid left-hand side in for-of"
+    |      ^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (this of []; ;); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-of
 > 1 | for (this of []; ;);
-    |           ^^ Invalid left-hand side in for-of"
+    |      ^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for (var ({x}) of [{x:1}]) {} 1`] = `
@@ -295,33 +319,33 @@ exports[`Statements - For of > Statements - For of (fail) > for await (({x}) of 
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(([a]) of 0); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:9]: Invalid left-hand side in for-of
 > 1 | for(([a]) of 0);
-    |           ^^ Invalid left-hand side in for-of"
+    |     ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(([a]) of 0); 2`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:9]: Invalid left-hand side in for-of
 > 1 | for(([a]) of 0);
-    |           ^^ Invalid left-hand side in for-of"
+    |     ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(([a]) of 0); 3`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:9]: Invalid left-hand side in for-of
 > 1 | for(([a]) of 0);
-    |           ^^ Invalid left-hand side in for-of"
+    |     ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(({a}) of 0); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:9]: Invalid left-hand side in for-of
 > 1 | for(({a}) of 0);
-    |           ^^ Invalid left-hand side in for-of"
+    |     ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(({a}) of 0); 2`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:9]: Invalid left-hand side in for-of
 > 1 | for(({a}) of 0);
-    |           ^^ Invalid left-hand side in for-of"
+    |     ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for({x} = 0 of {}); 1`] = `
@@ -559,9 +583,9 @@ exports[`Statements - For of > Statements - For of (fail) > for(o[0] = 0 of {});
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(this of 0);  1`] = `
-"SyntaxError [1:9-1:11]: Invalid left-hand side in for-of
+"SyntaxError [1:4-1:8]: Invalid left-hand side in for-of
 > 1 | for(this of 0); 
-    |          ^^ Invalid left-hand side in for-of"
+    |     ^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for(var [,] = 0 of {}); 1`] = `

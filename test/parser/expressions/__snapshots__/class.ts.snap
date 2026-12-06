@@ -14628,9 +14628,9 @@ exports[`Expressions - Class > Expressions - Class > classfunction yield(yield) 
 `;
 
 exports[`Expressions - Class > Expressions - Class > for (class x { [a](){} } in c); 1`] = `
-"SyntaxError [1:25-1:27]: Invalid left-hand side in for-in
+"SyntaxError [1:5-1:24]: Invalid left-hand side in for-in
 > 1 | for (class x { [a](){} } in c);
-    |                          ^^ Invalid left-hand side in for-in"
+    |      ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Expressions - Class > Expressions - Class > for (class x extends a in b {} in c); 1`] = `

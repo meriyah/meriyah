@@ -93,6 +93,10 @@ describe('Statements - For of', () => {
   }
 
   fail('Statements - For of (fail)', [
+    'for ([a + b] of c);',
+    'for ({ a: [b + c] } of d);',
+    'for ([[a + b].c, (d, e)] of f);',
+    'for ([a + b] in c);',
     'for (let of x) y',
     'for (let x of a,b) c',
     'for (x in y of) ;',

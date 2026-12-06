@@ -1501,9 +1501,9 @@ exports[`Expressions - Array > Expressions - Array (fail) > async([].x) => x; 1`
 `;
 
 exports[`Expressions - Array > Expressions - Array (fail) > for ([1, [a].b] of c); 1`] = `
-"SyntaxError [1:16-1:18]: Invalid left-hand side in for-of
+"SyntaxError [1:6-1:7]: Invalid left-hand side in for-of
 > 1 | for ([1, [a].b] of c);
-    |                 ^^ Invalid left-hand side in for-of"
+    |       ^ Invalid left-hand side in for-of"
 `;
 
 exports[`Expressions - Array > Expressions - Array (fail) > for (let [...a.b] in c) d 1`] = `

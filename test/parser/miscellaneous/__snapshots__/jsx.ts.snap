@@ -631,15 +631,15 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > a > ; 1`] = `
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > for (<a/> in b); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-in
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-in
 > 1 | for (<a/> in b);
-    |           ^^ Invalid left-hand side in for-in"
+    |      ^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > for (<a/> of b); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-of
 > 1 | for (<a/> of b);
-    |           ^^ Invalid left-hand side in for-of"
+    |      ^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > var x = <div>one</div> /* intervening comment */ <div>two</div>; 1`] = `
