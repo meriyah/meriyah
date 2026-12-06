@@ -421,9 +421,9 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > ([(a)]) => {}; 1`] =
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > ([...(x), y] = z) => 0 1`] = `
-"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
+"SyntaxError [1:2-1:8]: Invalid left-hand side in assignment
 > 1 | ([...(x), y] = z) => 0
-    |                ^ Invalid left-hand side in assignment"
+    |   ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > ([...x.y] = z) => z 1`] = `
@@ -1669,15 +1669,15 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > eval => { 'use stric
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > f = ([...[ x ] = []] = []) => {}; 1`] = `
-"SyntaxError [1:23-1:24]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:19]: Invalid left-hand side in assignment
 > 1 | f = ([...[ x ] = []] = []) => {};
-    |                        ^ Invalid left-hand side in assignment"
+    |       ^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > f = ([...[x], y] = [1, 2, 3]) => {}; 1`] = `
-"SyntaxError [1:19-1:20]: Invalid left-hand side in assignment
+"SyntaxError [1:6-1:12]: Invalid left-hand side in assignment
 > 1 | f = ([...[x], y] = [1, 2, 3]) => {};
-    |                    ^ Invalid left-hand side in assignment"
+    |       ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > f = ([...{ x } = []]) => {}; 1`] = `

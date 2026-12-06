@@ -769,9 +769,9 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (/
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ([...[ x ] = []] = []) => {}; 1`] = `
-"SyntaxError [1:25-1:26]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:21]: Invalid left-hand side in assignment
 > 1 | async ([...[ x ] = []] = []) => {};
-    |                          ^ Invalid left-hand side in assignment"
+    |         ^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ([...{ x }, y]) => {}; 1`] = `

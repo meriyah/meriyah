@@ -6,6 +6,13 @@ import { fail, pass } from '../../test-utils.ts';
 describe('Expressions - Assign', () => {
   fail('Expressions - Assign (fail)', [
     'x + y = 1',
+    '[a, b + c] = d',
+    '[[a + b].c, (d, e)] = f',
+    '[x] = [a + 1], [(b, c)] = d',
+    '({ a: [b + c] } = d)',
+    '({ a: b, c: d() } = e)',
+    '[...a, b] = c',
+    '[...[a + b]] = c',
     'a || b && c = 1',
     '(a + b) = 1',
     'x = function() {} = 1',
