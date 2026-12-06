@@ -121,6 +121,7 @@ describe('Expressions - Async arrow', () => {
   }
 
   fail('Expressions - Async arrow (fail)', [
+    '(a = 1) => 1; async (b, [c]) => { "use strict" }',
     'function *a() { async yield => foo }',
     'async yield x => zoo',
     'async foo bar => zoo',
@@ -896,6 +897,9 @@ describe('Expressions - Async arrow', () => {
     });
   }
   pass('Expressions - Async arrow', [
+    '(a = 1) => 1; async () => { "use strict" }',
+    '([a]) => 1\nasync (b) => { "use strict" }',
+    'f((...a) => 1, async () => { "use strict" })',
     { code: 'async (a = async () => { await 1; }) => {}', options: { ranges: true } },
     { code: 'async (() => 1)(), 1', options: { ranges: true } },
     { code: 'async x => delete ("x"[(await x)])', options: { ranges: true, loc: true } },
