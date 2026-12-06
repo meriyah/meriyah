@@ -60,10 +60,28 @@ exports[`Expressions - New > Expressions - New (fail) > class x { constructor() 
     |                                     ^ Unexpected token: 'super'"
 `;
 
+exports[`Expressions - New > Expressions - New (fail) > class x extends y { constructor() { new new super() }} 1`] = `
+"SyntaxError [1:44-1:49]: Unexpected token: 'super'
+> 1 | class x extends y { constructor() { new new super() }}
+    |                                             ^^^^^ Unexpected token: 'super'"
+`;
+
 exports[`Expressions - New > Expressions - New (fail) > class x extends y { constructor() { new super }} 1`] = `
 "SyntaxError [1:46-1:47]: Unexpected token: 'super'
 > 1 | class x extends y { constructor() { new super }}
     |                                               ^ Unexpected token: 'super'"
+`;
+
+exports[`Expressions - New > Expressions - New (fail) > class x extends y { constructor() { new super() }} 1`] = `
+"SyntaxError [1:40-1:45]: Unexpected token: 'super'
+> 1 | class x extends y { constructor() { new super() }}
+    |                                         ^^^^^ Unexpected token: 'super'"
+`;
+
+exports[`Expressions - New > Expressions - New (fail) > class x extends y { constructor() { new super()() }} 1`] = `
+"SyntaxError [1:40-1:45]: Unexpected token: 'super'
+> 1 | class x extends y { constructor() { new super()() }}
+    |                                         ^^^^^ Unexpected token: 'super'"
 `;
 
 exports[`Expressions - New > Expressions - New (fail) > delete () => foo 1`] = `
@@ -666,63 +684,6 @@ exports[`Expressions - New > Expressions - New (pass) > class x extends new A() 
           "type": "Identifier",
         },
         "type": "NewExpression",
-      },
-      "type": "ClassDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - New > Expressions - New (pass) > class x extends y { constructor() { new super() }} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "key": {
-              "name": "constructor",
-              "type": "Identifier",
-            },
-            "kind": "constructor",
-            "static": false,
-            "type": "MethodDefinition",
-            "value": {
-              "async": false,
-              "body": {
-                "body": [
-                  {
-                    "expression": {
-                      "arguments": [],
-                      "callee": {
-                        "type": "Super",
-                      },
-                      "type": "NewExpression",
-                    },
-                    "type": "ExpressionStatement",
-                  },
-                ],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "type": "ClassBody",
-      },
-      "id": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "superClass": {
-        "name": "y",
-        "type": "Identifier",
       },
       "type": "ClassDeclaration",
     },
