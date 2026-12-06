@@ -469,7 +469,7 @@ function parseExpressionOrLabelledStatement(
   // ExpressionStatement[Yield] :
   //   [lookahead not in {{, function, class, let [}] Expression[In, ?Yield] ;
 
-  const { tokenValue, tokenStart } = parser;
+  const { tokenValue, tokenStart, currentLocation } = parser;
   const token = parser.getToken();
 
   let expr: ESTree.Expression;
@@ -491,7 +491,7 @@ function parseExpressionOrLabelledStatement(
       if (parser.getToken() === Token.Arrow) {
         // `let => { 'use strict' }`: `let` is reserved in strict mode code
         parser.flags |= Flags.HasStrictReserved;
-        parser.strictReservedRange ??= [tokenStart, parser.currentLocation];
+        parser.strictReservedRange ??= [tokenStart, currentLocation];
         expr = parseArrowFromIdentifier(parser, context, privateScope, tokenValue, expr, 0, 1, 0, tokenStart);
       }
 
