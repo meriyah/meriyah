@@ -4098,6 +4098,10 @@ function parseFunctionBody(
 ): ESTree.BlockStatement {
   const { tokenStart } = parser;
 
+  // A "use strict" directive only applies to this body. The token after the closing `}`
+  // belongs to the enclosing code, so it is scanned with the enclosing strictness.
+  const enclosingStrict = context & Context.Strict;
+
   // Pending legacy-octal errors belong to the enclosing code unit, not to this body.
   parser.flags &= ~(Flags.Octal | Flags.EightAndNine);
 
@@ -4168,6 +4172,8 @@ function parseFunctionBody(
   while (parser.getToken() !== Token.RightBrace) {
     body.push(parseStatementListItem(parser, context, scope, privateScope, {}, Origin.TopLevel) as ESTree.Statement);
   }
+
+  context = (context & ~Context.Strict) | enclosingStrict;
 
   consume(
     parser,
@@ -8723,6 +8729,8 @@ function parseClassDeclaration(
     decorators = parseDecorators(parser, context, privateScope);
   }
 
+  const enclosingStrict = context & Context.Strict;
+
   context = (context | Context.InConstructor | Context.Strict) ^ Context.InConstructor;
 
   consume(parser, context, Token.ClassKeyword);
@@ -8784,6 +8792,7 @@ function parseClassDeclaration(
     privateScope,
     BindingKind.Empty,
     0,
+    enclosingStrict,
     Origin.Declaration,
   );
 
@@ -8823,6 +8832,8 @@ function parseClassExpression(
 
   const decorators = parseDecorators(parser, context, privateScope);
 
+  const enclosingStrict = context & Context.Strict;
+
   context = (context | Context.Strict | Context.InConstructor) ^ Context.InConstructor;
 
   consume(parser, context, Token.ClassKeyword);
@@ -8846,7 +8857,16 @@ function parseClassExpression(
     inheritedContext = (inheritedContext | Context.SuperCall) ^ Context.SuperCall;
   }
 
-  const body = parseClassBody(parser, inheritedContext, context, void 0, privateScope, BindingKind.Empty, inGroup);
+  const body = parseClassBody(
+    parser,
+    inheritedContext,
+    context,
+    void 0,
+    privateScope,
+    BindingKind.Empty,
+    inGroup,
+    enclosingStrict,
+  );
 
   parser.assignable = AssignmentTargetKind.Invalid;
 
@@ -8991,6 +9011,7 @@ function parseClassBody(
   parentScope: PrivateScope | undefined,
   kind: BindingKind,
   inGroup: 0 | 1,
+  enclosingStrict: Context,
   origin: Origin = Origin.None,
 ): ESTree.ClassBody {
   /**
@@ -9091,6 +9112,9 @@ function parseClassBody(
       ),
     );
   }
+  // Class bodies are always strict, but the token after the closing `}` belongs to the
+  // enclosing code, so it is scanned with the enclosing strictness.
+  context = (context & ~Context.Strict) | enclosingStrict;
   consume(parser, origin & Origin.Declaration ? context | Context.AllowRegExp : context, Token.RightBrace);
 
   privateScope?.validatePrivateIdentifierRefs();
