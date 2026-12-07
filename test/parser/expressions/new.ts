@@ -134,6 +134,9 @@ describe('Expressions - New', () => {
     'new super',
     'class x { constructor() { new super }}',
     'class x extends y { constructor() { new super }}',
+    'class x extends y { constructor() { new super() }}',
+    'class x extends y { constructor() { new super()() }}',
+    'class x extends y { constructor() { new new super() }}',
     'new typeof',
     'new typeof x',
     'new typeof x()',
@@ -235,7 +238,6 @@ describe('Expressions - New', () => {
     'new function(){}',
     'new function(){}(x)',
     'class x extends y { constructor() { new super.foo }}',
-    'class x extends y { constructor() { new super() }}',
     'new this',
     'new let',
   ]);

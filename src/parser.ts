@@ -4207,14 +4207,13 @@ function parseSuperExpression(parser: Parser, context: Context): ESTree.Super {
     }
     case Token.LeftBracket:
     case Token.Period: {
-      // new super() is never allowed.
       // super() is only allowed in derived constructor
       if ((context & Context.SuperProperty) === 0) parser.report(Errors.InvalidSuperProperty);
       parser.assignable = AssignmentTargetKind.Simple;
       break;
     }
     default:
-      parser.report(Errors.UnexpectedToken, 'super');
+      throw new ParseError(tokenStart, parser.startPosition, Errors.UnexpectedToken, 'super');
   }
 
   return parser.finishNode<ESTree.Super>({ type: 'Super' }, tokenStart);
@@ -8301,6 +8300,11 @@ function parseNewExpression(
   }
 
   const expr = parsePrimaryExpression(parser, context, privateScope, BindingKind.Empty, 1, 0, inGroup, 1, tokenStart);
+
+  // `new super()` is invalid, a super call is not a MemberExpression.
+  if (expr.type === 'Super' && parser.getToken() === Token.LeftParen) {
+    throw new ParseError(tokenStart, parser.startPosition, Errors.UnexpectedToken, 'super');
+  }
 
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
