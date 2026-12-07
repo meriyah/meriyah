@@ -7998,7 +7998,9 @@ function parseArrowFunctionExpression(
       }
     }
 
-    if ((parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp) parser.report(Errors.InvalidArrowPostfix);
+    if ((parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp && (parser.flags & Flags.NewLine) === 0) {
+      parser.report(Errors.InvalidArrowPostfix);
+    }
   }
 
   parser.assignable = AssignmentTargetKind.Invalid;
