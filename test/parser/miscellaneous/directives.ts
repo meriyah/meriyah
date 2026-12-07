@@ -79,6 +79,14 @@ describe('Miscellaneous - Directives', () => {
     });
   }
 
+  for (const source of ['class C {}\nl\\u0065t = 1', 'function f(){"use strict"}\nst\\u0061tic = 1']) {
+    it(source, () => {
+      t.doesNotThrow(() => {
+        parseSource(source);
+      });
+    });
+  }
+
   // A computed key is not part of the method body it names.
   it(String.raw`({ ["\145"]() { "use strict"; } });`, () => {
     t.doesNotThrow(() => {
