@@ -40,6 +40,45 @@ describe('Miscellaneous - Directives', () => {
     }
   }
 
+  // The token right after a strict function or class body belongs to the enclosing code,
+  // so it is scanned with the enclosing (sloppy) strictness.
+  for (const sloppy of [String.raw`"\145"`, String.raw`"\08"`, String.raw`"\8"`, '08', '0777']) {
+    for (const nested of [
+      'function g() { "use strict"; }',
+      'function* g() { "use strict"; }',
+      'async function g() { "use strict"; }',
+      'async function* g() { "use strict"; }',
+      'x = function () { "use strict"; }',
+      'x = () => { "use strict"; }',
+      'class C {}',
+      'class C { m() {} }',
+      'x = class {}',
+    ]) {
+      for (const source of [`${nested}\n${sloppy}`, `function outer() { ${nested}\n${sloppy} }`]) {
+        it(source, () => {
+          t.doesNotThrow(() => {
+            parseSource(source);
+          });
+        });
+      }
+    }
+  }
+
+  for (const source of [
+    '"use strict"; function g() {}\n08',
+    '"use strict"; class C {}\n08',
+    'function f() { "use strict"; function g() {}\n08 }',
+    'function f() { "use strict"; class C {}\n08 }',
+    'class C { m() { function g() {}\n08 } }',
+    'function g() { "use strict"; 08 }',
+  ]) {
+    it(source, () => {
+      t.throws(() => {
+        parseSource(source);
+      });
+    });
+  }
+
   // A computed key is not part of the method body it names.
   it(String.raw`({ ["\145"]() { "use strict"; } });`, () => {
     t.doesNotThrow(() => {
