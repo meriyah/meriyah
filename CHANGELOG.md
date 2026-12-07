@@ -1,3 +1,18 @@
+## [7.4.5](https://github.com/meriyah/meriyah/compare/v7.4.4...v7.4.5) (2026-12-07)
+
+### Bug Fixes
+
+* **parser:** allow prefix updates on the line after block body arrows ([#741](https://github.com/meriyah/meriyah/issues/741)) ([fb955df](https://github.com/meriyah/meriyah/commit/fb955df6b1b659e836fe436fe3151d35e6d7ae91))
+* **parser:** check the `arguments` identifier, not the next token, in class field initializers ([#735](https://github.com/meriyah/meriyah/issues/735)) ([a5c4a8c](https://github.com/meriyah/meriyah/commit/a5c4a8c9fef1dbec946c045a47459dd606c00c35))
+* **parser:** don't keep the non-simple parameter flag from an earlier arrow in an async arrow ([#740](https://github.com/meriyah/meriyah/issues/740)) ([da1eb1d](https://github.com/meriyah/meriyah/commit/da1eb1d4769633fc6c77ad78e33bbd4f83a3ed4d))
+* **parser:** parse `let` as an identifier in a single-statement position ([#733](https://github.com/meriyah/meriyah/issues/733)) ([0527c79](https://github.com/meriyah/meriyah/commit/0527c79880e1bb7244a546549b1d954ce06d3e66))
+* **parser:** point 'Invalid left-hand side in assignment' at the invalid element of a pattern ([#736](https://github.com/meriyah/meriyah/issues/736)) ([388aa1c](https://github.com/meriyah/meriyah/commit/388aa1c882f369fc77662d5fe9676d3be0b13ba3))
+* **parser:** point 'Invalid left-hand side in for-in/of' at the target ([#739](https://github.com/meriyah/meriyah/issues/739)) ([e6456b4](https://github.com/meriyah/meriyah/commit/e6456b40e11504b4062f3c62e18625be9d1a8105))
+* **parser:** reject `new super()` ([#742](https://github.com/meriyah/meriyah/issues/742)) ([e1ee5be](https://github.com/meriyah/meriyah/commit/e1ee5bed33511e7626fc2ad41d63b6414d897fff))
+* **parser:** reject yield in arrow parameters before an object pattern or rest element ([#734](https://github.com/meriyah/meriyah/issues/734)) ([06b502f](https://github.com/meriyah/meriyah/commit/06b502f43c592f5a61a9b39976a54a9487054cc4))
+* **parser:** report a strict directive after `let =>` in a single-statement position at `let` ([#737](https://github.com/meriyah/meriyah/issues/737)) ([9fcba37](https://github.com/meriyah/meriyah/commit/9fcba376806769b15dcb20e0382255291e5bda0a))
+* **parser:** scan the token after a strict function or class body in the enclosing mode ([#743](https://github.com/meriyah/meriyah/issues/743)) ([84acac5](https://github.com/meriyah/meriyah/commit/84acac5022ca854767d60a488277ee8f625b113d))
+
 ## [7.4.4](https://github.com/meriyah/meriyah/compare/v7.4.3...v7.4.4) (2026-11-30)
 
 ### Bug Fixes
