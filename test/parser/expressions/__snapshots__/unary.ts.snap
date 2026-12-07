@@ -65,9 +65,9 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > a
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > class X extends Y { constructor() { delete super; } } 1`] = `
-"SyntaxError [1:48-1:49]: Unexpected token: 'super'
+"SyntaxError [1:43-1:48]: Unexpected token: 'super'
 > 1 | class X extends Y { constructor() { delete super; } }
-    |                                                 ^ Unexpected token: 'super'"
+    |                                            ^^^^^ Unexpected token: 'super'"
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ("x"[(await)]) 1`] = `

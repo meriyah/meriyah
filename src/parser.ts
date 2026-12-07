@@ -4198,7 +4198,7 @@ function parseSuperExpression(parser: Parser, context: Context): ESTree.Super {
       break;
     }
     default:
-      parser.report(Errors.UnexpectedToken, 'super');
+      throw new ParseError(tokenStart, parser.startPosition, Errors.UnexpectedToken, 'super');
   }
 
   return parser.finishNode<ESTree.Super>({ type: 'Super' }, tokenStart);

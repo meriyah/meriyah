@@ -2239,9 +2239,9 @@ exports[`Expressions - Object > Expressions - Object (fail) > s = {"foo": null =
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > s = {"foo": super = x} = x 1`] = `
-"SyntaxError [1:18-1:19]: Unexpected token: 'super'
+"SyntaxError [1:12-1:17]: Unexpected token: 'super'
 > 1 | s = {"foo": super = x} = x
-    |                   ^ Unexpected token: 'super'"
+    |             ^^^^^ Unexpected token: 'super'"
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > s = {"foo": this = x} = x 1`] = `
