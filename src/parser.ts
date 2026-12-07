@@ -8420,6 +8420,10 @@ function parseAsyncArrowOrCallExpression(
 ): ESTree.CallExpression | ESTree.ArrowFunctionExpression {
   nextToken(parser, context | Context.AllowRegExp);
 
+  // Like `parseParenthesizedExpression`, don't keep the flag from an earlier arrow with an
+  // expression body, `(a = 1) => 1; async () => { "use strict" }`
+  parser.flags &= ~Flags.NonSimpleParameterList;
+
   const scope = parser.createScopeIfLexical()?.createChildScope(ScopeKind.ArrowParams);
 
   const previousFirstAwaitLocation = parser.firstAwaitLocation;

@@ -116,6 +116,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (a = (b,
     |             ^^^^^ Can not use \`await\` as identifier in module or async func"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (a = 1) => 1; async (b, [c]) => { "use strict" } 1`] = `
+"SyntaxError [1:34-1:48]: Illegal 'use strict' directive in function with non-simple parameter list
+> 1 | (a = 1) => 1; async (b, [c]) => { "use strict" }
+    |                                   ^^^^^^^^^^^^^^ Illegal 'use strict' directive in function with non-simple parameter list"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (a = async(...await) => {}) => {} 1`] = `
 "SyntaxError [1:14-1:19]: Await expression not allowed in formal parameter
 > 1 | (a = async(...await) => {}) => {}
@@ -2590,6 +2596,68 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > x[async
     |     ^^ No line break is allowed after '=>'"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > ([a]) => 1
+async (b) => { "use strict" } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "elements": [
+              {
+                "name": "a",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrayPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > ({async foo () 
  {}}) 1`] = `
 {
@@ -2728,6 +2796,64 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > ({x: async (y,w
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > (a = 1) => 1; async () => { "use strict" } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
@@ -4427,6 +4553,67 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async x => dele
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > f((...a) => 1, async () => { "use strict" }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "async": false,
+            "body": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "expression": true,
+            "generator": false,
+            "params": [
+              {
+                "argument": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "type": "RestElement",
+              },
+            ],
+            "type": "ArrowFunctionExpression",
+          },
+          {
+            "async": true,
+            "body": {
+              "body": [
+                {
+                  "directive": "use strict",
+                  "expression": {
+                    "type": "Literal",
+                    "value": "use strict",
+                  },
+                  "type": "ExpressionStatement",
+                },
+              ],
+              "type": "BlockStatement",
+            },
+            "expression": false,
+            "generator": false,
+            "params": [],
+            "type": "ArrowFunctionExpression",
+          },
+        ],
+        "callee": {
+          "name": "f",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
