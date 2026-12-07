@@ -2193,6 +2193,8 @@ function parseForStatement(
   let update: ESTree.Expression | null = null;
   let destructible = DestructuringKind.None;
   let init = null;
+  // The array or object literal at the start of `init`, if any
+  let pattern = null;
   let isVarDecl =
     parser.getToken() === Token.VarKeyword ||
     parser.getToken() === Token.LetKeyword ||
@@ -2466,7 +2468,7 @@ function parseForStatement(
     if (forAwait) parser.report(Errors.InvalidForAwait);
   } else if ((token & Token.IsPatternStart) === Token.IsPatternStart) {
     const patternStart = parser.tokenStart;
-    init =
+    pattern = init =
       token === Token.LeftBrace
         ? parseObjectLiteralOrPattern(
             parser,
@@ -2514,9 +2516,20 @@ function parseForStatement(
   }
 
   if (consumedForOfDelimiter || (parser.getToken() & Token.IsInOrOf) === Token.IsInOrOf) {
+    // `for (a + b of c)`: point at the target, or at the invalid element of a pattern,
+    // `for ([a + b] of c)`
+    const invalidTargetRange: [Location, Location] =
+      init === pattern && parser.invalidTargetRange ? parser.invalidTargetRange : [tokenStart, parser.startPosition];
+
     if (consumedForOfDelimiter || parser.getToken() === Token.OfKeyword) {
-      if (parser.assignable & AssignmentTargetKind.Invalid)
-        parser.report(Errors.CantAssignToInOfForLoop, forAwait ? 'await' : 'of');
+      if (parser.assignable & AssignmentTargetKind.Invalid) {
+        throw new ParseError(
+          invalidTargetRange[0],
+          invalidTargetRange[1],
+          Errors.CantAssignToInOfForLoop,
+          forAwait ? 'await' : 'of',
+        );
+      }
 
       reinterpretToPattern(parser, init);
       if (!consumedForOfDelimiter) nextToken(parser, context | Context.AllowRegExp);
@@ -2543,7 +2556,9 @@ function parseForStatement(
     }
 
     if (resourceDeclarationKind) parser.report(Errors.UnexpectedToken, 'in');
-    if (parser.assignable & AssignmentTargetKind.Invalid) parser.report(Errors.CantAssignToInOfForLoop, 'in');
+    if (parser.assignable & AssignmentTargetKind.Invalid) {
+      throw new ParseError(invalidTargetRange[0], invalidTargetRange[1], Errors.CantAssignToInOfForLoop, 'in');
+    }
 
     reinterpretToPattern(parser, init);
     nextToken(parser, context | Context.AllowRegExp);

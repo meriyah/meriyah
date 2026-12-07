@@ -85,81 +85,81 @@ exports[`Import Meta > Expressions - Import Meta (fail) > [import.meta] = []; 2`
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > async function* f() { for await (import.meta of null) ; } 1`] = `
-"SyntaxError [1:45-1:47]: Invalid left-hand side in for-await
+"SyntaxError [1:33-1:44]: Invalid left-hand side in for-await
 > 1 | async function* f() { for await (import.meta of null) ; }
-    |                                              ^^ Invalid left-hand side in for-await"
+    |                                  ^^^^^^^^^^^ Invalid left-hand side in for-await"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta in null) ; 1`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-in
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-in
 > 1 | for (import.meta in null) ;
-    |                  ^^ Invalid left-hand side in for-in"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 1`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 2`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 3`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 4`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 5`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 6`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 7`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 8`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 9`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 10`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (import.meta of null) ; 11`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for (import.meta of null) ;
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Import Meta > Expressions - Import Meta (fail) > for (var import.meta of [1]) {} 1`] = `

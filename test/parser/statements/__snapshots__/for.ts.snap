@@ -43,15 +43,15 @@ exports[`Statements - For > Statements - For (pass) > for ( ; false; ) label1: l
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (((x)=>{}) in y); 1`] = `
-"SyntaxError [1:15-1:17]: Invalid left-hand side in for-in
+"SyntaxError [1:5-1:14]: Invalid left-hand side in for-in
 > 1 | for (((x)=>{}) in y);
-    |                ^^ Invalid left-hand side in for-in"
+    |      ^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (((x)=>{}) of y); 1`] = `
-"SyntaxError [1:15-1:17]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:14]: Invalid left-hand side in for-of
 > 1 | for (((x)=>{}) of y);
-    |                ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (() => { this in null };;); 1`] = `
@@ -212,9 +212,9 @@ exports[`Statements - For > Statements - For (pass) > for ((x)=>{} in y); 1`] = 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ((x)=>{} of y); 1`] = `
-"SyntaxError [1:13-1:15]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:12]: Invalid left-hand side in for-of
 > 1 | for ((x)=>{} of y);
-    |              ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ((x)=>{}.x in y); 1`] = `
@@ -463,9 +463,9 @@ exports[`Statements - For > Statements - For (pass) > for (;b;c); 2`] = `
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([...{ get x() {} }] in [[[]]]) ; 1`] = `
-"SyntaxError [1:25-1:27]: Invalid left-hand side in for-in
+"SyntaxError [1:11-1:21]: Invalid left-hand side in for-in
 > 1 | for ([...{ get x() {} }] in [[[]]]) ;
-    |                          ^^ Invalid left-hand side in for-in"
+    |            ^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([{__proto__: 1, __proto__: 2}];;); 1`] = `
@@ -558,9 +558,9 @@ exports[`Statements - For > Statements - For (pass) > for ([a.b] of c) d 1`] = `
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([a.b](foo) of c) d 1`] = `
-"SyntaxError [1:16-1:18]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:15]: Invalid left-hand side in for-of
 > 1 | for ([a.b](foo) of c) d
-    |                 ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([a.b]++ of c) d 1`] = `
@@ -671,9 +671,9 @@ exports[`Statements - For > Statements - For (pass) > for ([a.b].foo of c) d 1`]
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([a.b]\`foo\` of c) d 1`] = `
-"SyntaxError [1:16-1:18]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:15]: Invalid left-hand side in for-of
 > 1 | for ([a.b]\`foo\` of c) d
-    |                 ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ([x + y] = z;;); 1`] = `
@@ -940,9 +940,9 @@ exports[`Statements - For > Statements - For (pass) > for ({a: b.c} of d) e 1`] 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: b.c}() of d) e 1`] = `
-"SyntaxError [1:16-1:18]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:15]: Invalid left-hand side in for-of
 > 1 | for ({a: b.c}() of d) e
-    |                 ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: b.c}.foo in d) e 1`] = `
@@ -1069,9 +1069,9 @@ exports[`Statements - For > Statements - For (pass) > for ({a: b.c}.foo of d) e 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: b.c}\`z\` of d) e 1`] = `
-"SyntaxError [1:17-1:19]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-of
 > 1 | for ({a: b.c}\`z\` of d) e
-    |                  ^^ Invalid left-hand side in for-of"
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: b.c}-- of d) e 1`] = `
@@ -5578,9 +5578,9 @@ exports[`Statements - For > Statements - For (pass) > for (x of y) foo: function
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (x=>{} of y); 1`] = `
-"SyntaxError [1:11-1:13]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:10]: Invalid left-hand side in for-of
 > 1 | for (x=>{} of y);
-    |            ^^ Invalid left-hand side in for-of"
+    |      ^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (x=>{}.x in y); 1`] = `
@@ -5596,9 +5596,9 @@ exports[`Statements - For > Statements - For (pass) > for (x=>{}.x of y); 1`] = 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (x=>x in y;;); 1`] = `
-"SyntaxError [1:10-1:12]: Invalid left-hand side in for-in
+"SyntaxError [1:5-1:9]: Invalid left-hand side in for-in
 > 1 | for (x=>x in y;;);
-    |           ^^ Invalid left-hand side in for-in"
+    |      ^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (yield;;); 1`] = `
@@ -5872,15 +5872,15 @@ exports[`Statements - For > Statements - For (pass) > for({var index=0; index+=1
 `;
 
 exports[`Statements - For > Statements - For (pass) > for(delete((1)?y:x in y) in z)x 1`] = `
-"SyntaxError [1:25-1:27]: Invalid left-hand side in for-in
+"SyntaxError [1:4-1:24]: Invalid left-hand side in for-in
 > 1 | for(delete((1)?y:x in y) in z)x
-    |                          ^^ Invalid left-hand side in for-in"
+    |     ^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for(delete(x in y) in z)x 1`] = `
-"SyntaxError [1:19-1:21]: Invalid left-hand side in for-in
+"SyntaxError [1:4-1:18]: Invalid left-hand side in for-in
 > 1 | for(delete(x in y) in z)x
-    |                    ^^ Invalid left-hand side in for-in"
+    |     ^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for(index=0; index<10; index+=4; index++; index--) ; 1`] = `
@@ -5914,27 +5914,27 @@ exports[`Statements - For > Statements - For (pass) > function *f(){   for (yiel
 `;
 
 exports[`Statements - For > Statements - For (pass) > function *f(){   for (yield x in y in z);   } 1`] = `
-"SyntaxError [1:30-1:32]: Invalid left-hand side in for-in
+"SyntaxError [1:22-1:29]: Invalid left-hand side in for-in
 > 1 | function *f(){   for (yield x in y in z);   }
-    |                               ^^ Invalid left-hand side in for-in"
+    |                       ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > function *f(){   for (yield x in y of z);   } 1`] = `
-"SyntaxError [1:30-1:32]: Invalid left-hand side in for-in
+"SyntaxError [1:22-1:29]: Invalid left-hand side in for-in
 > 1 | function *f(){   for (yield x in y of z);   }
-    |                               ^^ Invalid left-hand side in for-in"
+    |                       ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > function *f(){   for (yield x in y;;); 1`] = `
-"SyntaxError [1:30-1:32]: Invalid left-hand side in for-in
+"SyntaxError [1:22-1:29]: Invalid left-hand side in for-in
 > 1 | function *f(){   for (yield x in y;;);
-    |                               ^^ Invalid left-hand side in for-in"
+    |                       ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > function *f(){   for (yield x of y);   } 1`] = `
-"SyntaxError [1:30-1:32]: Invalid left-hand side in for-of
+"SyntaxError [1:22-1:29]: Invalid left-hand side in for-of
 > 1 | function *f(){   for (yield x of y);   }
-    |                               ^^ Invalid left-hand side in for-of"
+    |                       ^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Statements - For > Statements - For (pass) > function *f(){ for (yield of obj); } 1`] = `

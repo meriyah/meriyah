@@ -1734,9 +1734,9 @@ exports[`Expressions - Group > Expressions - Group (fail) > for ([{x = y}] ;;); 
 `;
 
 exports[`Expressions - Group > Expressions - Group (fail) > for (\`a\` of b); 1`] = `
-"SyntaxError [1:9-1:11]: Invalid left-hand side in for-of
+"SyntaxError [1:5-1:8]: Invalid left-hand side in for-of
 > 1 | for (\`a\` of b);
-    |          ^^ Invalid left-hand side in for-of"
+    |      ^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Expressions - Group > Expressions - Group (fail) > for (new.target in b); 1`] = `
