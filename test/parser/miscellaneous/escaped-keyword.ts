@@ -124,6 +124,7 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`for (x of \u006ff);`,
     String.raw`fr\u006fm: 1;`,
     String.raw`function f(\u0061s) {}`,
+    String.raw`var \u0065val = 1;`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -206,6 +207,8 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`v\u0061r`,
     String.raw`({\u0067et get(){}})`,
     String.raw`({\u0073et set(){}})`,
+    String.raw`function f(\u0065val) { "use strict"; }`,
+    String.raw`"use strict"; var \u0061rguments;`,
     { code: String.raw`import* \u0061s foo from "./icefapper.js";`, options: { sourceType: 'module' } },
     { code: String.raw`void \u0061sync function* f(){};`, options: { sourceType: 'module' } },
     String.raw`a(1,2\u0063onst foo = 1;`,

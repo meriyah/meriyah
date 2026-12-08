@@ -96,6 +96,9 @@ export function scanIdentifierSlowCase(
     if (token === void 0) return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
     if (!hasEscape) return token;
 
+    // `eval` and `arguments` are identifiers, but keep their flag for the strict mode checks
+    if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) return token | Token.IsEscaped;
+
     if (token === Token.AwaitKeyword) {
       // await is only reserved word in async functions or modules
       if ((context & (Context.Module | Context.InAwaitContext)) === 0) {
