@@ -119,6 +119,11 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`"use strict"; ({l\u0065t: 1})`,
     String.raw`function* g() {({ yi\u0065ld: 1 });}`,
     String.raw`function* g() {() => ({yi\u0065ld});}`,
+    String.raw`var g\u0065t = 1;`,
+    String.raw`({ s\u0065t } = {});`,
+    String.raw`for (x of \u006ff);`,
+    String.raw`fr\u006fm: 1;`,
+    String.raw`function f(\u0061s) {}`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {

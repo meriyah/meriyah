@@ -67,15 +67,15 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({\\u0067et get(){}}) 1`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: 'escaped keyword'
+"SyntaxError [1:11-1:14]: Unexpected token
 > 1 | ({\\u0067et get(){}})
-    |            ^^^ Unexpected token: 'escaped keyword'"
+    |            ^^^ Unexpected token"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({\\u0073et set(){}}) 1`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: 'escaped keyword'
+"SyntaxError [1:11-1:14]: Unexpected token
 > 1 | ({\\u0073et set(){}})
-    |            ^^^ Unexpected token: 'escaped keyword'"
+    |            ^^^ Unexpected token"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({l\\u0065t}) 1`] = `

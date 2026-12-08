@@ -146,7 +146,11 @@ export function scanIdentifierSlowCase(
       // In non-strict mode, future reserved can be identifier.
       return token | Token.Contextual | Token.IsEscaped;
     }
-    return Token.EscapedReserved;
+    if ((token & Token.Reserved) === Token.Reserved) {
+      return Token.EscapedReserved;
+    }
+    // Contextual keywords such as `get` or `of` are plain identifiers when escaped
+    return Token.AnyIdentifier | Token.IsEscaped;
   }
   return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
 }
