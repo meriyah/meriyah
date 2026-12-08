@@ -4167,11 +4167,24 @@ function parseFunctionBody(
   // Don't let the range of these parameters leak into a later function
   parser.strictReservedRange = null;
 
-  parser.destructible = (parser.destructible | DestructuringKind.Yield) ^ DestructuringKind.Yield;
+  // A function body is a function boundary. Yield/await recorded while parsing it
+  // belong to this body, not to an enclosing parameter list, and yield/await
+  // recorded by an enclosing parameter list before this body must survive it.
+  const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+  const previousFirstAwaitLocation = parser.firstAwaitLocation;
+  const previousFirstYieldLocation = parser.firstYieldLocation;
+  parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+  parser.firstAwaitLocation = null;
+  parser.firstYieldLocation = null;
 
   while (parser.getToken() !== Token.RightBrace) {
     body.push(parseStatementListItem(parser, context, scope, privateScope, {}, Origin.TopLevel) as ESTree.Statement);
   }
+
+  parser.destructible =
+    (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
+  parser.firstAwaitLocation = previousFirstAwaitLocation;
+  parser.firstYieldLocation = previousFirstYieldLocation;
 
   context = (context & ~Context.Strict) | enclosingStrict;
 
@@ -7943,8 +7956,22 @@ function parseArrowFunctionExpression(
       (parser.flags | Flags.StrictEvalArguments | Flags.HasStrictReserved | Flags.Octal | Flags.EightAndNine) ^
       (Flags.StrictEvalArguments | Flags.HasStrictReserved | Flags.Octal | Flags.EightAndNine);
 
+    // An arrow body is a function boundary. Yield/await recorded while parsing it
+    // belong to this body, not to an enclosing parameter list.
+    const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+    const previousFirstAwaitLocation = parser.firstAwaitLocation;
+    const previousFirstYieldLocation = parser.firstYieldLocation;
+    parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+    parser.firstAwaitLocation = null;
+    parser.firstYieldLocation = null;
+
     // Single-expression body
     body = parseExpression(parser, context, privateScope, 1, 0, parser.tokenStart);
+
+    parser.destructible =
+      (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
+    parser.firstAwaitLocation = previousFirstAwaitLocation;
+    parser.firstYieldLocation = previousFirstYieldLocation;
   } else {
     scope = scope?.createChildScope(ScopeKind.FunctionBody);
 
@@ -9432,6 +9459,16 @@ function parsePropertyDefinition(
       Context.SuperProperty |
       Context.AllowNewTarget;
 
+    // A class field initializer is a function boundary. Yield/await recorded
+    // while parsing it belong to this initializer, not to an enclosing
+    // parameter list.
+    const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+    const previousFirstAwaitLocation = parser.firstAwaitLocation;
+    const previousFirstYieldLocation = parser.firstYieldLocation;
+    parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+    parser.firstAwaitLocation = null;
+    parser.firstYieldLocation = null;
+
     value = parsePrimaryExpression(
       parser,
       context | Context.InClass,
@@ -9462,6 +9499,11 @@ function parsePropertyDefinition(
 
       value = parseAssignmentExpression(parser, context | Context.InClass, privateScope, 0, 0, tokenStart, value);
     }
+
+    parser.destructible =
+      (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
+    parser.firstAwaitLocation = previousFirstAwaitLocation;
+    parser.firstYieldLocation = previousFirstYieldLocation;
   }
 
   matchOrInsertSemicolon(parser, context);
