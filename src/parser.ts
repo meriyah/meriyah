@@ -4714,7 +4714,6 @@ function parsePrimaryExpression(
     if (
       context & Context.InClass &&
       !(context & Context.InMethodOrFunction) &&
-      !(context & Context.InArgumentList) &&
       // Use tokenValue instead of token === Token.Arguments
       // because "arguments" maybe escaped like argument\u0073.
       // It is the value saved before `parseIdentifier`, `parser.tokenValue` is the next token's.
@@ -6586,12 +6585,7 @@ function parseObjectLiteralOrPattern(
 
           // `{ arguments }` is a reference to `arguments`, so it has the same restriction
           // in class field initializers and static blocks as a plain identifier
-          if (
-            context & Context.InClass &&
-            !(context & Context.InMethodOrFunction) &&
-            !(context & Context.InArgumentList) &&
-            tokenValue === 'arguments'
-          )
+          if (context & Context.InClass && !(context & Context.InMethodOrFunction) && tokenValue === 'arguments')
             throw new ParseError(tokenStart, currentLocation, Errors.InvalidClassFieldArgEval);
 
           if (context & Context.Strict && (token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) {
@@ -8063,6 +8057,10 @@ function parseFormalParametersOrFormalList(
    *
    */
   consume(parser, context, Token.LeftParen);
+
+  // Parameter defaults already have the function's own `arguments` binding.
+  // An arrow inside a default inherits it even after leaving the parameter list context.
+  context |= Context.InMethodOrFunction;
 
   // Drop what the parameters of an enclosing function left behind, so that
   // `function f(eval, a = function() { 'use strict' }) {}` checks only the inner list

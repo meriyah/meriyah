@@ -96,6 +96,8 @@ describe('Public fields', () => {
     // 'field = 1 /* no ASI here */ method(){}',
     '#x = false ? {} : arguments;',
     'x = typeof arguments;',
+    'x = function (a = class { static { arguments; } }) {};',
+    'static { function f(a = class { static { ({ arguments }); } }) {} }',
     'x = {} == arguments;',
     'x = false ? {} : arguments;',
     //   'st\\u0061tic m() {}',
@@ -112,6 +114,8 @@ describe('Public fields', () => {
   for (const text of [
     'a = 0;',
     'a = (1, 2)',
+    'x = function (value, get = () => arguments[0]) { return get(); };',
+    'static { function f(get = () => ({ arguments })) {} }',
     'a = 0; b;',
     'a = 0; b(){}',
     'a = 0; *b(){}',
