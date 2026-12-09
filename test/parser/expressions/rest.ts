@@ -155,6 +155,20 @@ describe('Expressions - Rest', () => {
     '[...x,] = [1,2,3];',
     '[...x, y] = [1,2,3];',
     'function foo(...[a],) {}',
+    // A rest element can't have an initializer, also when its target starts with an object or array literal
+    '[...{}.x = 1] = c;',
+    '[...[].x = 1] = c;',
+    '[...{}[x] = 1] = c;',
+    '[...{a}.x.y = 1] = c;',
+    '[...{}.x = 1 ? 2 : 3] = c;',
+    '[[...{}.x = 1]] = c;',
+    '({...{}.x = 1} = c);',
+    'for ([...{}.x = 1] of c);',
+    'for ([...{}.x = 1] in c);',
+    'for ({...{}.x = 1} of c);',
+    '([...{}.x = 1]) => 1;',
+    '(...{}.x = 1) => 1;',
+    'async (...{}.x = 1) => 1;',
   ]);
 
   pass('Expressions - Rest (pass)', [
@@ -165,5 +179,11 @@ describe('Expressions - Rest', () => {
     'class restClass { method(a, b, c, ...[d]) { arguments; return [a, b, c, d]; } };',
     'function fooInline(a, b, c, ...rest) { arguments; this; return [a, b, c, ...rest]; }',
     'var func5 = function (...[argArr13]) { function foo() { eval(); } };',
+    // Spreading an assignment is fine when the array or object isn't a pattern
+    'x = [...{}.x = 1];',
+    'f(...[].x = 1);',
+    '({...{}.x = 1});',
+    '[...{}.x] = c;',
+    '({...{}[x]} = c);',
   ]);
 });

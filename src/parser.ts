@@ -6207,7 +6207,8 @@ function parseSpreadOrRestElement(
       destructible |= parser.assignable & AssignmentTargetKind.Simple ? 0 : DestructuringKind.CannotDestruct;
 
       if ((parser.getToken() & Token.IsAssignOp) === Token.IsAssignOp) {
-        if (parser.getToken() !== Token.Assign) destructible |= DestructuringKind.CannotDestruct;
+        // A rest element can't have an initializer, so `[...{}.x = 1] = c` isn't a valid pattern
+        destructible |= DestructuringKind.CannotDestruct;
         argument = parseAssignmentExpression(parser, context, privateScope, inGroup, isPattern, tokenStart, argument);
       } else {
         if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp) {

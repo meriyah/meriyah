@@ -1,9 +1,27 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Expressions - Rest > Expressions - Rest (fail) > (...{}.x = 1) => 1; 1`] = `
+"SyntaxError [1:12-1:13]: Invalid rest argument
+> 1 | (...{}.x = 1) => 1;
+    |             ^ Invalid rest argument"
+`;
+
 exports[`Expressions - Rest > Expressions - Rest (fail) > (...rest = ...NaN) => {}; 1`] = `
 "SyntaxError [1:11-1:14]: Unexpected token: '...'
 > 1 | (...rest = ...NaN) => {};
     |            ^^^ Unexpected token: '...'"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > ([...{}.x = 1]) => 1; 1`] = `
+"SyntaxError [1:16-1:18]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | ([...{}.x = 1]) => 1;
+    |                 ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > ({...{}.x = 1} = c); 1`] = `
+"SyntaxError [1:2-1:13]: Invalid left-hand side in assignment
+> 1 | ({...{}.x = 1} = c);
+    |   ^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Rest > Expressions - Rest (fail) > (a = (...NaN), ...b = [...[1,2,3]], rest) => {}; 1`] = `
@@ -30,6 +48,36 @@ exports[`Expressions - Rest > Expressions - Rest (fail) > (a, ...b, ...rest) => 
     |         ^ Invalid rest argument"
 `;
 
+exports[`Expressions - Rest > Expressions - Rest (fail) > [...[].x = 1] = c; 1`] = `
+"SyntaxError [1:1-1:12]: Invalid left-hand side in assignment
+> 1 | [...[].x = 1] = c;
+    |  ^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > [...{}.x = 1 ? 2 : 3] = c; 1`] = `
+"SyntaxError [1:1-1:20]: Invalid left-hand side in assignment
+> 1 | [...{}.x = 1 ? 2 : 3] = c;
+    |  ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > [...{}.x = 1] = c; 1`] = `
+"SyntaxError [1:1-1:12]: Invalid left-hand side in assignment
+> 1 | [...{}.x = 1] = c;
+    |  ^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > [...{}[x] = 1] = c; 1`] = `
+"SyntaxError [1:1-1:13]: Invalid left-hand side in assignment
+> 1 | [...{}[x] = 1] = c;
+    |  ^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > [...{a}.x.y = 1] = c; 1`] = `
+"SyntaxError [1:1-1:15]: Invalid left-hand side in assignment
+> 1 | [...{a}.x.y = 1] = c;
+    |  ^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Rest > Expressions - Rest (fail) > [...x, y] = [1,2,3]; 1`] = `
 "SyntaxError [1:1-1:5]: Invalid left-hand side in assignment
 > 1 | [...x, y] = [1,2,3];
@@ -40,6 +88,36 @@ exports[`Expressions - Rest > Expressions - Rest (fail) > [...x,] = [1,2,3]; 1`]
 "SyntaxError [1:1-1:5]: Invalid left-hand side in assignment
 > 1 | [...x,] = [1,2,3];
     |  ^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > [[...{}.x = 1]] = c; 1`] = `
+"SyntaxError [1:2-1:13]: Invalid left-hand side in assignment
+> 1 | [[...{}.x = 1]] = c;
+    |   ^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > async (...{}.x = 1) => 1; 1`] = `
+"SyntaxError [1:20-1:22]: Invalid left-hand side in async arrow
+> 1 | async (...{}.x = 1) => 1;
+    |                     ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > for ([...{}.x = 1] in c); 1`] = `
+"SyntaxError [1:6-1:17]: Invalid left-hand side in for-in
+> 1 | for ([...{}.x = 1] in c);
+    |       ^^^^^^^^^^^ Invalid left-hand side in for-in"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > for ([...{}.x = 1] of c); 1`] = `
+"SyntaxError [1:6-1:17]: Invalid left-hand side in for-of
+> 1 | for ([...{}.x = 1] of c);
+    |       ^^^^^^^^^^^ Invalid left-hand side in for-of"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (fail) > for ({...{}.x = 1} of c); 1`] = `
+"SyntaxError [1:6-1:17]: Invalid left-hand side in for-of
+> 1 | for ({...{}.x = 1} of c);
+    |       ^^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
 exports[`Expressions - Rest > Expressions - Rest (fail) > function f(a, ...[b]) { "use strict"; } 1`] = `
@@ -106,6 +184,129 @@ exports[`Expressions - Rest > Expressions - Rest (fail) > var x = class { set se
 "SyntaxError [1:27-1:30]: Setter function argument must not be a rest parameter
 > 1 | var x = class { set setter(...x) {} }
     |                            ^^^ Setter function argument must not be a rest parameter"
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (pass) > ({...{}.x = 1}); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "argument": {
+              "left": {
+                "computed": false,
+                "object": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (pass) > ({...{}[x]} = c); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "properties": [
+            {
+              "argument": {
+                "computed": true,
+                "object": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "type": "RestElement",
+            },
+          ],
+          "type": "ObjectPattern",
+        },
+        "operator": "=",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (pass) > [...{}.x] = c; 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "elements": [
+            {
+              "argument": {
+                "computed": false,
+                "object": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "type": "RestElement",
+            },
+          ],
+          "type": "ArrayPattern",
+        },
+        "operator": "=",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Rest > Expressions - Rest (pass) > class restClass { method(a, b, c, ...[d]) { arguments; return [a, b, c, d]; } }; 1`] = `
@@ -204,6 +405,52 @@ exports[`Expressions - Rest > Expressions - Rest (pass) > class restClass { meth
     },
     {
       "type": "EmptyStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (pass) > f(...[].x = 1); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "argument": {
+              "left": {
+                "computed": false,
+                "object": {
+                  "elements": [],
+                  "type": "ArrayExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "f",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
@@ -683,6 +930,55 @@ exports[`Expressions - Rest > Expressions - Rest (pass) > var obj = { method(a, 
       ],
       "kind": "var",
       "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Rest > Expressions - Rest (pass) > x = [...{}.x = 1]; 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "elements": [
+            {
+              "argument": {
+                "left": {
+                  "computed": false,
+                  "object": {
+                    "properties": [],
+                    "type": "ObjectExpression",
+                  },
+                  "optional": false,
+                  "property": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                  "type": "MemberExpression",
+                },
+                "operator": "=",
+                "right": {
+                  "type": "Literal",
+                  "value": 1,
+                },
+                "type": "AssignmentExpression",
+              },
+              "type": "SpreadElement",
+            },
+          ],
+          "type": "ArrayExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
