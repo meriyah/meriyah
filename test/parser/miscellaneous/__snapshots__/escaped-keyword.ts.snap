@@ -24,6 +24,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
     |                           ^ Unexpected token: 'escaped keyword'"
 `;
 
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > "use strict"; var \\u0061rguments; 1`] = `
+"SyntaxError [1:18-1:32]: Unexpected eval or arguments in strict mode
+> 1 | "use strict"; var \\u0061rguments;
+    |                   ^^^^^^^^^^^^^^ Unexpected eval or arguments in strict mode"
+`;
+
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > 'use strict'; impleme\\u{006E}ts 1`] = `
 "SyntaxError [1:14-1:31]: Unexpected token: 'escaped future reserved keyword'
 > 1 | 'use strict'; impleme\\u{006E}ts
@@ -67,15 +73,15 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({\\u0067et get(){}}) 1`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: 'escaped keyword'
+"SyntaxError [1:11-1:14]: Unexpected token
 > 1 | ({\\u0067et get(){}})
-    |            ^^^ Unexpected token: 'escaped keyword'"
+    |            ^^^ Unexpected token"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({\\u0073et set(){}}) 1`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: 'escaped keyword'
+"SyntaxError [1:11-1:14]: Unexpected token
 > 1 | ({\\u0073et set(){}})
-    |            ^^^ Unexpected token: 'escaped keyword'"
+    |            ^^^ Unexpected token"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > ({l\\u0065t}) 1`] = `
@@ -712,6 +718,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 "SyntaxError [1:16-1:26]: Unexpected token: 'escaped keyword'
 > 1 | function a({var:v\\u{0061}r}) { }
     |                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f(\\u0065val) { "use strict"; } 1`] = `
+"SyntaxError [1:38-1:39]: Unexpected eval or arguments in strict mode
+> 1 | function f(\\u0065val) { "use strict"; }
+    |                                       ^ Unexpected eval or arguments in strict mode"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function impl\\u0065ments() {} 1`] = `

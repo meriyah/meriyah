@@ -96,6 +96,9 @@ export function scanIdentifierSlowCase(
     if (token === void 0) return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
     if (!hasEscape) return token;
 
+    // `eval` and `arguments` are identifiers, but keep their flag for the strict mode checks
+    if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) return token | Token.IsEscaped;
+
     if (token === Token.AwaitKeyword) {
       // await is only reserved word in async functions or modules
       if ((context & (Context.Module | Context.InAwaitContext)) === 0) {
@@ -146,7 +149,11 @@ export function scanIdentifierSlowCase(
       // In non-strict mode, future reserved can be identifier.
       return token | Token.Contextual | Token.IsEscaped;
     }
-    return Token.EscapedReserved;
+    if ((token & Token.Reserved) === Token.Reserved) {
+      return Token.EscapedReserved;
+    }
+    // Contextual keywords such as `get` or `of` are plain identifiers when escaped
+    return Token.AnyIdentifier | Token.IsEscaped;
   }
   return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
 }
