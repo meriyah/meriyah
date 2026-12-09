@@ -31,6 +31,37 @@ describe('Expressions - Await', () => {
     }
   });
 
+  it('allows await identifiers behind a nested function boundary in enclosing arrow parameters', () => {
+    for (const source of [
+      'async function f() { (x = b => (a = await) => 1) => 2 }',
+      'async function f() { (x = b => c => (a = await) => 1) => 2 }',
+      'async function f() { (x = [b => (a = await) => 1]) => 2 }',
+      'async function f() { (x = { p: b => (a = await) => 1 }) => 2 }',
+      'async function f() { (x = (b => (a = await) => 1, 2)) => 2 }',
+      'async function f() { (x = b => { (a = await) => 1 }) => 2 }',
+      'async function f() { (x = function () { return (a = await) => 1 }) => 2 }',
+      'async function f() { async (x = b => (a = await) => 1) => 2 }',
+      'async function f() { async (x = function () { return (a = await) => 1 }) => 2 }',
+      'async function f(x = b => (a = await) => 1) {}',
+    ]) {
+      t.doesNotThrow(() => parseSource(source));
+    }
+    for (const source of [
+      'async function f() { (x = await 1) => 1 }',
+      'async function f() { (x = [await 1]) => 1 }',
+      'async function f() { (x = [(a = await) => 1]) => 2 }',
+      'async function f() { async (x = (a = await) => 1) => 2 }',
+      'async function f() { (x = async (a = await) => 1) => 2 }',
+      'async function f() { (x = class { f = await 1 }) => 2 }',
+      'async function f() { class A { f = await 1 } }',
+    ]) {
+      t.throws(() => parseSource(source));
+    }
+    // The class field initializer is a function boundary too: an await identifier
+    // in an arrow inside the initializer is fine.
+    t.doesNotThrow(() => parseSource('async function f() { (x = class { f = (a = await) => 1 }) => 2 }'));
+  });
+
   for (const text of [
     'await;',
     'class await {}',

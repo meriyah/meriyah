@@ -137,6 +137,49 @@ describe('Expressions - Arrow', () => {
     });
   }
 
+  // Testing yield behind a nested function boundary in an enclosing arrow parameter list.
+  // A yield in the parameter list of an arrow nested in a default value, or inside
+  // a nested function body, is not part of the enclosing arrow's parameter list,
+  // so the enclosing arrow must still parse.
+  for (const text of [
+    'x = b => (a = yield) => 1',
+    'x = b => c => (a = yield) => 1',
+    'x = [b => (a = yield) => 1]',
+    'x = { p: b => (a = yield) => 1 }',
+    'x = (b => (a = yield) => 1, 2)',
+    'x = b => { (a = yield) => 1 }',
+    'x = function () { return (a = yield) => 1 }',
+  ]) {
+    it(`(function *g() { ( ${text} ) => 2; });`, () => {
+      t.doesNotThrow(() => {
+        parseSource(`(function *g() { ( ${text} ) => 2; });`);
+      });
+    });
+
+    it(`(function *g(a = ( ${text} ) => 1) { });`, () => {
+      t.doesNotThrow(() => {
+        parseSource(`(function *g(a = ( ${text} ) => 1) { });`);
+      });
+    });
+  }
+
+  // A yield directly in the enclosing parameter list, or in the parameter list of
+  // an arrow nested directly inside a default value, stays an error.
+  for (const text of [
+    'x = yield',
+    'x = [yield]',
+    'x = (yield)',
+    'x = [(a = yield) => 1]',
+    'x = ((a = yield) => 1)',
+    'x = [yield] && function () {}',
+  ]) {
+    it(`(function *g() { ( ${text} ) => 2; });`, () => {
+      t.throws(() => {
+        parseSource(`(function *g() { ( ${text} ) => 2; });`);
+      });
+    });
+  }
+
   for (const text of [
     '=> 0',
     '=>',
