@@ -333,6 +333,12 @@ describe('Lexer - Numberic literals', () => {
   fail('fails on 0098n', '0098n', Context.None);
   fail('fails on .0000000001n', '.0000000001n', Context.None);
   fail('fails on 0xabcinstanceof x', '0xabcinstanceof x', Context.None);
+  fail('fails on 0b1e1', '0b1e1', Context.None);
+  fail('fails on 0B1E+1', '0B1E+1', Context.None);
+  fail('fails on 0o7e1', '0o7e1', Context.None);
+  fail('fails on 0O7e-1', '0O7e-1', Context.None);
+  fail('fails on 07e1', '07e1', Context.None);
+  fail('fails on 0777E+1', '0777E+1', Context.None);
   fail('fails on .0000000001n', '.0000000001n', Context.None);
   fail('fails on .0000000001n', '.0000000001n', Context.None);
 });

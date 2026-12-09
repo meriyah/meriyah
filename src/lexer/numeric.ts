@@ -176,8 +176,9 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
     isBigInt = 1;
     char = advanceChar(parser);
   } else {
-    // Consume any exponential notation.
-    if ((char | 32) === Chars.LowerE) {
+    // Consume any exponential notation. Only decimal literals have an exponent part,
+    // so an `e` after a binary, octal or legacy octal literal is left for the check below.
+    if ((char | 32) === Chars.LowerE && kind & (NumberKind.DecimalNumberKind | NumberKind.Float)) {
       char = advanceChar(parser);
 
       // '-', '+'
