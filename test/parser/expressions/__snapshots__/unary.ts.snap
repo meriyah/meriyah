@@ -150,6 +150,12 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((true)=x) 1`
     |         ^^^^^^ Invalid left-hand side in assignment"
 `;
 
+exports[`Expressions - Unary > Expressions - Unary (fail) > delete ((x)) 1`] = `
+"SyntaxError [1:11-1:12]: Calling delete on expression not allowed in strict mode
+> 1 | delete ((x))
+    |            ^ Calling delete on expression not allowed in strict mode"
+`;
+
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete ()=>bar 1`] = `
 "SyntaxError [1:9-1:11]: \`=>\` is an invalid assignment target
 > 1 | delete ()=>bar
@@ -206,6 +212,12 @@ exports[`Expressions - Unary > Expressions - Unary (fail) > delete (x)
   1 | delete (x)
 > 2 | /f/
     | ^ Calling delete on expression not allowed in strict mode"
+`;
+
+exports[`Expressions - Unary > Expressions - Unary (fail) > delete (x) 1`] = `
+"SyntaxError [1:9-1:10]: Calling delete on expression not allowed in strict mode
+> 1 | delete (x)
+    |          ^ Calling delete on expression not allowed in strict mode"
 `;
 
 exports[`Expressions - Unary > Expressions - Unary (fail) > delete (x=await) 1`] = `

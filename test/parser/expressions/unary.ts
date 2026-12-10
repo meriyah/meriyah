@@ -72,6 +72,8 @@ describe('Expressions - Unary', () => {
     'typeof async({a = 1}, {b = 2} = {}, {c = 3} = {});',
     'typeof async({a = 1});',
     { code: 'delete x', options: { impliedStrict: true } },
+    { code: 'delete (x)', options: { impliedStrict: true, preserveParens: true } },
+    { code: 'delete ((x))', options: { impliedStrict: true, preserveParens: true } },
     { code: 'delete foo[await x]', options: { impliedStrict: true } },
     { code: 'delete foo[yield x]', options: { impliedStrict: true } },
     { code: 'delete foo=>bar', options: { impliedStrict: true } },

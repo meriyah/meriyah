@@ -126,6 +126,48 @@ exports[`Private methods > Private methods (fail) > class A { #x; fn() { return 
     |                                   ^ Private identifier #y is not defined"
 `;
 
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete ((this?.#x)) } } 1`] = `
+"SyntaxError [1:40-1:41]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete ((this?.#x)) } }
+    |                                         ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete (this.#x) } } 1`] = `
+"SyntaxError [1:37-1:38]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete (this.#x) } }
+    |                                      ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete (this?.#x) } } 1`] = `
+"SyntaxError [1:38-1:39]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete (this?.#x) } }
+    |                                       ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete f()?.#x } } 1`] = `
+"SyntaxError [1:35-1:36]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete f()?.#x } }
+    |                                    ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete this.a?.#x } } 1`] = `
+"SyntaxError [1:38-1:39]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete this.a?.#x } }
+    |                                       ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete this?.#x } } 1`] = `
+"SyntaxError [1:36-1:37]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete this?.#x } }
+    |                                     ^ Private fields can not be deleted"
+`;
+
+exports[`Private methods > Private methods (fail) > class A { #x; m() { delete this?.a.#x } } 1`] = `
+"SyntaxError [1:38-1:39]: Private fields can not be deleted
+> 1 | class A { #x; m() { delete this?.a.#x } }
+    |                                       ^ Private fields can not be deleted"
+`;
+
 exports[`Private methods > Private methods (fail) > class A { #x; m() { this.# x; }} 1`] = `
 "SyntaxError [1:25-1:26]: '#' not followed by identifier
 > 1 | class A { #x; m() { this.# x; }}
