@@ -13,6 +13,7 @@ const invalidPrivateIdentifierPositions = [
   'class C { #x; m() { ({ value: #x }); } }',
   'class C { #x; m() { `${#x}`; } }',
   'class C { #x; m(obj) { [#x in obj] = obj; } }',
+  'class C { #x; *m() { yield #x; } }',
 ];
 
 const validPrivateIdentifierInExpressions = [
@@ -30,6 +31,10 @@ const validPrivateIdentifierInExpressions = [
   'class C { #x; m(obj) { ({ a: #x in obj }); } }',
   'class C { #x; m(obj) { ({ "a": #x in obj, [b]: #x in obj, 1: #x in obj }); } }',
   'class C { #x; m(obj) { ({ ...#x in obj }); } }',
+  'class C { #x; *m(obj) { yield #x in obj; } }',
+  'class C { #x; async *m(obj) { yield #x in obj; } }',
+  'class C { #x; *m(obj) { f(yield #x in obj ? 1 : 0, yield #x in obj in obj); } }',
+  'class C { #x; m() { ({ *g(obj) { x = yield #x in obj; } }); } }',
 ];
 
 const privateIdentifierModes = [

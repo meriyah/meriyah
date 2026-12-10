@@ -3960,7 +3960,12 @@ function parseYieldExpressionOrIdentifier(
 
     if ((parser.flags & Flags.NewLine) === 0) {
       delegate = consumeOpt(parser, context | Context.AllowRegExp, Token.Multiply);
-      if (parser.getToken() & (Token.Contextual | Token.IsExpressionStart) || delegate) {
+      // A private name can start the operand as the left side of a brand check (`yield #x in obj`)
+      if (
+        parser.getToken() & (Token.Contextual | Token.IsExpressionStart) ||
+        parser.getToken() === Token.PrivateField ||
+        delegate
+      ) {
         argument = parseExpression(parser, context, privateScope, 1, 0, parser.tokenStart);
       }
     } else if (parser.getToken() === Token.Multiply) {
