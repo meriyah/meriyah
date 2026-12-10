@@ -155,7 +155,14 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
         }
       }
 
-      value += scanDecimalDigitsOrSeparator(parser, char);
+      if (kind & NumberKind.NonOctalDecimal) {
+        // A NonOctalDecimalIntegerLiteral (`08`, `0779`) has no numeric separators, and its leading
+        // digits may have been read as octal above, so take the integer part from the source.
+        while (CharTypes[char] & CharFlags.Decimal) char = advanceChar(parser);
+        value = parser.source.slice(parser.tokenIndex, parser.index);
+      } else {
+        value += scanDecimalDigitsOrSeparator(parser, char);
+      }
 
       char = parser.currentChar;
 
@@ -209,11 +216,7 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
   }
 
   parser.tokenValue =
-    kind & (NumberKind.ImplicitOctal | NumberKind.Binary | NumberKind.Hex | NumberKind.Octal)
-      ? value
-      : kind & NumberKind.NonOctalDecimal
-        ? parseFloat(parser.source.substring(parser.tokenIndex, parser.index))
-        : +value;
+    kind & (NumberKind.ImplicitOctal | NumberKind.Binary | NumberKind.Hex | NumberKind.Octal) ? value : +value;
 
   if (parser.options.raw) parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
 

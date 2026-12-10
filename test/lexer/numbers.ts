@@ -158,6 +158,11 @@ describe('Lexer - Numberic literals', () => {
     [Context.None, Token.NumericLiteral, '0098', 98],
     [Context.None, Token.NumericLiteral, '000000000098', 98],
     [Context.None, Token.NumericLiteral, '0000000000234567454548', 234567454548],
+    [Context.None, Token.NumericLiteral, '0779', 779],
+    [Context.None, Token.NumericLiteral, '0779.', 779],
+    [Context.None, Token.NumericLiteral, '0779.5', 779.5],
+    [Context.None, Token.NumericLiteral, '0779.1_2', 779.12],
+    [Context.None, Token.NumericLiteral, '09e1_0', 90000000000],
 
     // BigInt
     [Context.None, Token.BigIntLiteral, '1n', 1n],
@@ -339,6 +344,9 @@ describe('Lexer - Numberic literals', () => {
   fail('fails on 0O7e-1', '0O7e-1', Context.None);
   fail('fails on 07e1', '07e1', Context.None);
   fail('fails on 0777E+1', '0777E+1', Context.None);
+  fail('fails on 078_9', '078_9', Context.None);
+  fail('fails on 0779_1', '0779_1', Context.None);
+  fail('fails on 0812345678901_2', '0812345678901_2', Context.None);
   fail('fails on .0000000001n', '.0000000001n', Context.None);
   fail('fails on .0000000001n', '.0000000001n', Context.None);
 });
