@@ -3834,10 +3834,16 @@ function parseUnaryExpression(
   const arg = parseLeftHandSideExpression(parser, context, privateScope, 0, inGroup, 1);
   if (parser.getToken() === Token.Exponentiation) parser.report(Errors.InvalidExponentiationLHS);
   if (context & Context.Strict && unaryOperator === Token.DeleteKeyword) {
-    if (arg.type === 'Identifier') {
+    // The early errors also apply through parentheses (kept with `preserveParens`)
+    // and to an optional chain that ends with a private name (`delete a?.#x`)
+    let target = arg as ESTree.Expression | ESTree.ParenthesizedExpression;
+    while (target.type === 'ParenthesizedExpression' || target.type === 'ChainExpression') {
+      target = target.expression;
+    }
+    if (target.type === 'Identifier') {
       parser.report(Errors.StrictDelete);
       // Prohibit delete of private class elements
-    } else if (isPropertyWithPrivateFieldKey(arg)) {
+    } else if (isPropertyWithPrivateFieldKey(target)) {
       parser.report(Errors.DeletePrivateField);
     }
   }
