@@ -851,6 +851,10 @@ describe('Statements - For', () => {
     'for (x = [{y} = b in c];;);',
     { code: 'for (x = <a b={(y) => b in c}>{b in c}</a>;;);', options: { jsx: true } },
     { code: 'for (x = <a {...(y) => b in c} />;;);', options: { jsx: true } },
+    { code: 'for (<a>{a in b}</a>;;);', options: { jsx: true } },
+    { code: 'for (<a b={a in b} />;;);', options: { jsx: true } },
+    { code: 'for (<a {...a in b} />;;);', options: { jsx: true } },
+    { code: 'for (<a>{...a in b}</a>;;);', options: { jsx: true } },
     { code: 'for (x = @d((y) => b in c) class {};;);', options: { features: Features.Decorators } },
     outdent`
       let = 4;
