@@ -132,7 +132,6 @@ describe('Declarations - Async Function', () => {
     'var hardcoreFib = async function fib2(n) { return (n == 0 || n == 1) ? n : await fib2(n - 1) + await fib2(n - 2); }',
     '() => class extends (async function() {}) {}',
     'async function f() {   class x { foo(x=new (await)()){} }   }',
-    'async function f() {   class x extends await y { }   }',
     'async function yield() {}',
     'async function x () { a = { a: await(a) } }',
     'async function* a(){}',
@@ -551,6 +550,7 @@ describe('Declarations - Async Function', () => {
     'async function af(x) { function f(a = await x) { } f(); } af();',
     'async function af(arguments) { "use strict"; }',
     'async function af(eval) { "use strict"; }',
+    'async function f() {   class x extends await y { }   }',
   ]);
 
   pass('Declarations - Async function (pass)', [

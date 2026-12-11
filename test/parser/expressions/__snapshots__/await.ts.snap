@@ -529,15 +529,15 @@ exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ 
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ (fail = class A extends await foo {}) => fail    } 1`] = `
-"SyntaxError [1:44-1:49]: Await expression not allowed in formal parameter
+"SyntaxError [1:44-1:49]: Unexpected token
 > 1 | async function f(){ (fail = class A extends await foo {}) => fail    }
-    |                                             ^^^^^ Await expression not allowed in formal parameter"
+    |                                             ^^^^^ Unexpected token"
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ (fail = class extends await foo {}) => fail    } 1`] = `
-"SyntaxError [1:42-1:47]: Await expression not allowed in formal parameter
+"SyntaxError [1:42-1:47]: Unexpected token
 > 1 | async function f(){ (fail = class extends await foo {}) => fail    }
-    |                                           ^^^^^ Await expression not allowed in formal parameter"
+    |                                           ^^^^^ Unexpected token"
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ async ([a = yield, b = await 1]) => 1; } 1`] = `

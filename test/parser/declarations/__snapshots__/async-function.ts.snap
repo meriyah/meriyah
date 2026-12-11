@@ -360,6 +360,12 @@ exports[`Declarations - Async Function > Declarations - Async Function (fail) > 
     |                                            ^ Unexpected eval or arguments in strict mode"
 `;
 
+exports[`Declarations - Async Function > Declarations - Async Function (fail) > async function f() {   class x extends await y { }   } 1`] = `
+"SyntaxError [1:39-1:44]: Unexpected token
+> 1 | async function f() {   class x extends await y { }   }
+    |                                        ^^^^^ Unexpected token"
+`;
+
 exports[`Declarations - Async Function > Declarations - Async Function (fail) > async function f() { "use strict"; let
 await 0 } 1`] = `
 "SyntaxError [2:0-2:5]: cannot use "await" as identifier inside an async function
