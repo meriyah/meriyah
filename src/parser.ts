@@ -4001,12 +4001,14 @@ function parseYieldExpressionOrIdentifier(
  * @param parser  Parser object
  * @param context Context masks
  * @param inNew
+ * @param isLHS
  */
 function parseAwaitExpressionOrIdentifier(
   parser: Parser,
   context: Context,
   privateScope: PrivateScope | undefined,
   inNew: 0 | 1,
+  isLHS: 0 | 1,
   inGroup: 0 | 1,
   canAssign: 0 | 1,
   start: Location,
@@ -4060,7 +4062,8 @@ function parseAwaitExpressionOrIdentifier(
 
   // await expression is only allowed in async func or at module top level.
   if (context & Context.InAwaitContext || (context & Context.Module && context & Context.InGlobal)) {
-    if (inNew) throw new ParseError(start, parser.startPosition, Errors.Unexpected);
+    // An AwaitExpression is neither a MemberExpression (`new await x`) nor a LeftHandSideExpression (`extends await x`)
+    if (inNew || !isLHS) throw new ParseError(start, parser.startPosition, Errors.Unexpected);
 
     const argument = parseLeftHandSideExpression(parser, context, privateScope, 0, 0, 1);
 
@@ -4278,7 +4281,7 @@ function parseLeftHandSideExpression(
     allowPrivateId,
   );
 
-  return parseMemberOrUpdateExpression(parser, context, privateScope, expression, inGroup, 0, start);
+  return parseMemberOrUpdateExpression(parser, context, privateScope, expression, inGroup, 0, start, isLHS);
 }
 
 /**
@@ -4324,6 +4327,7 @@ function parseUpdateExpression(parser: Parser, context: Context, expr: ESTree.Ex
  * @param expr ESTree AST node
  * @param inGroup
  * @param start
+ * @param isLHS
  */
 function parseMemberOrUpdateExpression(
   parser: Parser,
@@ -4333,8 +4337,10 @@ function parseMemberOrUpdateExpression(
   inGroup: 0 | 1,
   inChain: 0 | 1,
   start: Location,
+  isLHS: 0 | 1 = 1,
 ): any {
-  if ((parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp && (parser.flags & Flags.NewLine) === 0) {
+  // A postfix UpdateExpression is not a LeftHandSideExpression, so `extends a++ {}` stops before the `++`
+  if (isLHS && (parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp && (parser.flags & Flags.NewLine) === 0) {
     expr = parseUpdateExpression(parser, context, expr, start);
   } else if ((parser.getToken() & Token.IsMemberOrCallExpression) === Token.IsMemberOrCallExpression) {
     if ((parser.flags & Flags.DisallowContinuation) === Flags.DisallowContinuation) {
@@ -4478,7 +4484,7 @@ function parseMemberOrUpdateExpression(
         );
     }
 
-    expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, 0, 1, start);
+    expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, 0, 1, start, isLHS);
   }
 
   // Finalize ChainExpression
@@ -4697,7 +4703,7 @@ function parsePrimaryExpression(
     switch (parser.getToken()) {
       case Token.AwaitKeyword:
       case Token.AwaitKeyword | Token.IsEscaped:
-        return parseAwaitExpressionOrIdentifier(parser, context, privateScope, inNew, inGroup, canAssign, start);
+        return parseAwaitExpressionOrIdentifier(parser, context, privateScope, inNew, isLHS, inGroup, canAssign, start);
       case Token.YieldKeyword:
         return parseYieldExpressionOrIdentifier(parser, context, privateScope, inGroup, canAssign, start);
       case Token.AsyncKeyword:

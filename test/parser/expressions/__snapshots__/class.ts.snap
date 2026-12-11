@@ -9400,6 +9400,48 @@ exports[`Expressions - Class > Expressions - Class (pass) > (class{}
 }
 `;
 
+exports[`Expressions - Class > Expressions - Class (pass) > async function f() { class C extends (await x) {} } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "body": {
+              "body": [],
+              "type": "ClassBody",
+            },
+            "id": {
+              "name": "C",
+              "type": "Identifier",
+            },
+            "superClass": {
+              "argument": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "type": "AwaitExpression",
+            },
+            "type": "ClassDeclaration",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Class > Expressions - Class (pass) > class A {
   constructor() {
     count++;
@@ -10505,6 +10547,247 @@ exports[`Expressions - Class > Expressions - Class (pass) > class C { async *gen
         "type": "Identifier",
       },
       "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C { m() { class D extends super.x {} } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "body": {
+                      "body": [],
+                      "type": "ClassBody",
+                    },
+                    "id": {
+                      "name": "D",
+                      "type": "Identifier",
+                    },
+                    "superClass": {
+                      "computed": false,
+                      "object": {
+                        "type": "Super",
+                      },
+                      "optional": false,
+                      "property": {
+                        "name": "x",
+                        "type": "Identifier",
+                      },
+                      "type": "MemberExpression",
+                    },
+                    "type": "ClassDeclaration",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C extends (a++) {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "argument": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": false,
+        "type": "UpdateExpression",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C extends a?.b {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "expression": {
+          "computed": false,
+          "object": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "optional": true,
+          "property": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
+        },
+        "type": "ChainExpression",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C extends a\`t\` {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "quasi": {
+          "expressions": [],
+          "quasis": [
+            {
+              "tail": true,
+              "type": "TemplateElement",
+              "value": {
+                "cooked": "t",
+                "raw": "t",
+              },
+            },
+          ],
+          "type": "TemplateLiteral",
+        },
+        "tag": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "TaggedTemplateExpression",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C extends import.meta.x {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "computed": false,
+        "object": {
+          "meta": {
+            "name": "import",
+            "type": "Identifier",
+          },
+          "property": {
+            "name": "meta",
+            "type": "Identifier",
+          },
+          "type": "MetaProperty",
+        },
+        "optional": false,
+        "property": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "MemberExpression",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class > Expressions - Class (pass) > class C extends new A {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "arguments": [],
+        "callee": {
+          "name": "A",
+          "type": "Identifier",
+        },
+        "type": "NewExpression",
+      },
       "type": "ClassDeclaration",
     },
   ],
@@ -13575,6 +13858,12 @@ exports[`Expressions - Class > Expressions - Class > (class eval {a:0}) 1`] = `
     |        ^^^^ Unexpected eval or arguments in strict mode"
 `;
 
+exports[`Expressions - Class > Expressions - Class > (class extends (a)++ {}) 1`] = `
+"SyntaxError [1:18-1:20]: Expected '{'
+> 1 | (class extends (a)++ {})
+    |                   ^^ Expected '{'"
+`;
+
 exports[`Expressions - Class > Expressions - Class > (class extends a,b {) 1`] = `
 "SyntaxError [1:16-1:17]: Expected '{'
 > 1 | (class extends a,b {)
@@ -13835,6 +14124,12 @@ exports[`Expressions - Class > Expressions - Class > None class{}
   2 | /foo/"
 `;
 
+exports[`Expressions - Class > Expressions - Class > async () => { class C extends await x() {} } 1`] = `
+"SyntaxError [1:30-1:35]: Unexpected token
+> 1 | async () => { class C extends await x() {} }
+    |                               ^^^^^ Unexpected token"
+`;
+
 exports[`Expressions - Class > Expressions - Class > async function f() {   class x { [await](){} }   } 1`] = `
 "SyntaxError [1:34-1:39]: cannot use "await" as identifier inside an async function
 > 1 | async function f() {   class x { [await](){} }   }
@@ -13845,6 +14140,18 @@ exports[`Expressions - Class > Expressions - Class > async function f() {   clas
 "SyntaxError [1:39-1:40]: Unexpected token: 'identifier'
 > 1 | async function f() {   class x { await y(){} }   }
     |                                        ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Expressions - Class > Expressions - Class > async function f() { (class extends await x.y {}) } 1`] = `
+"SyntaxError [1:36-1:41]: Unexpected token
+> 1 | async function f() { (class extends await x.y {}) }
+    |                                     ^^^^^ Unexpected token"
+`;
+
+exports[`Expressions - Class > Expressions - Class > async function f() { class C extends await x {} } 1`] = `
+"SyntaxError [1:37-1:42]: Unexpected token
+> 1 | async function f() { class C extends await x {} }
+    |                                      ^^^^^ Unexpected token"
 `;
 
 exports[`Expressions - Class > Expressions - Class > async function f(){   (fail = class extends (await x) {}) => {}   } 1`] = `
@@ -13913,6 +14220,12 @@ exports[`Expressions - Class > Expressions - Class > class A extends (() => { wi
     |                               ^ Strict mode code may not include a with statement"
 `;
 
+exports[`Expressions - Class > Expressions - Class > class C { async m() { class D extends await x {} } } 1`] = `
+"SyntaxError [1:38-1:43]: Unexpected token
+> 1 | class C { async m() { class D extends await x {} } }
+    |                                       ^^^^^ Unexpected token"
+`;
+
 exports[`Expressions - Class > Expressions - Class > class C extends (function B() {
   with ({});
   return B;
@@ -13961,10 +14274,40 @@ exports[`Expressions - Class > Expressions - Class > class C extends a => b {} 1
     |                   ^^ Unexpected token"
 `;
 
+exports[`Expressions - Class > Expressions - Class > class C extends a++ {} 1`] = `
+"SyntaxError [1:17-1:19]: Expected '{'
+> 1 | class C extends a++ {}
+    |                  ^^ Expected '{'"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class C extends a.b++ {} 1`] = `
+"SyntaxError [1:19-1:21]: Expected '{'
+> 1 | class C extends a.b++ {}
+    |                    ^^ Expected '{'"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class C extends a[0]++ {} 1`] = `
+"SyntaxError [1:20-1:22]: Expected '{'
+> 1 | class C extends a[0]++ {}
+    |                     ^^ Expected '{'"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class C extends a-- {} 1`] = `
+"SyntaxError [1:17-1:19]: Expected '{'
+> 1 | class C extends a-- {}
+    |                  ^^ Expected '{'"
+`;
+
 exports[`Expressions - Class > Expressions - Class > class C extends async a => b {} 1`] = `
 "SyntaxError [1:22-1:23]: Unexpected token
 > 1 | class C extends async a => b {}
     |                       ^ Unexpected token"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class C extends await x {} 1`] = `
+"SyntaxError [1:16-1:21]: Unexpected token
+> 1 | class C extends await x {}
+    |                 ^^^^^ Unexpected token"
 `;
 
 exports[`Expressions - Class > Expressions - Class > class C extends delete x {} 1`] = `
@@ -13989,6 +14332,12 @@ exports[`Expressions - Class > Expressions - Class > class C extends super.foo {
 "SyntaxError [1:21-1:22]: Member access on super must be in a method
 > 1 | class C extends super.foo {}
     |                      ^ Member access on super must be in a method"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class C extends this.x++ {} 1`] = `
+"SyntaxError [1:22-1:24]: Expected '{'
+> 1 | class C extends this.x++ {}
+    |                       ^^ Expected '{'"
 `;
 
 exports[`Expressions - Class > Expressions - Class > class C extends typeof x {} 1`] = `
@@ -14839,4 +15188,16 @@ exports[`Expressions - Class > Expressions - Class > var x = class eval {}; 1`] 
 "SyntaxError [1:14-1:18]: Unexpected eval or arguments in strict mode
 > 1 | var x = class eval {};
     |               ^^^^ Unexpected eval or arguments in strict mode"
+`;
+
+exports[`Expressions - Class > Expressions - Class > x = class extends a.b-- {} 1`] = `
+"SyntaxError [1:21-1:23]: Expected '{'
+> 1 | x = class extends a.b-- {}
+    |                      ^^ Expected '{'"
+`;
+
+exports[`Expressions - Class > Expressions - Class > x = class extends await x {} 1`] = `
+"SyntaxError [1:18-1:23]: Unexpected token
+> 1 | x = class extends await x {}
+    |                   ^^^^^ Unexpected token"
 `;
