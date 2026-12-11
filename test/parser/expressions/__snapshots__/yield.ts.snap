@@ -4468,6 +4468,180 @@ exports[`Expressions - Yield > Expressions - Yield (pass) > await: yield 1`] = `
 }
 `;
 
+exports[`Expressions - Yield > Expressions - Yield (pass) > class C { #x; *m(o) { yield #x in o; } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "end": 13,
+            "key": {
+              "end": 12,
+              "name": "x",
+              "range": [
+                10,
+                12,
+              ],
+              "start": 10,
+              "type": "PrivateIdentifier",
+            },
+            "range": [
+              10,
+              13,
+            ],
+            "start": 10,
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "end": 38,
+            "key": {
+              "end": 16,
+              "name": "m",
+              "range": [
+                15,
+                16,
+              ],
+              "start": 15,
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "range": [
+              14,
+              38,
+            ],
+            "start": 14,
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "end": 36,
+                    "expression": {
+                      "argument": {
+                        "end": 35,
+                        "left": {
+                          "end": 30,
+                          "name": "x",
+                          "range": [
+                            28,
+                            30,
+                          ],
+                          "start": 28,
+                          "type": "PrivateIdentifier",
+                        },
+                        "operator": "in",
+                        "range": [
+                          28,
+                          35,
+                        ],
+                        "right": {
+                          "end": 35,
+                          "name": "o",
+                          "range": [
+                            34,
+                            35,
+                          ],
+                          "start": 34,
+                          "type": "Identifier",
+                        },
+                        "start": 28,
+                        "type": "BinaryExpression",
+                      },
+                      "delegate": false,
+                      "end": 35,
+                      "range": [
+                        22,
+                        35,
+                      ],
+                      "start": 22,
+                      "type": "YieldExpression",
+                    },
+                    "range": [
+                      22,
+                      36,
+                    ],
+                    "start": 22,
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "end": 38,
+                "range": [
+                  20,
+                  38,
+                ],
+                "start": 20,
+                "type": "BlockStatement",
+              },
+              "end": 38,
+              "generator": true,
+              "id": null,
+              "params": [
+                {
+                  "end": 18,
+                  "name": "o",
+                  "range": [
+                    17,
+                    18,
+                  ],
+                  "start": 17,
+                  "type": "Identifier",
+                },
+              ],
+              "range": [
+                16,
+                38,
+              ],
+              "start": 16,
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "end": 40,
+        "range": [
+          8,
+          40,
+        ],
+        "start": 8,
+        "type": "ClassBody",
+      },
+      "end": 40,
+      "id": {
+        "end": 7,
+        "name": "C",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        40,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 40,
+  "range": [
+    0,
+    40,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Yield > Expressions - Yield (pass) > class C { *gf() { switch (1) { case yield* 'foo': break; } } } 1`] = `
 {
   "body": [

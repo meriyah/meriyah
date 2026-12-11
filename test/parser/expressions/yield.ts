@@ -1223,5 +1223,7 @@ describe('Expressions - Yield', () => {
     'function* g() { (yield).x }',
     'function* g() { (a = function(b = yield) {}) => {} }',
     'function* g() { (a = {m([b = yield]) {}}) => {} }',
+    // The operand of `yield` can start with a private name in a brand check
+    { code: 'class C { #x; *m(o) { yield #x in o; } }', options: { ranges: true } },
   ]);
 });
