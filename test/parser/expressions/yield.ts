@@ -1217,5 +1217,7 @@ describe('Expressions - Yield', () => {
     'function* g() { yield x => {}\n(y) }',
     // A parenthesized YieldExpression can be continued
     'function* g() { (yield).x }',
+    // The operand of `yield` can start with a private name in a brand check
+    { code: 'class C { #x; *m(o) { yield #x in o; } }', options: { ranges: true } },
   ]);
 });
