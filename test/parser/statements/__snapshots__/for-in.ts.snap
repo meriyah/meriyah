@@ -91,15 +91,15 @@ exports[`Statements - For in > Statements - For in (fail) > for ((()=>x) in y); 
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (()=>(x) in y); 1`] = `
-"SyntaxError [1:17-1:18]: Expected ';'
+"SyntaxError [1:5-1:12]: Invalid left-hand side in for-in
 > 1 | for (()=>(x) in y);
-    |                  ^ Expected ';'"
+    |      ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (()=>x in y); 1`] = `
-"SyntaxError [1:15-1:16]: Expected ';'
+"SyntaxError [1:5-1:10]: Invalid left-hand side in for-in
 > 1 | for (()=>x in y);
-    |                ^ Expected ';'"
+    |      ^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ((a--) in c); 1`] = `
@@ -481,9 +481,9 @@ exports[`Statements - For in > Statements - For in (fail) > for (let() in y); 1`
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (let, x in y); 1`] = `
-"SyntaxError [1:16-1:17]: Expected ';'
+"SyntaxError [1:12-1:14]: Expected ';'
 > 1 | for (let, x in y);
-    |                 ^ Expected ';'"
+    |             ^^ Expected ';'"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (let.x in {}) {} 1`] = `
@@ -4594,6 +4594,54 @@ exports[`Statements - For in > Statements - For in (pass) > for (var a = (++effe
 }
 `;
 
+exports[`Statements - For in > Statements - For in (pass) > for (var a = (b) => c in d); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "async": false,
+              "body": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "d",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Statements - For in > Statements - For in (pass) > for (var a = (x = b in c) => {} in {}); 1`] = `
 {
   "body": [
@@ -4648,6 +4696,98 @@ exports[`Statements - For in > Statements - For in (pass) > for (var a = (x = b 
       "right": {
         "properties": [],
         "type": "ObjectExpression",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = [b] = c in d); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "left": {
+                "elements": [
+                  {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "d",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = async () => c in d); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "async": true,
+              "body": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "expression": true,
+              "generator": false,
+              "params": [],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "d",
+        "type": "Identifier",
       },
       "type": "ForInStatement",
     },
