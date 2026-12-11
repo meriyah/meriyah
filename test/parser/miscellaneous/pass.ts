@@ -511,7 +511,6 @@ describe('Miscellaneous - Pass', () => {
     'function f() { for ( ; ; a ) { break } }',
     'function f() { for ( a ; ; ) { break } }',
     'for ( ; ; ) { break }',
-    'for (a,b in c ;;) break',
     '{ a[5],6; {} ++b-new (-5)() } c().l++',
     'function f() { { a[5],6; {} ++b-new (-5)() } c().l++ }',
     '{ l1: l2: l3: { this } a = 32 ; { i++ ; { { { } } ++i } } }',
@@ -2643,7 +2642,6 @@ describe('Miscellaneous - Pass', () => {
         b: 2
       });
     `,
-    'for (a,b in c ;;) break',
     'a[foo].c = () => { throw Error(); };',
     'console.info({ toString: () => {throw new Error("exception");} })',
     'null',

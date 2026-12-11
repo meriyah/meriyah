@@ -2595,7 +2595,7 @@ function parseForStatement(
   }
 
   if (parser.getToken() === Token.Comma)
-    init = parseSequenceExpression(parser, context, privateScope, 0, tokenStart, init);
+    init = parseSequenceExpression(parser, context | Context.DisallowIn, privateScope, 0, tokenStart, init);
 
   consume(parser, context | Context.AllowRegExp, Token.Semicolon);
 
@@ -4835,9 +4835,10 @@ function parsePrimaryExpression(
       return parseImportCallOrMetaExpression(parser, context, privateScope, inNew, inGroup, start);
     case Token.LessThan:
       if (parser.options.jsx) {
+        // `in` is allowed in the `{}` expressions of a JSX element
         const element = parseJSXRootElementOrFragment(
           parser,
-          context,
+          (context | Context.DisallowIn) ^ Context.DisallowIn,
           privateScope,
           /*inJSXChild*/ 0,
           parser.tokenStart,
@@ -4964,7 +4965,9 @@ function parseImportExpression(
 
   if (parser.getToken() === Token.Ellipsis) parser.report(Errors.InvalidSpreadInImport);
 
-  const source = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
+  // Both arguments of an `ImportCall` are `AssignmentExpression[+In]`
+  const expContext = (context | Context.DisallowIn) ^ Context.DisallowIn;
+  const source = parseExpression(parser, expContext, privateScope, 1, inGroup, parser.tokenStart);
 
   let options: ESTree.Expression | null = null;
 
@@ -4972,7 +4975,6 @@ function parseImportExpression(
     consume(parser, context, Token.Comma);
 
     if (parser.getToken() !== Token.RightParen) {
-      const expContext = (context | Context.DisallowIn) ^ Context.DisallowIn;
       options = parseExpression(parser, expContext, privateScope, 1, inGroup, parser.tokenStart);
     }
 
@@ -5826,6 +5828,8 @@ function parseArrayExpressionOrPattern(
   let destructible = DestructuringKind.None;
   let invalidTargetRange: [Location, Location] | null = null;
 
+  // `in` is allowed inside the brackets, but the right-hand side of `[a] = b` keeps the outer `[~In]`
+  const outerContext = context;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
   while (parser.getToken() !== Token.RightBracket) {
@@ -6022,7 +6026,7 @@ function parseArrayExpressionOrPattern(
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(
       parser,
-      context,
+      outerContext,
       privateScope,
       destructible,
       inGroup,
@@ -6553,6 +6557,8 @@ function parseObjectLiteralOrPattern(
   let prototypeCount = 0;
   let invalidTargetRange: [Location, Location] | null = null;
 
+  // `in` is allowed inside the braces, but the right-hand side of `{a} = b` keeps the outer `[~In]`
+  const outerContext = context;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
   while (parser.getToken() !== Token.RightBrace) {
@@ -7318,7 +7324,7 @@ function parseObjectLiteralOrPattern(
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(
       parser,
-      context,
+      outerContext,
       privateScope,
       destructible,
       inGroup,
@@ -7510,12 +7516,15 @@ function parseParenthesizedExpression(
 
   const scope = parser.createScopeIfLexical()?.createChildScope(ScopeKind.ArrowParams);
 
+  // `in` is allowed inside the parentheses, but an arrow body is `ConciseBody[?In]`
+  // and keeps the outer `[~In]`, as in `for (() => a in b;;);`
+  const arrowContext = context;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
   if (consumeOpt(parser, context, Token.RightParen)) {
     // Not valid expression syntax, but this is valid in an arrow function
     // with no params: `() => body`.
-    return parseParenthesizedArrow(parser, context, scope, privateScope, [], canAssign, 0, start, origin);
+    return parseParenthesizedArrow(parser, arrowContext, scope, privateScope, [], canAssign, 0, start, origin);
   }
 
   let destructible = DestructuringKind.None;
@@ -7752,7 +7761,7 @@ function parseParenthesizedExpression(
 
     return parseParenthesizedArrow(
       parser,
-      context,
+      arrowContext,
       scope,
       privateScope,
       isSequence ? expressions : [expr],
@@ -8481,12 +8490,14 @@ function parseAsyncArrowOrCallExpression(
   const previousFirstYieldLocation = parser.firstYieldLocation;
   parser.firstYieldLocation = null;
 
+  // Like `parseParenthesizedExpression`, the arrow body keeps the outer `[~In]`
+  const arrowContext = context;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
   if (consumeOpt(parser, context, Token.RightParen)) {
     if (parser.getToken() === Token.Arrow) {
       if (flags & Flags.NewLine) parser.report(Errors.InvalidLineBreak);
-      return parseParenthesizedArrow(parser, context, scope, privateScope, [], canAssign, 1, start);
+      return parseParenthesizedArrow(parser, arrowContext, scope, privateScope, [], canAssign, 1, start);
     }
 
     if (!(context & Context.Strict) && parser.options.webcompat) {
@@ -8665,7 +8676,7 @@ function parseAsyncArrowOrCallExpression(
 
     return parseParenthesizedArrow(
       parser,
-      context | Context.InAwaitContext,
+      arrowContext | Context.InAwaitContext,
       scope,
       privateScope,
       params,
@@ -9006,7 +9017,8 @@ function parseDecorator(parser: Parser, context: Context, privateScope: PrivateS
     expression = memberExpression;
 
     if (parser.getToken() === Token.LeftParen) {
-      const args = parseArguments(parser, context, privateScope, 0);
+      // `Arguments` take `AssignmentExpression[+In]`
+      const args = parseArguments(parser, (context | Context.DisallowIn) ^ Context.DisallowIn, privateScope, 0);
 
       expression = parser.finishNode<ESTree.CallExpression>(
         {

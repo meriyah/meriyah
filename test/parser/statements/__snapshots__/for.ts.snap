@@ -1,5 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Statements - For > Statements - For (pass) > async function f() { for (async () => await b in c;;); } 1`] = `
+"SyntaxError [1:26-1:45]: Invalid left-hand side in for-in
+> 1 | async function f() { for (async () => await b in c;;); }
+    |                           ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ( ; false; ) class C {} 1`] = `
 "SyntaxError [1:17-1:22]: Class declaration can't appear in single-statement context
 > 1 | for ( ; false; ) class C {}
@@ -54,6 +60,12 @@ exports[`Statements - For > Statements - For (pass) > for (((x)=>{}) of y); 1`] 
     |      ^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (() => [x] = b in c;;); 1`] = `
+"SyntaxError [1:5-1:18]: Invalid left-hand side in for-in
+> 1 | for (() => [x] = b in c;;);
+    |      ^^^^^^^^^^^^^ Invalid left-hand side in for-in"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (() => { this in null };;); 1`] = `
 {
   "body": [
@@ -95,6 +107,12 @@ exports[`Statements - For > Statements - For (pass) > for (() => { this in null 
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (() => b in c;;); 1`] = `
+"SyntaxError [1:5-1:12]: Invalid left-hand side in for-in
+> 1 | for (() => b in c;;);
+    |      ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ((a * b + c) * d;b;c); 1`] = `
@@ -205,6 +223,12 @@ exports[`Statements - For > Statements - For (pass) > for ((i in {})); 1`] = `
     |               ^ Expected ';'"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ((x) => b, c in d;;); 1`] = `
+"SyntaxError [1:17-1:19]: Expected ';'
+> 1 | for ((x) => b, c in d;;);
+    |                  ^^ Expected ';'"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ((x)=>{} in y); 1`] = `
 "SyntaxError [1:13-1:15]: Unexpected token: 'in'
 > 1 | for ((x)=>{} in y);
@@ -227,6 +251,12 @@ exports[`Statements - For > Statements - For (pass) > for ((x)=>{}.x of y); 1`] 
 "SyntaxError [1:12-1:13]: Block body arrows can not be immediately accessed without a group
 > 1 | for ((x)=>{}.x of y);
     |             ^ Block body arrows can not be immediately accessed without a group"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ((x, y) => b in c;;); 1`] = `
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-in
+> 1 | for ((x, y) => b in c;;);
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (;;) let 
@@ -455,6 +485,213 @@ exports[`Statements - For > Statements - For (pass) > for (;b;c); 2`] = `
         "name": "c",
         "type": "Identifier",
       },
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (<a {...a in b} />;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "argument": {
+                "left": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "type": "JSXSpreadAttribute",
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (<a b={a in b} />;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "name": {
+                "name": "b",
+                "type": "JSXIdentifier",
+              },
+              "type": "JSXAttribute",
+              "value": {
+                "expression": {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "operator": "in",
+                  "right": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "type": "BinaryExpression",
+                },
+                "type": "JSXExpressionContainer",
+              },
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (<a>{...a in b}</a>;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "children": [
+          {
+            "expression": {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "operator": "in",
+              "right": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "type": "JSXSpreadChild",
+          },
+        ],
+        "closingElement": {
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "type": "JSXClosingElement",
+        },
+        "openingElement": {
+          "attributes": [],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": false,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (<a>{a in b}</a>;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "children": [
+          {
+            "expression": {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "operator": "in",
+              "right": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "type": "JSXExpressionContainer",
+          },
+        ],
+        "closingElement": {
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "type": "JSXClosingElement",
+        },
+        "openingElement": {
+          "attributes": [],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": false,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
     },
   ],
   "sourceType": "script",
@@ -1513,10 +1750,78 @@ exports[`Statements - For > Statements - For (pass) > for (a); 1`] = `
     |       ^ Expected ';'"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (a, () => b in c;;); 1`] = `
+"SyntaxError [1:16-1:18]: Expected ';'
+> 1 | for (a, () => b in c;;);
+    |                 ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (a, (b in c);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "expressions": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "left": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "in",
+            "right": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+        ],
+        "type": "SequenceExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (a, [x] = b in c;;); 1`] = `
+"SyntaxError [1:16-1:18]: Expected ';'
+> 1 | for (a, [x] = b in c;;);
+    |                 ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (a, b in c;;); 1`] = `
+"SyntaxError [1:10-1:12]: Expected ';'
+> 1 | for (a, b in c;;);
+    |           ^^ Expected ';'"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (a, b); 1`] = `
 "SyntaxError [1:9-1:10]: Expected ';'
 > 1 | for (a, b);
     |          ^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (a, b, c in d;;); 1`] = `
+"SyntaxError [1:13-1:15]: Expected ';'
+> 1 | for (a, b, c in d;;);
+    |              ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (a,b in c ;;) break 1`] = `
+"SyntaxError [1:9-1:11]: Expected ';'
+> 1 | for (a,b in c ;;) break
+    |          ^^ Expected ';'"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (a;;); 1`] = `
@@ -1709,6 +2014,66 @@ exports[`Statements - For > Statements - For (pass) > for (a;b;c); 2`] = `
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (async () => b in c;;); 1`] = `
+"SyntaxError [1:5-1:18]: Invalid left-hand side in for-in
+> 1 | for (async () => b in c;;);
+    |      ^^^^^^^^^^^^^ Invalid left-hand side in for-in"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (async (x = b in c) => d;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": true,
+        "body": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "right": {
+              "left": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "operator": "in",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (async (x) => b in c;;); 1`] = `
+"SyntaxError [1:5-1:19]: Invalid left-hand side in for-in
+> 1 | for (async (x) => b in c;;);
+    |      ^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (const
@@ -2768,6 +3133,39 @@ exports[`Statements - For > Statements - For (pass) > for (foo=10;;); 1`] = `
           "value": 10,
         },
         "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (import(b in c);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "options": null,
+        "source": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "ImportExpression",
       },
       "test": null,
       "type": "ForStatement",
@@ -4084,6 +4482,12 @@ exports[`Statements - For > Statements - For (pass) > for (let in x) y 1`] = `
 }
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (let x = (a) => c in d;;); 1`] = `
+"SyntaxError [1:9-1:24]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (let x = (a) => c in d;;);
+    |          ^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (let x of a,b) c 1`] = `
 "SyntaxError [1:15-1:16]: Expected ')'
 > 1 | for (let x of a,b) c
@@ -4129,6 +4533,18 @@ exports[`Statements - For > Statements - For (pass) > for (let=10;;); 2`] = `
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (q = [x] = b in c;;); 1`] = `
+"SyntaxError [1:17-1:19]: Expected ';'
+> 1 | for (q = [x] = b in c;;);
+    |                  ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (q = {x} = b in c;;); 1`] = `
+"SyntaxError [1:17-1:19]: Expected ';'
+> 1 | for (q = {x} = b in c;;);
+    |                  ^^ Expected ';'"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (true ? a in b : {}; false; ) ; 1`] = `
@@ -5494,6 +5910,12 @@ exports[`Statements - For > Statements - For (pass) > for (var foo, [bar]); 1`] 
     |                    ^ Missing initializer in destructuring declaration"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (var q = [x] = b in c;;); 1`] = `
+"SyntaxError [1:9-1:23]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (var q = [x] = b in c;;);
+    |          ^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (var x = 0; x < 1000000; x++); 1`] = `
 {
   "body": [
@@ -5553,6 +5975,12 @@ exports[`Statements - For > Statements - For (pass) > for (var x = a, {y} = obj)
     |                          ^ Expected ';'"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (var x = async (a) => c in d;;); 1`] = `
+"SyntaxError [1:9-1:30]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (var x = async (a) => c in d;;);
+    |          ^^^^^^^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (var x = y, {z}); 1`] = `
 "SyntaxError [1:19-1:20]: Missing initializer in destructuring declaration
 > 1 | for (var x = y, {z});
@@ -5563,6 +5991,929 @@ exports[`Statements - For > Statements - For (pass) > for (var x, {y} = obj); 1`
 "SyntaxError [1:21-1:22]: Expected ';'
 > 1 | for (var x, {y} = obj);
     |                      ^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = () => () => b in c;;); 1`] = `
+"SyntaxError [1:23-1:25]: Expected ';'
+> 1 | for (x = () => () => b in c;;);
+    |                        ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = () => { b in c }; (y) => b in c; (z) => b in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": false,
+          "body": {
+            "body": [
+              {
+                "expression": {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "operator": "in",
+                  "right": {
+                    "name": "c",
+                    "type": "Identifier",
+                  },
+                  "type": "BinaryExpression",
+                },
+                "type": "ExpressionStatement",
+              },
+            ],
+            "type": "BlockStatement",
+          },
+          "expression": false,
+          "generator": false,
+          "params": [],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": {
+        "async": false,
+        "body": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "y",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ForStatement",
+      "update": {
+        "async": false,
+        "body": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "z",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = (y = b in c) => d;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": false,
+          "body": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "left": {
+                "name": "y",
+                "type": "Identifier",
+              },
+              "right": {
+                "left": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "type": "AssignmentPattern",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = (y) => (b in c);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": false,
+          "body": {
+            "left": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "in",
+            "right": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "y",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = (y) => b in c;;); 1`] = `
+"SyntaxError [1:18-1:20]: Expected ';'
+> 1 | for (x = (y) => b in c;;);
+    |                   ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = <a {...(y) => b in c} />;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "children": [],
+          "closingElement": null,
+          "openingElement": {
+            "attributes": [
+              {
+                "argument": {
+                  "async": false,
+                  "body": {
+                    "left": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "operator": "in",
+                    "right": {
+                      "name": "c",
+                      "type": "Identifier",
+                    },
+                    "type": "BinaryExpression",
+                  },
+                  "expression": true,
+                  "generator": false,
+                  "params": [
+                    {
+                      "name": "y",
+                      "type": "Identifier",
+                    },
+                  ],
+                  "type": "ArrowFunctionExpression",
+                },
+                "type": "JSXSpreadAttribute",
+              },
+            ],
+            "name": {
+              "name": "a",
+              "type": "JSXIdentifier",
+            },
+            "selfClosing": true,
+            "type": "JSXOpeningElement",
+          },
+          "type": "JSXElement",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = <a b={(y) => b in c}>{b in c}</a>;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "children": [
+            {
+              "expression": {
+                "left": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "type": "JSXExpressionContainer",
+            },
+          ],
+          "closingElement": {
+            "name": {
+              "name": "a",
+              "type": "JSXIdentifier",
+            },
+            "type": "JSXClosingElement",
+          },
+          "openingElement": {
+            "attributes": [
+              {
+                "name": {
+                  "name": "b",
+                  "type": "JSXIdentifier",
+                },
+                "type": "JSXAttribute",
+                "value": {
+                  "expression": {
+                    "async": false,
+                    "body": {
+                      "left": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                      "operator": "in",
+                      "right": {
+                        "name": "c",
+                        "type": "Identifier",
+                      },
+                      "type": "BinaryExpression",
+                    },
+                    "expression": true,
+                    "generator": false,
+                    "params": [
+                      {
+                        "name": "y",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "type": "ArrowFunctionExpression",
+                  },
+                  "type": "JSXExpressionContainer",
+                },
+              },
+            ],
+            "name": {
+              "name": "a",
+              "type": "JSXIdentifier",
+            },
+            "selfClosing": false,
+            "type": "JSXOpeningElement",
+          },
+          "type": "JSXElement",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = @d((y) => b in c) class {};;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "body": {
+            "body": [],
+            "type": "ClassBody",
+          },
+          "decorators": [
+            {
+              "expression": {
+                "arguments": [
+                  {
+                    "async": false,
+                    "body": {
+                      "left": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                      "operator": "in",
+                      "right": {
+                        "name": "c",
+                        "type": "Identifier",
+                      },
+                      "type": "BinaryExpression",
+                    },
+                    "expression": true,
+                    "generator": false,
+                    "params": [
+                      {
+                        "name": "y",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "type": "ArrowFunctionExpression",
+                  },
+                ],
+                "callee": {
+                  "name": "d",
+                  "type": "Identifier",
+                },
+                "optional": false,
+                "type": "CallExpression",
+              },
+              "type": "Decorator",
+            },
+          ],
+          "id": null,
+          "superClass": null,
+          "type": "ClassExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = [[y] = b in c];;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "elements": [
+            {
+              "left": {
+                "elements": [
+                  {
+                    "name": "y",
+                    "type": "Identifier",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "left": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+          ],
+          "type": "ArrayExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = [{y} = b in c];;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "elements": [
+            {
+              "left": {
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "y",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": true,
+                    "type": "Property",
+                    "value": {
+                      "name": "y",
+                      "type": "Identifier",
+                    },
+                  },
+                ],
+                "type": "ObjectPattern",
+              },
+              "operator": "=",
+              "right": {
+                "left": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+          ],
+          "type": "ArrayExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = [b in c], y = {a: b in c};;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "expressions": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "operator": "=",
+            "right": {
+              "elements": [
+                {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "operator": "in",
+                  "right": {
+                    "name": "c",
+                    "type": "Identifier",
+                  },
+                  "type": "BinaryExpression",
+                },
+              ],
+              "type": "ArrayExpression",
+            },
+            "type": "AssignmentExpression",
+          },
+          {
+            "left": {
+              "name": "y",
+              "type": "Identifier",
+            },
+            "operator": "=",
+            "right": {
+              "properties": [
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "shorthand": false,
+                  "type": "Property",
+                  "value": {
+                    "left": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "operator": "in",
+                    "right": {
+                      "name": "c",
+                      "type": "Identifier",
+                    },
+                    "type": "BinaryExpression",
+                  },
+                },
+              ],
+              "type": "ObjectExpression",
+            },
+            "type": "AssignmentExpression",
+          },
+        ],
+        "type": "SequenceExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = \`\${(y) => b in c}\`;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "expressions": [
+            {
+              "async": false,
+              "body": {
+                "left": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "operator": "in",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "BinaryExpression",
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "name": "y",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+          ],
+          "quasis": [
+            {
+              "tail": false,
+              "type": "TemplateElement",
+              "value": {
+                "cooked": "",
+                "raw": "",
+              },
+            },
+            {
+              "tail": true,
+              "type": "TemplateElement",
+              "value": {
+                "cooked": "",
+                "raw": "",
+              },
+            },
+          ],
+          "type": "TemplateLiteral",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = async () => { b in c }; async (y) => b in c; async () => b in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": true,
+          "body": {
+            "body": [
+              {
+                "expression": {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "operator": "in",
+                  "right": {
+                    "name": "c",
+                    "type": "Identifier",
+                  },
+                  "type": "BinaryExpression",
+                },
+                "type": "ExpressionStatement",
+              },
+            ],
+            "type": "BlockStatement",
+          },
+          "expression": false,
+          "generator": false,
+          "params": [],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": {
+        "async": true,
+        "body": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "y",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ForStatement",
+      "update": {
+        "async": true,
+        "body": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x = import((y) => b in c);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "options": null,
+          "source": {
+            "async": false,
+            "body": {
+              "left": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "operator": "in",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "expression": true,
+            "generator": false,
+            "params": [
+              {
+                "name": "y",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrowFunctionExpression",
+          },
+          "type": "ImportExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x ? y : (z) => b in c;;); 1`] = `
+"SyntaxError [1:22-1:24]: Expected ';'
+> 1 | for (x ? y : (z) => b in c;;);
+    |                       ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (x of (y) => b in c); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "right": {
+        "async": false,
+        "body": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "y",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (x of y) foo: bar: function f(){} 1`] = `
@@ -5941,6 +7292,12 @@ exports[`Statements - For > Statements - For (pass) > function *f(){ for (yield 
 "SyntaxError [1:29-1:32]: Expected ';'
 > 1 | function *f(){ for (yield of obj); }
     |                              ^^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > function* g() { for (a, yield b in c;;); } 1`] = `
+"SyntaxError [1:32-1:34]: Expected ';'
+> 1 | function* g() { for (a, yield b in c;;); }
+    |                                 ^^ Expected ';'"
 `;
 
 exports[`Statements - For > Statements - For (pass) > let = 4;
