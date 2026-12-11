@@ -672,6 +672,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ()
     |                     ^ Unexpected token: ':'"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async () => {} + 1 1`] = `
+"SyntaxError [1:15-1:16]: Unexpected token: '+'
+> 1 | async () => {} + 1
+    |                ^ Unexpected token: '+'"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async () => {1} ? a : b 1`] = `
 "SyntaxError [1:16-1:17]: Block body arrows can not be immediately accessed without a group
 > 1 | async () => {1} ? a : b
@@ -3853,6 +3859,47 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async ((a)) 1`]
 }
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > async () => {}
+\`t\` 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "expressions": [],
+        "quasis": [
+          {
+            "tail": true,
+            "type": "TemplateElement",
+            "value": {
+              "cooked": "t",
+              "raw": "t",
+            },
+          },
+        ],
+        "type": "TemplateLiteral",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > async ({a: b = c}) 1`] = `
 {
   "body": [
@@ -5427,6 +5474,50 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > x + (async y =>
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > x = async () => {}
++1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": true,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "expression": false,
+          "generator": false,
+          "params": [],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "argument": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "operator": "+",
+        "prefix": true,
+        "type": "UnaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

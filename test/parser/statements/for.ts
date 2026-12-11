@@ -521,6 +521,9 @@ describe('Statements - For', () => {
   }
 
   fail('Statements - For (pass)', [
+    // A binary operator can not continue the arrow initializer in the for head
+    // after a line break, and it can not start a statement there either.
+    'for (var a = () => {}\n+1;;);',
     'for ([{__proto__: 1, __proto__: 2}];;);',
     'for ({__proto__: 1, __proto__: 2};;);',
     { code: 'for ({x=y} ;;) b;', options: { impliedStrict: true } },
