@@ -948,6 +948,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ({
     |          ^ Object literal keys that are strings or numbers must be a method or have a colon"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ({a = \`\${\`\${await b}\`}\`}) => {} 1`] = `
+"SyntaxError [1:18-1:23]: Await expression not allowed in formal parameter
+> 1 | async ({a = \`\${\`\${await b}\`}\`}) => {}
+    |                   ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async ({a: [b = yield]}, {c: [d = await]}) => 1 1`] = `
 "SyntaxError [1:34-1:39]: Await expression not allowed in formal parameter
 > 1 | async ({a: [b = yield]}, {c: [d = await]}) => 1
@@ -1104,6 +1110,18 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
     |             ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = \`\${await b}\`) => {} 1`] = `
+"SyntaxError [1:14-1:19]: Await expression not allowed in formal parameter
+> 1 | async (a = \`\${await b}\`) => {}
+    |               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = \`\${x}\${await b}\`) => {} 1`] = `
+"SyntaxError [1:18-1:23]: Await expression not allowed in formal parameter
+> 1 | async (a = \`\${x}\${await b}\`) => {}
+    |                   ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = await => {}) => {} 1`] = `
 "SyntaxError [1:11-1:16]: Await expression not allowed in formal parameter
 > 1 | async (a = await => {}) => {}
@@ -1126,6 +1144,18 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
 "SyntaxError [1:11-1:16]: Await expression not allowed in formal parameter
 > 1 | async (a = await, b = yield) => 1
     |            ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = new tag\`\${await b}\`) => {} 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async (a = new tag\`\${await b}\`) => {}
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = tag\`\${await b}\`) => {} 1`] = `
+"SyntaxError [1:17-1:22]: Await expression not allowed in formal parameter
+> 1 | async (a = tag\`\${await b}\`) => {}
+    |                  ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = yield, [b = await]) => 1 1`] = `
@@ -1362,6 +1392,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (b
     |             ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (b = \`\${await}\`) => 1 1`] = `
+"SyntaxError [1:14-1:19]: Await expression not allowed in formal parameter
+> 1 | async (b = \`\${await}\`) => 1
+    |               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (b = {a: await}) => 1 1`] = `
 "SyntaxError [1:15-1:20]: Await expression not allowed in formal parameter
 > 1 | async (b = {a: await}) => 1
@@ -1378,6 +1414,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (b
 "SyntaxError [1:17-1:22]: Await expression not allowed in formal parameter
 > 1 | async (b = class await {}) => 1
     |                  ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (b = tag\`\${x}\${await}\`) => 1 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async (b = tag\`\${x}\${await}\`) => 1
+    |                      ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (c, a.b) => {} 1`] = `
@@ -1738,6 +1780,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
     |                            ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = \`\${await b}\`) => {} } 1`] = `
+"SyntaxError [1:29-1:34]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = \`\${await b}\`) => {} }
+    |                              ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = await b + function(c = 1) {}) => {} } 1`] = `
 "SyntaxError [1:26-1:31]: Await expression not allowed in formal parameter
 > 1 | async function f() { (a = await b + function(c = 1) {}) => {} }
@@ -1748,6 +1796,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
 "SyntaxError [1:28-1:33]: Await expression not allowed in formal parameter
 > 1 | async function f() { (a = f(await b, {m(c) {}})) => {} }
     |                             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = new tag\`\${x}\${await b}\`) => {} } 1`] = `
+"SyntaxError [1:40-1:45]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = new tag\`\${x}\${await b}\`) => {} }
+    |                                         ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { [ await ] = 1; } 1`] = `
@@ -1766,6 +1820,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
 "SyntaxError [1:34-1:39]: cannot use "await" as identifier inside an async function
 > 1 | async function f() { O = { async [await](a, a) {} } }
     |                                   ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { async (a, [b = \`\${await c}\`]) => {} } 1`] = `
+"SyntaxError [1:39-1:44]: Await expression not allowed in formal parameter
+> 1 | async function f() { async (a, [b = \`\${await c}\`]) => {} }
+    |                                        ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { await = 1; } 1`] = `
@@ -3987,6 +4047,229 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async ({a: b = 
 }
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = \`\${async () => await b}\`) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "expressions": [
+                {
+                  "async": true,
+                  "body": {
+                    "argument": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "type": "AwaitExpression",
+                  },
+                  "expression": true,
+                  "generator": false,
+                  "params": [],
+                  "type": "ArrowFunctionExpression",
+                },
+              ],
+              "quasis": [
+                {
+                  "tail": false,
+                  "type": "TemplateElement",
+                  "value": {
+                    "cooked": "",
+                    "raw": "",
+                  },
+                },
+                {
+                  "tail": true,
+                  "type": "TemplateElement",
+                  "value": {
+                    "cooked": "",
+                    "raw": "",
+                  },
+                },
+              ],
+              "type": "TemplateLiteral",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = \`\${await}\`) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "=",
+            "right": {
+              "expressions": [
+                {
+                  "name": "await",
+                  "type": "Identifier",
+                },
+              ],
+              "quasis": [
+                {
+                  "tail": false,
+                  "type": "TemplateElement",
+                  "value": {
+                    "cooked": "",
+                    "raw": "",
+                  },
+                },
+                {
+                  "tail": true,
+                  "type": "TemplateElement",
+                  "value": {
+                    "cooked": "",
+                    "raw": "",
+                  },
+                },
+              ],
+              "type": "TemplateLiteral",
+            },
+            "type": "AssignmentExpression",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = {m([b = \`\${await}\`]) {}}) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "properties": [
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "m",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": true,
+                  "shorthand": false,
+                  "type": "Property",
+                  "value": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [
+                      {
+                        "elements": [
+                          {
+                            "left": {
+                              "name": "b",
+                              "type": "Identifier",
+                            },
+                            "right": {
+                              "expressions": [
+                                {
+                                  "name": "await",
+                                  "type": "Identifier",
+                                },
+                              ],
+                              "quasis": [
+                                {
+                                  "tail": false,
+                                  "type": "TemplateElement",
+                                  "value": {
+                                    "cooked": "",
+                                    "raw": "",
+                                  },
+                                },
+                                {
+                                  "tail": true,
+                                  "type": "TemplateElement",
+                                  "value": {
+                                    "cooked": "",
+                                    "raw": "",
+                                  },
+                                },
+                              ],
+                              "type": "TemplateLiteral",
+                            },
+                            "type": "AssignmentPattern",
+                          },
+                        ],
+                        "type": "ArrayPattern",
+                      },
+                    ],
+                    "type": "FunctionExpression",
+                  },
+                },
+              ],
+              "type": "ObjectExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = {m([b = await]) {}}) => {} 1`] = `
 {
   "body": [
@@ -4235,6 +4518,83 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = func
 }
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = function(b = \`\${await}\`) {}) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "expressions": [
+                      {
+                        "name": "await",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "quasis": [
+                      {
+                        "tail": false,
+                        "type": "TemplateElement",
+                        "value": {
+                          "cooked": "",
+                          "raw": "",
+                        },
+                      },
+                      {
+                        "tail": true,
+                        "type": "TemplateElement",
+                        "value": {
+                          "cooked": "",
+                          "raw": "",
+                        },
+                      },
+                    ],
+                    "type": "TemplateLiteral",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = function(b = await) {}) => {} 1`] = `
 {
   "body": [
@@ -4285,6 +4645,60 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = func
     },
   ],
   "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a) => \`\${await b}\` 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "expressions": [
+            {
+              "argument": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "AwaitExpression",
+            },
+          ],
+          "quasis": [
+            {
+              "tail": false,
+              "type": "TemplateElement",
+              "value": {
+                "cooked": "",
+                "raw": "",
+              },
+            },
+            {
+              "tail": true,
+              "type": "TemplateElement",
+              "value": {
+                "cooked": "",
+                "raw": "",
+              },
+            },
+          ],
+          "type": "TemplateLiteral",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "module",
   "type": "Program",
 }
 `;
@@ -4519,6 +4933,287 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async (b = {awa
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { ({a = tag\`\${await b}\`} = {}) } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "left": {
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": true,
+                    "type": "Property",
+                    "value": {
+                      "left": {
+                        "name": "a",
+                        "type": "Identifier",
+                      },
+                      "right": {
+                        "quasi": {
+                          "expressions": [
+                            {
+                              "argument": {
+                                "name": "b",
+                                "type": "Identifier",
+                              },
+                              "type": "AwaitExpression",
+                            },
+                          ],
+                          "quasis": [
+                            {
+                              "tail": false,
+                              "type": "TemplateElement",
+                              "value": {
+                                "cooked": "",
+                                "raw": "",
+                              },
+                            },
+                            {
+                              "tail": true,
+                              "type": "TemplateElement",
+                              "value": {
+                                "cooked": "",
+                                "raw": "",
+                              },
+                            },
+                          ],
+                          "type": "TemplateLiteral",
+                        },
+                        "tag": {
+                          "name": "tag",
+                          "type": "Identifier",
+                        },
+                        "type": "TaggedTemplateExpression",
+                      },
+                      "type": "AssignmentPattern",
+                    },
+                  },
+                ],
+                "type": "ObjectPattern",
+              },
+              "operator": "=",
+              "right": {
+                "properties": [],
+                "type": "ObjectExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { (a = function*(b = tag\`\${x}\${await}\`) {}) => {} } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": true,
+                    "id": null,
+                    "params": [
+                      {
+                        "left": {
+                          "name": "b",
+                          "type": "Identifier",
+                        },
+                        "right": {
+                          "quasi": {
+                            "expressions": [
+                              {
+                                "name": "x",
+                                "type": "Identifier",
+                              },
+                              {
+                                "name": "await",
+                                "type": "Identifier",
+                              },
+                            ],
+                            "quasis": [
+                              {
+                                "tail": false,
+                                "type": "TemplateElement",
+                                "value": {
+                                  "cooked": "",
+                                  "raw": "",
+                                },
+                              },
+                              {
+                                "tail": false,
+                                "type": "TemplateElement",
+                                "value": {
+                                  "cooked": "",
+                                  "raw": "",
+                                },
+                              },
+                              {
+                                "tail": true,
+                                "type": "TemplateElement",
+                                "value": {
+                                  "cooked": "",
+                                  "raw": "",
+                                },
+                              },
+                            ],
+                            "type": "TemplateLiteral",
+                          },
+                          "tag": {
+                            "name": "tag",
+                            "type": "Identifier",
+                          },
+                          "type": "TaggedTemplateExpression",
+                        },
+                        "type": "AssignmentPattern",
+                      },
+                    ],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { async (a = \`\${await b}\`) } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "arguments": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "operator": "=",
+                  "right": {
+                    "expressions": [
+                      {
+                        "argument": {
+                          "name": "b",
+                          "type": "Identifier",
+                        },
+                        "type": "AwaitExpression",
+                      },
+                    ],
+                    "quasis": [
+                      {
+                        "tail": false,
+                        "type": "TemplateElement",
+                        "value": {
+                          "cooked": "",
+                          "raw": "",
+                        },
+                      },
+                      {
+                        "tail": true,
+                        "type": "TemplateElement",
+                        "value": {
+                          "cooked": "",
+                          "raw": "",
+                        },
+                      },
+                    ],
+                    "type": "TemplateLiteral",
+                  },
+                  "type": "AssignmentExpression",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
