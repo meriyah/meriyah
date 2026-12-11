@@ -121,6 +121,7 @@ describe('Expressions - Async arrow', () => {
   }
 
   fail('Expressions - Async arrow (fail)', [
+    'async () => {} + 1',
     '(a = 1) => 1; async (b, [c]) => { "use strict" }',
     'function *a() { async yield => foo }',
     'async yield x => zoo',
@@ -897,6 +898,9 @@ describe('Expressions - Async arrow', () => {
     });
   }
   pass('Expressions - Async arrow', [
+    // A token after a line break can only start a new statement through ASI.
+    'async () => {}\n`t`',
+    'x = async () => {}\n+1',
     '(a = 1) => 1; async () => { "use strict" }',
     '([a]) => 1\nasync (b) => { "use strict" }',
     'f((...a) => 1, async () => { "use strict" })',

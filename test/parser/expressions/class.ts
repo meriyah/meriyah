@@ -531,6 +531,8 @@ describe('Expressions - Class', () => {
 
   fail('Expressions - Class', [
     '0, class { static method(...x = []) { } };',
+    // A generator method name after a field can not continue the field's arrow initializer.
+    'class A { a = () => {} *b() {} }',
     { code: '(class { get [yield]() { return "get yield"; }})', options: { impliedStrict: true } },
     '(class { get [yield]() { return "get yield"; }}) (class { get [yield]() { return "get yield"; }})',
     'function foo() { (class { get [yield]() { return get yield"; }}) }',
@@ -1147,6 +1149,8 @@ describe('Expressions - Class', () => {
     });
   }
   pass('Expressions - Class (pass)', [
+    // The field ends before the generator method on the next line through ASI.
+    'class A { a = () => {}\n*b() {} }',
     outdent`
       class A {
         constructor() {

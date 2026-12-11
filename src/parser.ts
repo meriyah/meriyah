@@ -3740,10 +3740,10 @@ function parseBinaryExpression(
   operator: Token,
   left: ESTree.Expression,
 ): ESTree.Expression {
-  if ((parser.flags & Flags.DisallowContinuation) === Flags.DisallowContinuation) {
-    parser.flags = (parser.flags | Flags.DisallowContinuation) ^ Flags.DisallowContinuation;
-    return left;
-  }
+  // A `yield` expression without an operand or an unparenthesized arrow function can not
+  // be extended by a binary operator. After a line break the operator can only start a
+  // new statement through ASI, so stop before it.
+  if (parser.noContinuationAt === parser.tokenIndex) return left;
 
   const bit = -((context & Context.DisallowIn) > 0) & Token.InKeyword;
   let t: Token;
@@ -3975,7 +3975,7 @@ function parseYieldExpressionOrIdentifier(
       if (argument === null && (parser.flags & Flags.NewLine) === 0) {
         parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
       }
-      parser.flags |= Flags.DisallowContinuation;
+      parser.noContinuationAt = parser.tokenIndex;
     }
 
     parser.assignable = AssignmentTargetKind.Invalid;
@@ -4343,8 +4343,10 @@ function parseMemberOrUpdateExpression(
   if (isLHS && (parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp && (parser.flags & Flags.NewLine) === 0) {
     expr = parseUpdateExpression(parser, context, expr, start);
   } else if ((parser.getToken() & Token.IsMemberOrCallExpression) === Token.IsMemberOrCallExpression) {
-    if ((parser.flags & Flags.DisallowContinuation) === Flags.DisallowContinuation) {
-      parser.flags = (parser.flags | Flags.DisallowContinuation) ^ Flags.DisallowContinuation;
+    // A `yield` expression without an operand or an unparenthesized arrow function can not
+    // be extended by a member access, call or tagged template. After a line break the token
+    // can only start a new statement through ASI, so stop before it.
+    if (parser.noContinuationAt === parser.tokenIndex) {
       return expr;
     }
 
@@ -4381,11 +4383,6 @@ function parseMemberOrUpdateExpression(
 
       /* Property */
       case Token.LeftBracket: {
-        if ((parser.flags & Flags.DisallowInvoke) === Flags.DisallowInvoke) {
-          parser.flags = (parser.flags | Flags.DisallowInvoke) ^ Flags.DisallowInvoke;
-          return expr;
-        }
-
         let restoreHasOptionalChaining = false;
         if ((parser.flags & Flags.HasOptionalChaining) === Flags.HasOptionalChaining) {
           restoreHasOptionalChaining = true;
@@ -4420,11 +4417,6 @@ function parseMemberOrUpdateExpression(
 
       /* Call */
       case Token.LeftParen: {
-        if ((parser.flags & Flags.DisallowCall) === Flags.DisallowCall) {
-          parser.flags = (parser.flags | Flags.DisallowCall) ^ Flags.DisallowCall;
-          return expr;
-        }
-
         let restoreHasOptionalChaining = false;
         if ((parser.flags & Flags.HasOptionalChaining) === Flags.HasOptionalChaining) {
           restoreHasOptionalChaining = true;
@@ -8018,31 +8010,41 @@ function parseArrowFunctionExpression(
       Origin.Arrow,
     );
 
+    // An unparenthesized arrow function is a complete AssignmentExpression, so a member
+    // access, call, tagged template or binary operator on the same line is an error
+    // (`x = () => {}(a)`, `x = () => {} + 1`). After a line break such a token can only
+    // start a new statement through ASI (`x = () => {}\n+1` is `x = () => {}; +1`), so
+    // record it and stop the member and binary parsers before it.
     switch (parser.getToken()) {
       case Token.LeftBracket:
+      case Token.LeftParen:
         if ((parser.flags & Flags.NewLine) === 0) {
           parser.report(Errors.InvalidInvokedBlockBodyArrow);
         }
-        parser.flags |= Flags.DisallowInvoke;
+        parser.noContinuationAt = parser.tokenIndex;
         break;
       case Token.Period:
       case Token.QuestionMarkPeriod:
       case Token.TemplateSpan:
       case Token.TemplateContinuation:
-      case Token.QuestionMark:
-        parser.report(Errors.InvalidAccessedBlockBodyArrow);
-      case Token.LeftParen:
         if ((parser.flags & Flags.NewLine) === 0) {
-          parser.report(Errors.InvalidInvokedBlockBodyArrow);
+          parser.report(Errors.InvalidAccessedBlockBodyArrow);
         }
-        parser.flags |= Flags.DisallowCall;
+        parser.noContinuationAt = parser.tokenIndex;
+        break;
+      case Token.QuestionMark:
+        // A `?` can not start a new statement, so it is an error with and without a line break.
+        parser.report(Errors.InvalidAccessedBlockBodyArrow);
         break;
       default: // ignore
     }
-    if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp && (parser.flags & Flags.NewLine) === 0) {
+    if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp) {
       if (parser.getToken() !== Token.InKeyword || origin !== Origin.ForStatement) {
         // for (var a = () => {} in b); will be handled later in parseVariableDeclaration.
-        parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
+        if ((parser.flags & Flags.NewLine) === 0) {
+          parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
+        }
+        parser.noContinuationAt = parser.tokenIndex;
       }
     }
 

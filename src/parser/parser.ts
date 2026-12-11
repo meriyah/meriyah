@@ -145,6 +145,16 @@ export class Parser {
   invalidTargetRange: [Location, Location] | null = null;
 
   /**
+   * Index of the token that directly follows a `yield` expression without an
+   * operand or an unparenthesized arrow function with a block body, or `-1`.
+   * Both are complete AssignmentExpressions, so that token can not extend them:
+   * after a line break it can only start a new statement through ASI. The member
+   * and binary parsers stop when the current token starts at this index. It is
+   * never reset: token indexes never repeat, so a stale value can not match.
+   */
+  noContinuationAt = -1;
+
+  /**
    * Location of the first 'await' keyword seen. Used to report deferred errors in async arrow parameters.
    */
   firstAwaitLocation: { start: Location; end: Location } | null = null;

@@ -566,6 +566,13 @@ describe('Expressions - Arrow', () => {
     'async (x) => {}?.()',
     'x => {}`a${1}`',
     '(x) => {}`a${b}c`',
+    // An unparenthesized block body arrow can not be extended on the same line.
+    // A token that can not start a new statement is an error after a line break too.
+    'x = () => {} + 1',
+    'x = a => {}\n* b',
+    'x = () => {}\n** 2',
+    'x = () => {}\n&& b',
+    'x = () => {}\nin b',
     { code: '"use strict"; let => {}', options: { lexical: true } },
     { code: 'let => {}', options: { sourceType: 'module' } },
     'function *a() { yield => foo }',
@@ -1266,6 +1273,13 @@ describe('Expressions - Arrow', () => {
     { code: 'a => x[foo]', options: { ranges: true } },
     { code: 'a => x()', options: { ranges: true } },
     '() => {}\n+function(){}',
+    // A token after a line break can only start a new statement through ASI.
+    'x = () => {}\n+1',
+    'x = () => {}\n`t`',
+    'x = () => {}\n`t${b}c`',
+    'x = a => b => {}\n(c)',
+    'x = a => b => {}\n[0]',
+    'x = a => b => {}\n+1',
     '()=>{}\n++x',
     '()=>{}\n--x',
     'x = async a => {}\n++b;',
