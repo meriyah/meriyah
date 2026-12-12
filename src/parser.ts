@@ -4482,7 +4482,7 @@ function parseMemberOrUpdateExpression(
             tag: expr,
             quasi:
               parser.getToken() === Token.TemplateContinuation
-                ? parseTemplate(parser, context | Context.TaggedTemplate, privateScope)
+                ? parseTemplate(parser, context | Context.TaggedTemplate, privateScope, inGroup)
                 : parseTemplateLiteral(parser, context | Context.TaggedTemplate),
           },
           start,
@@ -4822,7 +4822,7 @@ function parsePrimaryExpression(
     case Token.TemplateSpan:
       return parseTemplateLiteral(parser, context);
     case Token.TemplateContinuation:
-      return parseTemplate(parser, context, privateScope);
+      return parseTemplate(parser, context, privateScope, inGroup);
     case Token.NewKeyword:
       return parseNewExpression(parser, context, privateScope, inGroup);
     case Token.BigIntLiteral:
@@ -5202,11 +5202,13 @@ function parseTemplateLiteral(parser: Parser, context: Context): ESTree.Template
  *
  * @param parser  Parser object
  * @param context Context masks
+ * @param inGroup
  */
 function parseTemplate(
   parser: Parser,
   context: Context,
   privateScope: PrivateScope | undefined,
+  inGroup: 0 | 1,
 ): ESTree.TemplateLiteral {
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
   // A template in a substitution is not tagged by the template around it
@@ -5218,7 +5220,7 @@ function parseTemplate(
 
   const quasis = [parseTemplateElement(parser, tokenValue, tokenRaw, tokenStart, /* tail */ false)];
 
-  const expressions = [parseExpressions(parser, substitutionContext, privateScope, 0, 1, parser.tokenStart)];
+  const expressions = [parseExpressions(parser, substitutionContext, privateScope, inGroup, 1, parser.tokenStart)];
 
   if (parser.getToken() !== Token.RightBrace) parser.report(Errors.InvalidTemplateContinuation);
 
@@ -5228,7 +5230,7 @@ function parseTemplate(
     consume(parser, substitutionContext | Context.AllowRegExp, Token.TemplateContinuation);
     quasis.push(parseTemplateElement(parser, tokenValue, tokenRaw, tokenStart, /* tail */ false));
 
-    expressions.push(parseExpressions(parser, substitutionContext, privateScope, 0, 1, parser.tokenStart));
+    expressions.push(parseExpressions(parser, substitutionContext, privateScope, inGroup, 1, parser.tokenStart));
     if (parser.getToken() !== Token.RightBrace) parser.report(Errors.InvalidTemplateContinuation);
   }
 
@@ -8317,7 +8319,7 @@ function parseMemberExpressionNoCall(
             tag: expr,
             quasi:
               parser.getToken() === Token.TemplateContinuation
-                ? parseTemplate(parser, context | Context.TaggedTemplate, privateScope)
+                ? parseTemplate(parser, context | Context.TaggedTemplate, privateScope, inGroup)
                 : parseTemplateLiteral(parser, context | Context.TaggedTemplate),
           },
           start,
