@@ -926,6 +926,30 @@ exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { "use
     |                               ^^^^^^ Unexpected token: 'static'"
 `;
 
+exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { (a = [yield, {m(c) {}}]) => {} } 1`] = `
+"SyntaxError [1:22-1:27]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = [yield, {m(c) {}}]) => {} }
+    |                       ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { (a = [yield, function(c = 1) {}]) => {} } 1`] = `
+"SyntaxError [1:22-1:27]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = [yield, function(c = 1) {}]) => {} }
+    |                       ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { (a = f(yield, {m(c) {}})) => {} } 1`] = `
+"SyntaxError [1:23-1:28]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = f(yield, {m(c) {}})) => {} }
+    |                        ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { (a = f(yield, function(c) {})) => {} } 1`] = `
+"SyntaxError [1:23-1:28]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = f(yield, function(c) {})) => {} }
+    |                        ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Yield > Expressions - Yield (fail) > function* g() { (function yield() {}) } 1`] = `
 "SyntaxError [1:26-1:31]: Unexpected strict mode reserved word
 > 1 | function* g() { (function yield() {}) }
@@ -11218,6 +11242,165 @@ exports[`Expressions - Yield > Expressions - Yield (pass) > function* foo(a, b, 
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Yield > Expressions - Yield (pass) > function* g() { (a = {m([b = yield]) {}}) => {} } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "properties": [
+                      {
+                        "computed": false,
+                        "key": {
+                          "name": "m",
+                          "type": "Identifier",
+                        },
+                        "kind": "init",
+                        "method": true,
+                        "shorthand": false,
+                        "type": "Property",
+                        "value": {
+                          "async": false,
+                          "body": {
+                            "body": [],
+                            "type": "BlockStatement",
+                          },
+                          "generator": false,
+                          "id": null,
+                          "params": [
+                            {
+                              "elements": [
+                                {
+                                  "left": {
+                                    "name": "b",
+                                    "type": "Identifier",
+                                  },
+                                  "right": {
+                                    "name": "yield",
+                                    "type": "Identifier",
+                                  },
+                                  "type": "AssignmentPattern",
+                                },
+                              ],
+                              "type": "ArrayPattern",
+                            },
+                          ],
+                          "type": "FunctionExpression",
+                        },
+                      },
+                    ],
+                    "type": "ObjectExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "g",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Yield > Expressions - Yield (pass) > function* g() { (a = function(b = yield) {}) => {} } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [
+                      {
+                        "left": {
+                          "name": "b",
+                          "type": "Identifier",
+                        },
+                        "right": {
+                          "name": "yield",
+                          "type": "Identifier",
+                        },
+                        "type": "AssignmentPattern",
+                      },
+                    ],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "g",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

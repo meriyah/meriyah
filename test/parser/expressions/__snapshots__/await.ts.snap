@@ -517,9 +517,9 @@ exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ 
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ (fail = class A {[await foo](){}; "x"(){}}) => {}    } 1`] = `
-"SyntaxError [1:64-1:66]: Await expression not allowed in formal parameter
+"SyntaxError [1:38-1:43]: Await expression not allowed in formal parameter
 > 1 | async function f(){ (fail = class A {[await foo](){}; "x"(){}}) => {}    }
-    |                                                                 ^^ Await expression not allowed in formal parameter"
+    |                                       ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ (fail = class A extends (await foo) {}) => fail    } 1`] = `
@@ -559,9 +559,9 @@ exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ 
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ async function f(){   (a= {[await foo](){}, "x"(){}} ) => a    }    } 1`] = `
-"SyntaxError [1:75-1:77]: Await expression not allowed in formal parameter
+"SyntaxError [1:48-1:53]: Await expression not allowed in formal parameter
 > 1 | async function f(){ async function f(){   (a= {[await foo](){}, "x"(){}} ) => a    }    }
-    |                                                                            ^^ Await expression not allowed in formal parameter"
+    |                                                 ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Await > Expressions - Await (fail) > async function f(){ await foo

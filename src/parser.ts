@@ -7371,8 +7371,6 @@ function parseMethodFormals(
 
   parser.flags = (parser.flags | Flags.NonSimpleParameterList) ^ Flags.NonSimpleParameterList;
   parser.strictReservedRange = null;
-  parser.firstAwaitLocation = null;
-  parser.firstYieldLocation = null;
 
   if (parser.getToken() === Token.RightParen) {
     if (kind & PropertyKind.Setter) {
@@ -7381,6 +7379,15 @@ function parseMethodFormals(
     nextToken(parser, context);
     return params;
   }
+
+  // Parameters are behind the function boundary. Yield/await recorded while parsing them
+  // belong to this function, not to an enclosing arrow parameter list.
+  const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+  const previousFirstAwaitLocation = parser.firstAwaitLocation;
+  const previousFirstYieldLocation = parser.firstYieldLocation;
+  parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+  parser.firstAwaitLocation = null;
+  parser.firstYieldLocation = null;
 
   if (kind & PropertyKind.Getter) {
     parser.report(Errors.AccessorWrongArgs, 'Getter', 'no', 's');
@@ -7460,6 +7467,11 @@ function parseMethodFormals(
 
   scope?.reportScopeError();
   if (isNonSimpleParameterList) parser.flags |= Flags.NonSimpleParameterList;
+
+  parser.destructible =
+    (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
+  parser.firstAwaitLocation = previousFirstAwaitLocation;
+  parser.firstYieldLocation = previousFirstYieldLocation;
 
   consume(parser, context, Token.RightParen);
 
@@ -8122,12 +8134,19 @@ function parseFormalParametersOrFormalList(
     (parser.flags | Flags.NonSimpleParameterList | Flags.StrictEvalArguments | Flags.HasStrictReserved) ^
     (Flags.NonSimpleParameterList | Flags.StrictEvalArguments | Flags.HasStrictReserved);
   parser.strictReservedRange = null;
-  parser.firstAwaitLocation = null;
-  parser.firstYieldLocation = null;
 
   const params: ESTree.Parameter[] = [];
 
   if (consumeOpt(parser, context, Token.RightParen)) return params;
+
+  // Parameters are behind the function boundary. Yield/await recorded while parsing them
+  // belong to this function, not to an enclosing arrow parameter list.
+  const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+  const previousFirstAwaitLocation = parser.firstAwaitLocation;
+  const previousFirstYieldLocation = parser.firstYieldLocation;
+  parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+  parser.firstAwaitLocation = null;
+  parser.firstYieldLocation = null;
 
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
@@ -8199,6 +8218,11 @@ function parseFormalParametersOrFormalList(
   if (isNonSimpleParameterList || context & Context.Strict) {
     scope?.reportScopeError();
   }
+
+  parser.destructible =
+    (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
+  parser.firstAwaitLocation = previousFirstAwaitLocation;
+  parser.firstYieldLocation = previousFirstYieldLocation;
 
   consume(parser, context, Token.RightParen);
 

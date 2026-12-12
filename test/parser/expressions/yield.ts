@@ -885,6 +885,10 @@ describe('Expressions - Yield', () => {
     'function* g() { yield\n.x }',
     'function* g() { yield\n> 1 }',
     'function* g() { (yield\n(x)) }',
+    'function* g() { (a = [yield, function(c = 1) {}]) => {} }',
+    'function* g() { (a = [yield, {m(c) {}}]) => {} }',
+    'function* g() { (a = f(yield, function(c) {})) => {} }',
+    'function* g() { (a = f(yield, {m(c) {}})) => {} }',
   ]);
 
   pass('Expressions - Yield (pass)', [
@@ -1217,6 +1221,8 @@ describe('Expressions - Yield', () => {
     'function* g() { yield x => {}\n(y) }',
     // A parenthesized YieldExpression can be continued
     'function* g() { (yield).x }',
+    'function* g() { (a = function(b = yield) {}) => {} }',
+    'function* g() { (a = {m([b = yield]) {}}) => {} }',
     // The operand of `yield` can start with a private name in a brand check
     { code: 'class C { #x; *m(o) { yield #x in o; } }', options: { ranges: true } },
   ]);

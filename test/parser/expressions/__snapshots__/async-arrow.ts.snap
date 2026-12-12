@@ -1726,6 +1726,30 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
     |                      ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = [await b, {m(c = 1) {}}]) => {} } 1`] = `
+"SyntaxError [1:27-1:32]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = [await b, {m(c = 1) {}}]) => {} }
+    |                            ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = [await b, function(c = 1) {}]) => {} } 1`] = `
+"SyntaxError [1:27-1:32]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = [await b, function(c = 1) {}]) => {} }
+    |                            ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = await b + function(c = 1) {}) => {} } 1`] = `
+"SyntaxError [1:26-1:31]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = await b + function(c = 1) {}) => {} }
+    |                           ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = f(await b, {m(c) {}})) => {} } 1`] = `
+"SyntaxError [1:28-1:33]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = f(await b, {m(c) {}})) => {} }
+    |                             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { [ await ] = 1; } 1`] = `
 "SyntaxError [1:23-1:28]: cannot use "await" as identifier inside an async function
 > 1 | async function f() { [ await ] = 1; }
@@ -3963,6 +3987,81 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async ({a: b = 
 }
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = {m([b = await]) {}}) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "properties": [
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "m",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": true,
+                  "shorthand": false,
+                  "type": "Property",
+                  "value": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [
+                      {
+                        "elements": [
+                          {
+                            "left": {
+                              "name": "b",
+                              "type": "Identifier",
+                            },
+                            "right": {
+                              "name": "await",
+                              "type": "Identifier",
+                            },
+                            "type": "AssignmentPattern",
+                          },
+                        ],
+                        "type": "ArrayPattern",
+                      },
+                    ],
+                    "type": "FunctionExpression",
+                  },
+                },
+              ],
+              "type": "ObjectExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = async () => { await 1; }) => {} 1`] = `
 {
   "body": [
@@ -4078,6 +4177,114 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = asyn
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = function(b = (await)) {}) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = function(b = await) {}) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "left": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
