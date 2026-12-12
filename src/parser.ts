@@ -9341,8 +9341,10 @@ function parseClassElementList(
           if (parser.flags & Flags.HasConstructor) parser.report(Errors.DuplicateConstructor);
           else parser.flags |= Flags.HasConstructor;
         }
+        // Only a non-static `constructor` is the class constructor. A static method with
+        // that name is an ordinary method, so it can't call `super()`.
+        kind |= PropertyKind.Constructor;
       }
-      kind |= PropertyKind.Constructor;
     } else if (
       // Private Methods and static private methods can be named "#prototype" (class declaration).
       // Async/Generator/GetSet can be named "prototype".

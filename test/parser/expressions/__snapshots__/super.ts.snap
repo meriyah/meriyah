@@ -138,10 +138,64 @@ exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { 
     |                               ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
 `;
 
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static "constructor"() { super(); } } 1`] = `
+"SyntaxError [1:50-1:51]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static "constructor"() { super(); } }
+    |                                                   ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static *constructor() { super(); } } 1`] = `
+"SyntaxError [1:49-1:50]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static *constructor() { super(); } }
+    |                                                  ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static async constructor() { super(); } } 1`] = `
+"SyntaxError [1:54-1:55]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static async constructor() { super(); } }
+    |                                                       ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static constructo\\u0072() { super(); } } 1`] = `
+"SyntaxError [1:53-1:54]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static constructo\\u0072() { super(); } }
+    |                                                      ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static constructor() { () => super(); } } 1`] = `
+"SyntaxError [1:54-1:55]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static constructor() { () => super(); } }
+    |                                                       ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static constructor() { super(); } } 1`] = `
+"SyntaxError [1:48-1:49]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static constructor() { super(); } }
+    |                                                 ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static constructor(a = super()) {} } 1`] = `
+"SyntaxError [1:48-1:49]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static constructor(a = super()) {} }
+    |                                                 ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static get constructor() { super(); } } 1`] = `
+"SyntaxError [1:52-1:53]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static get constructor() { super(); } }
+    |                                                     ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
 exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static set [super()](v) {} } 1`] = `
 "SyntaxError [1:37-1:38]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
 > 1 | class A extends B { static set [super()](v) {} }
     |                                      ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super > Expressions - Super (fail) > class A extends B { static set constructor(v) { super(); } } 1`] = `
+"SyntaxError [1:53-1:54]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { static set constructor(v) { super(); } }
+    |                                                      ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
 `;
 
 exports[`Expressions - Super > Expressions - Super (fail) > class C { constructor() { super(); } } 1`] = `
@@ -1266,6 +1320,12 @@ exports[`Expressions - Super > Expressions - Super (fail) > var gen = { async *m
     |                                                               ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
 `;
 
+exports[`Expressions - Super > Expressions - Super (fail) > x = class extends B { static constructor() { super(); } } 1`] = `
+"SyntaxError [1:50-1:51]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | x = class extends B { static constructor() { super(); } }
+    |                                                   ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
 exports[`Expressions - Super > Expressions - Super (fail) > x = function(){ super.foo; } 1`] = `
 "SyntaxError [1:21-1:22]: Member access on super must be in a method
 > 1 | x = function(){ super.foo; }
@@ -2224,6 +2284,64 @@ exports[`Expressions - Super > Expressions - Super (pass) > class x { foo(x=supe
         "type": "Identifier",
       },
       "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Super > Expressions - Super (pass) > class x extends y { "constructor"() { super(); } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "type": "Literal",
+              "value": "constructor",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "arguments": [],
+                      "callee": {
+                        "type": "Super",
+                      },
+                      "optional": false,
+                      "type": "CallExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "y",
+        "type": "Identifier",
+      },
       "type": "ClassDeclaration",
     },
   ],
@@ -4983,6 +5101,101 @@ exports[`Expressions - Super > Expressions - Super (pass) > class x extends y { 
                       "type": "ArrowFunctionExpression",
                     },
                     "type": "ReturnStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Super > Expressions - Super (pass) > class x extends y { static constructor() { super.foo; } constructor() { super(); } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": true,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "computed": false,
+                      "object": {
+                        "type": "Super",
+                      },
+                      "optional": false,
+                      "property": {
+                        "name": "foo",
+                        "type": "Identifier",
+                      },
+                      "type": "MemberExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "arguments": [],
+                      "callee": {
+                        "type": "Super",
+                      },
+                      "optional": false,
+                      "type": "CallExpression",
+                    },
+                    "type": "ExpressionStatement",
                   },
                 ],
                 "type": "BlockStatement",
