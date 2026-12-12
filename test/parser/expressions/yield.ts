@@ -894,6 +894,18 @@ describe('Expressions - Yield', () => {
     'function* g() { ({a = tag`${yield}`}) => {} }',
     'function* g() { ([a = new tag`${x}${yield}`]) => {} }',
     'function* g() { async (a = `${yield}`) => {} }',
+    'function* g() { (a = yield async (x) => 1) => {} }',
+    'function* g() { (a = yield async (x) => await b) => {} }',
+    'function* g() { async (a = yield async (x) => 1) => {} }',
+    'function* g() { ({a = yield async (x) => 1}) => {} }',
+    'function* g() { (a = f(yield, async (x) => 1)) => {} }',
+    'function* g() { (a = yield async(x)) => {} }',
+    'function* g() { (a = yield async(1, x)) => {} }',
+    'function* g() { (a = async(1, f(yield))) => {} }',
+    'function* g() { (a = async(`${yield}`)) => {} }',
+    'function* g() { (a = async(yield, ...b)) => {} }',
+    'function* g() { (a = (1, yield)) => {} }',
+    'function* g() { (a = (1, yield), b = async () => 1) => {} }',
   ]);
 
   pass('Expressions - Yield (pass)', [
@@ -1232,6 +1244,10 @@ describe('Expressions - Yield', () => {
     'function* g() { (a = tag`${function* () { yield }}`) => {} }',
     'function* g() { (a = function(b = `${yield}`) {}) => {} }',
     'function* g() { (a = {m([b = `${yield}`]) {}}) => {} }',
+    'function* g() { (a = yield async (x) => 1) }',
+    'function* g() { (a = async (x) => yield) => {} }',
+    'function* g() { (yield async (x) => 1, (a) => {}) }',
+    'function* g() { (a = (1, yield)) }',
     // The operand of `yield` can start with a private name in a brand check
     { code: 'class C { #x; *m(o) { yield #x in o; } }', options: { ranges: true } },
   ]);
