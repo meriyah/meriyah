@@ -341,6 +341,12 @@ describe('Expressions - Async arrow', () => {
     { code: 'async (a = async(1, [await b])) => {}', options: { sourceType: 'module' } },
     'async function f() { (a = (1, await b)) => {} }',
     'async function f() { async (a = (1, await b), c = async () => 1) => {} }',
+    'async function f() { (a = (1, await b, [])) => {} }',
+    'async function f() { (a = (`${await b}`, [])) => {} }',
+    'async function f() { (a = async(1, await b, {})) => {} }',
+    'async function f() { (a = async(1, await b)) => {} }',
+    'async function f() { (a = await b + {}) => {} }',
+    'async function f() { (a = async(await b, ...(c), 1)) => {} }',
     'async (await, b = async()) => 2',
     'async (await, b = async () => {}) => 1',
     '({async foo() { var await }})',
@@ -974,5 +980,6 @@ describe('Expressions - Async arrow', () => {
     'async function f() { (a = async (x) => await b) => {} }',
     'async function f() { (await async(x), (a) => {}) }',
     'async function f() { (a = await async(1, x)) }',
+    { code: 'async(1, b + c, d.e)', options: { ranges: true } },
   ]);
 });

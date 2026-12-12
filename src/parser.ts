@@ -5788,6 +5788,8 @@ function parseArrayExpressionOrPattern(
   origin: Origin = Origin.None,
 ): ESTree.ArrayExpression | ESTree.ArrayPattern | ESTree.AssignmentExpression {
   const { tokenStart: start } = parser;
+  // Keep an outer `yield` or `await` for the enclosing arrow parameters, `(a = yield []) => {}`
+  const outerAwaitYield = parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
 
   /* ArrayLiteral :
    *   [ Elision opt ]
@@ -6043,7 +6045,7 @@ function parseArrayExpressionOrPattern(
     );
   }
 
-  parser.destructible = destructible;
+  parser.destructible = destructible | outerAwaitYield;
 
   return node;
 }
@@ -6556,6 +6558,8 @@ function parseObjectLiteralOrPattern(
    */
 
   const { tokenStart: start } = parser;
+  // Keep an outer `yield` or `await` for the enclosing arrow parameters, `(a = yield {}) => {}`
+  const outerAwaitYield = parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
 
   nextToken(parser, context);
 
@@ -7341,7 +7345,7 @@ function parseObjectLiteralOrPattern(
     );
   }
 
-  parser.destructible = destructible;
+  parser.destructible = destructible | outerAwaitYield;
 
   return node;
 }
@@ -8649,12 +8653,13 @@ function parseAsyncArrowOrCallExpression(
     } else {
       expr = parseExpression(parser, context, privateScope, 1, 1, tokenStart);
 
-      destructible = DestructuringKind.None;
+      // Keep the await/yield bits earlier arguments recorded, `async(await b, ...(c), 1)`
+      destructible &= DestructuringKind.Await | DestructuringKind.Yield;
 
       params.push(expr);
 
       while (consumeOpt(parser, context | Context.AllowRegExp, Token.Comma)) {
-        params.push(parseExpression(parser, context, privateScope, 1, 1, tokenStart));
+        params.push(parseExpression(parser, context, privateScope, 1, 1, parser.tokenStart));
       }
 
       destructible |= parser.assignable;
