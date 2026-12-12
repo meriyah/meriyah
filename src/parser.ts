@@ -5788,6 +5788,8 @@ function parseArrayExpressionOrPattern(
   origin: Origin = Origin.None,
 ): ESTree.ArrayExpression | ESTree.ArrayPattern | ESTree.AssignmentExpression {
   const { tokenStart: start } = parser;
+  // Keep an outer `yield` or `await` for the enclosing arrow parameters, `(a = yield []) => {}`
+  const outerAwaitYield = parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
 
   /* ArrayLiteral :
    *   [ Elision opt ]
@@ -6043,7 +6045,7 @@ function parseArrayExpressionOrPattern(
     );
   }
 
-  parser.destructible = destructible;
+  parser.destructible = destructible | outerAwaitYield;
 
   return node;
 }
@@ -6556,6 +6558,8 @@ function parseObjectLiteralOrPattern(
    */
 
   const { tokenStart: start } = parser;
+  // Keep an outer `yield` or `await` for the enclosing arrow parameters, `(a = yield {}) => {}`
+  const outerAwaitYield = parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield);
 
   nextToken(parser, context);
 
@@ -7341,7 +7345,7 @@ function parseObjectLiteralOrPattern(
     );
   }
 
-  parser.destructible = destructible;
+  parser.destructible = destructible | outerAwaitYield;
 
   return node;
 }
@@ -7696,7 +7700,8 @@ function parseParenthesizedExpression(
 
       consume(parser, context, Token.RightParen);
 
-      parser.destructible = destructible | previousAwaitYield;
+      parser.destructible =
+        destructible | (parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield)) | previousAwaitYield;
 
       if (previousFirstAwaitLocation) {
         parser.firstAwaitLocation = previousFirstAwaitLocation;
@@ -8528,6 +8533,8 @@ function parseAsyncArrowOrCallExpression(
   if (consumeOpt(parser, context, Token.RightParen)) {
     if (parser.getToken() === Token.Arrow) {
       if (flags & Flags.NewLine) parser.report(Errors.InvalidLineBreak);
+      if (previousFirstAwaitLocation) parser.firstAwaitLocation = previousFirstAwaitLocation;
+      if (previousFirstYieldLocation) parser.firstYieldLocation = previousFirstYieldLocation;
       return parseParenthesizedArrow(parser, arrowContext, scope, privateScope, [], canAssign, 1, start);
     }
 
@@ -8555,6 +8562,9 @@ function parseAsyncArrowOrCallExpression(
   let expr: ESTree.Expression | ESTree.SpreadElement | ESTree.RestElement;
   let isNonSimpleParameterList: 0 | 1 = 0;
 
+  // Like `parseParenthesizedExpression`, keep an outer `yield` or `await` for the enclosing
+  // arrow parameters, `(a = yield async (b) => 1) => {}`
+  const previousAwaitYield = parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
   parser.destructible =
     (parser.destructible | DestructuringKind.Yield | DestructuringKind.Await) ^
     (DestructuringKind.Yield | DestructuringKind.Await);
@@ -8641,21 +8651,26 @@ function parseAsyncArrowOrCallExpression(
 
       isNonSimpleParameterList = 1;
     } else {
-      expr = parseExpression(parser, context, privateScope, 1, 0, tokenStart);
+      expr = parseExpression(parser, context, privateScope, 1, 1, tokenStart);
 
-      destructible = DestructuringKind.None;
+      // Keep the await/yield bits earlier arguments recorded, `async(await b, ...(c), 1)`
+      destructible &= DestructuringKind.Await | DestructuringKind.Yield;
 
       params.push(expr);
 
       while (consumeOpt(parser, context | Context.AllowRegExp, Token.Comma)) {
-        params.push(parseExpression(parser, context, privateScope, 1, 0, tokenStart));
+        params.push(parseExpression(parser, context, privateScope, 1, 1, parser.tokenStart));
       }
 
       destructible |= parser.assignable;
 
       consume(parser, context, Token.RightParen);
 
-      parser.destructible = destructible | DestructuringKind.CannotDestruct;
+      parser.destructible =
+        destructible |
+        DestructuringKind.CannotDestruct |
+        (parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield)) |
+        previousAwaitYield;
 
       if (!(context & Context.Strict) && parser.options.webcompat) {
         parser.assignable = AssignmentTargetKind.WebCompat;
@@ -8704,6 +8719,10 @@ function parseAsyncArrowOrCallExpression(
       parser.report(Errors.YieldInParameter);
     }
     if (isNonSimpleParameterList) parser.flags |= Flags.NonSimpleParameterList;
+    parser.destructible |= previousAwaitYield;
+
+    if (previousFirstAwaitLocation) parser.firstAwaitLocation = previousFirstAwaitLocation;
+    if (previousFirstYieldLocation) parser.firstYieldLocation = previousFirstYieldLocation;
 
     return parseParenthesizedArrow(
       parser,
@@ -8730,6 +8749,8 @@ function parseAsyncArrowOrCallExpression(
   } else {
     parser.assignable = AssignmentTargetKind.Invalid;
   }
+
+  parser.destructible |= (destructible & (DestructuringKind.Await | DestructuringKind.Yield)) | previousAwaitYield;
 
   if (previousFirstAwaitLocation) parser.firstAwaitLocation = previousFirstAwaitLocation;
   if (previousFirstYieldLocation) parser.firstYieldLocation = previousFirstYieldLocation;

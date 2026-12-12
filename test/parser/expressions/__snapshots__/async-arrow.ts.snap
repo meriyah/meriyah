@@ -1122,6 +1122,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
     |                   ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = async(1, [await b])) => {} 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async (a = async(1, [await b])) => {}
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = await => {}) => {} 1`] = `
 "SyntaxError [1:11-1:16]: Await expression not allowed in formal parameter
 > 1 | async (a = await => {}) => {}
@@ -1351,15 +1357,15 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (await, b = async () => {}) => 1 1`] = `
-"SyntaxError [1:34-1:36]: Await expression not allowed in formal parameter
+"SyntaxError [1:7-1:12]: Await expression not allowed in formal parameter
 > 1 | async (await, b = async () => {}) => 1
-    |                                   ^^ Await expression not allowed in formal parameter"
+    |        ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (await, b = async () => {}) => 1 2`] = `
-"SyntaxError [1:34-1:36]: Await expression not allowed in formal parameter
+"SyntaxError [1:7-1:12]: Await expression not allowed in formal parameter
 > 1 | async (await, b = async () => {}) => 1
-    |                                   ^^ Await expression not allowed in formal parameter"
+    |        ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (await, b = async()) => 2 1`] = `
@@ -1768,6 +1774,24 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
     |                      ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = (\`\${await b}\`, [])) => {} } 1`] = `
+"SyntaxError [1:30-1:35]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = (\`\${await b}\`, [])) => {} }
+    |                               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = (1, await b)) => {} } 1`] = `
+"SyntaxError [1:30-1:35]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = (1, await b)) => {} }
+    |                               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = (1, await b, [])) => {} } 1`] = `
+"SyntaxError [1:30-1:35]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = (1, await b, [])) => {} }
+    |                               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = [await b, {m(c = 1) {}}]) => {} } 1`] = `
 "SyntaxError [1:27-1:32]: Await expression not allowed in formal parameter
 > 1 | async function f() { (a = [await b, {m(c = 1) {}}]) => {} }
@@ -1786,6 +1810,54 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
     |                              ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(\`\${await b}\`)) => {} } 1`] = `
+"SyntaxError [1:35-1:40]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(\`\${await b}\`)) => {} }
+    |                                    ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(1, await b)) => {} } 1`] = `
+"SyntaxError [1:35-1:40]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(1, await b)) => {} }
+    |                                    ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(1, await b, {})) => {} } 1`] = `
+"SyntaxError [1:35-1:40]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(1, await b, {})) => {} }
+    |                                    ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(1, x = await b)) => {} } 1`] = `
+"SyntaxError [1:39-1:44]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(1, x = await b)) => {} }
+    |                                        ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(await b, ...(c))) => {} } 1`] = `
+"SyntaxError [1:32-1:37]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(await b, ...(c))) => {} }
+    |                                 ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = async(await b, ...(c), 1)) => {} } 1`] = `
+"SyntaxError [1:32-1:37]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(await b, ...(c), 1)) => {} }
+    |                                 ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = await async(x)) => {} } 1`] = `
+"SyntaxError [1:26-1:31]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = await async(x)) => {} }
+    |                           ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = await b + {}) => {} } 1`] = `
+"SyntaxError [1:26-1:31]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = await b + {}) => {} }
+    |                           ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = await b + function(c = 1) {}) => {} } 1`] = `
 "SyntaxError [1:26-1:31]: Await expression not allowed in formal parameter
 > 1 | async function f() { (a = await b + function(c = 1) {}) => {} }
@@ -1795,6 +1867,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = f(await b, {m(c) {}})) => {} } 1`] = `
 "SyntaxError [1:28-1:33]: Await expression not allowed in formal parameter
 > 1 | async function f() { (a = f(await b, {m(c) {}})) => {} }
+    |                             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { (a = f(await b, async (x) => 1)) => {} } 1`] = `
+"SyntaxError [1:28-1:33]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = f(await b, async (x) => 1)) => {} }
     |                             ^^^^^ Await expression not allowed in formal parameter"
 `;
 
@@ -1820,6 +1898,18 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async fu
 "SyntaxError [1:34-1:39]: cannot use "await" as identifier inside an async function
 > 1 | async function f() { O = { async [await](a, a) {} } }
     |                                   ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { async (a = (1, await b), c = async () => 1) => {} } 1`] = `
+"SyntaxError [1:36-1:41]: Await expression not allowed in formal parameter
+> 1 | async function f() { async (a = (1, await b), c = async () => 1) => {} }
+    |                                     ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { async (a = await async(x)) => {} } 1`] = `
+"SyntaxError [1:32-1:37]: Await expression not allowed in formal parameter
+> 1 | async function f() { async (a = await async(x)) => {} }
+    |                                 ^^^^^ Await expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async function f() { async (a, [b = \`\${await c}\`]) => {} } 1`] = `
@@ -5032,6 +5122,127 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async function 
 }
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { (a = async (x) => await b) => {} } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": true,
+                    "body": {
+                      "argument": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                      "type": "AwaitExpression",
+                    },
+                    "expression": true,
+                    "generator": false,
+                    "params": [
+                      {
+                        "name": "x",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "type": "ArrowFunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { (a = await async(1, x)) } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "argument": {
+                  "arguments": [
+                    {
+                      "type": "Literal",
+                      "value": 1,
+                    },
+                    {
+                      "name": "x",
+                      "type": "Identifier",
+                    },
+                  ],
+                  "callee": {
+                    "name": "async",
+                    "type": "Identifier",
+                  },
+                  "optional": false,
+                  "type": "CallExpression",
+                },
+                "type": "AwaitExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { (a = function*(b = tag\`\${x}\${await}\`) {}) => {} } 1`] = `
 {
   "body": [
@@ -5123,6 +5334,71 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async function 
                 },
               ],
               "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async function f() { (await async(x), (a) => {}) } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "expressions": [
+                {
+                  "argument": {
+                    "arguments": [
+                      {
+                        "name": "x",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "callee": {
+                      "name": "async",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "type": "AwaitExpression",
+                },
+                {
+                  "async": false,
+                  "body": {
+                    "body": [],
+                    "type": "BlockStatement",
+                  },
+                  "expression": false,
+                  "generator": false,
+                  "params": [
+                    {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                  ],
+                  "type": "ArrowFunctionExpression",
+                },
+              ],
+              "type": "SequenceExpression",
             },
             "type": "ExpressionStatement",
           },
@@ -5452,6 +5728,123 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async x => dele
   "range": [
     0,
     34,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async(1, b + c, d.e) 1`] = `
+{
+  "body": [
+    {
+      "end": 20,
+      "expression": {
+        "arguments": [
+          {
+            "end": 7,
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "end": 14,
+            "left": {
+              "end": 10,
+              "name": "b",
+              "range": [
+                9,
+                10,
+              ],
+              "start": 9,
+              "type": "Identifier",
+            },
+            "operator": "+",
+            "range": [
+              9,
+              14,
+            ],
+            "right": {
+              "end": 14,
+              "name": "c",
+              "range": [
+                13,
+                14,
+              ],
+              "start": 13,
+              "type": "Identifier",
+            },
+            "start": 9,
+            "type": "BinaryExpression",
+          },
+          {
+            "computed": false,
+            "end": 19,
+            "object": {
+              "end": 17,
+              "name": "d",
+              "range": [
+                16,
+                17,
+              ],
+              "start": 16,
+              "type": "Identifier",
+            },
+            "optional": false,
+            "property": {
+              "end": 19,
+              "name": "e",
+              "range": [
+                18,
+                19,
+              ],
+              "start": 18,
+              "type": "Identifier",
+            },
+            "range": [
+              16,
+              19,
+            ],
+            "start": 16,
+            "type": "MemberExpression",
+          },
+        ],
+        "callee": {
+          "end": 5,
+          "name": "async",
+          "range": [
+            0,
+            5,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 20,
+        "optional": false,
+        "range": [
+          0,
+          20,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        20,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 20,
+  "range": [
+    0,
+    20,
   ],
   "sourceType": "script",
   "start": 0,
