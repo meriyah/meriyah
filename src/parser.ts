@@ -8182,8 +8182,13 @@ function parseArrowFunctionExpression(
       default: // ignore
     }
     if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp) {
-      if (parser.getToken() !== Token.InKeyword || origin !== Origin.ForStatement) {
-        // for (var a = () => {} in b); will be handled later in parseVariableDeclaration.
+      // for (var a = () => {} in b); will be handled later in parseVariableDeclaration.
+      // `in` is not a binary operator in a for statement head, so it also ends an async
+      // arrow or an arrow nested in the initializer: for (var a = b = async () => {} in c);
+      if (
+        parser.getToken() !== Token.InKeyword ||
+        (origin !== Origin.ForStatement && (context & Context.DisallowIn) === 0)
+      ) {
         if ((parser.flags & Flags.NewLine) === 0) {
           parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
         }

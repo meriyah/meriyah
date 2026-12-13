@@ -864,6 +864,12 @@ exports[`Statements - For in > Statements - For in (fail) > or (var [p]=0 in q);
     |     ^^^ Unexpected token: 'var'"
 `;
 
+exports[`Statements - For in > Statements - For in (origin state guard fail) > for (let a = async () => {} in b); 1`] = `
+"SyntaxError [1:9-1:30]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (let a = async () => {} in b);
+    |          ^^^^^^^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
 exports[`Statements - For in > Statements - For in (origin state guard fail) > for (var a = {p: () => {} in y};;); 1`] = `
 "SyntaxError [1:26-1:28]: Unexpected token: 'in'
 > 1 | for (var a = {p: () => {} in y};;);
@@ -874,6 +880,24 @@ exports[`Statements - For in > Statements - For in (origin state guard fail) > f
 "SyntaxError [1:26-1:28]: Unexpected token: 'in'
 > 1 | for (var a = {p: () => {} in y};;);
     |                           ^^ Unexpected token: 'in'"
+`;
+
+exports[`Statements - For in > Statements - For in (origin state guard fail) > for (var a = async () => {} in b); 1`] = `
+"SyntaxError [1:9-1:30]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (var a = async () => {} in b);
+    |          ^^^^^^^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
+exports[`Statements - For in > Statements - For in (origin state guard fail) > for (var a = async () => {} in b); 2`] = `
+"SyntaxError [1:9-1:30]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (var a = async () => {} in b);
+    |          ^^^^^^^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
+`;
+
+exports[`Statements - For in > Statements - For in (origin state guard fail) > for (var a = b ? c : () => {} in d); 1`] = `
+"SyntaxError [1:9-1:32]: 'for-in' loop head declarations can not have an initializer
+> 1 | for (var a = b ? c : () => {} in d);
+    |          ^^^^^^^^^^^^^^^^^^^^^^^ 'for-in' loop head declarations can not have an initializer"
 `;
 
 exports[`Statements - For in > Statements - For in (origin state guard fail) > for (var a = f(() => {} in y);;); 1`] = `
@@ -4772,6 +4796,49 @@ exports[`Statements - For in > Statements - For in (pass) > for (var a = [b] = c
 }
 `;
 
+exports[`Statements - For in > Statements - For in (pass) > for (var a = async () => {} in b); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "async": true,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Statements - For in > Statements - For in (pass) > for (var a = async () => c in d); 1`] = `
 {
   "body": [
@@ -4796,6 +4863,258 @@ exports[`Statements - For in > Statements - For in (pass) > for (var a = async (
               "generator": false,
               "params": [],
               "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "d",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = async => {} in b); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "name": "async",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = async b => {} in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "async": true,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = b = () => {} in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "left": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "expression": false,
+                "generator": false,
+                "params": [],
+                "type": "ArrowFunctionExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = b = async () => {} in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "left": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "async": true,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "expression": false,
+                "generator": false,
+                "params": [],
+                "type": "ArrowFunctionExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in > Statements - For in (pass) > for (var a = b ? c : () => {} in d); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "init": {
+              "alternate": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "expression": false,
+                "generator": false,
+                "params": [],
+                "type": "ArrowFunctionExpression",
+              },
+              "consequent": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "test": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "ConditionalExpression",
             },
             "type": "VariableDeclarator",
           },
