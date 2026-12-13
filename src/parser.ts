@@ -7659,6 +7659,10 @@ function parseParenthesizedExpression(
       destructible |= DestructuringKind.HasToDestruct;
       break;
     } else {
+      // Not arrow parameters any more, so an earlier object literal is an expression, `({a = 1}, 2)`
+      if (destructible & DestructuringKind.SeenProto) parser.report(Errors.DuplicateProto);
+      if (destructible & DestructuringKind.HasToDestruct) parser.report(Errors.InvalidShorthandPropInit);
+
       destructible |= DestructuringKind.CannotDestruct;
 
       expr = parseExpression(parser, context, privateScope, 1, 1, tokenStart);
@@ -8653,6 +8657,10 @@ function parseAsyncArrowOrCallExpression(
 
       isNonSimpleParameterList = 1;
     } else {
+      // Not an async arrow head any more, so an earlier object literal is an expression, `async({a = 1}, 2)`
+      if (destructible & DestructuringKind.SeenProto) parser.report(Errors.DuplicateProto);
+      if (destructible & DestructuringKind.HasToDestruct) parser.report(Errors.InvalidShorthandPropInit);
+
       expr = parseExpression(parser, context, privateScope, 1, 1, tokenStart);
 
       // Keep the await/yield bits earlier arguments recorded, `async(await b, ...(c), 1)`

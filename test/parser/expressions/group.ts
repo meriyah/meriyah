@@ -293,6 +293,11 @@ describe('Expressions - Group', () => {
   }
 
   fail('Expressions - Group (fail)', [
+    '({a=1}, 2)',
+    '(b, {a=1}, 2)',
+    '([{a=1}], (b))',
+    '({__proto__: 1, __proto__: 2}, 3)',
+    { code: '({a=1}, 2)', options: { sourceType: 'module' } },
     '(1) = x',
     '("a") = "b"',
     '([a]) = x',
@@ -605,6 +610,9 @@ describe('Expressions - Group', () => {
   ]);
 
   pass('Expressions - Group (pass)', [
+    '([{a=1}], b) => 1',
+    '({__proto__: 1, ["__proto__"]: 2}, 3)',
+    '({__proto__: 1}, {__proto__: 2}, 3)',
     '(1) + (2  ) + 3',
     '((((((((((((((((((((((((((((((((((((((((((((((((((0))))))))))))))))))))))))))))))))))))))))))))))))))',
     '({a: {x = y}} = z)',
