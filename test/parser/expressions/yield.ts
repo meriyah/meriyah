@@ -894,6 +894,15 @@ describe('Expressions - Yield', () => {
     'function* g() { ({a = tag`${yield}`}) => {} }',
     'function* g() { ([a = new tag`${x}${yield}`]) => {} }',
     'function* g() { async (a = `${yield}`) => {} }',
+    'function* g() { (a = b ? yield : c) => {} }',
+    'function* g() { (a = b ? yield 1 : c) => {} }',
+    'function* g() { (a = b ? c : yield) => {} }',
+    'function* g() { (a = (b ? yield : c)) => {} }',
+    'function* g() { (a = b.c(yield)) => {} }',
+    'function* g() { (a = b?.c(yield)) => {} }',
+    'function* g() { ([a = b ? yield : c]) => {} }',
+    'function* g() { ({a = b ? yield : c}) => {} }',
+    'function* g() { async (a = b ? yield : c) => {} }',
   ]);
 
   pass('Expressions - Yield (pass)', [
@@ -1234,5 +1243,11 @@ describe('Expressions - Yield', () => {
     'function* g() { (a = {m([b = `${yield}`]) {}}) => {} }',
     // The operand of `yield` can start with a private name in a brand check
     { code: 'class C { #x; *m(o) { yield #x in o; } }', options: { ranges: true } },
+    // `yield` is still a valid identifier in parameter defaults outside generators
+    'x = async (a = b ? yield : c) => {}',
+    'function g() { x = (a = b ? yield : c) => {} }',
+    'function* g() { (a ? yield : b) }',
+    'function* g() { x = (x = a ? yield : b) }',
+    'function* g() { (a = b.c(yield)) }',
   ]);
 });
