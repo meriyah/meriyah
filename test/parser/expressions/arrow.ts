@@ -566,6 +566,19 @@ describe('Expressions - Arrow', () => {
     'async (x) => {}?.()',
     'x => {}`a${1}`',
     '(x) => {}`a${b}c`',
+    // The token after a concise arrow can not continue it without a group.
+    'x = a => b++\n.c',
+    'x = a => b++\n?.c',
+    'x = a => b++(c)',
+    'x = a => b++[c]',
+    'x = a => b++.c',
+    'x = a => b++?.c',
+    'x = a => b++`t`',
+    'f(a => b++\n(c))',
+    'x = [a => b++\n(c)]',
+    'x = (a => b++\n(c))',
+    'x = {k: a => b++\n(c)}',
+    'function f(){ return a => b++(c) }',
     // An unparenthesized block body arrow can not be extended on the same line.
     // A token that can not start a new statement is an error after a line break too.
     'x = () => {} + 1',
@@ -1273,6 +1286,13 @@ describe('Expressions - Arrow', () => {
     { code: 'a => x[foo]', options: { ranges: true } },
     { code: 'a => x()', options: { ranges: true } },
     '() => {}\n+function(){}',
+    // A concise arrow ends before the next statement through ASI.
+    'x = a => b++\n(c)',
+    'x = a => b--\n(c)',
+    'x = a => b++\n(c) => d',
+    'x = a => b++\n[c]',
+    'x = a => b--\n`t${c}u`',
+    'x = a => b => c++\n(d)',
     // A token after a line break can only start a new statement through ASI.
     'x = () => {}\n+1',
     'x = () => {}\n`t`',
