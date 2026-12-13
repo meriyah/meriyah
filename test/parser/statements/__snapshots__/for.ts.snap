@@ -4992,6 +4992,14 @@ exports[`Statements - For > Statements - For (pass) > for (var {x}, y); 2`] = `
     |             ^ Missing initializer in destructuring declaration"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (var a = () => {}
++1;;); 1`] = `
+"SyntaxError [2:0-2:1]: Expected ';'
+  1 | for (var a = () => {}
+> 2 | +1;;);
+    | ^ Expected ';'"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (var a = (++effects, -1) in stored = a, {a: 0, b: 1, c: 2}); 1`] = `
 {
   "body": [

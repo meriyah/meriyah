@@ -9917,6 +9917,70 @@ exports[`Expressions - Class > Expressions - Class (pass) > class A { [1n](){} }
 }
 `;
 
+exports[`Expressions - Class > Expressions - Class (pass) > class A { a = () => {}
+*b() {} } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [],
+              "type": "ArrowFunctionExpression",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": true,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Class > Expressions - Class (pass) > class A { static = 1 } 1`] = `
 {
   "body": [
@@ -14164,6 +14228,12 @@ exports[`Expressions - Class > Expressions - Class > async function f(foo = clas
 "SyntaxError [1:40-1:45]: Await expression not allowed in formal parameter
 > 1 | async function f(foo = class y extends (await f) {}){}
     |                                         ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Class > Expressions - Class > class A { a = () => {} *b() {} } 1`] = `
+"SyntaxError [1:23-1:24]: Unexpected token: '*'
+> 1 | class A { a = () => {} *b() {} }
+    |                        ^ Unexpected token: '*'"
 `;
 
 exports[`Expressions - Class > Expressions - Class > class A { async* f() { () => yield a; } } 1`] = `
