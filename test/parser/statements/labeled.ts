@@ -117,6 +117,15 @@ describe('Statements - Labeled', () => {
     'a: { a: x }',
     'yield: { function *f(){ break await; } }',
     'yield: { function *f(){ break await; } }',
+    'a => {} : c',
+    'a => b : c',
+    'x: a => b : c',
+    'if (1) a => b : c',
+    'if (1) let => b : c',
+    'await => b : c',
+    'yield => b : c',
+    { code: 'a => b : function f() {}', options: { webcompat: true } },
+    { code: 'a => b : c', options: { sourceType: 'module' } },
   ]);
 
   pass('Statements - Labeled (pass)', [

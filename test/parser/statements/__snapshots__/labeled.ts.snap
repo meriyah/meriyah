@@ -24,6 +24,30 @@ exports[`Statements - Labeled > Statements - Labeled (fail) > (async function*()
     |                           ^ 'yield' may not be used as an identifier in this context"
 `;
 
+exports[`Statements - Labeled > Statements - Labeled (fail) > a => {} : c 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: ':'
+> 1 | a => {} : c
+    |         ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : c 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : c
+    |        ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : c 2`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : c
+    |        ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : function f() {} 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : function f() {}
+    |        ^ Unexpected token: ':'"
+`;
+
 exports[`Statements - Labeled > Statements - Labeled (fail) > a: { a: x } 1`] = `
 "SyntaxError [1:6-1:7]: Label 'a' has already been declared
 > 1 | a: { a: x }
@@ -58,6 +82,12 @@ exports[`Statements - Labeled > Statements - Labeled (fail) > async () => { aw\\
 "SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
 > 1 | async () => { aw\\u{61}it: x }
     |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > await => b : c 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: ':'
+> 1 | await => b : c
+    |            ^ Unexpected token: ':'"
 `;
 
 exports[`Statements - Labeled > Statements - Labeled (fail) > await: 1; 1`] = `
@@ -180,6 +210,18 @@ exports[`Statements - Labeled > Statements - Labeled (fail) > function test_func
     |                        ^^^^^ Unexpected token: 'super'"
 `;
 
+exports[`Statements - Labeled > Statements - Labeled (fail) > if (1) a => b : c 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: ':'
+> 1 | if (1) a => b : c
+    |               ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > if (1) let => b : c 1`] = `
+"SyntaxError [1:16-1:17]: Unexpected token: ':'
+> 1 | if (1) let => b : c
+    |                 ^ Unexpected token: ':'"
+`;
+
 exports[`Statements - Labeled > Statements - Labeled (fail) > if (a) async: function f() {} 1`] = `
 "SyntaxError [1:14-1:22]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
 > 1 | if (a) async: function f() {}
@@ -280,6 +322,18 @@ exports[`Statements - Labeled > Statements - Labeled (fail) > while (a) async: f
 "SyntaxError [1:17-1:25]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
 > 1 | while (a) async: function f() {}
     |                  ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > x: a => b : c 1`] = `
+"SyntaxError [1:10-1:11]: Unexpected token: ':'
+> 1 | x: a => b : c
+    |           ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled > Statements - Labeled (fail) > yield => b : c 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: ':'
+> 1 | yield => b : c
+    |            ^ Unexpected token: ':'"
 `;
 
 exports[`Statements - Labeled > Statements - Labeled (fail) > yield: { function *f(){ break await; } } 1`] = `
