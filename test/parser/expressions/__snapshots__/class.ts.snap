@@ -15385,9 +15385,9 @@ exports[`Expressions - Class > Expressions - Class > super[1]; 1`] = `
 `;
 
 exports[`Expressions - Class > Expressions - Class > var C = class { static async *gen() { yield: ; }} 1`] = `
-"SyntaxError [1:43-1:44]: Unexpected strict mode reserved word
+"SyntaxError [1:43-1:44]: Unexpected token: ':'
 > 1 | var C = class { static async *gen() { yield: ; }}
-    |                                            ^ Unexpected strict mode reserved word"
+    |                                            ^ Unexpected token: ':'"
 `;
 
 exports[`Expressions - Class > Expressions - Class > var C = class await {}; 1`] = `

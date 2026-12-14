@@ -541,7 +541,12 @@ function finishExpressionOrLabelledStatement(
   tokenStart: Location,
   origin: Origin,
 ): ESTree.ExpressionStatement | ESTree.LabeledStatement {
-  if (token & Token.IsIdentifier && parser.getToken() === Token.Colon) {
+  if (
+    token & Token.IsIdentifier &&
+    // only an identifier can be a label: `a => b : c` starts with one, but is an arrow function
+    initialExpression.type === 'Identifier' &&
+    parser.getToken() === Token.Colon
+  ) {
     return parseLabelledStatement(
       parser,
       context,
