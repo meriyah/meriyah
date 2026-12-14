@@ -530,6 +530,9 @@ describe('Expressions - Class', () => {
   }
 
   fail('Expressions - Class', [
+    // The token after a concise arrow can not continue it without a group.
+    'class A { x = a => b++[c] }',
+    'class A { x = a => b++\n(c){} }',
     '0, class { static method(...x = []) { } };',
     // A generator method name after a field can not continue the field's arrow initializer.
     'class A { a = () => {} *b() {} }',
@@ -1149,6 +1152,9 @@ describe('Expressions - Class', () => {
     });
   }
   pass('Expressions - Class (pass)', [
+    // A concise arrow ends before the next statement or class element through ASI.
+    'class A { x = a => b++\n[c](){} }',
+    'class A { static x = a => b++\n[c] = 1 }',
     // The field ends before the generator method on the next line through ASI.
     'class A { a = () => {}\n*b() {} }',
     outdent`

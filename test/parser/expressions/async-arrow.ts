@@ -121,6 +121,8 @@ describe('Expressions - Async arrow', () => {
   }
 
   fail('Expressions - Async arrow (fail)', [
+    // The token after a concise arrow can not continue it without a group.
+    'x = async a => b++(c)',
     'async () => {} + 1',
     '(a = 1) => 1; async (b, [c]) => { "use strict" }',
     'function *a() { async yield => foo }',
@@ -927,6 +929,8 @@ describe('Expressions - Async arrow', () => {
     });
   }
   pass('Expressions - Async arrow', [
+    // A concise arrow ends before the next statement through ASI.
+    'x = async a => b++\n(c)',
     // A token after a line break can only start a new statement through ASI.
     'async () => {}\n`t`',
     'x = async () => {}\n+1',

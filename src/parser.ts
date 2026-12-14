@@ -8004,6 +8004,9 @@ function parseArrowFunctionExpression(
       (parser.destructible & ~(DestructuringKind.Yield | DestructuringKind.Await)) | previousAwaitYield;
     parser.firstAwaitLocation = previousFirstAwaitLocation;
     parser.firstYieldLocation = previousFirstYieldLocation;
+
+    // A concise body also completes the arrow, so the next token can not extend it.
+    parser.noContinuationAt = parser.tokenIndex;
   } else {
     scope = scope?.createChildScope(ScopeKind.FunctionBody);
 

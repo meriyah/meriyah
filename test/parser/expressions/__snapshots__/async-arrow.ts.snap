@@ -2744,6 +2744,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > x = asyn
     |     ^^ No line break is allowed after '=>'"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > x = async a => b++(c) 1`] = `
+"SyntaxError [1:18-1:19]: Unexpected token: '('
+> 1 | x = async a => b++(c)
+    |                   ^ Unexpected token: '('"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > x(async 
  () => x) 1`] = `
 "SyntaxError [2:4-2:6]: No line break is allowed after '=>'
@@ -6808,6 +6814,55 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > x = async () =>
         "operator": "+",
         "prefix": true,
         "type": "UnaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > x = async a => b++
+(c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": true,
+          "body": {
+            "argument": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "name": "a",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "name": "c",
+        "type": "Identifier",
       },
       "type": "ExpressionStatement",
     },
