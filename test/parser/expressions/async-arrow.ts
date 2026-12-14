@@ -536,7 +536,6 @@ describe('Expressions - Async arrow', () => {
     '(async(a, ...b = y) => x)',
     '(async(...b = y, d) => x)',
     '(async(...b = y, ...d) => x)',
-    '(async((a), ...{b} = xxx))',
     'async a => await',
     'async a => await await',
     'async a => async function()',
@@ -929,6 +928,7 @@ describe('Expressions - Async arrow', () => {
     });
   }
   pass('Expressions - Async arrow', [
+    '(async((a), ...{b} = xxx))',
     // A concise arrow ends before the next statement through ASI.
     'x = async a => b++\n(c)',
     // A token after a line break can only start a new statement through ASI.
