@@ -601,7 +601,7 @@ describe('Lexer - Whitespace', () => {
   });
 
   pass('skips simple exotic whitespace', {
-    source: '\x85',
+    source: '\u1680',
     newLine: false,
     value: '',
     line: 1,

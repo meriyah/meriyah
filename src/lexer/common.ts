@@ -74,9 +74,9 @@ export function isExoticECMAScriptWhitespace(ch: number): boolean {
   return (
     ch === Chars.NonBreakingSpace ||
     ch === Chars.ZeroWidthNoBreakSpace ||
-    ch === Chars.NextLine ||
     ch === Chars.Ogham ||
-    (ch >= Chars.EnQuad && ch <= Chars.ZeroWidthSpace) ||
+    // U+200B ZERO WIDTH SPACE is Cf, not Zs, and U+0085 NEXT LINE is Cc, so neither is white space
+    (ch >= Chars.EnQuad && ch <= Chars.HairSpace) ||
     ch === Chars.NarrowNoBreakSpace ||
     ch === Chars.MathematicalSpace ||
     ch === Chars.IdeographicSpace ||
