@@ -247,6 +247,16 @@ describe('Expressions - Call', () => {
     'async({a=1}. {b=2}, {c=3} = {}))',
     'yield({a=1})',
     'yield({a=1}. {b=2}, {c=3} = {}))',
+    'async({a=1}, 2)',
+    'async({a=1}, (b))',
+    'async(x, {a=1}, 2)',
+    'async(...x, {a=1}, 2)',
+    'async([{a=1}], 2)',
+    'async({b: {a=1}}, 2)',
+    'async({__proto__: 1, __proto__: 2}, 3)',
+    'async({b: {__proto__: 1, __proto__: 2}}, 3)',
+    { code: 'async({a=1}, 2)', options: { sourceType: 'module' } },
+    'x = async({a=1}, 2)',
     { code: 'yield({c=3} = {})', options: { impliedStrict: true } },
     { code: 'yield({a})', options: { impliedStrict: true } },
     '(async((a), ...(b) = xxx))',
@@ -263,6 +273,9 @@ describe('Expressions - Call', () => {
   ]);
 
   pass('Expressions - Call (pass)', [
+    'async({a=1}, b) => 1',
+    'async({__proto__: 1, __proto__}, 2)',
+    'async({__proto__: 1}, {__proto__: 2}, 3)',
     {
       code: outdent`
         obj
