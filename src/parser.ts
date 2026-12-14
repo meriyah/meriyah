@@ -5325,7 +5325,7 @@ function parseSpreadElement(
   parser: Parser,
   context: Context,
   privateScope: PrivateScope | undefined,
-  inGroup: 0 | 1 = 0,
+  inGroup: 0 | 1,
 ): ESTree.SpreadElement {
   const start = parser.tokenStart;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
@@ -5366,7 +5366,7 @@ function parseArguments(
 
   while (parser.getToken() !== Token.RightParen) {
     if (parser.getToken() === Token.Ellipsis) {
-      args.push(parseSpreadElement(parser, context, privateScope));
+      args.push(parseSpreadElement(parser, context, privateScope, inGroup));
     } else {
       args.push(parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart));
     }
@@ -6213,8 +6213,6 @@ function parseSpreadOrRestElement(
     } else {
       destructible |= DestructuringKind.Assignable;
     }
-
-    destructible |= parser.destructible & DestructuringKind.Await ? DestructuringKind.Await : 0;
   } else if (token === closingToken) {
     parser.report(Errors.RestMissingArg);
   } else if (token & Token.IsPatternStart) {
@@ -6289,7 +6287,7 @@ function parseSpreadOrRestElement(
           : DestructuringKind.CannotDestruct;
     }
 
-    parser.destructible = destructible;
+    parser.destructible = destructible | (parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield));
 
     if (parser.getToken() !== closingToken && parser.getToken() !== Token.Comma)
       parser.report(Errors.UnclosedSpreadElement);
@@ -6337,7 +6335,8 @@ function parseSpreadOrRestElement(
     }
   }
 
-  parser.destructible = destructible;
+  // Keep a `yield` or `await` in the argument for the enclosing arrow parameters, `(a = [...yield]) => {}`
+  parser.destructible = destructible | (parser.destructible & (DestructuringKind.Await | DestructuringKind.Yield));
 
   return parser.finishNode(
     {

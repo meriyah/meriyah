@@ -924,6 +924,19 @@ describe('Expressions - Yield', () => {
     'function* g() { (a = (1, yield [])) => {} }',
     'function* g() { (a = f(yield, [])) => {} }',
     'function* g() { (a = async(yield, ...(c), 1)) => {} }',
+    'function* g() { (a = [...yield]) => {} }',
+    'function* g() { (a = [...yield b]) => {} }',
+    'function* g() { (a = [...(yield)]) => {} }',
+    'function* g() { (a = [...b = yield]) => {} }',
+    'function* g() { (a = {...yield}) => {} }',
+    'function* g() { (a = {...[yield]}) => {} }',
+    'function* g() { (a = f(...yield)) => {} }',
+    'function* g() { (a = new f(...yield)) => {} }',
+    'function* g() { (a = f?.(...yield)) => {} }',
+    'function* g() { (a = async(...yield)) => {} }',
+    'function* g() { (a = async(b, ...(yield))) => {} }',
+    'function* g() { ([a = [...yield]]) => {} }',
+    'function* g() { async (a = f(...yield)) => {} }',
   ]);
 
   pass('Expressions - Yield (pass)', [
@@ -1279,5 +1292,9 @@ describe('Expressions - Yield', () => {
     'function* g() { (a ? yield : b) }',
     'function* g() { x = (x = a ? yield : b) }',
     'function* g() { (a = b.c(yield)) }',
+    'function* g() { (a = [...yield]) }',
+    'function* g() { f(...yield); (a) => 1 }',
+    '(a = [...yield], b = f(...yield)) => {}',
+    'function* g() { (a = function(b = [...yield]) {}) => {} }',
   ]);
 });
