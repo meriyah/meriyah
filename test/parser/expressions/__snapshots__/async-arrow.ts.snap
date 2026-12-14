@@ -233,33 +233,27 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async f
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async((a), ...(b) = xxx) => x) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
+"SyntaxError [1:26-1:28]: Expected ')'
 > 1 | (async((a), ...(b) = xxx) => x)
-    |             ^^^ Unexpected token: '...'"
+    |                           ^^ Expected ')'"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async((a), ...(b)) => x) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
+"SyntaxError [1:20-1:22]: Expected ')'
 > 1 | (async((a), ...(b)) => x)
-    |             ^^^ Unexpected token: '...'"
+    |                     ^^ Expected ')'"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async((a), ...[b] = xxx) => x) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
+"SyntaxError [1:26-1:28]: Expected ')'
 > 1 | (async((a), ...[b] = xxx) => x)
-    |             ^^^ Unexpected token: '...'"
+    |                           ^^ Expected ')'"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async((a), ...{b} = xxx) => x) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
+"SyntaxError [1:26-1:28]: Expected ')'
 > 1 | (async((a), ...{b} = xxx) => x)
-    |             ^^^ Unexpected token: '...'"
-`;
-
-exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async((a), ...{b} = xxx)) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
-> 1 | (async((a), ...{b} = xxx))
-    |             ^^^ Unexpected token: '...'"
+    |                           ^^ Expected ')'"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > (async().foo10 => 1) 1`] = `
@@ -3484,6 +3478,63 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > (async x =>x) 1
           },
         ],
         "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > (async((a), ...{b} = xxx)) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "left": {
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": true,
+                    "type": "Property",
+                    "value": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                  },
+                ],
+                "type": "ObjectPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "xxx",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
       },
       "type": "ExpressionStatement",
     },

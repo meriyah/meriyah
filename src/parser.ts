@@ -5310,16 +5310,18 @@ function parseTemplateElement(
  *
  * @param parser  Parser object
  * @param context Context masks
+ * @param inGroup
  */
 function parseSpreadElement(
   parser: Parser,
   context: Context,
   privateScope: PrivateScope | undefined,
+  inGroup: 0 | 1 = 0,
 ): ESTree.SpreadElement {
   const start = parser.tokenStart;
   context = (context | Context.DisallowIn) ^ Context.DisallowIn;
   consume(parser, context | Context.AllowRegExp, Token.Ellipsis);
-  const argument = parseExpression(parser, context, privateScope, 1, 0, parser.tokenStart);
+  const argument = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
   parser.assignable = AssignmentTargetKind.Simple;
   return parser.finishNode<ESTree.SpreadElement>(
     {
@@ -8671,8 +8673,15 @@ function parseAsyncArrowOrCallExpression(
 
       params.push(expr);
 
+      // The rest is an argument list, which may spread or end with a comma, `async(1, ...c,)`
       while (consumeOpt(parser, context | Context.AllowRegExp, Token.Comma)) {
-        params.push(parseExpression(parser, context, privateScope, 1, 1, parser.tokenStart));
+        if (parser.getToken() === Token.RightParen) break;
+
+        params.push(
+          (parser.getToken() === Token.Ellipsis
+            ? parseSpreadElement(parser, context, privateScope, 1)
+            : parseExpression(parser, context, privateScope, 1, 1, parser.tokenStart)) as ESTree.Expression,
+        );
       }
 
       destructible |= parser.assignable;

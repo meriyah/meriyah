@@ -25,22 +25,165 @@ exports[`Expressions - Call > Expressions - Call (pass) > "foo", async 1`] = `
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > "use strict"; async(1, ...c,) 1`] = `
+{
+  "body": [
+    {
+      "directive": "use strict",
+      "expression": {
+        "type": "Literal",
+        "value": "use strict",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > (async((a), ...(b) = xxx)) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
-> 1 | (async((a), ...(b) = xxx))
-    |             ^^^ Unexpected token: '...'"
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "left": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "name": "xxx",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > (async((a), ...(b))) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
-> 1 | (async((a), ...(b)))
-    |             ^^^ Unexpected token: '...'"
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > (async((a), ...[b] = xxx)) 1`] = `
-"SyntaxError [1:12-1:15]: Unexpected token: '...'
-> 1 | (async((a), ...[b] = xxx))
-    |             ^^^ Unexpected token: '...'"
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "left": {
+                "elements": [
+                  {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "xxx",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > (function(obj) {}({a: 1, b: 2, ...{c: 3, d: 4}})); 1`] = `
@@ -1126,6 +1269,96 @@ exports[`Expressions - Call > Expressions - Call (pass) > a.replace(/ /g, "") 1`
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > async function f() { (a = async(1, ...await b)) => {} } 1`] = `
+"SyntaxError [1:38-1:43]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(1, ...await b)) => {} }
+    |                                       ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async function f() { async(1, ...await b,) } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "value": 1,
+                },
+                {
+                  "argument": {
+                    "argument": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "type": "AwaitExpression",
+                  },
+                  "type": "SpreadElement",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async((b), ...c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > async()() 1`] = `
 {
   "body": [
@@ -1643,6 +1876,337 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({c=3} = {}) 1`] 
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...) 1`] = `
+"SyntaxError [1:12-1:13]: Unexpected token: ')'
+> 1 | async(1, ...)
+    |             ^ Unexpected token: ')'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...{a=1}) 1`] = `
+"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
+> 1 | async(1, ...{a=1})
+    |                  ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...a in b) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "operator": "in",
+              "right": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c) => 1 1`] = `
+"SyntaxError [1:15-1:17]: Unexpected token: '=>'
+> 1 | async(1, ...c) => 1
+    |                ^^ Unexpected token: '=>'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c) 1`] = `
+{
+  "body": [
+    {
+      "end": 14,
+      "expression": {
+        "arguments": [
+          {
+            "end": 7,
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "end": 13,
+              "name": "c",
+              "range": [
+                12,
+                13,
+              ],
+              "start": 12,
+              "type": "Identifier",
+            },
+            "end": 13,
+            "range": [
+              9,
+              13,
+            ],
+            "start": 9,
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "end": 5,
+          "name": "async",
+          "range": [
+            0,
+            5,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 14,
+        "optional": false,
+        "range": [
+          0,
+          14,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        14,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 14,
+  "range": [
+    0,
+    14,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c,) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c,,) 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: ','
+> 1 | async(1, ...c,,)
+    |               ^ Unexpected token: ','"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, 2,) 1`] = `
+{
+  "body": [
+    {
+      "end": 12,
+      "expression": {
+        "arguments": [
+          {
+            "end": 7,
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "end": 10,
+            "range": [
+              9,
+              10,
+            ],
+            "start": 9,
+            "type": "Literal",
+            "value": 2,
+          },
+        ],
+        "callee": {
+          "end": 5,
+          "name": "async",
+          "range": [
+            0,
+            5,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 12,
+        "optional": false,
+        "range": [
+          0,
+          12,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        12,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 12,
+  "range": [
+    0,
+    12,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1, async(2, ...c,), ...d,) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "arguments": [
+              {
+                "type": "Literal",
+                "value": 2,
+              },
+              {
+                "argument": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "SpreadElement",
+              },
+            ],
+            "callee": {
+              "name": "async",
+              "type": "Identifier",
+            },
+            "optional": false,
+            "type": "CallExpression",
+          },
+          {
+            "argument": {
+              "name": "d",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1,) => 1 1`] = `
+"SyntaxError [1:10-1:12]: Unexpected token: '=>'
+> 1 | async(1,) => 1
+    |           ^^ Unexpected token: '=>'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1,) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(1,,) 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: ','
+> 1 | async(1,,)
+    |         ^ Unexpected token: ','"
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > async(a)(b) 1`] = `
 {
   "body": [
@@ -1842,6 +2406,50 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(a)=> {} 1`] = `
           },
         ],
         "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(a, 1, ...b, ...c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+          {
+            "argument": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -2139,6 +2747,39 @@ exports[`Expressions - Call > Expressions - Call (pass) > call(await[1]) 1`] = `
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > export default async(1, ...c,) 1`] = `
+{
+  "body": [
+    {
+      "declaration": {
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": 1,
+          },
+          {
+            "argument": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "sourceType": "module",
   "type": "Program",
 }
 `;
@@ -3432,6 +4073,61 @@ exports[`Expressions - Call > Expressions - Call (pass) > foo(x=1,y=x,x+y) 1`] =
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > function* g() { (a = async(1, ...yield)) => {} } 1`] = `
+"SyntaxError [1:33-1:38]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = async(1, ...yield)) => {} }
+    |                                  ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > function* g() { async(1, ...yield,) } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "value": 1,
+                },
+                {
+                  "argument": {
+                    "argument": null,
+                    "delegate": false,
+                    "type": "YieldExpression",
+                  },
+                  "type": "SpreadElement",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "g",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > i(a, b, ...c); 1`] = `
 {
   "body": [
@@ -3731,6 +4427,47 @@ exports[`Expressions - Call > Expressions - Call (pass) > x = async({a=1}, 2) 1`
 "SyntaxError [1:17-1:18]: Invalid shorthand property initializer
 > 1 | x = async({a=1}, 2)
     |                  ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > x = async(1, ...c,) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "arguments": [
+            {
+              "type": "Literal",
+              "value": 1,
+            },
+            {
+              "argument": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "SpreadElement",
+            },
+          ],
+          "callee": {
+            "name": "async",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "type": "CallExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > yield({a=1}) 1`] = `
