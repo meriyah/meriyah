@@ -3626,7 +3626,7 @@ function parseAssignmentExpression(
    *
    */
   if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-    left = parseConditionalExpression(parser, context, privateScope, left as ESTree.Expression, start);
+    left = parseConditionalExpression(parser, context, privateScope, left as ESTree.Expression, start, inGroup);
   }
 
   return left as ESTree.Expression;
@@ -3684,6 +3684,7 @@ function parseAssignmentExpressionOrPattern(
  * @param parser  Parser object
  * @param context Context masks
  * @param test ESTree AST node
+ * @param inGroup
  */
 function parseConditionalExpression(
   parser: Parser,
@@ -3691,6 +3692,7 @@ function parseConditionalExpression(
   privateScope: PrivateScope | undefined,
   test: ESTree.Expression,
   start: Location,
+  inGroup: 0 | 1,
 ): ESTree.ConditionalExpression {
   // ConditionalExpression ::
   //   LogicalOrExpression
@@ -3700,7 +3702,7 @@ function parseConditionalExpression(
     (context | Context.DisallowIn) ^ Context.DisallowIn,
     privateScope,
     1,
-    0,
+    inGroup,
     parser.tokenStart,
   );
   consume(parser, context | Context.AllowRegExp, Token.Colon);
@@ -3708,7 +3710,7 @@ function parseConditionalExpression(
   // In parsing the first assignment expression in conditional
   // expressions we always accept the 'in' keyword; see ECMA-262,
   // section 11.12, page 58.
-  const alternate = parseExpression(parser, context, privateScope, 1, 0, parser.tokenStart);
+  const alternate = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
   parser.assignable = AssignmentTargetKind.Invalid;
   return parser.finishNode<ESTree.ConditionalExpression>(
     {
@@ -4457,7 +4459,7 @@ function parseMemberOrUpdateExpression(
         nextToken(parser, (context | Context.AllowEscapedKeyword | Context.InGlobal) ^ Context.InGlobal); // skips: '?.'
         parser.flags |= Flags.HasOptionalChaining;
         parser.assignable = AssignmentTargetKind.Invalid;
-        expr = parseOptionalChain(parser, context, privateScope, expr, start);
+        expr = parseOptionalChain(parser, context, privateScope, expr, start, inGroup);
         break;
       }
 
@@ -4481,7 +4483,7 @@ function parseMemberOrUpdateExpression(
         );
     }
 
-    expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, 0, 1, start, isLHS);
+    expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, inGroup, 1, start, isLHS);
   }
 
   // Finalize ChainExpression
@@ -4507,6 +4509,7 @@ function parseMemberOrUpdateExpression(
  * @param parser  Parser object
  * @param context Context masks
  * @param expr  ESTree AST node
+ * @param inGroup
  */
 function parseOptionalChain(
   parser: Parser,
@@ -4514,6 +4517,7 @@ function parseOptionalChain(
   privateScope: PrivateScope | undefined,
   expr: ESTree.Expression,
   start: Location,
+  inGroup: 0 | 1,
 ): ESTree.MemberExpression | ESTree.CallExpression {
   let restoreHasOptionalChaining = false;
   let node;
@@ -4526,7 +4530,7 @@ function parseOptionalChain(
   if (parser.getToken() === Token.LeftBracket) {
     nextToken(parser, context | Context.AllowRegExp);
     const { tokenStart } = parser;
-    const property = parseExpressions(parser, context, privateScope, 0, 1, tokenStart);
+    const property = parseExpressions(parser, context, privateScope, inGroup, 1, tokenStart);
     consume(parser, context, Token.RightBracket);
     parser.assignable = AssignmentTargetKind.Invalid;
     node = parser.finishNode<ESTree.MemberExpression>(
@@ -4540,7 +4544,7 @@ function parseOptionalChain(
       start,
     );
   } else if (parser.getToken() === Token.LeftParen) {
-    const args = parseArguments(parser, context, privateScope, 0);
+    const args = parseArguments(parser, context, privateScope, inGroup);
 
     parser.assignable = AssignmentTargetKind.Invalid;
 
@@ -6233,7 +6237,7 @@ function parseSpreadOrRestElement(
           argument = parseBinaryExpression(parser, context, privateScope, 1, tokenStart, 4, token, argument as any);
         }
         if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-          argument = parseConditionalExpression(parser, context, privateScope, argument as any, tokenStart);
+          argument = parseConditionalExpression(parser, context, privateScope, argument as any, tokenStart, inGroup);
         }
         destructible |=
           parser.assignable & AssignmentTargetKind.Simple
@@ -6701,7 +6705,7 @@ function parseObjectLiteralOrPattern(
                 value = parseBinaryExpression(parser, context, privateScope, 1, tokenStart, 4, token, value);
               }
               if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-                value = parseConditionalExpression(parser, context, privateScope, value, tokenStart);
+                value = parseConditionalExpression(parser, context, privateScope, value, tokenStart, inGroup);
               }
             }
           } else if ((parser.getToken() & Token.IsPatternStart) === Token.IsPatternStart) {
@@ -6772,7 +6776,7 @@ function parseObjectLiteralOrPattern(
                   value = parseBinaryExpression(parser, context, privateScope, 1, tokenStart, 4, token, value);
                 }
                 if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart);
+                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart, inGroup);
                 }
                 destructible |=
                   parser.assignable & AssignmentTargetKind.Simple
@@ -7005,7 +7009,7 @@ function parseObjectLiteralOrPattern(
                   value = parseBinaryExpression(parser, context, privateScope, 1, tokenStart, 4, token, value);
                 }
                 if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart);
+                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart, inGroup);
                 }
                 destructible |=
                   parser.assignable & AssignmentTargetKind.Simple
@@ -7184,7 +7188,7 @@ function parseObjectLiteralOrPattern(
                   value = parseBinaryExpression(parser, context, privateScope, 1, tokenStart, 4, token, value);
                 }
                 if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart);
+                  value = parseConditionalExpression(parser, context, privateScope, value, tokenStart, inGroup);
                 }
                 destructible |=
                   parser.assignable & AssignmentTargetKind.Simple
@@ -8651,7 +8655,7 @@ function parseAsyncArrowOrCallExpression(
           expr = parseBinaryExpression(parser, context, privateScope, 1, start, 4, token, expr as ESTree.Expression);
         }
         if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-          expr = parseConditionalExpression(parser, context, privateScope, expr as ESTree.Expression, start);
+          expr = parseConditionalExpression(parser, context, privateScope, expr as ESTree.Expression, start, 1);
         }
       }
     } else if (token === Token.Ellipsis) {
