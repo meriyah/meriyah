@@ -1,3 +1,28 @@
+## [7.4.6](https://github.com/meriyah/meriyah/compare/v7.4.5...v7.4.6) (2026-12-14)
+
+### Bug Fixes
+
+* **lexer:** allow an escaped contextual keyword as an identifier in sloppy mode ([#745](https://github.com/meriyah/meriyah/issues/745)) ([647d50b](https://github.com/meriyah/meriyah/commit/647d50b0d337d08afe4a5cc1eeb4eadb23bb36a4))
+* **lexer:** read a non-octal decimal literal like 0779.5 as decimal and reject separators in it ([#750](https://github.com/meriyah/meriyah/issues/750)) ([1d64b52](https://github.com/meriyah/meriyah/commit/1d64b5216ab9c3740cccdfb9f8374b316459130d))
+* **lexer:** reject an exponent after a binary, octal or legacy octal literal ([#749](https://github.com/meriyah/meriyah/issues/749)) ([8113cc0](https://github.com/meriyah/meriyah/commit/8113cc098f25c72468f9a2f1069199337a1459ab))
+* **parser:** accept a private name brand check as the operand of `yield` ([#753](https://github.com/meriyah/meriyah/issues/753)) ([7a4ecd8](https://github.com/meriyah/meriyah/commit/7a4ecd890b2e810c65cc87eb8a1acb07b975bc48))
+* **parser:** accept a spread or a trailing comma after a non-parameter argument of an async call ([#765](https://github.com/meriyah/meriyah/issues/765)) ([b15fee5](https://github.com/meriyah/meriyah/commit/b15fee50b69910757569401dbe7fad9ed735be9a))
+* **parser:** accept yield/await behind a nested function boundary in arrow parameters ([#746](https://github.com/meriyah/meriyah/issues/746)) ([1eb8bb8](https://github.com/meriyah/meriyah/commit/1eb8bb8b70cfec09cda2fee0b590c5f5b03bfcc6))
+* **parser:** do not read an arrow function as a statement label ([#762](https://github.com/meriyah/meriyah/issues/762)) ([6e2c305](https://github.com/meriyah/meriyah/commit/6e2c3052541dcaeacfff542ceb6cc0d652becb1c))
+* **parser:** end the statement before a token after a block body arrow ([#757](https://github.com/meriyah/meriyah/issues/757)) ([5ed9eaf](https://github.com/meriyah/meriyah/commit/5ed9eaf2940616a723af8e9e1dc83d003c1046f1))
+* **parser:** keep `await` and `yield` in arrow parameters across async arrows, async calls and parentheses ([#760](https://github.com/meriyah/meriyah/issues/760)) ([e081a2d](https://github.com/meriyah/meriyah/commit/e081a2d26799ab1c062342b1d0bafeb3f3b61d7e))
+* **parser:** keep `await` and `yield` in nested function parameters out of arrow parameters ([#756](https://github.com/meriyah/meriyah/issues/756)) ([a58335e](https://github.com/meriyah/meriyah/commit/a58335e4f7b47a0ebbf6cbeda544075910d4a382))
+* **parser:** reject `await` and `yield` in a template substitution in arrow parameters ([#759](https://github.com/meriyah/meriyah/issues/759)) ([737a012](https://github.com/meriyah/meriyah/commit/737a0121fd3d9f85580c28ed723725f8bff6966d))
+* **parser:** reject `delete` of a private name in an optional chain or in kept parentheses ([#751](https://github.com/meriyah/meriyah/issues/751)) ([5c261ef](https://github.com/meriyah/meriyah/commit/5c261ef405c11fdd9fdc5e2b80da4d964c2fe4b9))
+* **parser:** reject `in` after a comma or in an arrow body in a for-statement init ([#754](https://github.com/meriyah/meriyah/issues/754)) ([bfef7f6](https://github.com/meriyah/meriyah/commit/bfef7f6f8cb8f300598d03fbbd1f4c1923f99c14))
+* **parser:** reject a postfix update or `await` expression as a class heritage ([#755](https://github.com/meriyah/meriyah/issues/755)) ([fa342c9](https://github.com/meriyah/meriyah/commit/fa342c9049b48f4c4a87aa074711f13c7e971017))
+* **parser:** reject a shorthand initializer or duplicate `__proto__` in an async call or parentheses ([#764](https://github.com/meriyah/meriyah/issues/764)) ([ad2f843](https://github.com/meriyah/meriyah/commit/ad2f843588c90aff7d22b222848895ad2e2d779e))
+* **parser:** reject an initializer on a rest element that starts with a literal ([#747](https://github.com/meriyah/meriyah/issues/747)) ([2c92e76](https://github.com/meriyah/meriyah/commit/2c92e762a22496aad077d7e82bacc66471fe2cab))
+* **parser:** reject await and yield in ternary branches, optional chains and member chains in arrow parameters ([#761](https://github.com/meriyah/meriyah/issues/761)) ([dc5695d](https://github.com/meriyah/meriyah/commit/dc5695dabcf472b0c520135c2061d55de2fb4edf))
+* **parser:** reject super() in a static method named constructor ([#758](https://github.com/meriyah/meriyah/issues/758)) ([033cef7](https://github.com/meriyah/meriyah/commit/033cef73bf9b9e77ecde625f6d67574e13fef1f5))
+* **parser:** respect function boundaries for arguments in parameter defaults ([#748](https://github.com/meriyah/meriyah/issues/748)) ([e9152d9](https://github.com/meriyah/meriyah/commit/e9152d96402e812d28937c65dbde3a7dfc12bff1))
+* **parser:** stop continuations of concise body arrows ([#763](https://github.com/meriyah/meriyah/issues/763)) ([ae1dee7](https://github.com/meriyah/meriyah/commit/ae1dee7d18ecea5bb38c30e42727750c0ce7211c))
+
 ## [7.4.5](https://github.com/meriyah/meriyah/compare/v7.4.4...v7.4.5) (2026-12-07)
 
 ### Bug Fixes
