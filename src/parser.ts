@@ -543,8 +543,8 @@ function finishExpressionOrLabelledStatement(
 ): ESTree.ExpressionStatement | ESTree.LabeledStatement {
   if (
     token & Token.IsIdentifier &&
-    // `a => b : c`: an arrow function also starts with an identifier, but it can not be a label
-    initialExpression.type !== 'ArrowFunctionExpression' &&
+    // only an identifier can be a label: `a => b : c` starts with one, but is an arrow function
+    initialExpression.type === 'Identifier' &&
     parser.getToken() === Token.Colon
   ) {
     return parseLabelledStatement(
