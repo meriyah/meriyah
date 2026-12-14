@@ -76,7 +76,8 @@
     "postversion": "git push && git push --tags",
     "prepare": "husky",
     "generate-unicode": "node scripts/generate-unicode.mjs",
-    "generate-test262-whitelist": "npm run build && node test262/generate-test262-whitelist.mjs"
+    "generate-test262-whitelist": "npm run build && node test262/generate-test262-whitelist.mjs",
+    "differential": "npm run build && node scripts/differential.mjs"
   },
   "devDependencies": {
     "@babel/code-frame": "^8.0.0",
