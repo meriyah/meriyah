@@ -121,6 +121,8 @@ describe('Expressions - Async arrow', () => {
   }
 
   fail('Expressions - Async arrow (fail)', [
+    // The token after a concise arrow can not continue it without a group.
+    'x = async a => b++(c)',
     'async () => {} + 1',
     '(a = 1) => 1; async (b, [c]) => { "use strict" }',
     'function *a() { async yield => foo }',
@@ -346,6 +348,21 @@ describe('Expressions - Async arrow', () => {
     'async function f() { async (a, [b = `${await c}`]) => {} }',
     'async function f() { (a = `${await b}`) => {} }',
     'async function f() { (a = new tag`${x}${await b}`) => {} }',
+    'async function f() { (a = await async(x)) => {} }',
+    'async function f() { async (a = await async(x)) => {} }',
+    'async function f() { (a = f(await b, async (x) => 1)) => {} }',
+    'async function f() { (a = async(1, x = await b)) => {} }',
+    'async function f() { (a = async(`${await b}`)) => {} }',
+    'async function f() { (a = async(await b, ...(c))) => {} }',
+    { code: 'async (a = async(1, [await b])) => {}', options: { sourceType: 'module' } },
+    'async function f() { (a = (1, await b)) => {} }',
+    'async function f() { async (a = (1, await b), c = async () => 1) => {} }',
+    'async function f() { (a = (1, await b, [])) => {} }',
+    'async function f() { (a = (`${await b}`, [])) => {} }',
+    'async function f() { (a = async(1, await b, {})) => {} }',
+    'async function f() { (a = async(1, await b)) => {} }',
+    'async function f() { (a = await b + {}) => {} }',
+    'async function f() { (a = async(await b, ...(c), 1)) => {} }',
     'async (await, b = async()) => 2',
     'async (await, b = async () => {}) => 1',
     '({async foo() { var await }})',
@@ -925,6 +942,8 @@ describe('Expressions - Async arrow', () => {
     });
   }
   pass('Expressions - Async arrow', [
+    // A concise arrow ends before the next statement through ASI.
+    'x = async a => b++\n(c)',
     // A token after a line break can only start a new statement through ASI.
     'async () => {}\n`t`',
     'x = async () => {}\n+1',
@@ -990,5 +1009,9 @@ describe('Expressions - Async arrow', () => {
     '([a = b ? await : c]) => {}',
     '({a = b ? await : c}) => {}',
     'async (a = b ? 1 : 2) => {}',
+    'async function f() { (a = async (x) => await b) => {} }',
+    'async function f() { (await async(x), (a) => {}) }',
+    'async function f() { (a = await async(1, x)) }',
+    { code: 'async(1, b + c, d.e)', options: { ranges: true } },
   ]);
 });

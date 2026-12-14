@@ -1182,10 +1182,228 @@ exports[`Expressions - Call > Expressions - Call (pass) > async().a 1`] = `
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > async(...x, {a=1}, 2) 1`] = `
+"SyntaxError [1:19-1:20]: Invalid shorthand property initializer
+> 1 | async(...x, {a=1}, 2)
+    |                    ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async([{a=1}], 2) 1`] = `
+"SyntaxError [1:15-1:16]: Invalid shorthand property initializer
+> 1 | async([{a=1}], 2)
+    |                ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1, __proto__: 2}, 3) 1`] = `
+"SyntaxError [1:36-1:37]: Property name __proto__ appears more than once in object literal
+> 1 | async({__proto__: 1, __proto__: 2}, 3)
+    |                                     ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1, __proto__}, 2) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "type": "Literal",
+                  "value": 1,
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": true,
+                "type": "Property",
+                "value": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          {
+            "type": "Literal",
+            "value": 2,
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1}, {__proto__: 2}, 3) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "type": "Literal",
+                  "value": 1,
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "type": "Literal",
+                  "value": 2,
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          {
+            "type": "Literal",
+            "value": 3,
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}) 1`] = `
 "SyntaxError [1:11-1:12]: Invalid shorthand property initializer
 > 1 | async({a=1})
     |            ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, (b)) 1`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, (b))
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, 2) 1`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, 2)
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, 2) 2`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, 2)
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, b) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": true,
+                "type": "Property",
+                "value": {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "value": 1,
+                  },
+                  "type": "AssignmentPattern",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}. {b=2}, {c=3} = {})) 1`] = `
@@ -1282,6 +1500,18 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({a}) 1`] = `
   "start": 0,
   "type": "Program",
 }
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({b: {__proto__: 1, __proto__: 2}}, 3) 1`] = `
+"SyntaxError [1:41-1:42]: Property name __proto__ appears more than once in object literal
+> 1 | async({b: {__proto__: 1, __proto__: 2}}, 3)
+    |                                          ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async({b: {a=1}}, 2) 1`] = `
+"SyntaxError [1:18-1:19]: Invalid shorthand property initializer
+> 1 | async({b: {a=1}}, 2)
+    |                   ^ Invalid shorthand property initializer"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async({c=3} = {}) 1`] = `
@@ -1774,6 +2004,12 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(async(async(asyn
   "start": 0,
   "type": "Program",
 }
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(x, {a=1}, 2) 1`] = `
+"SyntaxError [1:16-1:17]: Invalid shorthand property initializer
+> 1 | async(x, {a=1}, 2)
+    |                 ^ Invalid shorthand property initializer"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(x,) => x 1`] = `
@@ -3489,6 +3725,12 @@ exports[`Expressions - Call > Expressions - Call (pass) > obj
   "start": 0,
   "type": "Program",
 }
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > x = async({a=1}, 2) 1`] = `
+"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
+> 1 | x = async({a=1}, 2)
+    |                  ^ Invalid shorthand property initializer"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > yield({a=1}) 1`] = `
