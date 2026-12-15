@@ -169,6 +169,20 @@ describe('Expressions - Rest', () => {
     '([...{}.x = 1]) => 1;',
     '(...{}.x = 1) => 1;',
     'async (...{}.x = 1) => 1;',
+    // A rest parameter has to be a binding, so a member expression or a parenthesized target is not allowed
+    '(...a.b) => 1;',
+    '(...a[b]) => 1;',
+    '(a, ...b.c) => 1;',
+    '(...(a)) => 1;',
+    '(...[a.b]) => 1;',
+    '(...{a: b.c}) => 1;',
+    '(...{a}.b) => 1;',
+    '(...[a][0]) => 1;',
+    'x = (...a.b) => 1;',
+    'class A extends B { m() { (...super.a) => 1; } }',
+    { code: '(...a.b) => 1;', options: { webcompat: true } },
+    { code: '(...a.b) => 1;', options: { sourceType: 'module' } },
+    '(...{__proto__: a, __proto__: b});',
   ]);
 
   pass('Expressions - Rest (pass)', [
@@ -185,5 +199,12 @@ describe('Expressions - Rest', () => {
     '({...{}.x = 1});',
     '[...{}.x] = c;',
     '({...{}[x]} = c);',
+    '(...a) => 1;',
+    '(a, ...[b]) => 1;',
+    '(...{a: b}) => 1;',
+    '(...[a = b.c]) => 1;',
+    '(...{__proto__: a, __proto__: b}) => 1;',
+    '[...a.b] = c;',
+    'f(...a.b);',
   ]);
 });
