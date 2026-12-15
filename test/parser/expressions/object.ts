@@ -1423,6 +1423,25 @@ describe('Expressions - Object', () => {
     '({"a": {__proto__: a, __proto__: b}.x})',
     '({0: {__proto__: a, __proto__: b}[k]})',
     '({[k]: {__proto__: a, __proto__: b}.x})',
+    '({a: {}?.b += 1})',
+    '({"a": []`t` += 1})',
+    '({0: {}?.b = 1})',
+    '({[k]: {}?.b += 1})',
+    '({[k]: a?.b = 1})',
+    '({[k]: this = 1})',
+    '({[k]: async () => {} = 1})',
+    'x = {a: {}?.b ||= 1}',
+    '({a: []?.[0] = 1})',
+    '({a: {}?.() = 1})',
+    '({a: {}.b?.c = 1})',
+    '({a: {}`t` = 1})',
+    '({get: []`t` = 1})',
+    '({a: {}.b++ = 1})',
+    '({a: {}() = 1})',
+    { code: '({a: {}() ||= 1})', options: { webcompat: true } },
+    { code: '({a: {}() &&= 1})', options: { webcompat: true } },
+    { code: '({[k]: f() ??= 1})', options: { webcompat: true } },
+    'let {a: {}?.b = 1} = y;',
   ]);
 
   pass('Expressions - Object (pass)', [
@@ -1889,5 +1908,10 @@ describe('Expressions - Object', () => {
     '({"x": {y: z}}) => x',
     { code: '({1n:1})', options: { ranges: true } },
     { code: '({*1n\n(){}})', options: { ranges: true, loc: true } },
+    '({a: {}.b += 1})',
+    '({"a": [].b ??= 1})',
+    '({[k]: {}[0] &&= 1})',
+    '({0: {}.b = 1} = x)',
+    { code: '({a: {}() = 1})', options: { webcompat: true } },
   ]);
 });

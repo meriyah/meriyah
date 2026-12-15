@@ -276,6 +276,12 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({ x*(){} }) 1`] =
     |     ^ Unexpected token: '*'"
 `;
 
+exports[`Expressions - Object > Expressions - Object (fail) > ({"a": []\`t\` += 1}) 1`] = `
+"SyntaxError [1:7-1:12]: Invalid left-hand side in assignment
+> 1 | ({"a": []\`t\` += 1})
+    |        ^^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Object > Expressions - Object (fail) > ({"a": {__proto__: a, __proto__: b}.x}) 1`] = `
 "SyntaxError [1:35-1:36]: Property name __proto__ appears more than once in object literal
 > 1 | ({"a": {__proto__: a, __proto__: b}.x})
@@ -966,6 +972,36 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: {__proto__:
     |                                    ^ Property name __proto__ appears more than once in object literal"
 `;
 
+exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: {}?.b += 1}) 1`] = `
+"SyntaxError [1:7-1:12]: Invalid left-hand side in assignment
+> 1 | ({[k]: {}?.b += 1})
+    |        ^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: a?.b = 1}) 1`] = `
+"SyntaxError [1:7-1:11]: Invalid left-hand side in assignment
+> 1 | ({[k]: a?.b = 1})
+    |        ^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: async () => {} = 1}) 1`] = `
+"SyntaxError [1:7-1:21]: Invalid left-hand side in assignment
+> 1 | ({[k]: async () => {} = 1})
+    |        ^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: f() ??= 1}) 1`] = `
+"SyntaxError [1:7-1:10]: Invalid left-hand side in assignment
+> 1 | ({[k]: f() ??= 1})
+    |        ^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({[k]: this = 1}) 1`] = `
+"SyntaxError [1:7-1:11]: Invalid left-hand side in assignment
+> 1 | ({[k]: this = 1})
+    |        ^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Object > Expressions - Object (fail) > ({[x] = 42, y = 15}) 1`] = `
 "SyntaxError [1:6-1:7]: A computed property name must be followed by a colon or paren
 > 1 | ({[x] = 42, y = 15})
@@ -982,6 +1018,12 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({0: {__proto__: a
 "SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
 > 1 | ({0: {__proto__: a, __proto__: b}[k]})
     |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({0: {}?.b = 1}) 1`] = `
+"SyntaxError [1:5-1:10]: Invalid left-hand side in assignment
+> 1 | ({0: {}?.b = 1})
+    |      ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > ({0} = 0) 1`] = `
@@ -1110,6 +1152,12 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({a: ({d = 1,c = 1
     |                    ^ Pattern can not have a tail"
 `;
 
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: []?.[0] = 1}) 1`] = `
+"SyntaxError [1:5-1:12]: Invalid left-hand side in assignment
+> 1 | ({a: []?.[0] = 1})
+    |      ^^^^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Object > Expressions - Object (fail) > ({a: [{__proto__: a, __proto__: b}].x}) 1`] = `
 "SyntaxError [1:35-1:36]: Property name __proto__ appears more than once in object literal
 > 1 | ({a: [{__proto__: a, __proto__: b}].x})
@@ -1132,6 +1180,54 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({a: {__proto__: a
 "SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
 > 1 | ({a: {__proto__: a, __proto__: b}.x})
     |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}() &&= 1}) 1`] = `
+"SyntaxError [1:5-1:9]: Invalid left-hand side in assignment
+> 1 | ({a: {}() &&= 1})
+    |      ^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}() = 1}) 1`] = `
+"SyntaxError [1:5-1:9]: Invalid left-hand side in assignment
+> 1 | ({a: {}() = 1})
+    |      ^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}() ||= 1}) 1`] = `
+"SyntaxError [1:5-1:9]: Invalid left-hand side in assignment
+> 1 | ({a: {}() ||= 1})
+    |      ^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}.b++ = 1}) 1`] = `
+"SyntaxError [1:5-1:11]: Invalid left-hand side in assignment
+> 1 | ({a: {}.b++ = 1})
+    |      ^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}.b?.c = 1}) 1`] = `
+"SyntaxError [1:5-1:12]: Invalid left-hand side in assignment
+> 1 | ({a: {}.b?.c = 1})
+    |      ^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}?.() = 1}) 1`] = `
+"SyntaxError [1:5-1:11]: Invalid left-hand side in assignment
+> 1 | ({a: {}?.() = 1})
+    |      ^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}?.b += 1}) 1`] = `
+"SyntaxError [1:5-1:10]: Invalid left-hand side in assignment
+> 1 | ({a: {}?.b += 1})
+    |      ^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > ({a: {}\`t\` = 1}) 1`] = `
+"SyntaxError [1:5-1:10]: Invalid left-hand side in assignment
+> 1 | ({a: {}\`t\` = 1})
+    |      ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > ({a: {d = 1,c = 1}.c = 2} = {}); 1`] = `
@@ -1530,10 +1626,16 @@ exports[`Expressions - Object > Expressions - Object (fail) > ({get x() {}}) => 
     |                ^^ The left-hand side of the arrow can only be destructed through assignment"
 `;
 
+exports[`Expressions - Object > Expressions - Object (fail) > ({get: []\`t\` = 1}) 1`] = `
+"SyntaxError [1:7-1:12]: Invalid left-hand side in assignment
+> 1 | ({get: []\`t\` = 1})
+    |        ^^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Object > Expressions - Object (fail) > ({ident: [foo, bar].join("") = x} = x) 1`] = `
-"SyntaxError [1:9-1:32]: Invalid left-hand side in assignment
+"SyntaxError [1:9-1:28]: Invalid left-hand side in assignment
 > 1 | ({ident: [foo, bar].join("") = x} = x)
-    |          ^^^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+    |          ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > ({ident: [foo, bar].join("")} = x) 1`] = `
@@ -2358,6 +2460,12 @@ exports[`Expressions - Object > Expressions - Object (fail) > let {...x, ...y} =
     |                  ^ The binding declaration is not destructible"
 `;
 
+exports[`Expressions - Object > Expressions - Object (fail) > let {a: {}?.b = 1} = y; 1`] = `
+"SyntaxError [1:8-1:13]: Invalid left-hand side in assignment
+> 1 | let {a: {}?.b = 1} = y;
+    |         ^^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Expressions - Object > Expressions - Object (fail) > let a, r1; ({a:(a1 = r1) = 44} = {}) 1`] = `
 "SyntaxError [1:15-1:24]: Invalid left-hand side in assignment
 > 1 | let a, r1; ({a:(a1 = r1) = 44} = {})
@@ -2692,6 +2800,12 @@ exports[`Expressions - Object > Expressions - Object (fail) > x = {__proto__: 1,
 "SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
 > 1 | x = {__proto__: 1, "__proto__": 2}
     |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Object > Expressions - Object (fail) > x = {a: {}?.b ||= 1} 1`] = `
+"SyntaxError [1:8-1:13]: Invalid left-hand side in assignment
+> 1 | x = {a: {}?.b ||= 1}
+    |         ^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Expressions - Object > Expressions - Object (fail) > x({get "abc": x}); 1`] = `
@@ -3529,6 +3643,55 @@ exports[`Expressions - Object > Expressions - Object (pass) > ({ x: x[Y] } = x);
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Object > Expressions - Object (pass) > ({"a": [].b ??= 1}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "type": "Literal",
+              "value": "a",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "left": {
+                "computed": false,
+                "object": {
+                  "elements": [],
+                  "type": "ArrayExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "??=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
@@ -7017,6 +7180,55 @@ exports[`Expressions - Object > Expressions - Object (pass) > ({[k]: {__proto__:
 }
 `;
 
+exports[`Expressions - Object > Expressions - Object (pass) > ({[k]: {}[0] &&= 1}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": true,
+            "key": {
+              "name": "k",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "left": {
+                "computed": true,
+                "object": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "property": {
+                  "type": "Literal",
+                  "value": 0,
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "&&=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Object > Expressions - Object (pass) > ({[sourceKey()]: target()[targetKey()]} = source()); 1`] = `
 {
   "body": [
@@ -7256,6 +7468,62 @@ exports[`Expressions - Object > Expressions - Object (pass) > ({}=x); 1`] = `
       "expression": {
         "left": {
           "properties": [],
+          "type": "ObjectPattern",
+        },
+        "operator": "=",
+        "right": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Object > Expressions - Object (pass) > ({0: {}.b = 1} = x) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "properties": [
+            {
+              "computed": false,
+              "key": {
+                "type": "Literal",
+                "value": 0,
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "left": {
+                  "computed": false,
+                  "object": {
+                    "properties": [],
+                    "type": "ObjectExpression",
+                  },
+                  "optional": false,
+                  "property": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                  "type": "MemberExpression",
+                },
+                "right": {
+                  "type": "Literal",
+                  "value": 1,
+                },
+                "type": "AssignmentPattern",
+              },
+            },
+          ],
           "type": "ObjectPattern",
         },
         "operator": "=",
@@ -8508,6 +8776,100 @@ exports[`Expressions - Object > Expressions - Object (pass) > ({a: {__proto__: a
           "type": "Identifier",
         },
         "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Object > Expressions - Object (pass) > ({a: {}() = 1}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "left": {
+                "arguments": [],
+                "callee": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "type": "CallExpression",
+              },
+              "operator": "=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Object > Expressions - Object (pass) > ({a: {}.b += 1}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "left": {
+                "computed": false,
+                "object": {
+                  "properties": [],
+                  "type": "ObjectExpression",
+                },
+                "optional": false,
+                "property": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "+=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
       },
       "type": "ExpressionStatement",
     },
