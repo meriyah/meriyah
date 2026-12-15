@@ -238,7 +238,7 @@ describe('Expressions - Call', () => {
     });
   }
 
-  fail('Expressions - Call (pass)', [
+  fail('Expressions - Call (fail)', [
     'a.b( c() ).d.e().().f.g.();',
     'a.b( c() ).d.e(()).f.g',
     'foo({a=1})',
@@ -265,6 +265,11 @@ describe('Expressions - Call', () => {
     'async(1, ...{a=1})',
     'async function f() { (a = async(1, ...await b)) => {} }',
     'function* g() { (a = async(1, ...yield)) => {} }',
+    // A rest parameter can't have an initializer
+    'async(...[b] = c) => 1',
+    'async(a, ...{b} = c) => 1',
+    // `[1]` isn't a pattern
+    'async(...[1] = c)',
     { code: 'yield({c=3} = {})', options: { impliedStrict: true } },
     { code: 'yield({a})', options: { impliedStrict: true } },
     'foo(,)',
@@ -297,6 +302,13 @@ describe('Expressions - Call', () => {
     'async function f() { async(1, ...await b,) }',
     'function* g() { async(1, ...yield,) }',
     { code: 'export default async(1, ...c,)', options: { sourceType: 'module' } },
+    // A spread argument can be an assignment to a pattern
+    { code: 'async(...[b] = c)', options: { ranges: true } },
+    'async(...{b} = c)',
+    'async(a, ...[b] = c)',
+    'async(...[b] = c, d)',
+    'async(...[a.b] = c,)',
+    'x = async(...{b} = c)',
     {
       code: outdent`
         obj
