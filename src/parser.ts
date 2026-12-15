@@ -3592,11 +3592,16 @@ function parseAssignmentExpression(
       reinterpretToPattern(parser, left!);
     }
 
+    // An enclosing pattern reports the call, not the whole assignment, `[f() = 1] = c`
+    const callRange: [Location, Location] | null =
+      parser.assignable & AssignmentTargetKind.WebCompat ? [start, parser.startPosition] : null;
+
     nextToken(parser, context | Context.AllowRegExp);
 
     const right = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
 
     parser.assignable = AssignmentTargetKind.Invalid;
+    if (callRange) parser.invalidTargetRange = callRange;
 
     return parser.finishNode(
       isPattern
@@ -3667,9 +3672,15 @@ function parseAssignmentExpressionOrPattern(
     throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
   }
 
+  // An enclosing pattern reports the call, not the whole assignment, `({a: {}() = 1} = c)`
+  const callRange: [Location, Location] | null =
+    parser.assignable & AssignmentTargetKind.WebCompat ? [start, parser.startPosition] : null;
+
   nextToken(parser, context | Context.AllowRegExp);
 
   const right = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
+
+  if (callRange) parser.invalidTargetRange = callRange;
 
   left = parser.finishNode(
     isPattern
@@ -5869,12 +5880,18 @@ function parseArrayExpressionOrPattern(
 
         if (parser.getToken() === Token.Assign) {
           if (parser.assignable & AssignmentTargetKind.Invalid) parser.report(Errors.CantAssignTo);
+          // A call is only assignable for web compatibility, it can't be destructured into, `[async() = 1] = c`
+          const callRange: [Location, Location] | null =
+            parser.assignable & AssignmentTargetKind.WebCompat ? [tokenStart, parser.startPosition] : null;
+          if (callRange) destructible |= DestructuringKind.CannotDestruct;
 
           nextToken(parser, context | Context.AllowRegExp);
 
           scope?.addVarOrBlock(context, tokenValue, kind, tokenStart, currentLocation, origin);
 
           const right = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
+
+          if (callRange) parser.invalidTargetRange = callRange;
 
           left = parser.finishNode(
             isPattern
@@ -5896,7 +5913,7 @@ function parseArrayExpressionOrPattern(
             (parser.destructible & DestructuringKind.Yield ? DestructuringKind.Yield : 0) |
             (parser.destructible & DestructuringKind.Await ? DestructuringKind.Await : 0);
         } else if (parser.getToken() === Token.Comma || parser.getToken() === Token.RightBracket) {
-          if (parser.assignable & AssignmentTargetKind.Invalid) {
+          if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
             destructible |= DestructuringKind.CannotDestruct;
           } else {
             scope?.addVarOrBlock(context, tokenValue, kind, tokenStart, currentLocation, origin);
@@ -5915,7 +5932,8 @@ function parseArrayExpressionOrPattern(
           left = parseMemberOrUpdateExpression(parser, context, privateScope, left, inGroup, 0, tokenStart);
 
           if (parser.getToken() !== Token.Comma && parser.getToken() !== Token.RightBracket) {
-            if (parser.getToken() !== Token.Assign) destructible |= DestructuringKind.CannotDestruct;
+            if (parser.getToken() !== Token.Assign || parser.assignable & AssignmentTargetKind.WebCompat)
+              destructible |= DestructuringKind.CannotDestruct;
             left = parseAssignmentExpression(parser, context, privateScope, inGroup, isPattern, tokenStart, left);
           } else if (parser.getToken() !== Token.Assign) {
             destructible |=
@@ -5949,7 +5967,7 @@ function parseArrayExpressionOrPattern(
         } else {
           left = parseMemberOrUpdateExpression(parser, context, privateScope, left, inGroup, 0, tokenStart);
           destructible =
-            parser.assignable & AssignmentTargetKind.Invalid
+            parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)
               ? DestructuringKind.CannotDestruct
               : DestructuringKind.Assignable;
 
@@ -5990,7 +6008,8 @@ function parseArrayExpressionOrPattern(
 
         if (parser.getToken() !== Token.Comma && parser.getToken() !== Token.RightBracket) {
           // `[a + b] = c`, `[#x in o] = c`: only `=` keeps the element an assignment target
-          if (parser.getToken() !== Token.Assign) destructible |= DestructuringKind.CannotDestruct;
+          if (parser.getToken() !== Token.Assign || parser.assignable & AssignmentTargetKind.WebCompat)
+            destructible |= DestructuringKind.CannotDestruct;
           left = parseAssignmentExpression(parser, context, privateScope, inGroup, isPattern, tokenStart, left);
           // `[(a) = 1]` is only valid as an assignment pattern
           if (token === Token.LeftParen) {
@@ -6002,7 +6021,7 @@ function parseArrayExpressionOrPattern(
             // `["s".x = 1] = c`: a member expression is only valid as an assignment target
             destructible |= DestructuringKind.Assignable;
           }
-        } else if (parser.assignable & AssignmentTargetKind.Invalid) {
+        } else if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
           destructible |= DestructuringKind.CannotDestruct;
         } else if (token === Token.LeftParen) {
           destructible |=
@@ -6067,7 +6086,8 @@ function parseArrayExpressionOrPattern(
 /**
  * Range to report for an element of an array or object literal that can't be an
  * assignment target. A nested array or object reports its own element instead,
- * `[[a + b]] = c` and `[...[a + b]] = c` point at `a + b`.
+ * `[[a + b]] = c` and `[...[a + b]] = c` point at `a + b`, and an assignment to a
+ * call reports the call, `[f() = 1] = c` points at `f()`.
  *
  * @param parser Parser object
  * @param node The element, or the value of a property
@@ -6080,7 +6100,13 @@ function invalidTargetRangeOf(parser: Parser, node: any, start: Location): [Loca
     (target.type === 'ArrayExpression' ||
       target.type === 'ArrayPattern' ||
       target.type === 'ObjectExpression' ||
-      target.type === 'ObjectPattern')
+      target.type === 'ObjectPattern' ||
+      // Only `[f() = 1] = c`, not `[(f() = 1)] = c`, `[...f() = 1] = c` or `[f() += 1] = c`
+      (target === node &&
+        target.type === 'AssignmentExpression' &&
+        target.operator === '=' &&
+        target.left.type === 'CallExpression' &&
+        parser.invalidTargetRange[0].index === start.index))
   ) {
     return parser.invalidTargetRange;
   }
@@ -6215,7 +6241,7 @@ function parseSpreadOrRestElement(
       argument = parseAssignmentExpression(parser, context, privateScope, inGroup, isPattern, tokenStart, argument);
     }
 
-    if (parser.assignable & AssignmentTargetKind.Invalid) {
+    if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
       destructible |= DestructuringKind.CannotDestruct;
     } else if (token === closingToken || token === Token.Comma) {
       scope?.addVarOrBlock(context, tokenValue, kind, tokenStart, currentLocation, origin);
@@ -6695,7 +6721,7 @@ function parseObjectLiteralOrPattern(
             if (parser.getToken() === Token.Comma || parser.getToken() === Token.RightBrace) {
               if (token === Token.Assign || token === Token.RightBrace || token === Token.Comma) {
                 destructible |= parser.destructible & DestructuringKind.Await ? DestructuringKind.Await : 0;
-                if (parser.assignable & AssignmentTargetKind.Invalid) {
+                if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
                   destructible |= DestructuringKind.CannotDestruct;
                 } else if ((tokenAfterColon & Token.IsIdentifier) === Token.IsIdentifier) {
                   scope?.addVarOrBlock(context, valueAfterColon, kind, tokenStart, currentLocation, origin);
@@ -6707,7 +6733,7 @@ function parseObjectLiteralOrPattern(
                     : DestructuringKind.CannotDestruct;
               }
             } else if ((parser.getToken() & Token.IsAssignOp) === Token.IsAssignOp) {
-              if (parser.assignable & AssignmentTargetKind.Invalid) {
+              if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
                 destructible |= DestructuringKind.CannotDestruct;
               } else if (token !== Token.Assign) {
                 destructible |= DestructuringKind.Assignable;
@@ -6775,7 +6801,7 @@ function parseObjectLiteralOrPattern(
               );
 
               destructible =
-                parser.assignable & AssignmentTargetKind.Invalid
+                parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)
                   ? DestructuringKind.CannotDestruct
                   : DestructuringKind.Assignable;
 
@@ -6824,7 +6850,7 @@ function parseObjectLiteralOrPattern(
               value = parseMemberOrUpdateExpression(parser, context, privateScope, value, inGroup, 0, tokenStart);
 
               destructible =
-                parser.assignable & AssignmentTargetKind.Invalid
+                parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)
                   ? DestructuringKind.CannotDestruct
                   : DestructuringKind.Assignable;
 
@@ -6936,7 +6962,7 @@ function parseObjectLiteralOrPattern(
 
             if (parser.getToken() === Token.Comma || parser.getToken() === Token.RightBrace) {
               if (token === Token.Assign || token === Token.RightBrace || token === Token.Comma) {
-                if (parser.assignable & AssignmentTargetKind.Invalid) {
+                if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
                   destructible |= DestructuringKind.CannotDestruct;
                 } else {
                   scope?.addVarOrBlock(context, valueAfterColon, kind, start, currentLocation, origin);
@@ -6948,7 +6974,7 @@ function parseObjectLiteralOrPattern(
                     : DestructuringKind.CannotDestruct;
               }
             } else if (parser.getToken() === Token.Assign) {
-              if (parser.assignable & AssignmentTargetKind.Invalid) {
+              if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
                 destructible |= DestructuringKind.CannotDestruct;
               } else if (token !== Token.Assign) {
                 destructible |= DestructuringKind.Assignable;
@@ -7010,7 +7036,7 @@ function parseObjectLiteralOrPattern(
                 tokenStart,
               );
               destructible =
-                parser.assignable & AssignmentTargetKind.Invalid
+                parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)
                   ? DestructuringKind.CannotDestruct
                   : DestructuringKind.Assignable;
 
@@ -7124,7 +7150,7 @@ function parseObjectLiteralOrPattern(
               );
             } else if (parser.getToken() === Token.Comma || parser.getToken() === Token.RightBrace) {
               if (token === Token.Assign || token === Token.RightBrace || token === Token.Comma) {
-                if (parser.assignable & AssignmentTargetKind.Invalid) {
+                if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
                   destructible |= DestructuringKind.CannotDestruct;
                 } else if ((tokenAfterColon & Token.IsIdentifier) === Token.IsIdentifier) {
                   scope?.addVarOrBlock(context, tokenValue, kind, tokenStart, currentLocation, origin);
@@ -7190,7 +7216,7 @@ function parseObjectLiteralOrPattern(
               );
 
               destructible =
-                parser.assignable & AssignmentTargetKind.Invalid
+                parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)
                   ? destructible | DestructuringKind.CannotDestruct
                   : DestructuringKind.Assignable;
 
@@ -7605,13 +7631,14 @@ function parseParenthesizedExpression(
       expr = parsePrimaryExpression(parser, context, privateScope, kind, 0, 1, 1, 1, tokenStart, Origin.None);
 
       if (parser.getToken() === Token.RightParen || parser.getToken() === Token.Comma) {
-        if (parser.assignable & AssignmentTargetKind.Invalid) {
+        if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
           destructible |= DestructuringKind.CannotDestruct;
           isNonSimpleParameterList = 1;
         }
       } else {
         if (parser.getToken() === Token.Assign) {
           isNonSimpleParameterList = 1;
+          if (parser.assignable & AssignmentTargetKind.WebCompat) destructible |= DestructuringKind.CannotDestruct;
         } else {
           destructible |= DestructuringKind.CannotDestruct;
         }
@@ -8631,13 +8658,14 @@ function parseAsyncArrowOrCallExpression(
       expr = parsePrimaryExpression(parser, context, privateScope, kind, 0, 1, 1, 1, tokenStart);
 
       if (parser.getToken() === Token.RightParen || parser.getToken() === Token.Comma) {
-        if (parser.assignable & AssignmentTargetKind.Invalid) {
+        if (parser.assignable & (AssignmentTargetKind.Invalid | AssignmentTargetKind.WebCompat)) {
           destructible |= DestructuringKind.CannotDestruct;
           isNonSimpleParameterList = 1;
         }
       } else {
         if (parser.getToken() === Token.Assign) {
           isNonSimpleParameterList = 1;
+          if (parser.assignable & AssignmentTargetKind.WebCompat) destructible |= DestructuringKind.CannotDestruct;
         } else {
           destructible |= DestructuringKind.CannotDestruct;
         }

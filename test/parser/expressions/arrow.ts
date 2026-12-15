@@ -920,6 +920,9 @@ describe('Expressions - Arrow', () => {
     '([{"foo": y.z}] = a) => b',
     '([{1: y.z} = a]) => b',
     '({333: y.z} = a) => b',
+    { code: '(async()) => 1', options: { webcompat: true } },
+    { code: '(a, async(b)) => 1', options: { webcompat: true } },
+    { code: '(async() = 1) => 1', options: { webcompat: true } },
   ]);
 
   for (const text of [
@@ -1442,5 +1445,6 @@ describe('Expressions - Arrow', () => {
       ()=>{}
       [a]=b
     `,
+    { code: '(async() = 1, async(b))', options: { webcompat: true } },
   ]);
 });

@@ -596,6 +596,9 @@ describe('Expressions - Async arrow', () => {
     'async (a = f(...await)) => {}',
     'async (a = [...(await)]) => {}',
     { code: '(a = f(...await b)) => {}', options: { sourceType: 'module' } },
+    { code: 'async (async()) => 1', options: { webcompat: true } },
+    { code: 'async (a, async(b)) => 1', options: { webcompat: true } },
+    { code: 'async (async(a) = 1) => 1', options: { webcompat: true } },
   ]);
 
   for (const text of [
@@ -1026,5 +1029,6 @@ describe('Expressions - Async arrow', () => {
     'async function f() { (a = f(...await b)) }',
     'async function f() { (a = async () => f(...await b)) => {} }',
     'async function f() { f(...await b); (a) => 1 }',
+    { code: 'async(async(a) = 1, async(b))', options: { webcompat: true } },
   ]);
 });
