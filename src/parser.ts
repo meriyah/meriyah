@@ -6228,6 +6228,9 @@ function parseSpreadOrRestElement(
       if (parser.destructible & DestructuringKind.HasToDestruct) parser.report(Errors.InvalidDestructuringTarget);
       if (parser.destructible & DestructuringKind.SeenProto) parser.report(Errors.DuplicateProto);
 
+      // Without `=` the literal isn't a pattern, so it can't be the target of `+=`, `[...[b] += c]`
+      parser.assignable = AssignmentTargetKind.Invalid;
+
       argument = parseMemberOrUpdateExpression(parser, context, privateScope, argument, inGroup, 0, tokenStart);
 
       destructible |= parser.assignable & AssignmentTargetKind.Simple ? 0 : DestructuringKind.CannotDestruct;
