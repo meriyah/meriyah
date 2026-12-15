@@ -5958,7 +5958,6 @@ function parseArrayExpressionOrPattern(
           privateScope,
           Token.RightBracket,
           kind,
-          0,
           inGroup,
           isPattern,
           origin,
@@ -6153,7 +6152,6 @@ function parseArrayOrObjectAssignmentPattern(
  * @param privateScope
  * @param closingToken
  * @param kind Binding kind
- * @param isAsync
  * @param isGroup
  * @param isPattern
  * @param origin Binding origin
@@ -6165,7 +6163,6 @@ function parseSpreadOrRestElement(
   privateScope: PrivateScope | undefined,
   closingToken: Token,
   kind: BindingKind,
-  isAsync: 0 | 1,
   inGroup: 0 | 1,
   isPattern: 0 | 1,
   origin: Origin = Origin.None,
@@ -6305,9 +6302,6 @@ function parseSpreadOrRestElement(
   }
 
   if (parser.getToken() !== closingToken) {
-    if (kind & BindingKind.ArgumentList)
-      destructible |= isAsync ? DestructuringKind.CannotDestruct : DestructuringKind.Assignable;
-
     if (consumeOpt(parser, context | Context.AllowRegExp, Token.Assign)) {
       if (destructible & DestructuringKind.CannotDestruct) parser.report(Errors.CantAssignTo);
 
@@ -6594,7 +6588,6 @@ function parseObjectLiteralOrPattern(
           privateScope,
           Token.RightBrace,
           kind,
-          0,
           inGroup,
           isPattern,
           origin,
@@ -7435,7 +7428,7 @@ function parseMethodFormals(
       } else if (parser.getToken() === Token.LeftBracket) {
         left = parseArrayExpressionOrPattern(parser, context, scope, privateScope, 1, inGroup, 1, type);
       } else if (parser.getToken() === Token.Ellipsis) {
-        left = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, type, 0, inGroup, 1);
+        left = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, type, inGroup, 1);
       }
 
       isNonSimpleParameterList = 1;
@@ -7660,7 +7653,7 @@ function parseParenthesizedExpression(
         }
       }
     } else if (token === Token.Ellipsis) {
-      expr = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 0, 1, 0);
+      expr = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 1, 0);
 
       if (parser.destructible & DestructuringKind.CannotDestruct) parser.report(Errors.InvalidRestArg);
 
@@ -8206,7 +8199,7 @@ function parseFormalParametersOrFormalList(
       } else if (token === Token.LeftBracket) {
         left = parseArrayExpressionOrPattern(parser, context, scope, privateScope, 1, inGroup, 1, kind);
       } else if (token === Token.Ellipsis) {
-        left = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 0, inGroup, 1);
+        left = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, inGroup, 1);
       } else {
         parser.report(Errors.UnexpectedToken, KeywordDescTable[token & Token.Type]);
       }
@@ -8670,7 +8663,7 @@ function parseAsyncArrowOrCallExpression(
         }
       }
     } else if (token === Token.Ellipsis) {
-      expr = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 1, 1, 0);
+      expr = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 1, 0);
 
       destructible |=
         (parser.getToken() === Token.RightParen ? 0 : DestructuringKind.CannotDestruct) | parser.destructible;

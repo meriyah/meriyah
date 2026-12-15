@@ -1415,6 +1415,264 @@ exports[`Expressions - Call > Expressions - Call (pass) > async().a 1`] = `
 }
 `;
 
+exports[`Expressions - Call > Expressions - Call (pass) > async(...[1] = c) 1`] = `
+"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
+> 1 | async(...[1] = c)
+    |                ^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(...[a.b] = c,) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "argument": {
+              "left": {
+                "elements": [
+                  {
+                    "computed": false,
+                    "object": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "property": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "type": "MemberExpression",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(...[b] = c) => 1 1`] = `
+"SyntaxError [1:18-1:20]: Invalid left-hand side in async arrow
+> 1 | async(...[b] = c) => 1
+    |                   ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(...[b] = c) 1`] = `
+{
+  "body": [
+    {
+      "end": 17,
+      "expression": {
+        "arguments": [
+          {
+            "argument": {
+              "end": 16,
+              "left": {
+                "elements": [
+                  {
+                    "end": 11,
+                    "name": "b",
+                    "range": [
+                      10,
+                      11,
+                    ],
+                    "start": 10,
+                    "type": "Identifier",
+                  },
+                ],
+                "end": 12,
+                "range": [
+                  9,
+                  12,
+                ],
+                "start": 9,
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "range": [
+                9,
+                16,
+              ],
+              "right": {
+                "end": 16,
+                "name": "c",
+                "range": [
+                  15,
+                  16,
+                ],
+                "start": 15,
+                "type": "Identifier",
+              },
+              "start": 9,
+              "type": "AssignmentExpression",
+            },
+            "end": 16,
+            "range": [
+              6,
+              16,
+            ],
+            "start": 6,
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "end": 5,
+          "name": "async",
+          "range": [
+            0,
+            5,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 17,
+        "optional": false,
+        "range": [
+          0,
+          17,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        17,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 17,
+  "range": [
+    0,
+    17,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(...[b] = c, d) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "argument": {
+              "left": {
+                "elements": [
+                  {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+          {
+            "name": "d",
+            "type": "Identifier",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(...{b} = c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "argument": {
+              "left": {
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": true,
+                    "type": "Property",
+                    "value": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                  },
+                ],
+                "type": "ObjectPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > async(...x, {a=1}, 2) 1`] = `
 "SyntaxError [1:19-1:20]: Invalid shorthand property initializer
 > 1 | async(...x, {a=1}, 2)
@@ -2413,6 +2671,58 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(a)=> {} 1`] = `
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(a, ...[b] = c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "argument": {
+              "left": {
+                "elements": [
+                  {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                ],
+                "type": "ArrayPattern",
+              },
+              "operator": "=",
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "SpreadElement",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > async(a, ...{b} = c) => 1 1`] = `
+"SyntaxError [1:21-1:23]: Invalid left-hand side in async arrow
+> 1 | async(a, ...{b} = c) => 1
+    |                      ^^ Invalid left-hand side in async arrow"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(a, 1, ...b, ...c) 1`] = `
@@ -4419,6 +4729,67 @@ exports[`Expressions - Call > Expressions - Call (pass) > obj
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Call > Expressions - Call (pass) > x = async(...{b} = c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "arguments": [
+            {
+              "argument": {
+                "left": {
+                  "properties": [
+                    {
+                      "computed": false,
+                      "key": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                      "kind": "init",
+                      "method": false,
+                      "shorthand": true,
+                      "type": "Property",
+                      "value": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                    },
+                  ],
+                  "type": "ObjectPattern",
+                },
+                "operator": "=",
+                "right": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "type": "AssignmentExpression",
+              },
+              "type": "SpreadElement",
+            },
+          ],
+          "callee": {
+            "name": "async",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "type": "CallExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
