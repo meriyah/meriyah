@@ -22,7 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         node:
-          - '27'
           - '26'
           - '24'
           - '22'
@@ -35,7 +34,6 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: 'yarn'
           cache-dependency-path: ./package.json
-          allow-alpha: true
       - uses: actions/cache@v6
         with:
           path: test262/test262
