@@ -39,7 +39,6 @@ jobs:
           path: test262/test262
           key: ${{ hashFiles('test262/test262-commit-hash') }}
       - run: yarn
-      - run: yarn --ignore-engines
       - run: npm run build
       - run: npm run test
       - name: Upload Coverage
