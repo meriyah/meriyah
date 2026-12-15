@@ -800,6 +800,8 @@ describe('Declarations - Var', () => {
     'var {x,, y} = obj;',
     'var {x};',
     'var {x}, {y} = z;',
+    'var [x]\nof',
+    'var {x}\nof',
   ]);
 
   pass('Declarations - Var (pass)', [
@@ -896,5 +898,7 @@ describe('Declarations - Var', () => {
     { code: 'var {x = y, z} = obj;', options: { ranges: true } },
     'var foo, bar;',
     'var foo, bar',
+    'var x\nof',
+    'for (var [x]\nof y);',
   ]);
 });

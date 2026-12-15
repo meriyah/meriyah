@@ -2140,9 +2140,10 @@ function parseVariableDeclaration(
       }
     }
     // Normal const declarations, and const declarations in for(;;) heads, must be initialized.
+    // Only a for-in/of head can leave them out; elsewhere ASI reads `const x\nof` as `const x; of;`, an error.
   } else if (
     (kind & BindingKind.Const || (token & Token.IsPatternStart) > 0) &&
-    (parser.getToken() & Token.IsInOrOf) !== Token.IsInOrOf
+    ((origin & Origin.ForStatement) === 0 || (parser.getToken() & Token.IsInOrOf) !== Token.IsInOrOf)
   ) {
     parser.report(
       Errors.DeclarationMissingInitializer,

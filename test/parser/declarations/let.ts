@@ -593,6 +593,8 @@ describe('Declarations - Let', () => {
       while (false) let
       [a]
     `,
+    'let [x]\nof',
+    'let {x}\nof',
   ]);
 
   pass('Declarations - Let (pass)', [
@@ -679,6 +681,8 @@ describe('Declarations - Let', () => {
       []
     `,
     { code: 'let {x} = a, {y} = obj;', options: { ranges: true } },
+    'let x\nof',
+    'for (let {x}\nof y);',
   ]);
 
   pass('Use let as identifier', [

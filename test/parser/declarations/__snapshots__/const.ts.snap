@@ -226,6 +226,14 @@ exports[`Declarations - const > Declarations - const (fail) > const [foo]; 1`] =
     |            ^ Missing initializer in const declaration"
 `;
 
+exports[`Declarations - const > Declarations - const (fail) > const [x]
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | const [x]
+> 2 | of
+    | ^^ Missing initializer in const declaration"
+`;
+
 exports[`Declarations - const > Declarations - const (fail) > const { foo: enum } = bar(); 1`] = `
 "SyntaxError [1:13-1:17]: Unexpected token: 'enum'
 > 1 | const { foo: enum } = bar();
@@ -376,6 +384,14 @@ exports[`Declarations - const > Declarations - const (fail) > const {x=y}; 1`] =
     |            ^ Missing initializer in const declaration"
 `;
 
+exports[`Declarations - const > Declarations - const (fail) > const {x}
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | const {x}
+> 2 | of
+    | ^^ Missing initializer in const declaration"
+`;
+
 exports[`Declarations - const > Declarations - const (fail) > const {x} = a, obj; 1`] = `
 "SyntaxError [1:18-1:19]: Missing initializer in const declaration
 > 1 | const {x} = a, obj;
@@ -490,6 +506,22 @@ exports[`Declarations - const > Declarations - const (fail) > const let = 1; 1`]
     |       ^^^ Unexpected strict mode reserved word"
 `;
 
+exports[`Declarations - const > Declarations - const (fail) > const x
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | const x
+> 2 | of
+    | ^^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const > Declarations - const (fail) > const x = 1, y
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | const x = 1, y
+> 2 | of
+    | ^^ Missing initializer in const declaration"
+`;
+
 exports[`Declarations - const > Declarations - const (fail) > const x = y, {z}; 1`] = `
 "SyntaxError [1:16-1:17]: Missing initializer in const declaration
 > 1 | const x = y, {z};
@@ -526,6 +558,14 @@ exports[`Declarations - const > Declarations - const (fail) > do const x = 1; wh
     |    ^^^^^ Unexpected token: 'const'"
 `;
 
+exports[`Declarations - const > Declarations - const (fail) > export const x
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | export const x
+> 2 | of
+    | ^^ Missing initializer in const declaration"
+`;
+
 exports[`Declarations - const > Declarations - const (fail) > for (const {};;); 1`] = `
 "SyntaxError [1:13-1:14]: Missing initializer in const declaration
 > 1 | for (const {};;);
@@ -548,6 +588,14 @@ exports[`Declarations - const > Declarations - const (fail) > let let = 1; 1`] =
 "SyntaxError [1:4-1:7]: Unexpected strict mode reserved word
 > 1 | let let = 1;
     |     ^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Declarations - const > Declarations - const (fail) > switch (0) { case 0: const x
+of } 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | switch (0) { case 0: const x
+> 2 | of }
+    | ^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const > Declarations - const (fail) > while (false) const x = 1; 1`] = `
@@ -2640,6 +2688,45 @@ exports[`Declarations - const > Declarations - const (pass) > for (const [,] of 
 }
 `;
 
+exports[`Declarations - const > Declarations - const (pass) > for (const [x]
+in y); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "elements": [
+                {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "const",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Declarations - const > Declarations - const (pass) > for (const {a, [x]: y} in obj); 1`] = `
 {
   "body": [
@@ -2894,6 +2981,41 @@ exports[`Declarations - const > Declarations - const (pass) > for (const {x : y,
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const > Declarations - const (pass) > for (const x
+of y); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "const",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
