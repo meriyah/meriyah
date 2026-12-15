@@ -183,6 +183,15 @@ describe('Expressions - Rest', () => {
     { code: '(...a.b) => 1;', options: { webcompat: true } },
     { code: '(...a.b) => 1;', options: { sourceType: 'module' } },
     '(...{__proto__: a, __proto__: b});',
+    // Without `=` an object or array literal isn't a pattern, so it can't be the target of a compound assignment
+    '[...[b] += c];',
+    '[...{} ||= c];',
+    'x = [...{a} ??= c];',
+    '({...[b] &&= c});',
+    'async(...[b] += c);',
+    'async(a, ...{} >>>= c);',
+    'for ([...{} **= c];;);',
+    'let [...[b] += c] = y;',
   ]);
 
   pass('Expressions - Rest (pass)', [
@@ -206,5 +215,9 @@ describe('Expressions - Rest', () => {
     '(...{__proto__: a, __proto__: b}) => 1;',
     '[...a.b] = c;',
     'f(...a.b);',
+    // A member expression after the literal can still be the target of a compound assignment
+    '[...[b].x += c];',
+    '({...{}[k] ||= c});',
+    'async(...[b].x ??= c);',
   ]);
 });
