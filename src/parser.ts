@@ -3658,6 +3658,15 @@ function parseAssignmentExpressionOrPattern(
 ): ESTree.AssignmentPattern | ESTree.AssignmentExpression {
   const token = parser.getToken();
 
+  // The value must be a valid target, `({a: {}?.b = 1})` and `({[k]: this = 1})` are not
+  if (parser.assignable & AssignmentTargetKind.Invalid) {
+    throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+  }
+  // ||=, &&=, and ??= ignores WebCompat left side
+  if ((token & Token.IsLogical) === Token.IsLogical && parser.assignable & AssignmentTargetKind.WebCompat) {
+    throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+  }
+
   nextToken(parser, context | Context.AllowRegExp);
 
   const right = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);

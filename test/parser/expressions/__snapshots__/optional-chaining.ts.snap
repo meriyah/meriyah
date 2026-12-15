@@ -49,9 +49,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > ({a:let?.f
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > ({x: [y]?.a = 0} = 1) 1`] = `
-"SyntaxError [1:5-1:15]: Invalid left-hand side in assignment
+"SyntaxError [1:5-1:11]: Invalid left-hand side in assignment
 > 1 | ({x: [y]?.a = 0} = 1)
-    |      ^^^^^^^^^^ Invalid left-hand side in assignment"
+    |      ^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > (a?.()) = b 1`] = `
@@ -169,9 +169,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, [x?.y] 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: { set y(val) { }}?.y = 42} = {x: 42}; 1`] = `
-"SyntaxError [1:8-1:33]: Invalid left-hand side in assignment
+"SyntaxError [1:8-1:28]: Invalid left-hand side in assignment
 > 1 | 0, { x: { set y(val) { }}?.y = 42} = {x: 42};
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+    |         ^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > 0, { x: { set y(val) {}}?.y} = {x: 42}; 1`] = `
@@ -589,9 +589,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > for ([x?.y
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: { set y(val) { }}?.y = 42} in [{x: 42}]) ; 1`] = `
-"SyntaxError [1:10-1:35]: Invalid left-hand side in for-in
+"SyntaxError [1:10-1:30]: Invalid left-hand side in assignment
 > 1 | for ({ x: { set y(val) { }}?.y = 42} in [{x: 42}]) ;
-    |           ^^^^^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in for-in"
+    |           ^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: { set y(val) {} }?.y} in [{x: 42}]) ; 1`] = `
@@ -607,9 +607,9 @@ exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: 
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: {set y(val) { }}?.y = 42} of [{x: 42}]) ; 1`] = `
-"SyntaxError [1:10-1:34]: Invalid left-hand side in for-of
+"SyntaxError [1:10-1:29]: Invalid left-hand side in assignment
 > 1 | for ({ x: {set y(val) { }}?.y = 42} of [{x: 42}]) ;
-    |           ^^^^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in for-of"
+    |           ^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Optional chaining > Expressions - Optional chaining (fail) > for ({ x: y?.z = 42 } in [{ x: 23 }]) ; 1`] = `
