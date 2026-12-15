@@ -587,6 +587,15 @@ describe('Expressions - Async arrow', () => {
     'async (a = await, b = (c) => 1) => 1',
     'async (a = await, b = ([c]) => 1) => 1',
     { code: 'function* g(){ async (a = yield, b = (c) => 1) => 1; }', options: { webcompat: true } },
+    'async function f() { (a = f(...await b)) => {} }',
+    'async function f() { (a = new f(...await b)) => {} }',
+    'async function f() { (a = [...(await b)]) => {} }',
+    'async function f() { (a = {...(await b)}) => {} }',
+    'async function f() { (a = async(...(await b))) => {} }',
+    'async function f() { async (a = f(...await b)) => {} }',
+    'async (a = f(...await)) => {}',
+    'async (a = [...(await)]) => {}',
+    { code: '(a = f(...await b)) => {}', options: { sourceType: 'module' } },
   ]);
 
   for (const text of [
@@ -1013,5 +1022,9 @@ describe('Expressions - Async arrow', () => {
     'async function f() { (await async(x), (a) => {}) }',
     'async function f() { (a = await async(1, x)) }',
     { code: 'async(1, b + c, d.e)', options: { ranges: true } },
+    '(a = f(...await)) => {}',
+    'async function f() { (a = f(...await b)) }',
+    'async function f() { (a = async () => f(...await b)) => {} }',
+    'async function f() { f(...await b); (a) => 1 }',
   ]);
 });
