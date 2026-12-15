@@ -1,45 +1,45 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<\\uD835\\uDFD0rest>foo)/ 1`] = `
-"SyntaxError [1:0-1:26]: Unterminated regular expression
+"SyntaxError [1:0-1:26]: Invalid regular expression
 > 1 | /(?<\\uD835\\uDFD0rest>foo)/
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<42a>a)/ 1`] = `
-"SyntaxError [1:0-1:11]: Unterminated regular expression
+"SyntaxError [1:0-1:11]: Invalid regular expression
 > 1 | /(?<42a>a)/
-    | ^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<a>.)\\k<a/ 1`] = `
-"SyntaxError [1:0-1:13]: Unterminated regular expression
+"SyntaxError [1:0-1:13]: Invalid regular expression
 > 1 | /(?<a>.)\\k<a/
-    | ^^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<abc\\uD835\\uDFD0def>foo\\k<abc\\uD835def>)/ 1`] = `
-"SyntaxError [1:0-1:44]: Unterminated regular expression
+"SyntaxError [1:0-1:44]: Invalid regular expression
 > 1 | /(?<abc\\uD835\\uDFD0def>foo\\k<abc\\uD835def>)/
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<𝟐>foo)/ 1`] = `
-"SyntaxError [1:0-1:12]: Unterminated regular expression
+"SyntaxError [1:0-1:12]: Invalid regular expression
 > 1 | /(?<𝟐>foo)/
-    | ^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /(?<𝟐rest>foo)/ 1`] = `
-"SyntaxError [1:0-1:16]: Unterminated regular expression
+"SyntaxError [1:0-1:16]: Invalid regular expression
 > 1 | /(?<𝟐rest>foo)/
-    | ^^^^^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > /\\k<a(?<a>a)/ 1`] = `
-"SyntaxError [1:0-1:13]: Unterminated regular expression
+"SyntaxError [1:0-1:13]: Invalid regular expression
 > 1 | /\\k<a(?<a>a)/
-    | ^^^^^^^^^^^^^ Unterminated regular expression"
+    | ^^^^^^^^^^^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > 0 ?? 1 && 2 1`] = `
@@ -79,9 +79,9 @@ exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressio
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > function l(){((/)/))(/]/)}; 1`] = `
-"SyntaxError [1:15-1:18]: Unterminated regular expression
+"SyntaxError [1:15-1:18]: Invalid regular expression
 > 1 | function l(){((/)/))(/]/)};
-    |                ^^^ Unterminated regular expression"
+    |                ^^^ Invalid regular expression"
 `;
 
 exports[`Miscellaneous - Regular expressions > Miscellaneous - Regular expressions (fail) > function* f(){ yield

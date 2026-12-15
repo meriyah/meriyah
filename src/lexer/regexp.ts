@@ -163,6 +163,6 @@ function validate(parser: Parser, pattern: string, flags: string): RegExp | null
       return null;
     }
 
-    parser.report(Errors.UnterminatedRegExp);
+    parser.report(Errors.InvalidRegExp);
   }
 }

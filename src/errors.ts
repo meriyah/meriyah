@@ -37,6 +37,7 @@ export const enum Errors {
   YieldInParameter,
   InvalidExponentiationLHS,
   UnterminatedRegExp,
+  InvalidRegExp,
   UnexpectedTokenRegExpFlag,
   DuplicateRegExpFlag,
   AccessorWrongArgs,
@@ -231,6 +232,7 @@ const errorMessages: {
   [Errors.AsyncFunctionInSingleStatementContext]:
     'Async functions can only be declared at the top level or inside a block',
   [Errors.UnterminatedRegExp]: 'Unterminated regular expression',
+  [Errors.InvalidRegExp]: 'Invalid regular expression',
   [Errors.UnexpectedTokenRegExpFlag]: 'Unexpected regular expression flag',
   [Errors.DuplicateRegExpFlag]: "Duplicate regular expression flag '%0'",
   [Errors.AccessorWrongArgs]: '%0 functions must have exactly %1 argument%2',
