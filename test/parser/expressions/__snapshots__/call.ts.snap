@@ -1,5 +1,233 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Expressions - Call > Expressions - Call (fail) > a.b( c() ).d.e(()).f.g 1`] = `
+"SyntaxError [1:17-1:18]: Expected '=>'
+> 1 | a.b( c() ).d.e(()).f.g
+    |                  ^ Expected '=>'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > a.b( c() ).d.e().().f.g.(); 1`] = `
+"SyntaxError [1:17-1:18]: Dot property must be an identifier
+> 1 | a.b( c() ).d.e().().f.g.();
+    |                  ^ Dot property must be an identifier"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async function f() { (a = async(1, ...await b)) => {} } 1`] = `
+"SyntaxError [1:38-1:43]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = async(1, ...await b)) => {} }
+    |                                       ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(...[1] = c) 1`] = `
+"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
+> 1 | async(...[1] = c)
+    |                ^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(...[b] = c) => 1 1`] = `
+"SyntaxError [1:18-1:20]: Invalid left-hand side in async arrow
+> 1 | async(...[b] = c) => 1
+    |                   ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(...x, {a=1}, 2) 1`] = `
+"SyntaxError [1:19-1:20]: Invalid shorthand property initializer
+> 1 | async(...x, {a=1}, 2)
+    |                    ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async([{a=1}], 2) 1`] = `
+"SyntaxError [1:15-1:16]: Invalid shorthand property initializer
+> 1 | async([{a=1}], 2)
+    |                ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({__proto__: 1, __proto__: 2}, 3) 1`] = `
+"SyntaxError [1:36-1:37]: Property name __proto__ appears more than once in object literal
+> 1 | async({__proto__: 1, __proto__: 2}, 3)
+    |                                     ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({a=1}) 1`] = `
+"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
+> 1 | async({a=1})
+    |            ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({a=1}, (b)) 1`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, (b))
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({a=1}, 2) 1`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, 2)
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({a=1}, 2) 2`] = `
+"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
+> 1 | async({a=1}, 2)
+    |              ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({a=1}. {b=2}, {c=3} = {})) 1`] = `
+"SyntaxError [1:11-1:12]: Pattern can not have a tail
+> 1 | async({a=1}. {b=2}, {c=3} = {}))
+    |            ^ Pattern can not have a tail"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({b: {__proto__: 1, __proto__: 2}}, 3) 1`] = `
+"SyntaxError [1:41-1:42]: Property name __proto__ appears more than once in object literal
+> 1 | async({b: {__proto__: 1, __proto__: 2}}, 3)
+    |                                          ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async({b: {a=1}}, 2) 1`] = `
+"SyntaxError [1:18-1:19]: Invalid shorthand property initializer
+> 1 | async({b: {a=1}}, 2)
+    |                   ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1, ...) 1`] = `
+"SyntaxError [1:12-1:13]: Unexpected token: ')'
+> 1 | async(1, ...)
+    |             ^ Unexpected token: ')'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1, ...{a=1}) 1`] = `
+"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
+> 1 | async(1, ...{a=1})
+    |                  ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1, ...c) => 1 1`] = `
+"SyntaxError [1:15-1:17]: Unexpected token: '=>'
+> 1 | async(1, ...c) => 1
+    |                ^^ Unexpected token: '=>'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1, ...c,,) 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: ','
+> 1 | async(1, ...c,,)
+    |               ^ Unexpected token: ','"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1,) => 1 1`] = `
+"SyntaxError [1:10-1:12]: Unexpected token: '=>'
+> 1 | async(1,) => 1
+    |           ^^ Unexpected token: '=>'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(1,,) 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: ','
+> 1 | async(1,,)
+    |         ^ Unexpected token: ','"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(a, ...{b} = c) => 1 1`] = `
+"SyntaxError [1:21-1:23]: Invalid left-hand side in async arrow
+> 1 | async(a, ...{b} = c) => 1
+    |                      ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > async(x, {a=1}, 2) 1`] = `
+"SyntaxError [1:16-1:17]: Invalid shorthand property initializer
+> 1 | async(x, {a=1}, 2)
+    |                 ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo( 1`] = `
+"SyntaxError [1:3-1:4]: Unexpected token: 'end of source'
+> 1 | foo(
+    |    ^ Unexpected token: 'end of source'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo().bar. 1`] = `
+"SyntaxError [1:9-1:10]: Dot property must be an identifier
+> 1 | foo().bar.
+    |          ^ Dot property must be an identifier"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo()["bar" 1`] = `
+"SyntaxError [1:6-1:11]: Expected ']'
+> 1 | foo()["bar"
+    |       ^^^^^ Expected ']'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo()\`bar 1`] = `
+"SyntaxError [1:5-1:9]: Unterminated template literal
+> 1 | foo()\`bar
+    |      ^^^^ Unterminated template literal"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo(,) 1`] = `
+"SyntaxError [1:4-1:5]: Unexpected token: ','
+> 1 | foo(,)
+    |     ^ Unexpected token: ','"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo(...) 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ')'
+> 1 | foo(...)
+    |        ^ Unexpected token: ')'"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo({a=1}) 1`] = `
+"SyntaxError [1:9-1:10]: Invalid shorthand property initializer
+> 1 | foo({a=1})
+    |          ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo({a=1}. {b=2}, {c=3} = {})) 1`] = `
+"SyntaxError [1:9-1:10]: Invalid shorthand property initializer
+> 1 | foo({a=1}. {b=2}, {c=3} = {}))
+    |          ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > foo(a,b,,) 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: ','
+> 1 | foo(a,b,,)
+    |         ^ Unexpected token: ','"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > function* g() { (a = async(1, ...yield)) => {} } 1`] = `
+"SyntaxError [1:33-1:38]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = async(1, ...yield)) => {} }
+    |                                  ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > x = async({a=1}, 2) 1`] = `
+"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
+> 1 | x = async({a=1}, 2)
+    |                  ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > yield({a=1}) 1`] = `
+"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
+> 1 | yield({a=1})
+    |            ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > yield({a=1}. {b=2}, {c=3} = {})) 1`] = `
+"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
+> 1 | yield({a=1}. {b=2}, {c=3} = {}))
+    |            ^ Invalid shorthand property initializer"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > yield({a}) 1`] = `
+"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
+> 1 | yield({a})
+    | ^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
+exports[`Expressions - Call > Expressions - Call (fail) > yield({c=3} = {}) 1`] = `
+"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
+> 1 | yield({c=3} = {})
+    | ^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
 exports[`Expressions - Call > Expressions - Call (pass) > "foo", async 1`] = `
 {
   "body": [
@@ -752,18 +980,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > a.b( c() ).d.e 1`] = `
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > a.b( c() ).d.e(()).f.g 1`] = `
-"SyntaxError [1:17-1:18]: Expected '=>'
-> 1 | a.b( c() ).d.e(()).f.g
-    |                  ^ Expected '=>'"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > a.b( c() ).d.e().().f.g.(); 1`] = `
-"SyntaxError [1:17-1:18]: Dot property must be an identifier
-> 1 | a.b( c() ).d.e().().f.g.();
-    |                  ^ Dot property must be an identifier"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > a.b( c() ).d.e; 1`] = `
 {
   "body": [
@@ -1269,12 +1485,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > a.replace(/ /g, "") 1`
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async function f() { (a = async(1, ...await b)) => {} } 1`] = `
-"SyntaxError [1:38-1:43]: Await expression not allowed in formal parameter
-> 1 | async function f() { (a = async(1, ...await b)) => {} }
-    |                                       ^^^^^ Await expression not allowed in formal parameter"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async function f() { async(1, ...await b,) } 1`] = `
 {
   "body": [
@@ -1415,12 +1625,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async().a 1`] = `
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(...[1] = c) 1`] = `
-"SyntaxError [1:15-1:16]: Invalid left-hand side in assignment
-> 1 | async(...[1] = c)
-    |                ^ Invalid left-hand side in assignment"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async(...[a.b] = c,) 1`] = `
 {
   "body": [
@@ -1470,12 +1674,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(...[a.b] = c,) 1
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async(...[b] = c) => 1 1`] = `
-"SyntaxError [1:18-1:20]: Invalid left-hand side in async arrow
-> 1 | async(...[b] = c) => 1
-    |                   ^^ Invalid left-hand side in async arrow"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(...[b] = c) 1`] = `
@@ -1673,24 +1871,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(...{b} = c) 1`] 
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(...x, {a=1}, 2) 1`] = `
-"SyntaxError [1:19-1:20]: Invalid shorthand property initializer
-> 1 | async(...x, {a=1}, 2)
-    |                    ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async([{a=1}], 2) 1`] = `
-"SyntaxError [1:15-1:16]: Invalid shorthand property initializer
-> 1 | async([{a=1}], 2)
-    |                ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1, __proto__: 2}, 3) 1`] = `
-"SyntaxError [1:36-1:37]: Property name __proto__ appears more than once in object literal
-> 1 | async({__proto__: 1, __proto__: 2}, 3)
-    |                                     ^ Property name __proto__ appears more than once in object literal"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1, __proto__}, 2) 1`] = `
 {
   "body": [
@@ -1818,30 +1998,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({__proto__: 1}, 
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}) 1`] = `
-"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
-> 1 | async({a=1})
-    |            ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, (b)) 1`] = `
-"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
-> 1 | async({a=1}, (b))
-    |              ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, 2) 1`] = `
-"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
-> 1 | async({a=1}, 2)
-    |              ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, 2) 2`] = `
-"SyntaxError [1:13-1:14]: Invalid shorthand property initializer
-> 1 | async({a=1}, 2)
-    |              ^ Invalid shorthand property initializer"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, b) => 1 1`] = `
 {
   "body": [
@@ -1895,12 +2051,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}, b) => 1 1
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({a=1}. {b=2}, {c=3} = {})) 1`] = `
-"SyntaxError [1:11-1:12]: Pattern can not have a tail
-> 1 | async({a=1}. {b=2}, {c=3} = {}))
-    |            ^ Pattern can not have a tail"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async({a}) 1`] = `
@@ -1991,18 +2141,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({a}) 1`] = `
   "start": 0,
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({b: {__proto__: 1, __proto__: 2}}, 3) 1`] = `
-"SyntaxError [1:41-1:42]: Property name __proto__ appears more than once in object literal
-> 1 | async({b: {__proto__: 1, __proto__: 2}}, 3)
-    |                                          ^ Property name __proto__ appears more than once in object literal"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async({b: {a=1}}, 2) 1`] = `
-"SyntaxError [1:18-1:19]: Invalid shorthand property initializer
-> 1 | async({b: {a=1}}, 2)
-    |                   ^ Invalid shorthand property initializer"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async({c=3} = {}) 1`] = `
@@ -2134,18 +2272,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async({c=3} = {}) 1`] 
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...) 1`] = `
-"SyntaxError [1:12-1:13]: Unexpected token: ')'
-> 1 | async(1, ...)
-    |             ^ Unexpected token: ')'"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...{a=1}) 1`] = `
-"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
-> 1 | async(1, ...{a=1})
-    |                  ^ Invalid shorthand property initializer"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...a in b) 1`] = `
 {
   "body": [
@@ -2185,12 +2311,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...a in b) 1`
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c) => 1 1`] = `
-"SyntaxError [1:15-1:17]: Unexpected token: '=>'
-> 1 | async(1, ...c) => 1
-    |                ^^ Unexpected token: '=>'"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c) 1`] = `
@@ -2299,12 +2419,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c,) 1`] = 
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async(1, ...c,,) 1`] = `
-"SyntaxError [1:14-1:15]: Unexpected token: ','
-> 1 | async(1, ...c,,)
-    |               ^ Unexpected token: ','"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(1, 2,) 1`] = `
@@ -2427,12 +2541,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(1, async(2, ...c
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(1,) => 1 1`] = `
-"SyntaxError [1:10-1:12]: Unexpected token: '=>'
-> 1 | async(1,) => 1
-    |           ^^ Unexpected token: '=>'"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async(1,) 1`] = `
 {
   "body": [
@@ -2457,12 +2565,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(1,) 1`] = `
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > async(1,,) 1`] = `
-"SyntaxError [1:8-1:9]: Unexpected token: ','
-> 1 | async(1,,)
-    |         ^ Unexpected token: ','"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > async(a)(b) 1`] = `
@@ -2719,12 +2821,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(a, ...[b] = c) 1
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(a, ...{b} = c) => 1 1`] = `
-"SyntaxError [1:21-1:23]: Invalid left-hand side in async arrow
-> 1 | async(a, ...{b} = c) => 1
-    |                      ^^ Invalid left-hand side in async arrow"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async(a, 1, ...b, ...c) 1`] = `
 {
   "body": [
@@ -2924,12 +3020,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > async(async(async(asyn
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > async(x, {a=1}, 2) 1`] = `
-"SyntaxError [1:16-1:17]: Invalid shorthand property initializer
-> 1 | async(x, {a=1}, 2)
-    |                 ^ Invalid shorthand property initializer"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > async(x,) => x 1`] = `
 {
   "body": [
@@ -3092,12 +3182,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > export default async(1
   "sourceType": "module",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo( 1`] = `
-"SyntaxError [1:3-1:4]: Unexpected token: 'end of source'
-> 1 | foo(
-    |    ^ Unexpected token: 'end of source'"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > foo("abc", async) 1`] = `
@@ -3371,48 +3455,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > foo()(1, 2, 3, ...{}) 
   "start": 0,
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo().bar. 1`] = `
-"SyntaxError [1:9-1:10]: Dot property must be an identifier
-> 1 | foo().bar.
-    |          ^ Dot property must be an identifier"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo()["bar" 1`] = `
-"SyntaxError [1:6-1:11]: Expected ']'
-> 1 | foo()["bar"
-    |       ^^^^^ Expected ']'"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo()\`bar 1`] = `
-"SyntaxError [1:5-1:9]: Unterminated template literal
-> 1 | foo()\`bar
-    |      ^^^^ Unterminated template literal"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo(,) 1`] = `
-"SyntaxError [1:4-1:5]: Unexpected token: ','
-> 1 | foo(,)
-    |     ^ Unexpected token: ','"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo(...) 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ')'
-> 1 | foo(...)
-    |        ^ Unexpected token: ')'"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo({a=1}) 1`] = `
-"SyntaxError [1:9-1:10]: Invalid shorthand property initializer
-> 1 | foo({a=1})
-    |          ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > foo({a=1}. {b=2}, {c=3} = {})) 1`] = `
-"SyntaxError [1:9-1:10]: Invalid shorthand property initializer
-> 1 | foo({a=1}. {b=2}, {c=3} = {}))
-    |          ^ Invalid shorthand property initializer"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > foo({c=3} = {}) 1`] = `
@@ -3982,12 +4024,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > foo(a, b, c) 1`] = `
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > foo(a,b,,) 1`] = `
-"SyntaxError [1:8-1:9]: Unexpected token: ','
-> 1 | foo(a,b,,)
-    |         ^ Unexpected token: ','"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > foo(async,) 1`] = `
 {
   "body": [
@@ -4381,12 +4417,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > foo(x=1,y=x,x+y) 1`] =
   "start": 0,
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > function* g() { (a = async(1, ...yield)) => {} } 1`] = `
-"SyntaxError [1:33-1:38]: Yield expression not allowed in formal parameter
-> 1 | function* g() { (a = async(1, ...yield)) => {} }
-    |                                  ^^^^^ Yield expression not allowed in formal parameter"
 `;
 
 exports[`Expressions - Call > Expressions - Call (pass) > function* g() { async(1, ...yield,) } 1`] = `
@@ -4794,12 +4824,6 @@ exports[`Expressions - Call > Expressions - Call (pass) > x = async(...{b} = c) 
 }
 `;
 
-exports[`Expressions - Call > Expressions - Call (pass) > x = async({a=1}, 2) 1`] = `
-"SyntaxError [1:17-1:18]: Invalid shorthand property initializer
-> 1 | x = async({a=1}, 2)
-    |                  ^ Invalid shorthand property initializer"
-`;
-
 exports[`Expressions - Call > Expressions - Call (pass) > x = async(1, ...c,) 1`] = `
 {
   "body": [
@@ -4839,28 +4863,4 @@ exports[`Expressions - Call > Expressions - Call (pass) > x = async(1, ...c,) 1`
   "sourceType": "script",
   "type": "Program",
 }
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > yield({a=1}) 1`] = `
-"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
-> 1 | yield({a=1})
-    |            ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > yield({a=1}. {b=2}, {c=3} = {})) 1`] = `
-"SyntaxError [1:11-1:12]: Invalid shorthand property initializer
-> 1 | yield({a=1}. {b=2}, {c=3} = {}))
-    |            ^ Invalid shorthand property initializer"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > yield({a}) 1`] = `
-"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
-> 1 | yield({a})
-    | ^^^^^ 'yield' may not be used as an identifier in this context"
-`;
-
-exports[`Expressions - Call > Expressions - Call (pass) > yield({c=3} = {}) 1`] = `
-"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
-> 1 | yield({c=3} = {})
-    | ^^^^^ 'yield' may not be used as an identifier in this context"
 `;

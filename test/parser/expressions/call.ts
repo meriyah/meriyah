@@ -238,7 +238,7 @@ describe('Expressions - Call', () => {
     });
   }
 
-  fail('Expressions - Call (pass)', [
+  fail('Expressions - Call (fail)', [
     'a.b( c() ).d.e().().f.g.();',
     'a.b( c() ).d.e(()).f.g',
     'foo({a=1})',
