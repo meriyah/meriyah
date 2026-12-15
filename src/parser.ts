@@ -6248,9 +6248,12 @@ function parseSpreadOrRestElement(
             : DestructuringKind.CannotDestruct;
       }
     } else {
+      // An object rest argument can't be a pattern, but keep a shorthand initializer or a duplicate `__proto__` in it
+      // for the enclosing literal to report, `({...{a = 1}})`
       destructible |=
         closingToken === Token.RightBrace && token !== Token.Assign
-          ? DestructuringKind.CannotDestruct
+          ? DestructuringKind.CannotDestruct |
+            (parser.destructible & (DestructuringKind.HasToDestruct | DestructuringKind.SeenProto))
           : parser.destructible;
     }
   } else {
