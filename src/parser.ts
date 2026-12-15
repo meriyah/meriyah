@@ -7666,7 +7666,8 @@ function parseParenthesizedExpression(
       if (isSequence && (parser.getToken() === Token.RightParen || parser.getToken() === Token.Comma)) {
         expressions.push(expr);
       }
-      destructible |= DestructuringKind.HasToDestruct;
+      // A rest parameter can't be a member expression, keep `Assignable` for the `=>` check, `(...a.b) => 1`
+      destructible |= (parser.destructible & DestructuringKind.Assignable) | DestructuringKind.HasToDestruct;
       break;
     } else {
       // Not arrow parameters any more, so an earlier object literal is an expression, `({a = 1}, 2)`
