@@ -5934,6 +5934,9 @@ function parseArrayExpressionOrPattern(
           }
         } else if (parser.destructible & DestructuringKind.HasToDestruct) {
           parser.report(Errors.InvalidDestructuringTarget);
+        } else if (parser.destructible & DestructuringKind.SeenProto) {
+          // A tail makes it an object literal that can't be a pattern any more, `[{__proto__: a, __proto__: b}.x]`
+          parser.report(Errors.DuplicateProto);
         } else {
           left = parseMemberOrUpdateExpression(parser, context, privateScope, left, inGroup, 0, tokenStart);
           destructible =
@@ -6226,6 +6229,7 @@ function parseSpreadOrRestElement(
 
     if (token !== Token.Assign && token !== closingToken && token !== Token.Comma) {
       if (parser.destructible & DestructuringKind.HasToDestruct) parser.report(Errors.InvalidDestructuringTarget);
+      if (parser.destructible & DestructuringKind.SeenProto) parser.report(Errors.DuplicateProto);
 
       argument = parseMemberOrUpdateExpression(parser, context, privateScope, argument, inGroup, 0, tokenStart);
 
@@ -6752,6 +6756,8 @@ function parseObjectLiteralOrPattern(
               if (parser.assignable & AssignmentTargetKind.Invalid) destructible |= DestructuringKind.CannotDestruct;
             } else if (parser.destructible & DestructuringKind.HasToDestruct) {
               parser.report(Errors.InvalidDestructuringTarget);
+            } else if (parser.destructible & DestructuringKind.SeenProto) {
+              parser.report(Errors.DuplicateProto);
             } else {
               value = parseMemberOrUpdateExpression(
                 parser,
@@ -6987,6 +6993,8 @@ function parseObjectLiteralOrPattern(
                 destructible |= DestructuringKind.CannotDestruct;
               }
             } else if ((parser.destructible & DestructuringKind.HasToDestruct) !== DestructuringKind.HasToDestruct) {
+              if (parser.destructible & DestructuringKind.SeenProto) parser.report(Errors.DuplicateProto);
+
               value = parseMemberOrUpdateExpression(
                 parser,
                 context,
@@ -7163,6 +7171,8 @@ function parseObjectLiteralOrPattern(
               if (parser.assignable & AssignmentTargetKind.Invalid) destructible |= DestructuringKind.CannotDestruct;
             } else if (destructible & DestructuringKind.HasToDestruct) {
               parser.report(Errors.InvalidShorthandPropInit);
+            } else if (destructible & DestructuringKind.SeenProto) {
+              parser.report(Errors.DuplicateProto);
             } else {
               value = parseMemberOrUpdateExpression(
                 parser,
