@@ -8423,13 +8423,16 @@ function parseNewExpression(
   // `new a?.b`, `new a.b?.c` and `new a[0]?.b` are invalid; an optional chain needs arguments first.
   if (parser.getToken() === Token.QuestionMarkPeriod) parser.report(Errors.OptionalChainingNoNew);
 
+  const args = parser.getToken() === Token.LeftParen ? parseArguments(parser, context, privateScope, inGroup) : [];
+
+  // Set after the arguments, which leave the last argument's kind, `new f(a) = 1`
   parser.assignable = AssignmentTargetKind.Invalid;
 
   return parser.finishNode<ESTree.NewExpression>(
     {
       type: 'NewExpression',
       callee,
-      arguments: parser.getToken() === Token.LeftParen ? parseArguments(parser, context, privateScope, inGroup) : [],
+      arguments: args,
     },
     start,
   );
