@@ -10224,7 +10224,13 @@ function parseJsxAttribute(
         value = parseJSXRootElementOrFragment(parser, context, privateScope, /*inJSXChild*/ 0, parser.tokenStart)!;
         break;
       case Token.LeftBrace:
-        value = parseJSXExpressionContainer(parser, context, privateScope, /*inJSXChild*/ 0, 1);
+        value = parseJSXExpressionContainer(
+          parser,
+          context,
+          privateScope,
+          /*inJSXChild*/ 0,
+          1,
+        ) as ESTree.JSXExpressionContainer;
         break;
       default:
         parser.report(Errors.InvalidJSXAttributeValue);
@@ -10286,7 +10292,11 @@ function parseJSXExpressionContainer(
 
   nextToken(parser, context | Context.AllowRegExp);
   const { tokenStart } = parser;
-  if (parser.getToken() === Token.Ellipsis) return parseJSXSpreadChild(parser, context, privateScope, start);
+  if (parser.getToken() === Token.Ellipsis) {
+    // A spread is only a child, `<a>{...b}</a>`, never an attribute value, `<a b={...c} />`
+    if (isAttr) parser.report(Errors.UnexpectedToken, KeywordDescTable[Token.Ellipsis & Token.Type]);
+    return parseJSXSpreadChild(parser, context, privateScope, start);
+  }
 
   let expression: ESTree.Expression | ESTree.JSXEmptyExpression;
 

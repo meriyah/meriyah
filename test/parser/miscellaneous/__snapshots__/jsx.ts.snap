@@ -156,6 +156,18 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <Foo></Bar> 1`] = `
     |           ^ Expected corresponding JSX closing tag for Bar"
 `;
 
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a {...b} c={...d} /> 1`] = `
+"SyntaxError [1:13-1:16]: Unexpected token: '...'
+> 1 | <a {...b} c={...d} />
+    |              ^^^ Unexpected token: '...'"
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b:c={...d} /> 1`] = `
+"SyntaxError [1:8-1:11]: Unexpected token: '...'
+> 1 | <a b:c={...d} />
+    |         ^^^ Unexpected token: '...'"
+`;
+
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b="x
 y 1`] = `
 "SyntaxError [1:5-2:1]: Unterminated string literal
@@ -178,6 +190,24 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b=: /> 1`] = `
 "SyntaxError [1:5-1:6]: JSX value should be either an expression or a quoted JSX text
 > 1 | <a b=: />
     |      ^ JSX value should be either an expression or a quoted JSX text"
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b={...c} /> 1`] = `
+"SyntaxError [1:6-1:9]: Unexpected token: '...'
+> 1 | <a b={...c} />
+    |       ^^^ Unexpected token: '...'"
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b={...c}></a> 1`] = `
+"SyntaxError [1:6-1:9]: Unexpected token: '...'
+> 1 | <a b={...c}></a>
+    |       ^^^ Unexpected token: '...'"
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b={<c d={...e} />} /> 1`] = `
+"SyntaxError [1:12-1:15]: Unexpected token: '...'
+> 1 | <a b={<c d={...e} />} />
+    |             ^^^ Unexpected token: '...'"
 `;
 
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b={}>; 1`] = `
@@ -4909,6 +4939,169 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (pass) > <a b=<><c/></>></a> 
             "type": "JSXIdentifier",
           },
           "selfClosing": false,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (pass) > <a b={<c>{...d}</c>} /> 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "name": {
+                "name": "b",
+                "type": "JSXIdentifier",
+              },
+              "type": "JSXAttribute",
+              "value": {
+                "expression": {
+                  "children": [
+                    {
+                      "expression": {
+                        "name": "d",
+                        "type": "Identifier",
+                      },
+                      "type": "JSXSpreadChild",
+                    },
+                  ],
+                  "closingElement": {
+                    "name": {
+                      "name": "c",
+                      "type": "JSXIdentifier",
+                    },
+                    "type": "JSXClosingElement",
+                  },
+                  "openingElement": {
+                    "attributes": [],
+                    "name": {
+                      "name": "c",
+                      "type": "JSXIdentifier",
+                    },
+                    "selfClosing": false,
+                    "type": "JSXOpeningElement",
+                  },
+                  "type": "JSXElement",
+                },
+                "type": "JSXExpressionContainer",
+              },
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - JSX > Miscellaneous - JSX (pass) > <a b={[...c]} d={{...e}} f={g(...h)} /> 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "name": {
+                "name": "b",
+                "type": "JSXIdentifier",
+              },
+              "type": "JSXAttribute",
+              "value": {
+                "expression": {
+                  "elements": [
+                    {
+                      "argument": {
+                        "name": "c",
+                        "type": "Identifier",
+                      },
+                      "type": "SpreadElement",
+                    },
+                  ],
+                  "type": "ArrayExpression",
+                },
+                "type": "JSXExpressionContainer",
+              },
+            },
+            {
+              "name": {
+                "name": "d",
+                "type": "JSXIdentifier",
+              },
+              "type": "JSXAttribute",
+              "value": {
+                "expression": {
+                  "properties": [
+                    {
+                      "argument": {
+                        "name": "e",
+                        "type": "Identifier",
+                      },
+                      "type": "SpreadElement",
+                    },
+                  ],
+                  "type": "ObjectExpression",
+                },
+                "type": "JSXExpressionContainer",
+              },
+            },
+            {
+              "name": {
+                "name": "f",
+                "type": "JSXIdentifier",
+              },
+              "type": "JSXAttribute",
+              "value": {
+                "expression": {
+                  "arguments": [
+                    {
+                      "argument": {
+                        "name": "h",
+                        "type": "Identifier",
+                      },
+                      "type": "SpreadElement",
+                    },
+                  ],
+                  "callee": {
+                    "name": "g",
+                    "type": "Identifier",
+                  },
+                  "optional": false,
+                  "type": "CallExpression",
+                },
+                "type": "JSXExpressionContainer",
+              },
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
           "type": "JSXOpeningElement",
         },
         "type": "JSXElement",
