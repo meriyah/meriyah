@@ -270,6 +270,13 @@ describe('Expressions - Call', () => {
     'async(a, ...{b} = c) => 1',
     // `[1]` isn't a pattern
     'async(...[1] = c)',
+    // An argument that starts with a literal is an expression, not a parameter
+    'async({}.a = 1) => 1',
+    'async(b, [].a += 1) => 1',
+    'async({}?.a = 1)',
+    'async({}.a() = 1)',
+    { code: 'async({}.a() ||= 1)', options: { webcompat: true } },
+    { code: '"use strict"; async({}.a() = 1)', options: { webcompat: true } },
     { code: 'yield({c=3} = {})', options: { impliedStrict: true } },
     { code: 'yield({a})', options: { impliedStrict: true } },
     'foo(,)',
@@ -309,6 +316,17 @@ describe('Expressions - Call', () => {
     'async(...[b] = c, d)',
     'async(...[a.b] = c,)',
     'x = async(...{b} = c)',
+    // An argument can assign to a member of an array or object literal
+    { code: 'async({}.a = 1)', options: { ranges: true } },
+    'async([].a = 1)',
+    'async(b, {}[c] = 1)',
+    'async({a}.b += 1, c)',
+    'async([a].b ||= 1)',
+    'x = async({}.a = [].b = 1)',
+    { code: 'async({}.a() = 1)', options: { webcompat: true } },
+    // A binary or conditional argument starts at the argument, not at `async`
+    { code: 'async({}.a + 1)', options: { ranges: true } },
+    { code: 'async(b, [].a ? c : d)', options: { ranges: true } },
     {
       code: outdent`
         obj

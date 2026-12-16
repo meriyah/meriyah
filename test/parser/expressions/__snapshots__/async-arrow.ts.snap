@@ -1158,6 +1158,24 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
     |                   ^^^^^ Await expression not allowed in formal parameter"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = async([].b[await] = 1)) => {} 1`] = `
+"SyntaxError [1:22-1:27]: Await expression not allowed in formal parameter
+> 1 | async (a = async([].b[await] = 1)) => {}
+    |                       ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = async({}.b = await)) => {} 1`] = `
+"SyntaxError [1:24-1:29]: Await expression not allowed in formal parameter
+> 1 | async (a = async({}.b = await)) => {}
+    |                         ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = async({}[await])) => {} 1`] = `
+"SyntaxError [1:20-1:25]: Await expression not allowed in formal parameter
+> 1 | async (a = async({}[await])) => {}
+    |                     ^^^^^ Await expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a = async(1, [await b])) => {} 1`] = `
 "SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
 > 1 | async (a = async(1, [await b])) => {}
@@ -2716,6 +2734,18 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > function
     |                      ^^^^^ Unexpected token: 'yield'"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > function* g() { (a = async([].b = yield)) => {} } 1`] = `
+"SyntaxError [1:34-1:39]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = async([].b = yield)) => {} }
+    |                                   ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > function* g() { (a = async({}[yield] + 1)) => {} } 1`] = `
+"SyntaxError [1:30-1:35]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = async({}[yield] + 1)) => {} }
+    |                               ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > function* g() { async ([yield]) => X } 1`] = `
 "SyntaxError [1:32-1:34]: Invalid left-hand side in async arrow
 > 1 | function* g() { async ([yield]) => X }
@@ -3291,6 +3321,68 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > (a = 1) => 1; a
         "expression": false,
         "generator": false,
         "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > (a = async({}[await] = 1)) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "arguments": [
+                {
+                  "left": {
+                    "computed": true,
+                    "object": {
+                      "properties": [],
+                      "type": "ObjectExpression",
+                    },
+                    "optional": false,
+                    "property": {
+                      "name": "await",
+                      "type": "Identifier",
+                    },
+                    "type": "MemberExpression",
+                  },
+                  "operator": "=",
+                  "right": {
+                    "type": "Literal",
+                    "value": 1,
+                  },
+                  "type": "AssignmentExpression",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
         "type": "ArrowFunctionExpression",
       },
       "type": "ExpressionStatement",
@@ -5112,6 +5204,68 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = asyn
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async (a = async({}[yield] = 1)) => {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "arguments": [
+                {
+                  "left": {
+                    "computed": true,
+                    "object": {
+                      "properties": [],
+                      "type": "ObjectExpression",
+                    },
+                    "optional": false,
+                    "property": {
+                      "name": "yield",
+                      "type": "Identifier",
+                    },
+                    "type": "MemberExpression",
+                  },
+                  "operator": "=",
+                  "right": {
+                    "type": "Literal",
+                    "value": 1,
+                  },
+                  "type": "AssignmentExpression",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

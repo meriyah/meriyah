@@ -8692,16 +8692,14 @@ function parseAsyncArrowOrCallExpression(
       if (parser.getToken() !== Token.RightParen && parser.getToken() !== Token.Comma) {
         if (destructible & DestructuringKind.HasToDestruct) parser.report(Errors.InvalidPatternTail);
 
-        expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, 0, 0, tokenStart);
+        // Like an identifier argument, keep an `await` or `yield` in the tail for an enclosing arrow,
+        // `async (a = async({}[await])) => 1`
+        expr = parseMemberOrUpdateExpression(parser, context, privateScope, expr, /* inGroup */ 1, 0, tokenStart);
 
         destructible |= DestructuringKind.CannotDestruct;
 
-        if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp) {
-          expr = parseBinaryExpression(parser, context, privateScope, 1, start, 4, token, expr as ESTree.Expression);
-        }
-        if (consumeOpt(parser, context | Context.AllowRegExp, Token.QuestionMark)) {
-          expr = parseConditionalExpression(parser, context, privateScope, expr as ESTree.Expression, start, 1);
-        }
+        // Like `parseParenthesizedExpression`, the rest is an assignment expression, `async({}.a = 1)`
+        expr = parseAssignmentExpression(parser, context, privateScope, 1, 0, tokenStart, expr as ESTree.Expression);
       }
     } else if (token === Token.Ellipsis) {
       expr = parseSpreadOrRestElement(parser, context, scope, privateScope, Token.RightParen, kind, 1, 0);
