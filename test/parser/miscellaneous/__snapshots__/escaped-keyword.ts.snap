@@ -24,6 +24,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
     |                           ^ Unexpected token: 'escaped keyword'"
 `;
 
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > "use strict"; function f() { a \\u0069nstanceof b } 1`] = `
+"SyntaxError [1:31-1:46]: Unexpected token: 'escaped keyword'
+> 1 | "use strict"; function f() { a \\u0069nstanceof b }
+    |                                ^^^^^^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > "use strict"; var \\u0061rguments; 1`] = `
 "SyntaxError [1:18-1:32]: Unexpected eval or arguments in strict mode
 > 1 | "use strict"; var \\u0061rguments;
@@ -34,6 +40,18 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 "SyntaxError [1:14-1:31]: Unexpected token: 'escaped future reserved keyword'
 > 1 | 'use strict'; impleme\\u{006E}ts
     |               ^^^^^^^^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > () => { ([a \\u0069nstanceof b]) } 1`] = `
+"SyntaxError [1:12-1:27]: Expected ']'
+> 1 | () => { ([a \\u0069nstanceof b]) }
+    |             ^^^^^^^^^^^^^^^ Expected ']'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > () => { ({ a: b \\u0069n c }) } 1`] = `
+"SyntaxError [1:16-1:23]: Expected '}'
+> 1 | () => { ({ a: b \\u0069n c }) }
+    |                 ^^^^^^^ Expected '}'"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > (\\u0061sync () => { await x }) 1`] = `
@@ -184,6 +202,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 "SyntaxError [1:10-1:18]: Expected '('
 > 1 | (function v\\u0061r() { })
     |           ^^^^^^^^ Expected '('"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > (function() { for (x \\u0069n y); }) 1`] = `
+"SyntaxError [1:21-1:28]: Expected ';'
+> 1 | (function() { for (x \\u0069n y); })
+    |                      ^^^^^^^ Expected ';'"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > (function() {for (let l\\u0065t in {}) {}})() 1`] = `
@@ -400,6 +424,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 "SyntaxError [1:6-1:16]: Await expression not allowed in formal parameter
 > 1 | async aw\\u{61}it => {}
     |       ^^^^^^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > async function f() { if ("foo" \\u0069n this) {} } 1`] = `
+"SyntaxError [1:31-1:38]: Expected ')'
+> 1 | async function f() { if ("foo" \\u0069n this) {} }
+    |                                ^^^^^^^ Expected ')'"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > async function* g() {({yi\\u0065ld});} 1`] = `
@@ -720,6 +750,36 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
     |                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
 
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f() { () => a \\u0069nstanceof b } 1`] = `
+"SyntaxError [1:23-1:38]: Unexpected token: 'escaped keyword'
+> 1 | function f() { () => a \\u0069nstanceof b }
+    |                        ^^^^^^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f() { a \\u0069n b } 1`] = `
+"SyntaxError [1:17-1:24]: Unexpected token: 'escaped keyword'
+> 1 | function f() { a \\u0069n b }
+    |                  ^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f() { a \\u0069n b } 2`] = `
+"SyntaxError [1:17-1:24]: Unexpected token: 'escaped keyword'
+> 1 | function f() { a \\u0069n b }
+    |                  ^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f() { a \\u0069nstanceof b } 1`] = `
+"SyntaxError [1:17-1:32]: Unexpected token: 'escaped keyword'
+> 1 | function f() { a \\u0069nstanceof b }
+    |                  ^^^^^^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f() { class C { m() { a \\u0069n b } } } 1`] = `
+"SyntaxError [1:33-1:40]: Unexpected token: 'escaped keyword'
+> 1 | function f() { class C { m() { a \\u0069n b } } }
+    |                                  ^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function f(\\u0065val) { "use strict"; } 1`] = `
 "SyntaxError [1:38-1:39]: Unexpected eval or arguments in strict mode
 > 1 | function f(\\u0065val) { "use strict"; }
@@ -736,6 +796,12 @@ exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers 
 "SyntaxError [1:9-1:24]: Unexpected token: 'escaped keyword'
 > 1 | function impl\\u0065ments() {}
     |          ^^^^^^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function* g() { (y\\u0069eld) } 1`] = `
+"SyntaxError [1:17-1:27]: Unexpected token: 'escaped keyword'
+> 1 | function* g() { (y\\u0069eld) }
+    |                  ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
 
 exports[`Miscellaneous - Escaped keywords > Miscellaneous - Escaped identifiers (failures) > function* g() {({yi\\u0065ld = 1} = 1);} 1`] = `
