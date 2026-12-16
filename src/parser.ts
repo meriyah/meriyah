@@ -2508,6 +2508,9 @@ function parseForStatement(
     parser.assignable =
       destructible & DestructuringKind.CannotDestruct ? AssignmentTargetKind.Invalid : AssignmentTargetKind.Simple;
 
+    const suffixTokenStart = parser.tokenStart;
+    const suffixTokenEnd = parser.currentLocation;
+
     init = parseMemberOrUpdateExpression(
       parser,
       context | Context.DisallowIn,
@@ -2517,6 +2520,12 @@ function parseForStatement(
       0,
       patternStart,
     );
+
+    // With a member, call, template or update suffix the literal can't be a pattern, so a shorthand initializer in it
+    // is an error, `for ({a = 1}.x of y)`
+    if (init !== pattern && destructible & DestructuringKind.HasToDestruct) {
+      throw new ParseError(suffixTokenStart, suffixTokenEnd, Errors.InvalidShorthandPropInit);
+    }
   } else {
     init = parseLeftHandSideExpression(parser, context | Context.DisallowIn, privateScope, 1, 0, 1);
   }

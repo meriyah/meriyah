@@ -30,6 +30,18 @@ exports[`Statements - For of > Statements - For of (fail) > for ([] = 0 of {}); 
     |             ^^ Expected ';'"
 `;
 
+exports[`Statements - For of > Statements - For of (fail) > for ([{a=1}].x of y); 1`] = `
+"SyntaxError [1:12-1:13]: Invalid shorthand property initializer
+> 1 | for ([{a=1}].x of y);
+    |             ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ([{a=1}][0] of y); 1`] = `
+"SyntaxError [1:12-1:13]: Invalid shorthand property initializer
+> 1 | for ([{a=1}][0] of y);
+    |             ^ Invalid shorthand property initializer"
+`;
+
 exports[`Statements - For of > Statements - For of (fail) > for ([a + b] in c); 1`] = `
 "SyntaxError [1:6-1:11]: Invalid left-hand side in for-in
 > 1 | for ([a + b] in c);
@@ -52,6 +64,48 @@ exports[`Statements - For of > Statements - For of (fail) > for ({...rest, b} of
 "SyntaxError [1:6-1:13]: Invalid left-hand side in for-of
 > 1 | for ({...rest, b} of [{}]) ;
     |       ^^^^^^^ Invalid left-hand side in for-of"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}() of y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}() of y);
+    |           ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}.x of y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}.x of y);
+    |           ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}.x.y of y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}.x.y of y);
+    |           ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}?.x of y); 1`] = `
+"SyntaxError [1:10-1:12]: Invalid shorthand property initializer
+> 1 | for ({a=1}?.x of y);
+    |           ^^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}[k] of y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}[k] of y);
+    |           ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({a=1}\`\` of y); 1`] = `
+"SyntaxError [1:10-1:12]: Invalid shorthand property initializer
+> 1 | for ({a=1}\`\` of y);
+    |           ^^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For of > Statements - For of (fail) > for ({b: {a=1}}.x of y); 1`] = `
+"SyntaxError [1:15-1:16]: Invalid shorthand property initializer
+> 1 | for ({b: {a=1}}.x of y);
+    |                ^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For of > Statements - For of (fail) > for ({p: x = 0} = 0 of {}); 1`] = `
@@ -1722,6 +1776,55 @@ exports[`Statements - For of > Statements - For of (pass) > for ({a: b.c}.foo of
       },
       "right": {
         "name": "d",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For of > Statements - For of (pass) > for ({a}.x of y); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "computed": false,
+        "object": {
+          "properties": [
+            {
+              "computed": false,
+              "key": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": true,
+              "type": "Property",
+              "value": {
+                "name": "a",
+                "type": "Identifier",
+              },
+            },
+          ],
+          "type": "ObjectExpression",
+        },
+        "optional": false,
+        "property": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "MemberExpression",
+      },
+      "right": {
+        "name": "y",
         "type": "Identifier",
       },
       "type": "ForOfStatement",

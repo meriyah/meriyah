@@ -186,6 +186,12 @@ exports[`Statements - For in > Statements - For in (fail) > for ([]=1 in x); 1`]
     |           ^^ Expected ';'"
 `;
 
+exports[`Statements - For in > Statements - For in (fail) > for ([{a=1}][0] in y); 1`] = `
+"SyntaxError [1:12-1:13]: Invalid shorthand property initializer
+> 1 | for ([{a=1}][0] in y);
+    |             ^ Invalid shorthand property initializer"
+`;
+
 exports[`Statements - For in > Statements - For in (fail) > for ([x + y] = z in obj); 1`] = `
 "SyntaxError [1:5-1:12]: Invalid left-hand side in assignment
 > 1 | for ([x + y] = z in obj);
@@ -304,6 +310,18 @@ exports[`Statements - For in > Statements - For in (fail) > for ({a:x,b:y,c:z} =
 "SyntaxError [1:24-1:26]: Expected ';'
 > 1 | for ({a:x,b:y,c:z} = 22 in foo);
     |                         ^^ Expected ';'"
+`;
+
+exports[`Statements - For in > Statements - For in (fail) > for ({a=1}.x in y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}.x in y);
+    |           ^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For in > Statements - For in (fail) > for ({a=1}[k] in y); 1`] = `
+"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+> 1 | for ({a=1}[k] in y);
+    |           ^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ({x} = z in obj); 1`] = `

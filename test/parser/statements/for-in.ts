@@ -621,6 +621,9 @@ describe('Statements - For in', () => {
     'for ({}.bar = x in obj);',
     'for ([].bar = x in obj);',
     'for ([]=1 in x);',
+    'for ({a=1}.x in y);',
+    'for ({a=1}[k] in y);',
+    'for ([{a=1}][0] in y);',
   ]);
   fail('Statements - For in (parenthesized origin fail)', [
     { code: 'for (var a = (x => {} in y);;);', options: { webcompat: false } },

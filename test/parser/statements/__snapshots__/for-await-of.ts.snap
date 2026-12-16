@@ -1,5 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Statements - For await of > Statements - For await of (fail) > async function f() { for await ({a=1}.x of y); } 1`] = `
+"SyntaxError [1:37-1:38]: Invalid shorthand property initializer
+> 1 | async function f() { for await ({a=1}.x of y); }
+    |                                      ^ Invalid shorthand property initializer"
+`;
+
 exports[`Statements - For await of > Statements - For await of (fail) > async function fn() { for await (var [...[ x ] = []] of (async function*() { yield* [[]]; })()) {}} 1`] = `
 "SyntaxError [1:53-1:55]: The binding declaration is not destructible
 > 1 | async function fn() { for await (var [...[ x ] = []] of (async function*() { yield* [[]]; })()) {}}
