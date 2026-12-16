@@ -1,3 +1,26 @@
+## [7.4.7](https://github.com/meriyah/meriyah/compare/v7.4.6...v7.4.7) (2026-12-16)
+
+### Bug Fixes
+
+* **jsx:** reject a spread as a JSX attribute value ([#781](https://github.com/meriyah/meriyah/issues/781)) ([d207fe1](https://github.com/meriyah/meriyah/commit/d207fe145f079b05d194c3ba1557e56e0d5c85a2))
+* **lexer:** don't treat U+0085 and U+200B as white space ([#768](https://github.com/meriyah/meriyah/issues/768)) ([ecd336c](https://github.com/meriyah/meriyah/commit/ecd336ce225a88e63ecd5755f6e62d079c9b22cc))
+* **lexer:** report 'Invalid regular expression' for a regex the engine rejects ([#780](https://github.com/meriyah/meriyah/issues/780)) ([5b893f8](https://github.com/meriyah/meriyah/commit/5b893f846b6806fd952abe11d195e153ba394988))
+* **parser:** accept a spread of an assignment to a pattern in an async call ([#773](https://github.com/meriyah/meriyah/issues/773)) ([3989cc3](https://github.com/meriyah/meriyah/commit/3989cc3e8c3e5c2b42b995a360fac7b2d3801a8e))
+* **parser:** accept an assignment to a member of an array or object literal in an async call ([#783](https://github.com/meriyah/meriyah/issues/783)) ([6ea6835](https://github.com/meriyah/meriyah/commit/6ea68357e046f71d5ca17228de69225c3959c9ab))
+* **parser:** accept an escaped keyword as a module export name, reject a reserved word as a local export ([#787](https://github.com/meriyah/meriyah/issues/787)) ([e9d1ac7](https://github.com/meriyah/meriyah/commit/e9d1ac71e2275ab4beda2ad80bc12617dfc2b476))
+* **parser:** reject `yield` and `await` in a spread inside arrow parameters ([#766](https://github.com/meriyah/meriyah/issues/766)) ([ef425de](https://github.com/meriyah/meriyah/commit/ef425de2bb8cf3d174c9fc591050807d85dbfd68))
+* **parser:** reject a `new` expression with arguments as an assignment target ([#767](https://github.com/meriyah/meriyah/issues/767)) ([96f1d01](https://github.com/meriyah/meriyah/commit/96f1d01445da1296c83c4c6d97223b9970b31d4d))
+* **parser:** reject a call as a destructuring target in web compat mode ([#779](https://github.com/meriyah/meriyah/issues/779)) ([38751db](https://github.com/meriyah/meriyah/commit/38751db7624de6a61be2a7cb3a2fe4e78f8871d1))
+* **parser:** reject a compound assignment to an array or object literal in a for head ([#786](https://github.com/meriyah/meriyah/issues/786)) ([a1362f7](https://github.com/meriyah/meriyah/commit/a1362f7351a355eea763121f34cec9b18084fe3a))
+* **parser:** reject a compound assignment to an array or object literal in a spread ([#774](https://github.com/meriyah/meriyah/issues/774)) ([c277c1c](https://github.com/meriyah/meriyah/commit/c277c1c474943ceb4f3d8b987de23e01cd51d2d1))
+* **parser:** reject a duplicate `__proto__` in a nested object literal used as an operand ([#772](https://github.com/meriyah/meriyah/issues/772)) ([9ebf561](https://github.com/meriyah/meriyah/commit/9ebf56154479fb166fbc7388b228cfc2b0640314))
+* **parser:** reject a rest element that isn't a binding in arrow parameters ([#771](https://github.com/meriyah/meriyah/issues/771)) ([f522e09](https://github.com/meriyah/meriyah/commit/f522e09f10f472c9dc6c951873e6ff34fc2501b5))
+* **parser:** reject a shorthand initializer or duplicate `__proto__` in an object spread argument ([#770](https://github.com/meriyah/meriyah/issues/770)) ([11fd3fd](https://github.com/meriyah/meriyah/commit/11fd3fda157dfa2f00eb2aee09e72539e1885a5d))
+* **parser:** reject a shorthand property initializer before a member access in a for head ([#784](https://github.com/meriyah/meriyah/issues/784)) ([990d4d3](https://github.com/meriyah/meriyah/commit/990d4d3667dea2f0cc3e53d5e316a146e830f701))
+* **parser:** reject an invalid assignment target in an object property value ([#775](https://github.com/meriyah/meriyah/issues/775)) ([e1889cf](https://github.com/meriyah/meriyah/commit/e1889cfb91bc3d3b6f341ae49b42973ed6f313c8))
+* **parser:** reject escaped reserved words in function bodies and parentheses ([#785](https://github.com/meriyah/meriyah/issues/785)) ([c30cbbb](https://github.com/meriyah/meriyah/commit/c30cbbbb790d5712d0fd693f62c6894c9ab77bcb))
+* **parser:** require an initializer before `of` outside a for-in/of head ([#782](https://github.com/meriyah/meriyah/issues/782)) ([47a9313](https://github.com/meriyah/meriyah/commit/47a9313cbb984a72927586935e99e2928a7e5435))
+
 ## [7.4.6](https://github.com/meriyah/meriyah/compare/v7.4.5...v7.4.6) (2026-12-14)
 
 ### Bug Fixes
