@@ -1,9 +1,23 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`RegExp > /[b-a]
+/ 1`] = `
+"SyntaxError [1:0-1:7]: Unterminated regular expression
+> 1 | /[b-a]
+    | ^^^^^^^ Unterminated regular expression
+  2 | /"
+`;
+
+exports[`RegExp > /[b-a]/ 1`] = `
+"SyntaxError [1:0-1:7]: Invalid regular expression
+> 1 | /[b-a]/
+    | ^^^^^^^ Invalid regular expression"
+`;
+
 exports[`RegExp > /\\B*/u 1`] = `
-"SyntaxError [1:0-1:6]: Unterminated regular expression
+"SyntaxError [1:0-1:6]: Invalid regular expression
 > 1 | /\\B*/u
-    | ^^^^^^ Unterminated regular expression"
+    | ^^^^^^ Invalid regular expression"
 `;
 
 exports[`RegExp > /\\B*/u 2`] = `
@@ -24,4 +38,22 @@ exports[`RegExp > /\\B*/u 2`] = `
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`RegExp > /a{2,1} 1`] = `
+"SyntaxError [1:0-1:7]: Unterminated regular expression
+> 1 | /a{2,1}
+    | ^^^^^^^ Unterminated regular expression"
+`;
+
+exports[`RegExp > /a{2,1}/ 1`] = `
+"SyntaxError [1:0-1:8]: Invalid regular expression
+> 1 | /a{2,1}/
+    | ^^^^^^^^ Invalid regular expression"
+`;
+
+exports[`RegExp > x = /(/g; 1`] = `
+"SyntaxError [1:4-1:8]: Invalid regular expression
+> 1 | x = /(/g;
+    |     ^^^^ Invalid regular expression"
 `;
