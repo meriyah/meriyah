@@ -5591,8 +5591,7 @@ function parseFunctionDeclaration(
       ((context | modifierFlags) ^ modifierFlags) |
       Context.AllowNewTarget |
       (isAsync ? Context.InAwaitContext : 0) |
-      (isGenerator ? Context.InYieldContext : 0) |
-      (isGenerator ? 0 : Context.AllowEscapedKeyword);
+      (isGenerator ? Context.InYieldContext : 0);
   }
 
   functionScope = functionScope?.createChildScope(ScopeKind.FunctionParams);
@@ -5685,11 +5684,7 @@ function parseFunctionExpression(
     id = parseIdentifier(parser, context);
   }
 
-  context =
-    ((context | modifierFlags) ^ modifierFlags) |
-    Context.AllowNewTarget |
-    generatorAndAsyncFlags |
-    (isGenerator ? 0 : Context.AllowEscapedKeyword);
+  context = ((context | modifierFlags) ^ modifierFlags) | Context.AllowNewTarget | generatorAndAsyncFlags;
 
   scope = scope?.createChildScope(ScopeKind.FunctionParams);
 
@@ -6876,7 +6871,12 @@ function parseObjectLiteralOrPattern(
           destructible |= parser.assignable;
 
           value = parseMethodDefinition(parser, context, privateScope, state, inGroup, parser.tokenStart);
-        } else if (parser.getToken() & Token.IsIdentifier) {
+        } else if (
+          parser.getToken() & Token.IsIdentifier ||
+          // Escaped reserved keyword can be used as PropertyName which is NOT a Identifier
+          parser.getToken() === Token.EscapedReserved ||
+          parser.getToken() === Token.EscapedFutureReserved
+        ) {
           destructible |= DestructuringKind.CannotDestruct;
           if (token === Token.EscapedReserved) parser.report(Errors.InvalidEscapedKeyword);
           if (token === Token.AsyncKeyword) {
@@ -6912,7 +6912,11 @@ function parseObjectLiteralOrPattern(
           state |=
             PropertyKind.Generator | PropertyKind.Method | (token === Token.AsyncKeyword ? PropertyKind.Async : 0);
 
-          if (parser.getToken() & Token.IsIdentifier) {
+          if (
+            parser.getToken() & Token.IsIdentifier ||
+            parser.getToken() === Token.EscapedReserved ||
+            parser.getToken() === Token.EscapedFutureReserved
+          ) {
             key = parseIdentifier(parser, context);
           } else if ((parser.getToken() & Token.IsStringOrNumber) === Token.IsStringOrNumber) {
             key = parseLiteral(parser, context);
@@ -7291,7 +7295,11 @@ function parseObjectLiteralOrPattern(
 
         state |= PropertyKind.Generator;
 
-        if (parser.getToken() & Token.IsIdentifier) {
+        if (
+          parser.getToken() & Token.IsIdentifier ||
+          parser.getToken() === Token.EscapedReserved ||
+          parser.getToken() === Token.EscapedFutureReserved
+        ) {
           const token = parser.getToken();
 
           key = parseIdentifier(parser, context);
@@ -7582,7 +7590,7 @@ function parseParenthesizedExpression(
 
   const parenthesesStart = parser.tokenStart;
 
-  nextToken(parser, context | Context.AllowRegExp | Context.AllowEscapedKeyword);
+  nextToken(parser, context | Context.AllowRegExp);
 
   const scope = parser.createScopeIfLexical()?.createChildScope(ScopeKind.ArrowParams);
 
@@ -7656,26 +7664,8 @@ function parseParenthesizedExpression(
     } else if ((token & Token.IsPatternStart) === Token.IsPatternStart) {
       expr =
         token === Token.LeftBrace
-          ? parseObjectLiteralOrPattern(
-              parser,
-              context | Context.AllowEscapedKeyword,
-              scope,
-              privateScope,
-              0,
-              1,
-              0,
-              kind,
-            )
-          : parseArrayExpressionOrPattern(
-              parser,
-              context | Context.AllowEscapedKeyword,
-              scope,
-              privateScope,
-              0,
-              1,
-              0,
-              kind,
-            );
+          ? parseObjectLiteralOrPattern(parser, context, scope, privateScope, 0, 1, 0, kind)
+          : parseArrayExpressionOrPattern(parser, context, scope, privateScope, 0, 1, 0, kind);
 
       destructible |= parser.destructible;
 

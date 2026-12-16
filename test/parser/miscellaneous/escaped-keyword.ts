@@ -125,6 +125,14 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`fr\u006fm: 1;`,
     String.raw`function f(\u0061s) {}`,
     String.raw`var \u0065val = 1;`,
+    String.raw`function f() { return a.\u0069n + { \u0069nstanceof: 1 }.x; }`,
+    String.raw`function f() { (y\u0069eld); }`,
+    String.raw`({ get \u0072eturn() {}, set \u0069n(v) {} });`,
+    String.raw`({ async \u0074his() {}, *\u0064efault() {}, async *\u006eew() {} });`,
+    String.raw`async function f() { ({ async \u0061wait() {} }); }`,
+    String.raw`"use strict"; ({ get \u0069mplements() {}, *\u0073tatic() {} });`,
+    String.raw`function f() { ({ get \u0072eturn() {} }); }`,
+    String.raw`function* g() { ({ get \u0079ield() {} }); }`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -347,5 +355,16 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`var obj = { *method() { void yi\u0065ld; } };`,
     String.raw`var gen = function *g() { yi\u0065ld: ; };`,
     String.raw`({ \u0061sync* m(){}});`,
+    String.raw`function f() { a \u0069n b }`,
+    String.raw`function f() { a \u0069nstanceof b }`,
+    String.raw`(function() { for (x \u0069n y); })`,
+    String.raw`async function f() { if ("foo" \u0069n this) {} }`,
+    { code: String.raw`function f() { a \u0069n b }`, options: { sourceType: 'module' } },
+    String.raw`"use strict"; function f() { a \u0069nstanceof b }`,
+    String.raw`function f() { () => a \u0069nstanceof b }`,
+    String.raw`function f() { class C { m() { a \u0069n b } } }`,
+    String.raw`() => { ({ a: b \u0069n c }) }`,
+    String.raw`() => { ([a \u0069nstanceof b]) }`,
+    String.raw`function* g() { (y\u0069eld) }`,
   ]);
 });
