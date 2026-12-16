@@ -216,6 +216,18 @@ exports[`Module - Export > Module - Export (fail) > export { "a" as b }; 1`] = `
     |                    ^ A string literal cannot be used as an exported binding without \`from\`"
 `;
 
+exports[`Module - Export > Module - Export (fail) > export { \\u0061wait } 1`] = `
+"SyntaxError [1:9-1:19]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { \\u0061wait }
+    |          ^^^^^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export { \\u0069f } 1`] = `
+"SyntaxError [1:9-1:16]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { \\u0069f }
+    |          ^^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
 exports[`Module - Export > Module - Export (fail) > export { 1`] = `
 "SyntaxError [1:7-1:8]: Expected '}'
 > 1 | export {
@@ -252,6 +264,12 @@ exports[`Module - Export > Module - Export (fail) > export { arguments } 1`] = `
     |                    ^ Exported binding 'arguments' needs to refer to a top-level declared variable"
 `;
 
+exports[`Module - Export > Module - Export (fail) > export { await } 1`] = `
+"SyntaxError [1:9-1:14]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { await }
+    |          ^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
 exports[`Module - Export > Module - Export (fail) > export { bar, }; 1`] = `
 "SyntaxError [1:15-1:16]: Exported binding 'bar' needs to refer to a top-level declared variable
 > 1 | export { bar, };
@@ -283,21 +301,39 @@ exports[`Module - Export > Module - Export (fail) > export { foo as foo4, bar as
 `;
 
 exports[`Module - Export > Module - Export (fail) > export { for } 1`] = `
-"SyntaxError [1:13-1:14]: Exported binding 'for' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: A reserved word cannot be used as an exported binding without \`from\`
 > 1 | export { for }
-    |              ^ Exported binding 'for' needs to refer to a top-level declared variable"
+    |          ^^^ A reserved word cannot be used as an exported binding without \`from\`"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export { for } 2`] = `
-"SyntaxError [1:13-1:14]: Exported binding 'for' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: A reserved word cannot be used as an exported binding without \`from\`
 > 1 | export { for }
-    |              ^ Exported binding 'for' needs to refer to a top-level declared variable"
+    |          ^^^ A reserved word cannot be used as an exported binding without \`from\`"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export { for as foo } 1`] = `
-"SyntaxError [1:20-1:21]: Exported binding 'for' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: A reserved word cannot be used as an exported binding without \`from\`
 > 1 | export { for as foo }
-    |                     ^ Exported binding 'for' needs to refer to a top-level declared variable"
+    |          ^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export { if } 1`] = `
+"SyntaxError [1:9-1:11]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { if }
+    |          ^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export { if as x } 1`] = `
+"SyntaxError [1:9-1:11]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { if as x }
+    |          ^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export { st\\u0061tic as x } 1`] = `
+"SyntaxError [1:9-1:20]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | export { st\\u0061tic as x }
+    |          ^^^^^^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export { x as default }; 1`] = `
@@ -409,9 +445,9 @@ exports[`Module - Export > Module - Export (fail) > export {b as a}; export {a};
 `;
 
 exports[`Module - Export > Module - Export (fail) > export {default} + 1`] = `
-"SyntaxError [1:17-1:18]: Unexpected token: '+'
+"SyntaxError [1:8-1:15]: A reserved word cannot be used as an exported binding without \`from\`
 > 1 | export {default} +
-    |                  ^ Unexpected token: '+'"
+    |         ^^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export {f} export class f {}; 1`] = `
@@ -1470,6 +1506,12 @@ exports[`Module - Export > Module - Export (fail) > var x; export { x as z }; ex
     |                                       ^ Cannot export a duplicate name 'z'"
 `;
 
+exports[`Module - Export > Module - Export (fail) > var x; export { x, static } 1`] = `
+"SyntaxError [1:19-1:25]: A reserved word cannot be used as an exported binding without \`from\`
+> 1 | var x; export { x, static }
+    |                    ^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
 exports[`Module - Export > Module - Export (fail) > var x; export {x: a} 1`] = `
 "SyntaxError [1:16-1:17]: Expected ','
 > 1 | var x; export {x: a}
@@ -1685,6 +1727,27 @@ exports[`Module - Export > Module - Export (pass) > export * as "foo" from "./fo
 }
 `;
 
+exports[`Module - Export > Module - Export (pass) > export * as \\u0064efault from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "exported": {
+        "name": "default",
+        "type": "Identifier",
+      },
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "type": "ExportAllDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
 exports[`Module - Export > Module - Export (pass) > export * as class from 'source'; 1`] = `
 {
   "body": [
@@ -1870,6 +1933,146 @@ exports[`Module - Export > Module - Export (pass) > export { "\\uD83C\\uDF19" as
       "line": 1,
     },
   },
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > export { \\u0061wait as x } from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "declaration": null,
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "exported": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "await",
+            "type": "Identifier",
+          },
+          "type": "ExportSpecifier",
+        },
+      ],
+      "type": "ExportNamedDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > export { \\u0069f } from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "declaration": null,
+      "end": 28,
+      "range": [
+        0,
+        28,
+      ],
+      "source": {
+        "end": 27,
+        "range": [
+          24,
+          27,
+        ],
+        "start": 24,
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "end": 16,
+          "exported": {
+            "end": 16,
+            "name": "if",
+            "range": [
+              9,
+              16,
+            ],
+            "start": 9,
+            "type": "Identifier",
+          },
+          "local": {
+            "end": 16,
+            "name": "if",
+            "range": [
+              9,
+              16,
+            ],
+            "start": 9,
+            "type": "Identifier",
+          },
+          "range": [
+            9,
+            16,
+          ],
+          "start": 9,
+          "type": "ExportSpecifier",
+        },
+      ],
+      "start": 0,
+      "type": "ExportNamedDeclaration",
+    },
+  ],
+  "end": 28,
+  "range": [
+    0,
+    28,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > export { \\u0069f as x, st\\u0061tic as y } from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "declaration": null,
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "exported": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "if",
+            "type": "Identifier",
+          },
+          "type": "ExportSpecifier",
+        },
+        {
+          "exported": {
+            "name": "y",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "static",
+            "type": "Identifier",
+          },
+          "type": "ExportSpecifier",
+        },
+      ],
+      "type": "ExportNamedDeclaration",
+    },
+  ],
   "sourceType": "module",
   "type": "Program",
 }
@@ -5701,6 +5904,48 @@ exports[`Module - Export > Module - Export (pass) > var x,y; export {x, y} 1`] =
           },
           "local": {
             "name": "y",
+            "type": "Identifier",
+          },
+          "type": "ExportSpecifier",
+        },
+      ],
+      "type": "ExportNamedDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > var x; export { x as \\u0069f }; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+    {
+      "attributes": [],
+      "declaration": null,
+      "source": null,
+      "specifiers": [
+        {
+          "exported": {
+            "name": "if",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "x",
             "type": "Identifier",
           },
           "type": "ExportSpecifier",

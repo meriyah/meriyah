@@ -225,6 +225,12 @@ describe('Module - Import', () => {
   }
 
   fail('Module - Import (fail)', [
+    { code: String.raw`import { \u0069f } from "m"`, options: { sourceType: 'module' } },
+    { code: String.raw`import { st\u0061tic } from "m"`, options: { sourceType: 'module' } },
+    { code: String.raw`import { x as \u0069f } from "m"`, options: { sourceType: 'module' } },
+    { code: String.raw`import { x as st\u0061tic } from "m"`, options: { sourceType: 'module' } },
+    { code: String.raw`import { x as l\u0065t } from "m"`, options: { sourceType: 'module' } },
+    { code: String.raw`import { x as yi\u0065ld } from "m"`, options: { sourceType: 'module' } },
     { code: 'import let from "a"', options: { sourceType: 'module' } },
     { code: 'import yield from "a"', options: { sourceType: 'module' } },
     { code: 'import * as let from "a"', options: { sourceType: 'module' } },
@@ -504,5 +510,7 @@ describe('Module - Import', () => {
     { code: 'import {x as a, z as b} from "y"', options: { sourceType: 'module', ranges: true } },
     { code: 'import {x as a, z as b,} from "y"', options: { sourceType: 'module' } },
     { code: 'import { default as f2, "foo" as foo } from "./foo";', options: { sourceType: 'module' } },
+    { code: String.raw`import { \u0069f as x } from "m";`, options: { sourceType: 'module', ranges: true } },
+    { code: String.raw`import { \u0074his as x, \u0061wait as y } from "m";`, options: { sourceType: 'module' } },
   ]);
 });

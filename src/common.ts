@@ -294,7 +294,7 @@ export function validateBindingIdentifier(
   skipEvalArgCheck: 0 | 1,
 ): void {
   if (context & Context.Strict) {
-    if ((t & Token.FutureReserved) === Token.FutureReserved) {
+    if ((t & Token.FutureReserved) === Token.FutureReserved || t === Token.EscapedFutureReserved) {
       parser.report(Errors.UnexpectedStrictReserved);
     }
 

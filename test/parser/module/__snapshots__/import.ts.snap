@@ -144,6 +144,113 @@ exports[`Module - Import > Module - Export > import * as d from "module"; 1`] = 
 }
 `;
 
+exports[`Module - Import > Module - Export > import { \\u0069f as x } from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "end": 33,
+      "range": [
+        0,
+        33,
+      ],
+      "source": {
+        "end": 32,
+        "range": [
+          29,
+          32,
+        ],
+        "start": 29,
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "end": 21,
+          "imported": {
+            "end": 16,
+            "name": "if",
+            "range": [
+              9,
+              16,
+            ],
+            "start": 9,
+            "type": "Identifier",
+          },
+          "local": {
+            "end": 21,
+            "name": "x",
+            "range": [
+              20,
+              21,
+            ],
+            "start": 20,
+            "type": "Identifier",
+          },
+          "range": [
+            9,
+            21,
+          ],
+          "start": 9,
+          "type": "ImportSpecifier",
+        },
+      ],
+      "start": 0,
+      "type": "ImportDeclaration",
+    },
+  ],
+  "end": 33,
+  "range": [
+    0,
+    33,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Module - Import > Module - Export > import { \\u0074his as x, \\u0061wait as y } from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "imported": {
+            "name": "this",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "type": "ImportSpecifier",
+        },
+        {
+          "imported": {
+            "name": "await",
+            "type": "Identifier",
+          },
+          "local": {
+            "name": "y",
+            "type": "Identifier",
+          },
+          "type": "ImportSpecifier",
+        },
+      ],
+      "type": "ImportDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
 exports[`Module - Import > Module - Export > import { as, get, set, from } from "baz" 1`] = `
 {
   "body": [
@@ -1660,6 +1767,12 @@ exports[`Module - Import > Module - Import (fail) > import { [123] } from 'foo';
     |          ^ Expected '}'"
 `;
 
+exports[`Module - Import > Module - Import (fail) > import { \\u0069f } from "m" 1`] = `
+"SyntaxError [1:17-1:18]: Invalid keyword
+> 1 | import { \\u0069f } from "m"
+    |                  ^ Invalid keyword"
+`;
+
 exports[`Module - Import > Module - Import (fail) > import { {} } from 'foo'; 1`] = `
 "SyntaxError [1:9-1:10]: Expected '}'
 > 1 | import { {} } from 'foo';
@@ -1810,10 +1923,40 @@ exports[`Module - Import > Module - Import (fail) > import { null } from "null" 
     |               ^ Invalid keyword"
 `;
 
+exports[`Module - Import > Module - Import (fail) > import { st\\u0061tic } from "m" 1`] = `
+"SyntaxError [1:21-1:22]: Unexpected strict mode reserved word
+> 1 | import { st\\u0061tic } from "m"
+    |                      ^ Unexpected strict mode reserved word"
+`;
+
 exports[`Module - Import > Module - Import (fail) > import { switch } from "module"; 1`] = `
 "SyntaxError [1:16-1:17]: Invalid keyword
 > 1 | import { switch } from "module";
     |                 ^ Invalid keyword"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as \\u0069f } from "m" 1`] = `
+"SyntaxError [1:14-1:21]: Invalid keyword
+> 1 | import { x as \\u0069f } from "m"
+    |               ^^^^^^^ Invalid keyword"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as l\\u0065t } from "m" 1`] = `
+"SyntaxError [1:14-1:22]: Unexpected strict mode reserved word
+> 1 | import { x as l\\u0065t } from "m"
+    |               ^^^^^^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as st\\u0061tic } from "m" 1`] = `
+"SyntaxError [1:14-1:25]: Unexpected strict mode reserved word
+> 1 | import { x as st\\u0061tic } from "m"
+    |               ^^^^^^^^^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as yi\\u0065ld } from "m" 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected strict mode reserved word
+> 1 | import { x as yi\\u0065ld } from "m"
+    |               ^^^^^^^^^^ Unexpected strict mode reserved word"
 `;
 
 exports[`Module - Import > Module - Import (fail) > import { x, y, x } from "foo"; 1`] = `
