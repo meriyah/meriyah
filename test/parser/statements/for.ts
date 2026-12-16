@@ -838,6 +838,16 @@ describe('Statements - For', () => {
     'for (((x)=>{}) in y);',
     'for ((x)=>{} in y);',
     'for (x=>{}.x in y);',
+    'for ({y} += 1;;);',
+    'for ([a] &&= 1;;);',
+    'for ({y} ||= 1;;);',
+    'for ([a] ??= 1;;);',
+    'for ([b, c] **= 1;;);',
+    'for ({} >>>= 1;;);',
+    'for ({a: {b}} -= 1;;);',
+    'for ([[a]] *= 1, b;;);',
+    { code: 'for ({a: b} &&= 1;;);', options: { webcompat: true } },
+    { code: 'for ([...a] |= 1;;);', options: { webcompat: true } },
   ]);
 
   pass('Statements - For (pass)', [
@@ -985,5 +995,7 @@ describe('Statements - For', () => {
 
     'for (a in b);',
     { code: 'for(\na=1,\nb=2;;);', options: { loc: true, ranges: true } },
+    'for ({y}.z += 1;;);',
+    'for ([a][0] &&= 1;;);',
   ]);
 });

@@ -705,6 +705,18 @@ exports[`Statements - For > Statements - For (pass) > for ([...{ get x() {} }] i
     |            ^^^^^^^^^^ Invalid left-hand side in for-in"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ([...a] |= 1;;); 1`] = `
+"SyntaxError [1:12-1:14]: Invalid left-hand side in assignment
+> 1 | for ([...a] |= 1;;);
+    |             ^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ([[a]] *= 1, b;;); 1`] = `
+"SyntaxError [1:11-1:13]: Invalid left-hand side in assignment
+> 1 | for ([[a]] *= 1, b;;);
+    |            ^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ([{__proto__: 1, __proto__: 2}];;); 1`] = `
 "SyntaxError [1:35-1:36]: Property name __proto__ appears more than once in object literal
 > 1 | for ([{__proto__: 1, __proto__: 2}];;);
@@ -919,6 +931,67 @@ exports[`Statements - For > Statements - For (pass) > for ([a.b]\`foo\` of c) d 
     |      ^^^^^^^^^^ Invalid left-hand side in for-of"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ([a] &&= 1;;); 1`] = `
+"SyntaxError [1:9-1:12]: Invalid left-hand side in assignment
+> 1 | for ([a] &&= 1;;);
+    |          ^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ([a] ??= 1;;); 1`] = `
+"SyntaxError [1:9-1:12]: Invalid left-hand side in assignment
+> 1 | for ([a] ??= 1;;);
+    |          ^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ([a][0] &&= 1;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "computed": true,
+          "object": {
+            "elements": [
+              {
+                "name": "a",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrayExpression",
+          },
+          "optional": false,
+          "property": {
+            "type": "Literal",
+            "value": 0,
+          },
+          "type": "MemberExpression",
+        },
+        "operator": "&&=",
+        "right": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ([b, c] **= 1;;); 1`] = `
+"SyntaxError [1:12-1:15]: Invalid left-hand side in assignment
+> 1 | for ([b, c] **= 1;;);
+    |             ^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ([x + y] = z;;); 1`] = `
 "SyntaxError [1:5-1:12]: Invalid left-hand side in assignment
 > 1 | for ([x + y] = z;;);
@@ -1065,6 +1138,12 @@ exports[`Statements - For > Statements - For (pass) > for ({__proto__: 1, __prot
     |                                  ^ Property name __proto__ appears more than once in object literal"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ({} >>>= 1;;); 1`] = `
+"SyntaxError [1:8-1:12]: Invalid left-hand side in assignment
+> 1 | for ({} >>>= 1;;);
+    |         ^^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ({}); 1`] = `
 "SyntaxError [1:7-1:8]: Expected ';'
 > 1 | for ({});
@@ -1075,6 +1154,12 @@ exports[`Statements - For > Statements - For (pass) > for ({}.bar = x in obj); 1
 "SyntaxError [1:16-1:18]: Expected ';'
 > 1 | for ({}.bar = x in obj);
     |                 ^^ Expected ';'"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({a: {b}} -= 1;;); 1`] = `
+"SyntaxError [1:14-1:16]: Invalid left-hand side in assignment
+> 1 | for ({a: {b}} -= 1;;);
+    |               ^^ Invalid left-hand side in assignment"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({a: b.c} in d) e 1`] = `
@@ -1323,6 +1408,12 @@ exports[`Statements - For > Statements - For (pass) > for ({a: b.c}-- of d) e 1`
     |              ^^ Invalid increment/decrement operand"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ({a: b} &&= 1;;); 1`] = `
+"SyntaxError [1:12-1:15]: Invalid left-hand side in assignment
+> 1 | for ({a: b} &&= 1;;);
+    |             ^^^ Invalid left-hand side in assignment"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ({a: x + y} = z;;); 1`] = `
 "SyntaxError [1:5-1:15]: Invalid left-hand side in assignment
 > 1 | for ({a: x + y} = z;;);
@@ -1404,6 +1495,72 @@ exports[`Statements - For > Statements - For (pass) > for ({x=y} ;;) b; 1`] = `
 "SyntaxError [1:11-1:12]: Invalid left-hand side in for-loop
 > 1 | for ({x=y} ;;) b;
     |            ^ Invalid left-hand side in for-loop"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({y} += 1;;); 1`] = `
+"SyntaxError [1:9-1:11]: Invalid left-hand side in assignment
+> 1 | for ({y} += 1;;);
+    |          ^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({y} ||= 1;;); 1`] = `
+"SyntaxError [1:9-1:12]: Invalid left-hand side in assignment
+> 1 | for ({y} ||= 1;;);
+    |          ^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({y}.z += 1;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "computed": false,
+          "object": {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "y",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": true,
+                "type": "Property",
+                "value": {
+                  "name": "y",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          "optional": false,
+          "property": {
+            "name": "z",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
+        },
+        "operator": "+=",
+        "right": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
 exports[`Statements - For > Statements - For (pass) > for (a * b + c * d;b;c); 1`] = `

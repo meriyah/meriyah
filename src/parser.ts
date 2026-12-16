@@ -2607,6 +2607,15 @@ function parseForStatement(
       parser.report(Errors.CantAssignToInOfForLoop, 'loop');
     }
 
+    // Only `=` can take an array or object literal as its target, so `for ({a} += 1;;)` is an error like `({a} += 1)`
+    if (
+      init === pattern &&
+      parser.getToken() !== Token.Assign &&
+      (parser.getToken() & Token.IsAssignOp) === Token.IsAssignOp
+    ) {
+      parser.report(Errors.CantAssignTo);
+    }
+
     init = parseAssignmentExpression(parser, context | Context.DisallowIn, privateScope, 0, 0, tokenStart, init);
   }
 
