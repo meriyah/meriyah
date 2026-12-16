@@ -514,6 +514,13 @@ describe('Module - Export', () => {
     { code: 'export let a = 1;\nexport async function a() {}', options: { sourceType: 'module', lexical: true } },
     { code: 'const a = 1; export {a as "a", a as "a"}', options: { sourceType: 'module', lexical: true } },
     { code: 'const a = 1; export {a as "", a as ""}', options: { sourceType: 'module', lexical: true } },
+    { code: 'export { if }', options: { sourceType: 'module' } },
+    { code: 'export { if as x }', options: { sourceType: 'module' } },
+    { code: 'var x; export { x, static }', options: { sourceType: 'module' } },
+    { code: 'export { await }', options: { sourceType: 'module' } },
+    { code: String.raw`export { \u0069f }`, options: { sourceType: 'module' } },
+    { code: String.raw`export { st\u0061tic as x }`, options: { sourceType: 'module' } },
+    { code: String.raw`export { \u0061wait }`, options: { sourceType: 'module', lexical: true } },
   ]);
 
   for (const text of [
@@ -741,7 +748,6 @@ describe('Module - Export', () => {
     'export var foo; export let foo;',
     'export let foo; export let foo;',
     'var a,b; export {c, d}; export {e};',
-    'export { for }',
     'export {b as a}; export {a};',
     'export {a}; export {b as c};',
     'export {x}; export let {...x} = y;',
@@ -937,5 +943,10 @@ describe('Module - Export', () => {
     { code: 'export let a = 1;', options: { sourceType: 'module' } },
     { code: 'export * as "foo" from "./foo";', options: { sourceType: 'module' } },
     { code: String.raw`export { "\uD83C\uDF19" as "a"} from "./foo";`, options: { sourceType: 'module', loc: true } },
+    { code: String.raw`export { \u0069f } from "m";`, options: { sourceType: 'module', ranges: true } },
+    { code: String.raw`export { \u0069f as x, st\u0061tic as y } from "m";`, options: { sourceType: 'module' } },
+    { code: String.raw`var x; export { x as \u0069f };`, options: { sourceType: 'module', lexical: true } },
+    { code: String.raw`export { \u0061wait as x } from "m";`, options: { sourceType: 'module' } },
+    { code: String.raw`export * as \u0064efault from "m";`, options: { sourceType: 'module' } },
   ]);
 });

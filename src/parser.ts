@@ -2926,7 +2926,7 @@ function parseImportSpecifierOrNamedImports(
 
   nextToken(parser, context);
 
-  while (parser.getToken() & Token.IsIdentifier || parser.getToken() === Token.StringLiteral) {
+  while (isModuleExportName(parser.getToken())) {
     let { tokenValue, tokenStart, currentLocation } = parser;
     const start = tokenStart;
     const token = parser.getToken();
@@ -3312,19 +3312,25 @@ function parseExportDeclaration(
       const tmpExportedNames: string[] = [];
       const tmpExportedBindings: string[] = [];
       let hasLiteralLocal: 0 | 1 = 0;
+      let reservedLocal: ParseError | undefined;
 
-      while (parser.getToken() & Token.IsIdentifier || parser.getToken() === Token.StringLiteral) {
+      while (isModuleExportName(parser.getToken())) {
         const { tokenStart, tokenValue } = parser;
+        const localToken = parser.getToken();
+        const localEnd = parser.currentLocation;
         const local = parseModuleExportName(parser, context);
         if (local.type === 'Literal') {
           hasLiteralLocal = 1;
+        } else if (isReservedInModule(localToken)) {
+          // Without `from` the local name refers to a binding, so it can't be a reserved word, `export { if }`
+          reservedLocal ??= new ParseError(tokenStart, localEnd, Errors.InvalidExportReservedWord);
         }
 
         let exported: ESTree.Identifier | ESTree.StringLiteral | null;
 
         if (parser.getToken() === Token.AsKeyword) {
           nextToken(parser, context);
-          if ((parser.getToken() & Token.IsIdentifier) === 0 && parser.getToken() !== Token.StringLiteral) {
+          if (!isModuleExportName(parser.getToken())) {
             parser.report(Errors.InvalidKeywordAsAlias);
           }
           if (scope) {
@@ -3372,6 +3378,8 @@ function parseExportDeclaration(
         if (hasLiteralLocal) {
           parser.report(Errors.InvalidExportReference);
         }
+
+        if (reservedLocal) throw reservedLocal;
 
         if (scope) {
           tmpExportedNames.forEach((n) => parser.declareUnboundVariable(n));
@@ -5101,11 +5109,32 @@ function parseModuleExportName(parser: Parser, context: Context): ESTree.Identif
       parser.report(Errors.InvalidExportName);
     }
     return parseLiteral<ESTree.StringLiteral>(parser, context);
-  } else if (parser.getToken() & Token.IsIdentifier) {
+  } else if (isModuleExportName(parser.getToken())) {
     return parseIdentifier(parser, context);
   } else {
     parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
   }
+}
+
+// ModuleExportName is an IdentifierName, so it can be any keyword, also with an escape, `export { \u0069f } from 'm'`
+function isModuleExportName(token: Token): boolean {
+  return (
+    (token & Token.IsIdentifier) !== 0 ||
+    token === Token.StringLiteral ||
+    token === Token.EscapedReserved ||
+    token === Token.EscapedFutureReserved
+  );
+}
+
+// Module code is strict, so the future reserved words in strict mode and `await` are reserved as well
+function isReservedInModule(token: Token): boolean {
+  return (
+    (token & Token.Reserved) === Token.Reserved ||
+    (token & Token.FutureReserved) === Token.FutureReserved ||
+    token === Token.AwaitKeyword ||
+    token === Token.EscapedReserved ||
+    token === Token.EscapedFutureReserved
+  );
 }
 
 /**
