@@ -187,9 +187,9 @@ exports[`Statements - For in > Statements - For in (fail) > for ([]=1 in x); 1`]
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ([{a=1}][0] in y); 1`] = `
-"SyntaxError [1:12-1:13]: Invalid shorthand property initializer
+"SyntaxError [1:7-1:10]: Invalid shorthand property initializer
 > 1 | for ([{a=1}][0] in y);
-    |             ^ Invalid shorthand property initializer"
+    |        ^^^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ([x + y] = z in obj); 1`] = `
@@ -313,15 +313,15 @@ exports[`Statements - For in > Statements - For in (fail) > for ({a:x,b:y,c:z} =
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ({a=1}.x in y); 1`] = `
-"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+"SyntaxError [1:6-1:9]: Invalid shorthand property initializer
 > 1 | for ({a=1}.x in y);
-    |           ^ Invalid shorthand property initializer"
+    |       ^^^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ({a=1}[k] in y); 1`] = `
-"SyntaxError [1:10-1:11]: Invalid shorthand property initializer
+"SyntaxError [1:6-1:9]: Invalid shorthand property initializer
 > 1 | for ({a=1}[k] in y);
-    |           ^ Invalid shorthand property initializer"
+    |       ^^^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for ({x} = z in obj); 1`] = `
