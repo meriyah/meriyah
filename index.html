@@ -102,7 +102,16 @@ function App() {
         if (resultEditor) {
           resultEditor.setOption('mode', 'application/json');
         }
-        return JSON.stringify(result, null, 2);
+        return JSON.stringify(
+          result,
+          (key, value) =>
+            typeof value === 'bigint'
+              ? `(BigInt) ${value}n`
+              : value instanceof RegExp
+                ? `(RegExp) /${value.source}/${value.flags}`
+                : value,
+          2,
+        );
       } catch (e) {
         console.error(e);
         if (resultEditor) {
