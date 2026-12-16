@@ -145,6 +145,13 @@ export class Parser {
   invalidTargetRange: [Location, Location] | null = null;
 
   /**
+   * Range of the shorthand property initializer in an array or object literal that is
+   * only valid in a pattern, the first one in source order that still makes the literal
+   * need to be a pattern. Used to report `for ({a = 1}.x of y)` at `a = 1`.
+   */
+  shorthandInitRange: [Location, Location] | null = null;
+
+  /**
    * Index of the token that directly follows a `yield` expression without an
    * operand or an unparenthesized arrow function, or `-1`.
    * Both are complete AssignmentExpressions, so that token can not extend them:

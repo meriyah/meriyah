@@ -711,6 +711,12 @@ exports[`Statements - For > Statements - For (pass) > for ([{__proto__: 1, __pro
     |                                    ^ Property name __proto__ appears more than once in object literal"
 `;
 
+exports[`Statements - For > Statements - For (pass) > for ([{a=1}][0] = 1;;); 1`] = `
+"SyntaxError [1:7-1:10]: Invalid shorthand property initializer
+> 1 | for ([{a=1}][0] = 1;;);
+    |        ^^^ Invalid shorthand property initializer"
+`;
+
 exports[`Statements - For > Statements - For (pass) > for ([a.b] in c) d 1`] = `
 {
   "body": [
@@ -1321,6 +1327,24 @@ exports[`Statements - For > Statements - For (pass) > for ({a: x + y} = z;;); 1`
 "SyntaxError [1:5-1:15]: Invalid left-hand side in assignment
 > 1 | for ({a: x + y} = z;;);
     |      ^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({a=1}() = 1;;); 1`] = `
+"SyntaxError [1:6-1:9]: Invalid shorthand property initializer
+> 1 | for ({a=1}() = 1;;);
+    |       ^^^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({a=1}.x = 1;;); 1`] = `
+"SyntaxError [1:6-1:9]: Invalid shorthand property initializer
+> 1 | for ({a=1}.x = 1;;);
+    |       ^^^ Invalid shorthand property initializer"
+`;
+
+exports[`Statements - For > Statements - For (pass) > for ({a=1}[k] = 1;;); 1`] = `
+"SyntaxError [1:6-1:9]: Invalid shorthand property initializer
+> 1 | for ({a=1}[k] = 1;;);
+    |       ^^^ Invalid shorthand property initializer"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ({x = y} = (z);;) {} 1`] = `

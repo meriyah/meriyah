@@ -422,6 +422,7 @@ describe('Statements - For await of', () => {
       code: 'async function fn() { for await (var [...[ x ] = []] of (async function*() { yield* [[]]; })()) {}}',
       options: { impliedStrict: true },
     },
+    'async function f() { for await ({a=1}.x of y); }',
   ]);
 
   for (const text of [

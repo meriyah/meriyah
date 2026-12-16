@@ -2508,6 +2508,9 @@ function parseForStatement(
     parser.assignable =
       destructible & DestructuringKind.CannotDestruct ? AssignmentTargetKind.Invalid : AssignmentTargetKind.Simple;
 
+    // Read before the suffix, which can parse another literal, `for ({a = 1}[[{b = 2}] = c] of y)`
+    const { shorthandInitRange } = parser;
+
     init = parseMemberOrUpdateExpression(
       parser,
       context | Context.DisallowIn,
@@ -2517,6 +2520,13 @@ function parseForStatement(
       0,
       patternStart,
     );
+
+    // With a member, call, template or update suffix the literal can't be a pattern, so a shorthand initializer in it
+    // is an error, reported at the initializer, `for ({a = 1}.x of y)`
+    if (init !== pattern && destructible & DestructuringKind.HasToDestruct) {
+      const [rangeStart, rangeEnd] = shorthandInitRange ?? [patternStart, parser.startPosition];
+      throw new ParseError(rangeStart, rangeEnd, Errors.InvalidShorthandPropInit);
+    }
   } else {
     init = parseLeftHandSideExpression(parser, context | Context.DisallowIn, privateScope, 1, 0, 1);
   }
@@ -5884,6 +5894,7 @@ function parseArrayExpressionOrPattern(
   const elements: (ESTree.Identifier | ESTree.AssignmentExpression | null)[] = [];
   let destructible = DestructuringKind.None;
   let invalidTargetRange: [Location, Location] | null = null;
+  let shorthandInitRange: [Location, Location] | null = null;
 
   // `in` is allowed inside the brackets, but the right-hand side of `[a] = b` keeps the outer `[~In]`
   const outerContext = context;
@@ -5899,6 +5910,7 @@ function parseArrayExpressionOrPattern(
       const token = parser.getToken();
       const previousDestructible = destructible;
       parser.invalidTargetRange = null;
+      parser.shorthandInitRange = null;
 
       if (token & Token.IsIdentifier) {
         left = parsePrimaryExpression(parser, context, privateScope, kind, 0, 1, inGroup, 1, tokenStart);
@@ -6070,6 +6082,10 @@ function parseArrayExpressionOrPattern(
         invalidTargetRange = invalidTargetRangeOf(parser, left, tokenStart);
       }
 
+      if (destructible & DestructuringKind.HasToDestruct && !(previousDestructible & DestructuringKind.HasToDestruct)) {
+        shorthandInitRange = parser.shorthandInitRange;
+      }
+
       elements.push(left);
 
       if (consumeOpt(parser, context | Context.AllowRegExp, Token.Comma)) {
@@ -6089,6 +6105,7 @@ function parseArrayExpressionOrPattern(
   );
 
   parser.invalidTargetRange = invalidTargetRange;
+  parser.shorthandInitRange = shorthandInitRange;
 
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(
@@ -6633,6 +6650,7 @@ function parseObjectLiteralOrPattern(
   let destructible = DestructuringKind.None;
   let prototypeCount = 0;
   let invalidTargetRange: [Location, Location] | null = null;
+  let shorthandInitRange: [Location, Location] | null = null;
 
   // `in` is allowed inside the braces, but the right-hand side of `{a} = b` keeps the outer `[~In]`
   const outerContext = context;
@@ -6645,6 +6663,7 @@ function parseObjectLiteralOrPattern(
     // Start of the value in `key: value`, an error in the value is reported there
     let valueStart = tokenStart;
     parser.invalidTargetRange = null;
+    parser.shorthandInitRange = null;
 
     if (token === Token.Ellipsis) {
       properties.push(
@@ -6708,6 +6727,9 @@ function parseObjectLiteralOrPattern(
             destructible |= DestructuringKind.HasToDestruct;
 
             const right = parseExpression(parser, context, privateScope, 1, inGroup, parser.tokenStart);
+
+            // `a = 1` in `{a = 1}`, a for head reports it there, `for ({a = 1}.x of y)`
+            parser.shorthandInitRange = [tokenStart, parser.startPosition];
 
             destructible |=
               (parser.destructible & DestructuringKind.Yield ? DestructuringKind.Yield : 0) |
@@ -7398,6 +7420,10 @@ function parseObjectLiteralOrPattern(
       );
     }
 
+    if (destructible & DestructuringKind.HasToDestruct && !(previousDestructible & DestructuringKind.HasToDestruct)) {
+      shorthandInitRange = parser.shorthandInitRange;
+    }
+
     if (parser.getToken() !== Token.Comma) break;
     nextToken(parser, context);
   }
@@ -7415,6 +7441,7 @@ function parseObjectLiteralOrPattern(
   );
 
   parser.invalidTargetRange = invalidTargetRange;
+  parser.shorthandInitRange = shorthandInitRange;
 
   if (!skipInitializer && parser.getToken() & Token.IsAssignOp) {
     return parseArrayOrObjectAssignmentPattern(
