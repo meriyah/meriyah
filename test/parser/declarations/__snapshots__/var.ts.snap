@@ -358,6 +358,14 @@ exports[`Declarations - Var > Declarations - Var (fail) > var [var] = obj 1`] = 
     |      ^^^ Unexpected token: 'var'"
 `;
 
+exports[`Declarations - Var > Declarations - Var (fail) > var [x]
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
+  1 | var [x]
+> 2 | of
+    | ^^ Missing initializer in destructuring declaration"
+`;
+
 exports[`Declarations - Var > Declarations - Var (fail) > var _𖫵 = 11; 1`] = `
 "SyntaxError [1:4-1:5]: Illegal character '𖫵'
 > 1 | var _𖫵 = 11;
@@ -596,6 +604,14 @@ exports[`Declarations - Var > Declarations - Var (fail) > var {x,, y} = obj; 2`]
 "SyntaxError [1:7-1:8]: Unexpected token: ','
 > 1 | var {x,, y} = obj;
     |        ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - Var > Declarations - Var (fail) > var {x}
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
+  1 | var {x}
+> 2 | of
+    | ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var > Declarations - Var (fail) > var {x}, {y} = z; 1`] = `
@@ -1358,6 +1374,46 @@ exports[`Declarations - Var > Declarations - Var (pass) > for (var [x, ...[foo, 
       "test": null,
       "type": "ForStatement",
       "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Var > Declarations - Var (pass) > for (var [x]
+of y); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "elements": [
+                {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "var",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
     },
   ],
   "sourceType": "script",
@@ -4691,6 +4747,37 @@ exports[`Declarations - Var > Declarations - Var (pass) > var o = { get [/./.exe
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Var > Declarations - Var (pass) > var x
+of 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+    {
+      "expression": {
+        "name": "of",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

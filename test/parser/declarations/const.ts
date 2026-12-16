@@ -288,6 +288,12 @@ describe('Declarations - const', () => {
     { code: 'const foo, bar;', options: { sourceType: 'module' } },
     'const [a, let, b] = [1, 2, 3];',
     'const {let} = 1;',
+    'const x\nof',
+    'const x = 1, y\nof',
+    'const [x]\nof',
+    'const {x}\nof',
+    'switch (0) { case 0: const x\nof }',
+    { code: 'export const x\nof', options: { sourceType: 'module' } },
   ]);
 
   pass('Declarations - const (pass)', [
@@ -380,5 +386,7 @@ describe('Declarations - const', () => {
       options: { ranges: true },
     },
     'const foo = bar;',
+    'for (const x\nof y);',
+    'for (const [x]\nin y);',
   ]);
 });

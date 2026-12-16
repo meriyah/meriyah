@@ -217,6 +217,8 @@ describe('Statements - using declarations', () => {
     { code: 'async function f() { await using [resource] = acquire(); }' },
     { code: '{ using resource; }' },
     { code: 'async function f() { await using resource; }' },
+    { code: '{ using resource\nof }' },
+    { code: 'async function f() { await using resource\nof }' },
     { code: 'for (using resource in resources) {}' },
     { code: 'async function f() { for (await using resource in resources) {} }' },
     { code: 'for (using resource = acquire() of resources) {}' },

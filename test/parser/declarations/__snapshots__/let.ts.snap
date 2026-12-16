@@ -774,6 +774,14 @@ exports[`Declarations - Let > Declarations - Let (fail) > let [x()] = x 1`] = `
     |           ^ The binding declaration is not destructible"
 `;
 
+exports[`Declarations - Let > Declarations - Let (fail) > let [x]
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
+  1 | let [x]
+> 2 | of
+    | ^^ Missing initializer in destructuring declaration"
+`;
+
 exports[`Declarations - Let > Declarations - Let (fail) > let { ...x, y, z } = obj; 1`] = `
 "SyntaxError [1:19-1:20]: The binding declaration is not destructible
 > 1 | let { ...x, y, z } = obj;
@@ -877,9 +885,9 @@ exports[`Declarations - Let > Declarations - Let (fail) > let {...obj1,a} = foo 
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {[Symbol.iterator]: a} of [] 1`] = `
-"SyntaxError [1:27-1:29]: Unexpected token: 'of'
+"SyntaxError [1:27-1:29]: Missing initializer in destructuring declaration
 > 1 | let {[Symbol.iterator]: a} of []
-    |                            ^^ Unexpected token: 'of'"
+    |                            ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {[a]: (b) = 1} = c 1`] = `
@@ -919,15 +927,15 @@ exports[`Declarations - Let > Declarations - Let (fail) > let {[x]}; 1`] = `
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {0: a = 1} of [] 1`] = `
-"SyntaxError [1:15-1:17]: Unexpected token: 'of'
+"SyntaxError [1:15-1:17]: Missing initializer in destructuring declaration
 > 1 | let {0: a = 1} of []
-    |                ^^ Unexpected token: 'of'"
+    |                ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {0: a} of [] 1`] = `
-"SyntaxError [1:11-1:13]: Unexpected token: 'of'
+"SyntaxError [1:11-1:13]: Missing initializer in destructuring declaration
 > 1 | let {0: a} of []
-    |            ^^ Unexpected token: 'of'"
+    |            ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {1: b = 1} = c; let b 1`] = `
@@ -982,6 +990,14 @@ exports[`Declarations - Let > Declarations - Let (fail) > let {x:y=z}; 1`] = `
 "SyntaxError [1:11-1:12]: Missing initializer in destructuring declaration
 > 1 | let {x:y=z};
     |            ^ Missing initializer in destructuring declaration"
+`;
+
+exports[`Declarations - Let > Declarations - Let (fail) > let {x}
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
+  1 | let {x}
+> 2 | of
+    | ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let > Declarations - Let (fail) > let {x}; 1`] = `
@@ -2966,6 +2982,57 @@ exports[`Declarations - Let > Declarations - Let (pass) > for (let {x,} in obj);
 }
 `;
 
+exports[`Declarations - Let > Declarations - Let (pass) > for (let {x}
+of y); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "properties": [
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "shorthand": true,
+                  "type": "Property",
+                  "value": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                },
+              ],
+              "type": "ObjectPattern",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "let",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Declarations - Let > Declarations - Let (pass) > for (let();;); 1`] = `
 {
   "body": [
@@ -4116,6 +4183,37 @@ exports[`Declarations - Let > Declarations - Let (pass) > let foo; 1`] = `
       ],
       "kind": "let",
       "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let > Declarations - Let (pass) > let x
+of 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "let",
+      "type": "VariableDeclaration",
+    },
+    {
+      "expression": {
+        "name": "of",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
