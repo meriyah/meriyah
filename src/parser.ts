@@ -3312,7 +3312,7 @@ function parseExportDeclaration(
       const tmpExportedNames: string[] = [];
       const tmpExportedBindings: string[] = [];
       let hasLiteralLocal: 0 | 1 = 0;
-      let reservedLocal: ParseError | undefined;
+      let reservedLocal: [Location, Location] | undefined;
 
       while (isModuleExportName(parser.getToken())) {
         const { tokenStart, tokenValue } = parser;
@@ -3323,7 +3323,7 @@ function parseExportDeclaration(
           hasLiteralLocal = 1;
         } else if (isReservedInModule(localToken)) {
           // Without `from` the local name refers to a binding, so it can't be a reserved word, `export { if }`
-          reservedLocal ??= new ParseError(tokenStart, localEnd, Errors.InvalidExportReservedWord);
+          reservedLocal ??= [tokenStart, localEnd];
         }
 
         let exported: ESTree.Identifier | ESTree.StringLiteral | null;
@@ -3379,7 +3379,7 @@ function parseExportDeclaration(
           parser.report(Errors.InvalidExportReference);
         }
 
-        if (reservedLocal) throw reservedLocal;
+        if (reservedLocal) throw new ParseError(reservedLocal[0], reservedLocal[1], Errors.InvalidExportReservedWord);
 
         if (scope) {
           tmpExportedNames.forEach((n) => parser.declareUnboundVariable(n));

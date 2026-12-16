@@ -1941,6 +1941,24 @@ exports[`Module - Import > Module - Import (fail) > import { x as \\u0069f } fro
     |               ^^^^^^^ Invalid keyword"
 `;
 
+exports[`Module - Import > Module - Import (fail) > import { x as l\\u0065t } from "m" 1`] = `
+"SyntaxError [1:14-1:22]: Unexpected strict mode reserved word
+> 1 | import { x as l\\u0065t } from "m"
+    |               ^^^^^^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as st\\u0061tic } from "m" 1`] = `
+"SyntaxError [1:14-1:25]: Unexpected strict mode reserved word
+> 1 | import { x as st\\u0061tic } from "m"
+    |               ^^^^^^^^^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Module - Import > Module - Import (fail) > import { x as yi\\u0065ld } from "m" 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected strict mode reserved word
+> 1 | import { x as yi\\u0065ld } from "m"
+    |               ^^^^^^^^^^ Unexpected strict mode reserved word"
+`;
+
 exports[`Module - Import > Module - Import (fail) > import { x, y, x } from "foo"; 1`] = `
 "SyntaxError [1:15-1:16]: Duplicate binding 'x'
 > 1 | import { x, y, x } from "foo";
