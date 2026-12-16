@@ -1442,6 +1442,19 @@ describe('Expressions - Object', () => {
     { code: '({a: {}() &&= 1})', options: { webcompat: true } },
     { code: '({[k]: f() ??= 1})', options: { webcompat: true } },
     'let {a: {}?.b = 1} = y;',
+    // A call is only an assignment target for web compatibility, it can't be destructured into
+    { code: '({a: async()} = c)', options: { webcompat: true } },
+    { code: '({a: f() = 1} = c)', options: { webcompat: true } },
+    { code: '({a: {}() = 1} = c)', options: { webcompat: true } },
+    { code: '({a: {}() = [b + c]} = d)', options: { webcompat: true } },
+    { code: '({a: (f()) = 1} = c)', options: { webcompat: true } },
+    { code: '({"a": async()} = c)', options: { webcompat: true } },
+    { code: '({0: f() = 1} = c)', options: { webcompat: true } },
+    { code: '({"a": {}() = 1} = c)', options: { webcompat: true } },
+    { code: '({[k]: async(a)} = c)', options: { webcompat: true } },
+    { code: '({[k]: {}() = 1} = c)', options: { webcompat: true } },
+    { code: 'let {a: async()} = c;', options: { webcompat: true } },
+    { code: 'for ({a: async()} in c);', options: { webcompat: true } },
   ]);
 
   pass('Expressions - Object (pass)', [
@@ -1913,5 +1926,7 @@ describe('Expressions - Object', () => {
     '({[k]: {}[0] &&= 1})',
     '({0: {}.b = 1} = x)',
     { code: '({a: {}() = 1})', options: { webcompat: true } },
+    { code: '({a: f() = 1, "b": async() = 1})', options: { webcompat: true } },
+    { code: '({a: f().x, [k]: async()[0]} = c)', options: { webcompat: true } },
   ]);
 });

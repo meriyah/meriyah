@@ -100,6 +100,7 @@ export const enum AssignmentTargetKind {
   None = 0,
   Simple = 1 << 0,
   Invalid = 1 << 1,
+  // A call in sloppy code with `webcompat` (B.3.9), only a target of `=` and compound assignment, never of destructuring
   WebCompat = 1 << 2,
 }
 

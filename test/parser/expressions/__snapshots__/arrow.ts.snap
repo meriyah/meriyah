@@ -884,6 +884,12 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > (a, 32) => {} 1`] = 
     |         ^^ Unexpected token: '=>'"
 `;
 
+exports[`Expressions - Arrow > Expressions - Array (fail) > (a, async(b)) => 1 1`] = `
+"SyntaxError [1:14-1:16]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (a, async(b)) => 1
+    |               ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
 exports[`Expressions - Arrow > Expressions - Array (fail) > (a, b - c) => {} 1`] = `
 "SyntaxError [1:11-1:13]: The left-hand side of the arrow can only be destructed through assignment
 > 1 | (a, b - c) => {}
@@ -1106,6 +1112,18 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > (async x => y) = {} 
 "SyntaxError [1:0-1:14]: Invalid left-hand side in assignment
 > 1 | (async x => y) = {}
     | ^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Arrow > Expressions - Array (fail) > (async() = 1) => 1 1`] = `
+"SyntaxError [1:14-1:16]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (async() = 1) => 1
+    |               ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`Expressions - Arrow > Expressions - Array (fail) > (async()) => 1 1`] = `
+"SyntaxError [1:10-1:12]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (async()) => 1
+    |           ^^ The left-hand side of the arrow can only be destructed through assignment"
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > (b = (a,)) => {} 1`] = `
@@ -6410,6 +6428,54 @@ exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a, b, (c, d) => 0) 
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow > Expressions - Arrow (pass) > (async() = 1, async(b)) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "expressions": [
+          {
+            "left": {
+              "arguments": [],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "operator": "=",
+            "right": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "type": "AssignmentExpression",
+          },
+          {
+            "arguments": [
+              {
+                "name": "b",
+                "type": "Identifier",
+              },
+            ],
+            "callee": {
+              "name": "async",
+              "type": "Identifier",
+            },
+            "optional": false,
+            "type": "CallExpression",
+          },
+        ],
+        "type": "SequenceExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

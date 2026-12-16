@@ -1326,6 +1326,12 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
     |                                  ^^ Invalid left-hand side in async arrow"
 `;
 
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a, async(b)) => 1 1`] = `
+"SyntaxError [1:20-1:22]: Invalid left-hand side in async arrow
+> 1 | async (a, async(b)) => 1
+    |                     ^^ Invalid left-hand side in async arrow"
+`;
+
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a, await) => { } 1`] = `
 "SyntaxError [1:10-1:15]: Await expression not allowed in formal parameter
 > 1 | async (a, await) => { }
@@ -1426,6 +1432,18 @@ exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (a
 "SyntaxError [1:24-1:26]: Invalid left-hand side in async arrow
 > 1 | async (async ()  => a)  => a
     |                         ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (async()) => 1 1`] = `
+"SyntaxError [1:16-1:18]: Invalid left-hand side in async arrow
+> 1 | async (async()) => 1
+    |                 ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (async(a) = 1) => 1 1`] = `
+"SyntaxError [1:21-1:23]: Invalid left-hand side in async arrow
+> 1 | async (async(a) = 1) => 1
+    |                      ^^ Invalid left-hand side in async arrow"
 `;
 
 exports[`Expressions - Async arrow > Expressions - Async arrow (fail) > async (await) => 1 1`] = `
@@ -6782,6 +6800,64 @@ exports[`Expressions - Async arrow > Expressions - Async arrow > async(1, b + c,
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow > Expressions - Async arrow > async(async(a) = 1, async(b)) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "left": {
+              "arguments": [
+                {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "operator": "=",
+            "right": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "type": "AssignmentExpression",
+          },
+          {
+            "arguments": [
+              {
+                "name": "b",
+                "type": "Identifier",
+              },
+            ],
+            "callee": {
+              "name": "async",
+              "type": "Identifier",
+            },
+            "optional": false,
+            "type": "CallExpression",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

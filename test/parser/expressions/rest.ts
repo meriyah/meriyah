@@ -192,6 +192,16 @@ describe('Expressions - Rest', () => {
     'async(a, ...{} >>>= c);',
     'for ([...{} **= c];;);',
     'let [...[b] += c] = y;',
+    // A call is only an assignment target for web compatibility, it can't be destructured into
+    { code: '[...f()] = c;', options: { webcompat: true } },
+    { code: '[...async(a)] = c;', options: { webcompat: true } },
+    { code: '[...f() = 1] = c;', options: { webcompat: true } },
+    { code: '({...f()} = c);', options: { webcompat: true } },
+    { code: '({...async()} = c);', options: { webcompat: true } },
+    { code: '(...async()) => 1;', options: { webcompat: true } },
+    { code: '(...f()) => 1;', options: { webcompat: true } },
+    { code: 'let [...async()] = c;', options: { webcompat: true } },
+    { code: 'function f(...async()) {}', options: { webcompat: true } },
   ]);
 
   pass('Expressions - Rest (pass)', [
@@ -219,5 +229,8 @@ describe('Expressions - Rest', () => {
     '[...[b].x += c];',
     '({...{}[k] ||= c});',
     'async(...[b].x ??= c);',
+    { code: '[...f()];', options: { webcompat: true } },
+    { code: '({...async()});', options: { webcompat: true } },
+    { code: '[...f().x] = c;', options: { webcompat: true } },
   ]);
 });
