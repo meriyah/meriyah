@@ -38,8 +38,8 @@ parsers = [
 {
     name: 'Meriyah',
     src: 'https://unpkg.com/meriyah/dist/meriyah.min.mjs',
-    // ES module, its exports are set on `window.meriyah`
-    esm: 'meriyah',
+    // every parser is loaded as an ES module, its exports are set on `window[global]`
+    global: 'meriyah',
     version: function () {
         return window.meriyah.version;
     },
@@ -51,7 +51,7 @@ parsers = [
 {
   name: 'Meriyah+loc',
   src: 'https://unpkg.com/meriyah/dist/meriyah.min.mjs',
-  esm: 'meriyah',
+  global: 'meriyah',
   version: function () {
       return window.meriyah.version;
   },
@@ -63,7 +63,8 @@ parsers = [
 {
     name: 'Acorn',
     link: 'https://github.com/marijnh/acorn',
-    src: 'https://unpkg.com/acorn@8.18.0/dist/acorn.js',
+    src: 'https://unpkg.com/acorn@8.18.0/dist/acorn.mjs',
+    global: 'acorn',
     version: function () {
         return window.acorn.version;
     },
@@ -75,7 +76,8 @@ parsers = [
 {
   name: 'Acorn+loc',
   link: 'https://github.com/marijnh/acorn',
-  src: 'https://unpkg.com/acorn@8.18.0/dist/acorn.js',
+  src: 'https://unpkg.com/acorn@8.18.0/dist/acorn.mjs',
+  global: 'acorn',
   version: function () {
       return window.acorn.version;
   },
@@ -88,6 +90,9 @@ parsers = [
     name: 'TypeScript',
     link: 'https://github.com/microsoft/TypeScript',
     src: 'https://unpkg.com/typescript@6.0.3/lib/typescript.js',
+    global: 'ts',
+    // typescript has no ES module build, its script declares `var ts`, which is exported as default
+    script: true,
     version: function () {
         return window.ts.version;
     },
@@ -276,10 +281,19 @@ if (typeof window !== 'undefined') {
             createTable();
         }
 
-        async function importModule(src) {
-            var url = URL.createObjectURL(new Blob([data[src]], { type: 'text/javascript' }));
+        function moduleSource(parser) {
+            var source = data[parser.src];
+            if (parser.script) {
+                source += '\nexport default ' + parser.global + ';';
+            }
+            return source;
+        }
+
+        async function importParser(parser) {
+            var url = URL.createObjectURL(new Blob([moduleSource(parser)], { type: 'text/javascript' }));
             try {
-                return await import(url);
+                var lib = await import(url);
+                return parser.script ? lib.default : lib;
             } finally {
                 URL.revokeObjectURL(url);
             }
@@ -287,11 +301,7 @@ if (typeof window !== 'undefined') {
 
         async function runBenchmarks(warm) {
             for (let i = 0; i < parsers.length; i += 1) {
-                if (parsers[i].esm) {
-                    window[parsers[i].esm] = await importModule(parsers[i].src);
-                } else {
-                    window.eval(data[parsers[i].src]);
-                }
+                window[parsers[i].global] = await importParser(parsers[i]);
             }
 
             var index = 0,
@@ -347,12 +357,10 @@ if (typeof window !== 'undefined') {
                     };
                 } else {
                     fn = function (deferred) {
-                        var lib = 'data:text/javascript,' + encodeURIComponent(data[pp.src]);
                         worker = new Worker(URL.createObjectURL(new Blob([[
+                            'import * as lib from "data:text/javascript,' + encodeURIComponent(moduleSource(pp)) + '";',
                             'var window = self;',
-                            pp.esm
-                                ? 'import * as lib from "' + lib + '"; self.' + pp.esm + ' = lib;'
-                                : 'importScripts("' + lib + '");',
+                            'window.' + pp.global + ' = ' + (pp.script ? 'lib.default' : 'lib') + ';',
                             'addEventListener("message", function (event) {',
                             '   var startTime = performance.now();',
                             '   var result = (' + pp.parse + ')(event.data);',
@@ -363,7 +371,7 @@ if (typeof window !== 'undefined') {
                             '   close();',
                             '});',
                             'postMessage({message: "loaded"});'
-                        ].join('\n')], {type: 'text/javascript'})), {type: pp.esm ? 'module' : 'classic'});
+                        ].join('\n')], {type: 'text/javascript'})), {type: 'module'});
                         worker.onmessage = function (event) {
                             if (event.data.message === 'loaded') {
                                 worker.postMessage(source);
