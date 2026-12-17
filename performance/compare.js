@@ -37,7 +37,9 @@ var setupBenchmarks,
 parsers = [
 {
     name: 'Meriyah',
-    src: 'https://unpkg.com/meriyah/dist/meriyah.umd.min.js',
+    src: 'https://unpkg.com/meriyah/dist/meriyah.min.mjs',
+    // ES module, its exports are set on `window.meriyah`
+    esm: 'meriyah',
     version: function () {
         return window.meriyah.version;
     },
@@ -48,7 +50,8 @@ parsers = [
 },
 {
   name: 'Meriyah+loc',
-  src: 'https://unpkg.com/meriyah/dist/meriyah.umd.min.js',
+  src: 'https://unpkg.com/meriyah/dist/meriyah.min.mjs',
+  esm: 'meriyah',
   version: function () {
       return window.meriyah.version;
   },
@@ -273,9 +276,22 @@ if (typeof window !== 'undefined') {
             createTable();
         }
 
-        function runBenchmarks(warm) {
+        async function importModule(src) {
+            var url = URL.createObjectURL(new Blob([data[src]], { type: 'text/javascript' }));
+            try {
+                return await import(url);
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        async function runBenchmarks(warm) {
             for (let i = 0; i < parsers.length; i += 1) {
-                window.eval(data[parsers[i].src]);
+                if (parsers[i].esm) {
+                    window[parsers[i].esm] = await importModule(parsers[i].src);
+                } else {
+                    window.eval(data[parsers[i].src]);
+                }
             }
 
             var index = 0,
@@ -331,9 +347,12 @@ if (typeof window !== 'undefined') {
                     };
                 } else {
                     fn = function (deferred) {
+                        var lib = 'data:text/javascript,' + encodeURIComponent(data[pp.src]);
                         worker = new Worker(URL.createObjectURL(new Blob([[
                             'var window = self;',
-                            'importScripts("data:text/javascript,' + encodeURIComponent(data[pp.src]) + '");',
+                            pp.esm
+                                ? 'import * as lib from "' + lib + '"; self.' + pp.esm + ' = lib;'
+                                : 'importScripts("' + lib + '");',
                             'addEventListener("message", function (event) {',
                             '   var startTime = performance.now();',
                             '   var result = (' + pp.parse + ')(event.data);',
@@ -344,7 +363,7 @@ if (typeof window !== 'undefined') {
                             '   close();',
                             '});',
                             'postMessage({message: "loaded"});'
-                        ].join('\n')], {type: 'text/javascript'})));
+                        ].join('\n')], {type: 'text/javascript'})), {type: pp.esm ? 'module' : 'classic'});
                         worker.onmessage = function (event) {
                             if (event.data.message === 'loaded') {
                                 worker.postMessage(source);
