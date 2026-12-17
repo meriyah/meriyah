@@ -7966,6 +7966,9 @@ function parseIdentifierOrArrow(
       ? createArrowHeadParsingScope(parser, context, tokenValue, tokenStart, currentLocation)
       : undefined;
 
+    // Like `parseArrowFromIdentifier`, don't keep the flag from an earlier arrow with an
+    // expression body, `(a = 1) => 1; await => { "use strict" }`
+    parser.flags &= ~Flags.NonSimpleParameterList;
     if (isNonSimpleParameterList) parser.flags |= Flags.NonSimpleParameterList;
     if (hasStrictReserved) parser.flags |= Flags.HasStrictReserved;
 

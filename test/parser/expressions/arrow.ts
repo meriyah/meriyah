@@ -556,6 +556,9 @@ describe('Expressions - Arrow', () => {
   }
 
   fail('Expressions - Array (fail)', [
+    // Reported as a strict mode reserved word, not as a non-simple parameter list left from the earlier arrow
+    '(a = 1) => 1; static => { "use strict" }',
+    '(a = 1) => 1; implements => { "use strict" }',
     '-static => 1',
     '!yield => 1',
     'typeof package => 1',
@@ -1271,6 +1274,10 @@ describe('Expressions - Arrow', () => {
     'async (eval, a = function() { "use strict"; }) => a',
     '({ m(arguments, a = async b => { "use strict"; }) {} })',
     'let => () => { "use strict"; }',
+    // The flag from an earlier arrow with non-simple parameters isn't kept
+    '(a = 1) => 1; await => { "use strict" }',
+    '(a = b) => 1\nas => { "use strict" }',
+    'function f() { (...a) => 1; await => { "use strict" } }',
 
     'f = ([[,] = g()]) => {}',
 

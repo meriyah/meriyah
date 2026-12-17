@@ -762,6 +762,18 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > (a + b, c) => {} 1`]
     |            ^^ The left-hand side of the arrow can only be destructed through assignment"
 `;
 
+exports[`Expressions - Arrow > Expressions - Array (fail) > (a = 1) => 1; implements => { "use strict" } 1`] = `
+"SyntaxError [1:43-1:44]: Unexpected strict mode reserved word
+> 1 | (a = 1) => 1; implements => { "use strict" }
+    |                                            ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Arrow > Expressions - Array (fail) > (a = 1) => 1; static => { "use strict" } 1`] = `
+"SyntaxError [1:39-1:40]: Unexpected strict mode reserved word
+> 1 | (a = 1) => 1; static => { "use strict" }
+    |                                        ^ Unexpected strict mode reserved word"
+`;
+
 exports[`Expressions - Arrow > Expressions - Array (fail) > (a => a) + 1`] = `
 "SyntaxError [1:9-1:10]: Unexpected token: 'end of source'
 > 1 | (a => a) +
@@ -4965,6 +4977,69 @@ exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a = 1) => {} 1`] = 
 }
 `;
 
+exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a = 1) => 1; await => { "use strict" } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "await",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a = 1, b = 2) => x; 1`] = `
 {
   "body": [
@@ -5034,6 +5109,70 @@ exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a = b) => {} 1`] = 
               "type": "Identifier",
             },
             "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow > Expressions - Arrow (pass) > (a = b) => 1
+as => { "use strict" } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "as",
+            "type": "Identifier",
           },
         ],
         "type": "ArrowFunctionExpression",
@@ -10005,6 +10144,80 @@ exports[`Expressions - Arrow > Expressions - Arrow (pass) > for ( f => ( "key" i
       },
       "type": "ForStatement",
       "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow > Expressions - Arrow (pass) > function f() { (...a) => 1; await => { "use strict" } } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "argument": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "type": "RestElement",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "directive": "use strict",
+                    "expression": {
+                      "type": "Literal",
+                      "value": "use strict",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [
+                {
+                  "name": "await",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
     },
   ],
   "sourceType": "script",
