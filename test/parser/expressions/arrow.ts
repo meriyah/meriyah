@@ -559,6 +559,10 @@ describe('Expressions - Arrow', () => {
     // Reported as a strict mode reserved word, not as a non-simple parameter list left from the earlier arrow
     '(a = 1) => 1; static => { "use strict" }',
     '(a = 1) => 1; implements => { "use strict" }',
+    '(a = 1) => 1; yield => { "use strict" }',
+    // The parameter list around the arrow is still non-simple
+    '(a = as => 1) => { "use strict" }',
+    'function f(a = as => 1) { "use strict" }',
     '-static => 1',
     '!yield => 1',
     'typeof package => 1',

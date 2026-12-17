@@ -774,12 +774,42 @@ exports[`Module - Export > Module - Export (fail) > export default 1, 2, 3; 1`] 
     |                 ^ Unexpected token: ','"
 `;
 
+exports[`Module - Export > Module - Export (fail) > export default async arguments => 1 1`] = `
+"SyntaxError [1:21-1:30]: Unexpected eval or arguments in strict mode
+> 1 | export default async arguments => 1
+    |                      ^^^^^^^^^ Unexpected eval or arguments in strict mode"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export default async await => 1 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | export default async await => 1
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export default async eval => {} 1`] = `
+"SyntaxError [1:21-1:25]: Unexpected eval or arguments in strict mode
+> 1 | export default async eval => {}
+    |                      ^^^^ Unexpected eval or arguments in strict mode"
+`;
+
 exports[`Module - Export > Module - Export (fail) > export default async function *f() {}
 export function *f() {} 1`] = `
 "SyntaxError [2:17-2:18]: Duplicate binding 'f'
   1 | export default async function *f() {}
 > 2 | export function *f() {}
     |                  ^ Duplicate binding 'f'"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export default async let => 1 1`] = `
+"SyntaxError [1:21-1:24]: Can not use \`let\` as variable name in strict mode
+> 1 | export default async let => 1
+    |                      ^^^ Can not use \`let\` as variable name in strict mode"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export default async static => 1 1`] = `
+"SyntaxError [1:21-1:27]: Unexpected token
+> 1 | export default async static => 1
+    |                      ^^^^^^ Unexpected token"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default async x 
@@ -794,6 +824,12 @@ exports[`Module - Export > Module - Export (fail) > export default async x => { 
 "SyntaxError [1:32-1:33]: Duplicate binding 'x'
 > 1 | export default async x => { let x; };
     |                                 ^ Duplicate binding 'x'"
+`;
+
+exports[`Module - Export > Module - Export (fail) > export default async yield => 1 1`] = `
+"SyntaxError [1:21-1:26]: Yield expression not allowed in formal parameter
+> 1 | export default async yield => 1
+    |                      ^^^^^ Yield expression not allowed in formal parameter"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default await 1`] = `
@@ -1540,6 +1576,69 @@ exports[`Module - Export > Module - Export (fail) > x = { foo(){ export {x}; }} 
 "SyntaxError [1:13-1:19]: The export keyword can only be used with the module goal
 > 1 | x = { foo(){ export {x}; }}
     |              ^^^^^^ The export keyword can only be used with the module goal"
+`;
+
+exports[`Module - Export > Module - Export (pass) > (a = 1) => 1; export default async x => { "use strict" } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "type": "Literal",
+              "value": 1,
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "declaration": {
+        "async": true,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "x",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
 `;
 
 exports[`Module - Export > Module - Export (pass) > [function* (...{}) {  switch (yield) {}  }]

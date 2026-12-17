@@ -774,6 +774,18 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > (a = 1) => 1; static
     |                                        ^ Unexpected strict mode reserved word"
 `;
 
+exports[`Expressions - Arrow > Expressions - Array (fail) > (a = 1) => 1; yield => { "use strict" } 1`] = `
+"SyntaxError [1:38-1:39]: Unexpected strict mode reserved word
+> 1 | (a = 1) => 1; yield => { "use strict" }
+    |                                       ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Arrow > Expressions - Array (fail) > (a = as => 1) => { "use strict" } 1`] = `
+"SyntaxError [1:19-1:33]: Illegal 'use strict' directive in function with non-simple parameter list
+> 1 | (a = as => 1) => { "use strict" }
+    |                    ^^^^^^^^^^^^^^ Illegal 'use strict' directive in function with non-simple parameter list"
+`;
+
 exports[`Expressions - Arrow > Expressions - Array (fail) > (a => a) + 1`] = `
 "SyntaxError [1:9-1:10]: Unexpected token: 'end of source'
 > 1 | (a => a) +
@@ -1764,6 +1776,12 @@ exports[`Expressions - Arrow > Expressions - Array (fail) > function f(){ return
 "SyntaxError [1:29-1:30]: Unexpected token: '('
 > 1 | function f(){ return a => b++(c) }
     |                              ^ Unexpected token: '('"
+`;
+
+exports[`Expressions - Arrow > Expressions - Array (fail) > function f(a = as => 1) { "use strict" } 1`] = `
+"SyntaxError [1:26-1:40]: Illegal 'use strict' directive in function with non-simple parameter list
+> 1 | function f(a = as => 1) { "use strict" }
+    |                           ^^^^^^^^^^^^^^ Illegal 'use strict' directive in function with non-simple parameter list"
 `;
 
 exports[`Expressions - Arrow > Expressions - Array (fail) > function f(eval, a = (static) => { "use strict"; }) {} 1`] = `
