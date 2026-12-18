@@ -3233,18 +3233,9 @@ function parseExportDeclaration(
           );
           declaration = parseMemberOrUpdateExpression(parser, context, undefined, declaration, 0, 0, tokenStart);
           declaration = parseAssignmentExpression(parser, context, undefined, 0, 0, tokenStart, declaration as any);
-        } else if ((flags & Flags.NewLine) === 0 && parser.getToken() & Token.IsIdentifier) {
-          if (scope)
-            scope = createArrowHeadParsingScope(
-              parser,
-              context,
-              parser.tokenValue,
-              parser.tokenStart,
-              parser.currentLocation,
-            );
-
-          declaration = parseIdentifier(parser, context);
-          declaration = parseArrowFunctionExpression(parser, context, scope, undefined, [declaration], 1, tokenStart);
+        } else if ((flags & Flags.NewLine) === 0 && isValidIdentifier(context, parser.getToken())) {
+          // `export default async x => {}`, checked like any other `async x => {}`
+          declaration = parseAsyncArrowAfterIdent(parser, context, undefined, /* assignable */ 1, tokenStart);
         } else {
           // `async` is an identifier reference here, e.g. `export default async + 1;`
           declaration = parseMemberOrUpdateExpression(parser, context, undefined, declaration, 0, 0, tokenStart);
@@ -7966,6 +7957,9 @@ function parseIdentifierOrArrow(
       ? createArrowHeadParsingScope(parser, context, tokenValue, tokenStart, currentLocation)
       : undefined;
 
+    // Like `parseArrowFromIdentifier`, don't keep the flag from an earlier arrow with an
+    // expression body, `(a = 1) => 1; await => { "use strict" }`
+    parser.flags &= ~Flags.NonSimpleParameterList;
     if (isNonSimpleParameterList) parser.flags |= Flags.NonSimpleParameterList;
     if (hasStrictReserved) parser.flags |= Flags.HasStrictReserved;
 
