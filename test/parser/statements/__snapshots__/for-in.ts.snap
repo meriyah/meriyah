@@ -403,9 +403,9 @@ exports[`Statements - For in > Statements - For in (fail) > for (let + x in y); 
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (let => {} in y); 1`] = `
-"SyntaxError [1:9-1:11]: Expected ';'
+"SyntaxError [1:15-1:17]: Unexpected token: 'in'
 > 1 | for (let => {} in y);
-    |          ^^ Expected ';'"
+    |                ^^ Unexpected token: 'in'"
 `;
 
 exports[`Statements - For in > Statements - For in (fail) > for (let [let] in obj); 1`] = `
