@@ -781,9 +781,9 @@ exports[`Module - Export > Module - Export (fail) > export default async argumen
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default async await => 1 1`] = `
-"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+"SyntaxError [1:21-1:26]: Unexpected token: 'await'
 > 1 | export default async await => 1
-    |                      ^^^^^ Await expression not allowed in formal parameter"
+    |                      ^^^^^ Unexpected token: 'await'"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default async eval => {} 1`] = `
@@ -807,9 +807,9 @@ exports[`Module - Export > Module - Export (fail) > export default async let => 
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default async static => 1 1`] = `
-"SyntaxError [1:21-1:27]: Unexpected token
+"SyntaxError [1:21-1:27]: Unexpected token: 'static'
 > 1 | export default async static => 1
-    |                      ^^^^^^ Unexpected token"
+    |                      ^^^^^^ Unexpected token: 'static'"
 `;
 
 exports[`Module - Export > Module - Export (fail) > export default async x 
@@ -3739,6 +3739,54 @@ exports[`Module - Export > Module - Export (pass) > export default async functio
   ],
   "sourceType": "module",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > export default async in x; 1`] = `
+{
+  "body": [
+    {
+      "declaration": {
+        "left": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "operator": "in",
+        "right": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export > Module - Export (pass) > export default async instanceof C; 1`] = `
+{
+  "body": [
+    {
+      "declaration": {
+        "left": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "operator": "instanceof",
+        "right": {
+          "name": "C",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "sourceType": "module",
   "type": "Program",
 }
 `;

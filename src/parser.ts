@@ -3233,7 +3233,7 @@ function parseExportDeclaration(
           );
           declaration = parseMemberOrUpdateExpression(parser, context, undefined, declaration, 0, 0, tokenStart);
           declaration = parseAssignmentExpression(parser, context, undefined, 0, 0, tokenStart, declaration as any);
-        } else if ((flags & Flags.NewLine) === 0 && parser.getToken() & Token.IsIdentifier) {
+        } else if ((flags & Flags.NewLine) === 0 && isValidIdentifier(context, parser.getToken())) {
           // `export default async x => {}`, checked like any other `async x => {}`
           declaration = parseAsyncArrowAfterIdent(parser, context, undefined, /* assignable */ 1, tokenStart);
         } else {

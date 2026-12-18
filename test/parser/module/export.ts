@@ -897,6 +897,9 @@ describe('Module - Export', () => {
     { code: 'export {} from "x"', options: { sourceType: 'module', ranges: true } },
     { code: 'export default async x => y', options: { sourceType: 'module', ranges: true } },
     { code: '(a = 1) => 1; export default async x => { "use strict" }', options: { sourceType: 'module' } },
+    // `async` is an identifier reference before a keyword operator
+    { code: 'export default async in x;', options: { sourceType: 'module' } },
+    { code: 'export default async instanceof C;', options: { sourceType: 'module' } },
     { code: 'export default (a,b) => {}', options: { sourceType: 'module', ranges: true } },
     { code: 'export default () => {}', options: { sourceType: 'module' } },
     { code: 'export {};', options: { sourceType: 'module' } },
