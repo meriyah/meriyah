@@ -2811,6 +2811,167 @@ foo;;); 1`] = `
 }
 `;
 
+exports[`Statements - For > Statements - For (pass) > for (let => (a in b);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "let",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (let => {};;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "let",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (let => 1; b; c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "let",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ForStatement",
+      "update": {
+        "name": "c",
+        "type": "Identifier",
+      },
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (let => a, b; c; d); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "expressions": [
+          {
+            "async": false,
+            "body": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "expression": true,
+            "generator": false,
+            "params": [
+              {
+                "name": "let",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrowFunctionExpression",
+          },
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+        ],
+        "type": "SequenceExpression",
+      },
+      "test": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForStatement",
+      "update": {
+        "name": "d",
+        "type": "Identifier",
+      },
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
 exports[`Statements - For > Statements - For (pass) > for (let [,,] = x;;); 1`] = `
 {
   "body": [
@@ -4167,6 +4328,120 @@ exports[`Statements - For > Statements - For (pass) > for (true ? a in b : {}; f
       },
       "type": "ForStatement",
       "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (using => { "use strict" };;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "using",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (using => {};;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "using",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For > Statements - For (pass) > for (using => 1; b; c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "using",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ForStatement",
+      "update": {
+        "name": "c",
+        "type": "Identifier",
+      },
     },
   ],
   "sourceType": "script",

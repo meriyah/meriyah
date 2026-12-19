@@ -811,6 +811,13 @@ describe('Statements - For', () => {
   ]);
 
   pass('Statements - For (pass)', [
+    'for (let => 1; b; c);',
+    'for (let => {};;);',
+    'for (let => (a in b);;);',
+    'for (let => a, b; c; d);',
+    'for (using => 1; b; c);',
+    'for (using => {};;);',
+    'for (using => { "use strict" };;);',
     'for (let [,] = x;;);',
     'for(()=>{a in b};;);',
     outdent`
