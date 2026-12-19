@@ -2215,6 +2215,7 @@ function parseForStatement(
 
   if (isVarDecl) {
     if (token === Token.LetKeyword) {
+      const { tokenValue, currentLocation } = parser;
       init = parseIdentifier(parser, context);
       if (
         parser.getToken() & (Token.IsIdentifier | Token.IsPatternStart) &&
@@ -2242,18 +2243,63 @@ function parseForStatement(
       } else {
         isVarDecl = false;
         parser.assignable = AssignmentTargetKind.Simple;
-        init = parseMemberOrUpdateExpression(parser, context, privateScope, init, 0, 0, tokenStart);
+        if (parser.getToken() === Token.Arrow) {
+          // `for (let => 1;;)`: an arrow function with `let` as its parameter
+          let arrowScope: Scope | undefined = void 0;
+
+          if (parser.options.lexical)
+            arrowScope = createArrowHeadParsingScope(parser, context, tokenValue, tokenStart, currentLocation);
+
+          parser.flags = (parser.flags | Flags.NonSimpleParameterList) ^ Flags.NonSimpleParameterList;
+          // `for (let => { 'use strict' };;)`: `let` is reserved in strict mode code
+          parser.flags |= Flags.HasStrictReserved;
+          parser.strictReservedRange ??= [tokenStart, currentLocation];
+
+          init = parseArrowFunctionExpression(
+            parser,
+            context | Context.DisallowIn,
+            arrowScope,
+            privateScope,
+            [init],
+            /* isAsync */ 0,
+            tokenStart,
+          );
+        } else {
+          init = parseMemberOrUpdateExpression(parser, context, privateScope, init, 0, 0, tokenStart);
+        }
 
         // `for of` only allows LeftHandSideExpressions which do not start with `let`, and no other production matches
         if (parser.getToken() === Token.OfKeyword) parser.report(Errors.ForOfLet);
       }
     } else if (token === Token.UsingKeyword) {
+      const { tokenValue, currentLocation } = parser;
       const usingIdentifier = parseIdentifier(parser, context);
 
       if ((parser.flags & Flags.NewLine) !== 0 || !isResourceBindingStart(parser.getToken())) {
         isVarDecl = false;
         parser.assignable = AssignmentTargetKind.Simple;
-        init = parseMemberOrUpdateExpression(parser, context, privateScope, usingIdentifier, 0, 0, tokenStart);
+
+        if (parser.getToken() === Token.Arrow) {
+          // `for (using => 1;;)`: an arrow function with `using` as its parameter
+          let arrowScope: Scope | undefined = void 0;
+
+          if (parser.options.lexical)
+            arrowScope = createArrowHeadParsingScope(parser, context, tokenValue, tokenStart, currentLocation);
+
+          parser.flags = (parser.flags | Flags.NonSimpleParameterList) ^ Flags.NonSimpleParameterList;
+
+          init = parseArrowFunctionExpression(
+            parser,
+            context | Context.DisallowIn,
+            arrowScope,
+            privateScope,
+            [usingIdentifier],
+            /* isAsync */ 0,
+            tokenStart,
+          );
+        } else {
+          init = parseMemberOrUpdateExpression(parser, context, privateScope, usingIdentifier, 0, 0, tokenStart);
+        }
       } else if (parser.getToken() === Token.OfKeyword) {
         const ofStart = parser.tokenStart;
         const ofEnd = parser.currentLocation;
