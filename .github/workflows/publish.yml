@@ -14,12 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 'lts/*'
-          cache: 'yarn'
-          cache-dependency-path: ./package.json
-      - run: yarn
-      - run: npm run build
-      - run: npm pkg delete scripts devDependencies lint-staged
-      - run: npm publish
+      - uses: oven-sh/setup-bun@v2
+      - run: bun i
+      - run: bun run build
+      - run: bun pm pkg delete scripts devDependencies lint-staged
+      - run: bun publish

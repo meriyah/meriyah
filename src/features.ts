@@ -5,4 +5,5 @@ export const enum Features {
   ImportSource = 1 << 2,
 }
 
-export const nextFeatures = Features.Decorators | Features.ImportDefer | Features.ImportSource;
+export const nextFeatures =
+  Features.Decorators | Features.ImportDefer | Features.ImportSource;

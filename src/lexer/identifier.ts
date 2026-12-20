@@ -1,10 +1,21 @@
-import { Chars } from '../chars.ts';
-import { Context } from '../common.ts';
-import { Errors, ParseError } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { descKeywordTable, maxKeywordLength, minKeywordLength, Token } from './../token.ts';
-import { CharFlags, CharTypes, isIdentifierPart, isIdentifierStart, isIdPart } from './charClassifier.ts';
-import { advanceChar, consumePossibleSurrogatePair, toHex } from './common.ts';
+import { Chars } from "../chars.ts";
+import { Context } from "../common.ts";
+import { Errors, ParseError } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import {
+  descKeywordTable,
+  maxKeywordLength,
+  minKeywordLength,
+  Token,
+} from "./../token.ts";
+import {
+  CharFlags,
+  CharTypes,
+  isIdentifierPart,
+  isIdentifierStart,
+  isIdPart,
+} from "./charClassifier.ts";
+import { advanceChar, consumePossibleSurrogatePair, toHex } from "./common.ts";
 
 /**
  * Scans identifier
@@ -14,7 +25,11 @@ import { advanceChar, consumePossibleSurrogatePair, toHex } from './common.ts';
  * @param parser  Parser object
  * @param context Context masks
  */
-export function scanIdentifier(parser: Parser, context: Context, isValidAsKeyword: 0 | 1): Token {
+export function scanIdentifier(
+  parser: Parser,
+  context: Context,
+  isValidAsKeyword: 0 | 1,
+): Token {
   while (isIdPart[advanceChar(parser)]);
   parser.tokenValue = parser.source.slice(parser.tokenIndex, parser.index);
 
@@ -25,7 +40,8 @@ export function scanIdentifier(parser: Parser, context: Context, isValidAsKeywor
   // An identifier shorter or longer than every `descKeywordTable` entry cannot
   // be a keyword and can skip the lookup. Same bound as the escaped path below.
   const length = parser.index - parser.tokenIndex;
-  if (length < minKeywordLength || length > maxKeywordLength) return Token.Identifier;
+  if (length < minKeywordLength || length > maxKeywordLength)
+    return Token.Identifier;
 
   return descKeywordTable.get(parser.tokenValue) ?? Token.Identifier;
 }
@@ -39,9 +55,15 @@ export function scanIdentifier(parser: Parser, context: Context, isValidAsKeywor
  */
 export function scanUnicodeIdentifier(parser: Parser, context: Context): Token {
   const cookedChar = scanIdentifierUnicodeEscape(parser);
-  if (!isIdentifierStart(cookedChar)) parser.report(Errors.InvalidUnicodeEscapeSequence);
+  if (!isIdentifierStart(cookedChar))
+    parser.report(Errors.InvalidUnicodeEscapeSequence);
   parser.tokenValue = String.fromCodePoint(cookedChar);
-  return scanIdentifierSlowCase(parser, context, /* hasEscape */ 1, CharTypes[cookedChar] & CharFlags.KeywordCandidate);
+  return scanIdentifierSlowCase(
+    parser,
+    context,
+    /* hasEscape */ 1,
+    CharTypes[cookedChar] & CharFlags.KeywordCandidate,
+  );
 }
 
 /**
@@ -65,8 +87,10 @@ export function scanIdentifierSlowCase(
       parser.tokenValue += parser.source.slice(start, parser.index);
       hasEscape = 1;
       const code = scanIdentifierUnicodeEscape(parser);
-      if (!isIdentifierPart(code)) parser.report(Errors.InvalidUnicodeEscapeSequence);
-      isValidAsKeyword = isValidAsKeyword && CharTypes[code] & CharFlags.KeywordCandidate;
+      if (!isIdentifierPart(code))
+        parser.report(Errors.InvalidUnicodeEscapeSequence);
+      isValidAsKeyword =
+        isValidAsKeyword && CharTypes[code] & CharFlags.KeywordCandidate;
       parser.tokenValue += String.fromCodePoint(code);
       start = parser.index;
     } else {
@@ -91,13 +115,19 @@ export function scanIdentifierSlowCase(
   }
 
   const { length } = parser.tokenValue;
-  if (isValidAsKeyword && length >= minKeywordLength && length <= maxKeywordLength) {
+  if (
+    isValidAsKeyword &&
+    length >= minKeywordLength &&
+    length <= maxKeywordLength
+  ) {
     const token = descKeywordTable.get(parser.tokenValue);
-    if (token === void 0) return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
+    if (token === void 0)
+      return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
     if (!hasEscape) return token;
 
     // `eval` and `arguments` are identifiers, but keep their flag for the strict mode checks
-    if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) return token | Token.IsEscaped;
+    if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments)
+      return token | Token.IsEscaped;
 
     if (token === Token.AwaitKeyword) {
       // await is only reserved word in async functions or modules
@@ -115,7 +145,10 @@ export function scanIdentifierSlowCase(
         return Token.EscapedFutureReserved;
       }
       if ((token & Token.Reserved) === Token.Reserved) {
-        if (context & Context.AllowEscapedKeyword && (context & Context.InGlobal) === 0) {
+        if (
+          context & Context.AllowEscapedKeyword &&
+          (context & Context.InGlobal) === 0
+        ) {
           return token | Token.IsEscaped;
         } else {
           return Token.EscapedReserved;
@@ -227,16 +260,24 @@ function scanUnicodeEscape(parser: Parser): number {
     return codePoint;
   }
 
-  if ((CharTypes[char] & CharFlags.Hex) === 0) parser.report(Errors.InvalidHexEscapeSequence); // first one is mandatory
+  if ((CharTypes[char] & CharFlags.Hex) === 0)
+    parser.report(Errors.InvalidHexEscapeSequence); // first one is mandatory
 
   const char2 = parser.source.charCodeAt(parser.index + 1);
-  if ((CharTypes[char2] & CharFlags.Hex) === 0) parser.report(Errors.InvalidHexEscapeSequence);
+  if ((CharTypes[char2] & CharFlags.Hex) === 0)
+    parser.report(Errors.InvalidHexEscapeSequence);
   const char3 = parser.source.charCodeAt(parser.index + 2);
-  if ((CharTypes[char3] & CharFlags.Hex) === 0) parser.report(Errors.InvalidHexEscapeSequence);
+  if ((CharTypes[char3] & CharFlags.Hex) === 0)
+    parser.report(Errors.InvalidHexEscapeSequence);
   const char4 = parser.source.charCodeAt(parser.index + 3);
-  if ((CharTypes[char4] & CharFlags.Hex) === 0) parser.report(Errors.InvalidHexEscapeSequence);
+  if ((CharTypes[char4] & CharFlags.Hex) === 0)
+    parser.report(Errors.InvalidHexEscapeSequence);
 
-  codePoint = (toHex(char) << 12) | (toHex(char2) << 8) | (toHex(char3) << 4) | toHex(char4);
+  codePoint =
+    (toHex(char) << 12) |
+    (toHex(char2) << 8) |
+    (toHex(char3) << 4) |
+    toHex(char4);
 
   parser.currentChar = parser.source.charCodeAt((parser.index += 4));
   parser.column += 4;

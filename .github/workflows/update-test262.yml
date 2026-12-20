@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # “At 00:00 on day-of-month 1.” https://crontab.guru/#0_0_1_*_*
-    - cron: '0 0 1 * *'
+    - cron: "0 0 1 * *"
 
 permissions:
   pull-requests: write
@@ -17,18 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+      - uses: oven-sh/setup-bun@v2
       - name: Update test262 commit hash
         run: git ls-remote --exit-code https://github.com/tc39/test262.git HEAD | cut -f1 > test262/test262-commit-hash
       - uses: actions/cache@v6
         with:
           path: test262/test262
           key: ${{ hashFiles('test262/test262-commit-hash') }}
-      - run: yarn
-      - run: npm run generate-test262-whitelist
+      - run: bun i
+      - run: bun run generate-test262-whitelist
       - run: echo "CURRENT_DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
       - uses: peter-evans/create-pull-request@v8
         with:
-          title: 'test: update test262(${{ env.CURRENT_DATE }})'
-          commit-message: 'test: update test262(${{ env.CURRENT_DATE }})'
+          title: "test: update test262(${{ env.CURRENT_DATE }})"
+          commit-message: "test: update test262(${{ env.CURRENT_DATE }})"
           branch: automated-update-test262-${{ env.CURRENT_DATE }}
           branch-suffix: timestamp

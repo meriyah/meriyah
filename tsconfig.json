@@ -1,7 +1,5 @@
 {
   "compilerOptions": {
-    "allowSyntheticDefaultImports": true,
-    "alwaysStrict": true,
     "declaration": true,
     "declarationMap": true,
     "forceConsistentCasingInFileNames": true,
@@ -19,12 +17,12 @@
     "stripInternal": true,
     "target": "esnext",
     "resolveJsonModule": true,
-    "types": ["node", "./types/test262-parser-runner.d.ts"],
+    "types": ["bun", "node"],
     "skipLibCheck": true,
     "noEmit": true,
     "module": "esnext",
     "rewriteRelativeImportExtensions": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "types/**/*.d.ts"]
 }

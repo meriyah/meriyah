@@ -1,8 +1,8 @@
-import { Errors } from './errors.ts';
-import type * as ESTree from './estree.ts';
-import { nextToken } from './lexer/scan.ts';
-import { type Parser } from './parser/parser.ts';
-import { KeywordDescTable, Token } from './token.ts';
+import { Errors } from "./errors.ts";
+import type * as ESTree from "./estree.ts";
+import { nextToken } from "./lexer/scan.ts";
+import { type Parser } from "./parser/parser.ts";
+import { KeywordDescTable, Token } from "./token.ts";
 
 /**
  * The core context, passed around everywhere as a simple immutable bit set
@@ -157,8 +157,14 @@ export const enum HoistedFunctionFlags {
  */
 
 export function matchOrInsertSemicolon(parser: Parser, context: Context): void {
-  if ((parser.flags & Flags.NewLine) === 0 && (parser.getToken() & Token.IsAutoSemicolon) !== Token.IsAutoSemicolon) {
-    parser.report(Errors.UnexpectedToken, KeywordDescTable[parser.getToken() & Token.Type]);
+  if (
+    (parser.flags & Flags.NewLine) === 0 &&
+    (parser.getToken() & Token.IsAutoSemicolon) !== Token.IsAutoSemicolon
+  ) {
+    parser.report(
+      Errors.UnexpectedToken,
+      KeywordDescTable[parser.getToken() & Token.Type],
+    );
   }
 
   if (!consumeOpt(parser, context, Token.Semicolon)) {
@@ -167,15 +173,24 @@ export function matchOrInsertSemicolon(parser: Parser, context: Context): void {
   }
 }
 
-export function isValidStrictMode(parser: Parser, index: number, tokenIndex: number, tokenValue: string): 0 | 1 {
-  if (index - tokenIndex < 13 && tokenValue === 'use strict') {
+export function isValidStrictMode(
+  parser: Parser,
+  index: number,
+  tokenIndex: number,
+  tokenValue: string,
+): 0 | 1 {
+  if (index - tokenIndex < 13 && tokenValue === "use strict") {
     const token = parser.getToken();
     if ((token & Token.IsAutoSemicolon) === Token.IsAutoSemicolon) return 1;
     // A line break only ends the directive if the next token can't continue the expression,
     // e.g. `"use strict"\n+1` is a single expression statement, not a directive.
     if (
       parser.flags & Flags.NewLine &&
-      (token & (Token.IsBinaryOp | Token.IsAssignOp | Token.IsMemberOrCallExpression)) === 0 &&
+      (token &
+        (Token.IsBinaryOp |
+          Token.IsAssignOp |
+          Token.IsMemberOrCallExpression)) ===
+        0 &&
       token !== Token.Comma &&
       token !== Token.QuestionMark &&
       token !== Token.Template
@@ -208,7 +223,11 @@ export function optionalBit(parser: Parser, context: Context, t: Token): 0 | 1 {
  * @param context Context masks
  * @param token The type of token to consume
  */
-export function consumeOpt(parser: Parser, context: Context, t: Token): boolean {
+export function consumeOpt(
+  parser: Parser,
+  context: Context,
+  t: Token,
+): boolean {
   if (parser.getToken() !== t) return false;
   nextToken(parser, context);
   return true;
@@ -223,7 +242,8 @@ export function consumeOpt(parser: Parser, context: Context, t: Token): boolean 
  * @param t The type of token to consume
  */
 export function consume(parser: Parser, context: Context, t: Token): void {
-  if (parser.getToken() !== t) parser.report(Errors.ExpectedToken, KeywordDescTable[t & Token.Type]);
+  if (parser.getToken() !== t)
+    parser.report(Errors.ExpectedToken, KeywordDescTable[t & Token.Type]);
   nextToken(parser, context);
 }
 
@@ -231,7 +251,7 @@ export function consume(parser: Parser, context: Context, t: Token): void {
  * A node seen through the in-place rewrite `reinterpretToPattern` performs: the
  * `type` discriminant is writable and the `operator` of an assignment is removable.
  */
-type RewrittenNode = { type: ESTree.Node['type']; operator?: string };
+type RewrittenNode = { type: ESTree.Node["type"]; operator?: string };
 
 /**
  * Transforms a `LeftHandSideExpression` into a `AssignmentPattern` if possible,
@@ -244,8 +264,8 @@ export function reinterpretToPattern(parser: Parser, node: ESTree.Node): void {
   const rewritten: RewrittenNode = node;
 
   switch (node.type) {
-    case 'ArrayExpression': {
-      rewritten.type = 'ArrayPattern';
+    case "ArrayExpression": {
+      rewritten.type = "ArrayPattern";
       const { elements } = node;
       for (let i = 0, n = elements.length; i < n; ++i) {
         const element = elements[i];
@@ -253,25 +273,26 @@ export function reinterpretToPattern(parser: Parser, node: ESTree.Node): void {
       }
       return;
     }
-    case 'ObjectExpression': {
-      rewritten.type = 'ObjectPattern';
+    case "ObjectExpression": {
+      rewritten.type = "ObjectPattern";
       const { properties } = node;
       for (let i = 0, n = properties.length; i < n; ++i) {
         reinterpretToPattern(parser, properties[i]);
       }
       return;
     }
-    case 'AssignmentExpression':
-      rewritten.type = 'AssignmentPattern';
-      if (node.operator !== '=') parser.report(Errors.InvalidDestructuringTarget);
+    case "AssignmentExpression":
+      rewritten.type = "AssignmentPattern";
+      if (node.operator !== "=")
+        parser.report(Errors.InvalidDestructuringTarget);
       delete rewritten.operator;
       reinterpretToPattern(parser, node.left);
       return;
-    case 'Property':
+    case "Property":
       reinterpretToPattern(parser, node.value);
       return;
-    case 'SpreadElement':
-      rewritten.type = 'RestElement';
+    case "SpreadElement":
+      rewritten.type = "RestElement";
       reinterpretToPattern(parser, node.argument);
     // No default
   }
@@ -294,11 +315,17 @@ export function validateBindingIdentifier(
   skipEvalArgCheck: 0 | 1,
 ): void {
   if (context & Context.Strict) {
-    if ((t & Token.FutureReserved) === Token.FutureReserved || t === Token.EscapedFutureReserved) {
+    if (
+      (t & Token.FutureReserved) === Token.FutureReserved ||
+      t === Token.EscapedFutureReserved
+    ) {
       parser.report(Errors.UnexpectedStrictReserved);
     }
 
-    if (!skipEvalArgCheck && (t & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) {
+    if (
+      !skipEvalArgCheck &&
+      (t & Token.IsEvalOrArguments) === Token.IsEvalOrArguments
+    ) {
       parser.report(Errors.StrictEvalArguments);
     }
   }
@@ -310,20 +337,33 @@ export function validateBindingIdentifier(
   // The BoundNames of LexicalDeclaration and ForDeclaration must not
   // contain 'let'. (CatchParameter is the only lexical binding form
   // without this restriction.)
-  if (kind & (BindingKind.Let | BindingKind.Const) && (t & Token.Type) === (Token.LetKeyword & Token.Type)) {
+  if (
+    kind & (BindingKind.Let | BindingKind.Const) &&
+    (t & Token.Type) === (Token.LetKeyword & Token.Type)
+  ) {
     parser.report(Errors.InvalidLetConstBinding);
   }
 
-  if (context & (Context.InAwaitContext | Context.Module) && t === Token.AwaitKeyword) {
+  if (
+    context & (Context.InAwaitContext | Context.Module) &&
+    t === Token.AwaitKeyword
+  ) {
     parser.report(Errors.AwaitIdentInModuleOrAsyncFunc);
   }
 
-  if (context & (Context.InYieldContext | Context.Strict) && t === Token.YieldKeyword) {
-    parser.report(Errors.DisallowedInContext, 'yield');
+  if (
+    context & (Context.InYieldContext | Context.Strict) &&
+    t === Token.YieldKeyword
+  ) {
+    parser.report(Errors.DisallowedInContext, "yield");
   }
 }
 
-export function validateFunctionName(parser: Parser, context: Context, t: Token): void {
+export function validateFunctionName(
+  parser: Parser,
+  context: Context,
+  t: Token,
+): void {
   if (context & Context.Strict) {
     if ((t & Token.FutureReserved) === Token.FutureReserved) {
       parser.report(Errors.UnexpectedStrictReserved);
@@ -348,12 +388,18 @@ export function validateFunctionName(parser: Parser, context: Context, t: Token)
 
   // The name of a function expression is scanned in the enclosing context, so an
   // escaped `yield` or `await` here can still carry the keyword token
-  if (context & (Context.InAwaitContext | Context.Module) && (t & ~Token.IsEscaped) === Token.AwaitKeyword) {
+  if (
+    context & (Context.InAwaitContext | Context.Module) &&
+    (t & ~Token.IsEscaped) === Token.AwaitKeyword
+  ) {
     parser.report(Errors.AwaitIdentInModuleOrAsyncFunc);
   }
 
-  if (context & (Context.InYieldContext | Context.Strict) && (t & ~Token.IsEscaped) === Token.YieldKeyword) {
-    parser.report(Errors.DisallowedInContext, 'yield');
+  if (
+    context & (Context.InYieldContext | Context.Strict) &&
+    (t & ~Token.IsEscaped) === Token.YieldKeyword
+  ) {
+    parser.report(Errors.DisallowedInContext, "yield");
   }
 }
 
@@ -365,16 +411,25 @@ export function validateFunctionName(parser: Parser, context: Context, t: Token)
  * @param t Token
  */
 
-export function isStrictReservedWord(parser: Parser, context: Context, t: Token): boolean {
+export function isStrictReservedWord(
+  parser: Parser,
+  context: Context,
+  t: Token,
+): boolean {
   if ((t & Token.Type) === (Token.AwaitKeyword & Token.Type)) {
-    if (context & (Context.InAwaitContext | Context.Module)) parser.report(Errors.AwaitIdentInModuleOrAsyncFunc);
+    if (context & (Context.InAwaitContext | Context.Module))
+      parser.report(Errors.AwaitIdentInModuleOrAsyncFunc);
     if ((parser.destructible & DestructuringKind.Await) === 0) {
-      parser.firstAwaitLocation ??= { start: parser.tokenStart, end: parser.currentLocation };
+      parser.firstAwaitLocation ??= {
+        start: parser.tokenStart,
+        end: parser.currentLocation,
+      };
     }
     parser.destructible |= DestructuringKind.Await;
   }
 
-  if (t === Token.YieldKeyword && context & Context.InYieldContext) parser.report(Errors.DisallowedInContext, 'yield');
+  if (t === Token.YieldKeyword && context & Context.InYieldContext)
+    parser.report(Errors.DisallowedInContext, "yield");
 
   return (
     (t & Token.Reserved) === Token.Reserved ||
@@ -388,8 +443,13 @@ export function isStrictReservedWord(parser: Parser, context: Context, t: Token)
  *
  * @param expr Expression to check
  */
-export function isPropertyWithPrivateFieldKey(expr: ESTree.Expression): boolean {
-  return expr.type === 'MemberExpression' && expr.property.type === 'PrivateIdentifier';
+export function isPropertyWithPrivateFieldKey(
+  expr: ESTree.Expression,
+): boolean {
+  return (
+    expr.type === "MemberExpression" &&
+    expr.property.type === "PrivateIdentifier"
+  );
 }
 
 /**
@@ -415,7 +475,8 @@ export function isValidLabel(
   while (labels) {
     if (labels.names?.has(name)) {
       // A label is declared at most once per chain, so this is its only declaration.
-      if (isIterationStatement && !isIterationLabelSet) parser.report(Errors.InvalidNestedStatement, name);
+      if (isIterationStatement && !isIterationLabelSet)
+        parser.report(Errors.InvalidNestedStatement, name);
       return 1;
     }
     isIterationLabelSet = labels.loop ? 1 : 0;
@@ -433,7 +494,11 @@ export function isValidLabel(
  * @param labels Object holding the labels
  * @param name Current label
  */
-export function validateAndDeclareLabel(parser: Parser, labels: ESTree.Labels, name: string): void {
+export function validateAndDeclareLabel(
+  parser: Parser,
+  labels: ESTree.Labels,
+  name: string,
+): void {
   let set: ESTree.Labels | undefined = labels;
   while (set) {
     if (set.names?.has(name)) parser.report(Errors.LabelRedeclaration, name);
@@ -444,14 +509,22 @@ export function validateAndDeclareLabel(parser: Parser, labels: ESTree.Labels, n
 }
 
 /** @internal */
-export function isEqualTagName(elementName: ESTree.JSXTagNameExpression): string {
+export function isEqualTagName(
+  elementName: ESTree.JSXTagNameExpression,
+): string {
   switch (elementName.type) {
-    case 'JSXIdentifier':
+    case "JSXIdentifier":
       return elementName.name;
-    case 'JSXNamespacedName':
-      return isEqualTagName(elementName.namespace) + ':' + elementName.name.name;
-    case 'JSXMemberExpression':
-      return isEqualTagName(elementName.object) + '.' + isEqualTagName(elementName.property);
+    case "JSXNamespacedName":
+      return (
+        isEqualTagName(elementName.namespace) + ":" + elementName.name.name
+      );
+    case "JSXMemberExpression":
+      return (
+        isEqualTagName(elementName.object) +
+        "." +
+        isEqualTagName(elementName.property)
+      );
   }
 }
 
@@ -459,22 +532,34 @@ export function isValidIdentifier(context: Context, t: Token): boolean {
   if (context & (Context.Strict | Context.InYieldContext)) {
     // Module code is also "strict mode code"
     if (context & Context.Module && t === Token.AwaitKeyword) return false;
-    if (context & Context.InYieldContext && t === Token.YieldKeyword) return false;
+    if (context & Context.InYieldContext && t === Token.YieldKeyword)
+      return false;
     // Generator bodies are not strict mode code: only `yield` is reserved there
-    if (context & Context.Strict) return (t & Token.Contextual) === Token.Contextual;
+    if (context & Context.Strict)
+      return (t & Token.Contextual) === Token.Contextual;
   }
 
-  return (t & Token.Contextual) === Token.Contextual || (t & Token.FutureReserved) === Token.FutureReserved;
+  return (
+    (t & Token.Contextual) === Token.Contextual ||
+    (t & Token.FutureReserved) === Token.FutureReserved
+  );
 }
 
-export function classifyIdentifier(parser: Parser, context: Context, t: Token): void {
+export function classifyIdentifier(
+  parser: Parser,
+  context: Context,
+  t: Token,
+): void {
   if ((t & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) {
     if (context & Context.Strict) parser.report(Errors.StrictEvalArguments);
     parser.flags |= Flags.StrictEvalArguments;
   }
 
   // `let` is a valid identifier in sloppy mode, but not a binding identifier in strict mode code
-  if (context & Context.Strict && (t & Token.Type) === (Token.LetKeyword & Token.Type)) {
+  if (
+    context & Context.Strict &&
+    (t & Token.Type) === (Token.LetKeyword & Token.Type)
+  ) {
     parser.report(Errors.InvalidStrictLet);
   }
 

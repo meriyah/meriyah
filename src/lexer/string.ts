@@ -1,10 +1,10 @@
-import { Chars } from '../chars.ts';
-import { Context, Flags } from '../common.ts';
-import { Errors } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
-import { CharFlags, CharTypes } from './charClassifier.ts';
-import { advanceChar, toHex } from './common.ts';
+import { Chars } from "../chars.ts";
+import { Context, Flags } from "../common.ts";
+import { Errors } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
+import { CharFlags, CharTypes } from "./charClassifier.ts";
+import { advanceChar, toHex } from "./common.ts";
 // Intentionally negative
 export const enum Escape {
   Empty = -1,
@@ -17,10 +17,14 @@ export const enum Escape {
 /**
  * Scan a string token.
  */
-export function scanString(parser: Parser, context: Context, quote: number): Token {
+export function scanString(
+  parser: Parser,
+  context: Context,
+  quote: number,
+): Token {
   const { index: start } = parser;
 
-  let ret: string | void = '';
+  let ret: string | void = "";
   let char = advanceChar(parser);
   let marker = parser.index; // Consumes the quote
 
@@ -28,7 +32,8 @@ export function scanString(parser: Parser, context: Context, quote: number): Tok
     if (char === quote) {
       ret += parser.source.slice(marker, parser.index);
       advanceChar(parser); // skip closing quote
-      if (parser.options.raw) parser.tokenRaw = parser.source.slice(start, parser.index);
+      if (parser.options.raw)
+        parser.tokenRaw = parser.source.slice(start, parser.index);
       parser.tokenValue = ret;
       return Token.StringLiteral;
     }
@@ -37,7 +42,11 @@ export function scanString(parser: Parser, context: Context, quote: number): Tok
       ret += parser.source.slice(marker, parser.index);
       char = advanceChar(parser);
 
-      if (char < 0x7f || char === Chars.LineSeparator || char === Chars.ParagraphSeparator) {
+      if (
+        char < 0x7f ||
+        char === Chars.LineSeparator ||
+        char === Chars.ParagraphSeparator
+      ) {
         const code = parseEscape(parser, context, char);
         if (code >= 0) ret += String.fromCodePoint(code);
         else handleStringError(parser, code as Escape, /* isTemplate */ 0);
@@ -45,7 +54,10 @@ export function scanString(parser: Parser, context: Context, quote: number): Tok
         ret += String.fromCodePoint(char);
       }
       marker = parser.index + 1;
-    } else if (char === Chars.LineSeparator || char === Chars.ParagraphSeparator) {
+    } else if (
+      char === Chars.LineSeparator ||
+      char === Chars.ParagraphSeparator
+    ) {
       parser.column = -1;
       parser.line++;
     }
@@ -60,7 +72,12 @@ export function scanString(parser: Parser, context: Context, quote: number): Tok
 
 // TODO! Use table lookup
 
-export function parseEscape(parser: Parser, context: Context, first: number, isTemplate: 0 | 1 = 0): number {
+export function parseEscape(
+  parser: Parser,
+  context: Context,
+  first: number,
+  isTemplate: 0 | 1 = 0,
+): number {
   switch (first) {
     // https://tc39.github.io/ecma262/#prod-SingleEscapeCharacter
     // one of ' " \ b f n r t v
@@ -111,7 +128,8 @@ export function parseEscape(parser: Parser, context: Context, first: number, isT
         if ((CharTypes[next] & CharFlags.Octal) === 0) {
           // Verify that it's `\0` if we're in strict mode.
           if (code !== 0 || CharTypes[next] & CharFlags.ImplicitOctalDigits) {
-            if (context & Context.Strict || isTemplate) return Escape.StrictOctal;
+            if (context & Context.Strict || isTemplate)
+              return Escape.StrictOctal;
             parser.flags |= Flags.Octal;
           }
         } else if (context & Context.Strict || isTemplate) {
@@ -195,7 +213,11 @@ export function parseEscape(parser: Parser, context: Context, first: number, isT
           digits++;
         }
 
-        if (digits === 0 || parser.currentChar < 1 || (parser.currentChar as number) !== Chars.RightBrace) {
+        if (
+          digits === 0 ||
+          parser.currentChar < 1 ||
+          (parser.currentChar as number) !== Chars.RightBrace
+        ) {
           return Escape.InvalidHex;
         }
         return code;
@@ -213,7 +235,9 @@ export function parseEscape(parser: Parser, context: Context, first: number, isT
 
         parser.currentChar = parser.source.charCodeAt(parser.index);
 
-        return (toHex(ch) << 12) | (toHex(ch2) << 8) | (toHex(ch3) << 4) | toHex(ch4);
+        return (
+          (toHex(ch) << 12) | (toHex(ch2) << 8) | (toHex(ch3) << 4) | toHex(ch4)
+        );
       }
     }
 
@@ -228,16 +252,24 @@ export function parseEscape(parser: Parser, context: Context, first: number, isT
   }
 }
 
-export function handleStringError(parser: Parser, code: Escape, isTemplate: 0 | 1): void {
+export function handleStringError(
+  parser: Parser,
+  code: Escape,
+  isTemplate: 0 | 1,
+): void {
   switch (code) {
     case Escape.Empty:
       return;
 
     case Escape.StrictOctal:
-      parser.report(isTemplate ? Errors.TemplateOctalLiteral : Errors.StrictOctalEscape);
+      parser.report(
+        isTemplate ? Errors.TemplateOctalLiteral : Errors.StrictOctalEscape,
+      );
 
     case Escape.EightOrNine:
-      parser.report(isTemplate ? Errors.TemplateEightAndNine : Errors.InvalidEightAndNine);
+      parser.report(
+        isTemplate ? Errors.TemplateEightAndNine : Errors.InvalidEightAndNine,
+      );
 
     case Escape.InvalidHex:
       parser.report(Errors.InvalidHexEscapeSequence);

@@ -1,10 +1,10 @@
-import { Chars } from '../chars.ts';
-import { Context, Flags } from '../common.ts';
-import { Errors, ParseError } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
-import { CharFlags, CharTypes, isIdentifierStart } from './charClassifier.ts';
-import { advanceChar, NumberKind, toHex } from './common.ts';
+import { Chars } from "../chars.ts";
+import { Context, Flags } from "../common.ts";
+import { Errors, ParseError } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
+import { CharFlags, CharTypes, isIdentifierStart } from "./charClassifier.ts";
+import { advanceChar, NumberKind, toHex } from "./common.ts";
 
 /**
  * Scans numeric literal
@@ -13,7 +13,11 @@ import { advanceChar, NumberKind, toHex } from './common.ts';
  * @param context Context masks
  * @param isFloat
  */
-export function scanNumber(parser: Parser, context: Context, kind: NumberKind): Token {
+export function scanNumber(
+  parser: Parser,
+  context: Context,
+  kind: NumberKind,
+): Token {
   // DecimalLiteral ::
   //   DecimalIntegerLiteral . DecimalDigits_opt
   //   . DecimalDigits
@@ -25,7 +29,7 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
   let allowSeparator: 0 | 1 = 0;
 
   if (kind & NumberKind.Float) {
-    value = '.' + scanDecimalDigitsOrSeparator(parser, char);
+    value = "." + scanDecimalDigitsOrSeparator(parser, char);
     char = parser.currentChar;
     // It is a Syntax Error if the MV is not an integer. (dot decimalDigits)
     if (char === Chars.LowerN) parser.report(Errors.InvalidBigInt);
@@ -39,7 +43,8 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
         char = advanceChar(parser); // skips 'X', 'x'
         while (CharTypes[char] & (CharFlags.Hex | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) parser.report(Errors.ContinuousNumericSeparator);
+            if (!allowSeparator)
+              parser.report(Errors.ContinuousNumericSeparator);
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -51,7 +56,11 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
         }
 
         if (digits === 0 || !allowSeparator) {
-          parser.report(digits === 0 ? Errors.MissingHexDigits : Errors.TrailingNumericSeparator);
+          parser.report(
+            digits === 0
+              ? Errors.MissingHexDigits
+              : Errors.TrailingNumericSeparator,
+          );
         }
         // Octal
       } else if ((char | 32) === Chars.LowerO) {
@@ -72,7 +81,9 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
           char = advanceChar(parser);
         }
         if (digits === 0 || !allowSeparator) {
-          parser.report(digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator);
+          parser.report(
+            digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator,
+          );
         }
       } else if ((char | 32) === Chars.LowerB) {
         kind = NumberKind.Binary | NumberKind.ValidBigIntKind;
@@ -92,7 +103,9 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
           char = advanceChar(parser);
         }
         if (digits === 0 || !allowSeparator) {
-          parser.report(digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator);
+          parser.report(
+            digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator,
+          );
         }
       } else if (CharTypes[char] & CharFlags.Octal) {
         // Octal integer literals are not permitted in strict mode code
@@ -119,13 +132,23 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
     // Parse decimal digits and allow trailing fractional part
     if (kind & NumberKind.DecimalNumberKind) {
       if (atStart) {
-        while (digit >= 0 && CharTypes[char] & (CharFlags.Decimal | CharFlags.Underscore)) {
+        while (
+          digit >= 0 &&
+          CharTypes[char] & (CharFlags.Decimal | CharFlags.Underscore)
+        ) {
           if (char === Chars.Underscore) {
             char = advanceChar(parser);
-            if (char === Chars.Underscore || kind & NumberKind.NonOctalDecimal) {
+            if (
+              char === Chars.Underscore ||
+              kind & NumberKind.NonOctalDecimal
+            ) {
               throw new ParseError(
                 parser.currentLocation,
-                { index: parser.index + 1, line: parser.line, column: parser.column },
+                {
+                  index: parser.index + 1,
+                  line: parser.line,
+                  column: parser.column,
+                },
                 Errors.ContinuousNumericSeparator,
               );
             }
@@ -141,7 +164,11 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
         if (allowSeparator) {
           throw new ParseError(
             parser.currentLocation,
-            { index: parser.index + 1, line: parser.line, column: parser.column },
+            {
+              index: parser.index + 1,
+              line: parser.line,
+              column: parser.column,
+            },
             Errors.TrailingNumericSeparator,
           );
         }
@@ -150,7 +177,11 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
           // Most numbers are pure decimal integers without fractional component
           // or exponential notation.  Handle that with optimized code.
           parser.tokenValue = value;
-          if (parser.options.raw) parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
+          if (parser.options.raw)
+            parser.tokenRaw = parser.source.slice(
+              parser.tokenIndex,
+              parser.index,
+            );
           return Token.NumericLiteral;
         }
       }
@@ -168,9 +199,10 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
 
       // Consume any decimal dot and fractional component.
       if (char === Chars.Period) {
-        if (advanceChar(parser) === Chars.Underscore) parser.report(Errors.Unexpected);
+        if (advanceChar(parser) === Chars.Underscore)
+          parser.report(Errors.Unexpected);
         kind = NumberKind.Float;
-        value += '.' + scanDecimalDigitsOrSeparator(parser, parser.currentChar);
+        value += "." + scanDecimalDigitsOrSeparator(parser, parser.currentChar);
         char = parser.currentChar;
       }
     }
@@ -185,7 +217,10 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
   } else {
     // Consume any exponential notation. Only decimal literals have an exponent part,
     // so an `e` after a binary, octal or legacy octal literal is left for the check below.
-    if ((char | 32) === Chars.LowerE && kind & (NumberKind.DecimalNumberKind | NumberKind.Float)) {
+    if (
+      (char | 32) === Chars.LowerE &&
+      kind & (NumberKind.DecimalNumberKind | NumberKind.Float)
+    ) {
       char = advanceChar(parser);
 
       // '-', '+'
@@ -194,10 +229,13 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
       const { index } = parser;
 
       // Exponential notation must contain at least one digit
-      if ((CharTypes[char] & CharFlags.Decimal) === 0) parser.report(Errors.MissingExponent);
+      if ((CharTypes[char] & CharFlags.Decimal) === 0)
+        parser.report(Errors.MissingExponent);
 
       // Consume exponential digits
-      value += parser.source.substring(end, index) + scanDecimalDigitsOrSeparator(parser, char);
+      value +=
+        parser.source.substring(end, index) +
+        scanDecimalDigitsOrSeparator(parser, char);
 
       char = parser.currentChar;
     }
@@ -205,20 +243,32 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
 
   // The source character immediately following a numeric literal must
   // not be an identifier start or a decimal digit
-  if ((parser.index < parser.end && CharTypes[char] & CharFlags.Decimal) || isIdentifierStart(char)) {
+  if (
+    (parser.index < parser.end && CharTypes[char] & CharFlags.Decimal) ||
+    isIdentifierStart(char)
+  ) {
     parser.report(Errors.IDStartAfterNumber);
   }
 
   if (isBigInt) {
     parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
-    parser.tokenValue = BigInt(parser.tokenRaw.slice(0, -1).replaceAll('_', ''));
+    parser.tokenValue = BigInt(
+      parser.tokenRaw.slice(0, -1).replaceAll("_", ""),
+    );
     return Token.BigIntLiteral;
   }
 
   parser.tokenValue =
-    kind & (NumberKind.ImplicitOctal | NumberKind.Binary | NumberKind.Hex | NumberKind.Octal) ? value : +value;
+    kind &
+    (NumberKind.ImplicitOctal |
+      NumberKind.Binary |
+      NumberKind.Hex |
+      NumberKind.Octal)
+      ? value
+      : +value;
 
-  if (parser.options.raw) parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
+  if (parser.options.raw)
+    parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
 
   return Token.NumericLiteral;
 }
@@ -232,7 +282,7 @@ export function scanNumber(parser: Parser, context: Context, kind: NumberKind): 
 function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
   let allowSeparator: 0 | 1 = 0;
   let start = parser.index;
-  let ret = '';
+  let ret = "";
   while (CharTypes[char] & (CharFlags.Decimal | CharFlags.Underscore)) {
     if (char === Chars.Underscore) {
       const { index } = parser;

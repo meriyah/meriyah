@@ -1,17 +1,19 @@
 export default {
-  meta: { fixable: 'code' },
+  meta: { fixable: "code" },
   create(context) {
     return {
       CallExpression(callExpression) {
         // `parseSource(..., undefined, ...)`
         if (!(
           !callExpression.optional &&
-          callExpression.callee.type === 'Identifier' &&
-          callExpression.callee.name === 'parseSource' &&
+          callExpression.callee.type === "Identifier" &&
+          callExpression.callee.name === "parseSource" &&
           callExpression.arguments.length === 3 &&
-          callExpression.arguments.every((node) => node.type !== 'SpreadElement') &&
-          callExpression.arguments[1].type === 'Identifier' &&
-          callExpression.arguments[1].name === 'undefined'
+          callExpression.arguments.every(
+            (node) => node.type !== "SpreadElement",
+          ) &&
+          callExpression.arguments[1].type === "Identifier" &&
+          callExpression.arguments[1].name === "undefined"
         )) {
           return;
         }
@@ -22,12 +24,19 @@ export default {
         const nodes = [contextNode];
         while (nodes.length) {
           const node = nodes.shift();
-          if (node.type === 'MemberExpression') {
-            if (!(node.object.name === 'Context' && !node.computed && !node.optional)) {
+          if (node.type === "MemberExpression") {
+            if (!(
+              node.object.name === "Context" &&
+              !node.computed &&
+              !node.optional
+            )) {
               return;
             }
             flags.add(node.property.name);
-          } else if (node.type === 'BinaryExpression' && node.operator === '|') {
+          } else if (
+            node.type === "BinaryExpression" &&
+            node.operator === "|"
+          ) {
             nodes.push(node.left, node.right);
           } else {
             return;
@@ -35,24 +44,27 @@ export default {
         }
 
         if (flags.size === 0) {
-          throw new Error('Unexpected error');
+          throw new Error("Unexpected error");
         }
 
         const originalSize = flags.size;
         const options = {};
-        flags.delete('None');
+        flags.delete("None");
 
-        if (flags.has('Module') && flags.has('Strict')) {
-          flags.delete('Module');
-          flags.delete('Strict');
+        if (flags.has("Module") && flags.has("Strict")) {
+          flags.delete("Module");
+          flags.delete("Strict");
           options.module = true;
         }
 
         const flagToOptions = {
-          Strict: 'impliedStrict',
+          Strict: "impliedStrict",
         };
 
-        if (flags.size === originalSize && [...flags].every((flag) => !Object.hasOwn(flagToOptions, flag))) {
+        if (
+          flags.size === originalSize &&
+          [...flags].every((flag) => !Object.hasOwn(flagToOptions, flag))
+        ) {
           return;
         }
 
@@ -67,13 +79,19 @@ export default {
 
         context.report({
           node: contextNode,
-          message: 'Prefer use `options` instead of `context`.',
+          message: "Prefer use `options` instead of `context`.",
           *fix(fixer) {
             if (contexts.length !== 0) {
-              yield fixer.replaceText(contextNode, contexts.map((flag) => `Context.${flag}`).join(' | '));
+              yield fixer.replaceText(
+                contextNode,
+                contexts.map((flag) => `Context.${flag}`).join(" | "),
+              );
             } else {
               yield fixer.remove(contextNode);
-              const commaToken = context.sourceCode.getTokenBefore(contextNode, (token) => token.value === ',');
+              const commaToken = context.sourceCode.getTokenBefore(
+                contextNode,
+                (token) => token.value === ",",
+              );
               yield fixer.remove(commaToken);
             }
 
@@ -83,7 +101,10 @@ export default {
               yield fixer.replaceText(optionsNode, JSON.stringify(options));
             } else if (contexts.length === 0) {
               yield fixer.remove(optionsNode);
-              const commaToken = context.sourceCode.getTokenBefore(optionsNode, (token) => token.value === ',');
+              const commaToken = context.sourceCode.getTokenBefore(
+                optionsNode,
+                (token) => token.value === ",",
+              );
               yield fixer.remove(commaToken);
             }
           },

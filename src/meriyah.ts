@@ -1,7 +1,7 @@
-import packageJson from '../package.json' with { type: 'json' };
-import { type Program } from './estree.ts';
-import { type Options } from './options.ts';
-import { parseSource } from './parser.ts';
+import packageJson from "../package.json" with { type: "json" };
+import { type Program } from "./estree.ts";
+import { type Options } from "./options.ts";
+import { parseSource } from "./parser.ts";
 
 export const { version } = packageJson;
 
@@ -10,8 +10,11 @@ export const { version } = packageJson;
  *
  * Parse a script, optionally with various options.
  */
-export function parseScript(source: string, options?: Omit<Options, 'sourceType'>): Program {
-  return parseSource(source, { ...options, sourceType: 'script' });
+export function parseScript(
+  source: string,
+  options?: Omit<Options, "sourceType">,
+): Program {
+  return parseSource(source, { ...options, sourceType: "script" });
 }
 
 /**
@@ -19,8 +22,11 @@ export function parseScript(source: string, options?: Omit<Options, 'sourceType'
  *
  * Parse a module, optionally with various options.
  */
-export function parseModule(source: string, options?: Omit<Options, 'sourceType'>): Program {
-  return parseSource(source, { ...options, sourceType: 'module' });
+export function parseModule(
+  source: string,
+  options?: Omit<Options, "sourceType">,
+): Program {
+  return parseSource(source, { ...options, sourceType: "module" });
 }
 
 /**
@@ -30,6 +36,6 @@ export function parse(source: string, options?: Options): Program {
   return parseSource(source, options);
 }
 
-export { type Options } from './options.ts';
-export type * as ESTree from './estree.ts';
-export { isParseError, type ParseError } from './errors.ts';
+export { type Options } from "./options.ts";
+export type * as ESTree from "./estree.ts";
+export { isParseError, type ParseError } from "./errors.ts";
