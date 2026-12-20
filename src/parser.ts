@@ -2215,6 +2215,7 @@ function parseForStatement(
 
   if (isVarDecl) {
     if (token === Token.LetKeyword) {
+      const { tokenValue, currentLocation } = parser;
       init = parseIdentifier(parser, context);
       if (
         parser.getToken() & (Token.IsIdentifier | Token.IsPatternStart) &&
@@ -2242,7 +2243,25 @@ function parseForStatement(
       } else {
         isVarDecl = false;
         parser.assignable = AssignmentTargetKind.Simple;
-        init = parseMemberOrUpdateExpression(parser, context, privateScope, init, 0, 0, tokenStart);
+
+        if (parser.getToken() === Token.Arrow) {
+          // `for (let => 1;;)`: `let` is the parameter of an arrow function, like in `let => 1;`
+          parser.flags |= Flags.HasStrictReserved;
+          parser.strictReservedRange ??= [tokenStart, currentLocation];
+          init = parseArrowFromIdentifier(
+            parser,
+            context | Context.DisallowIn,
+            privateScope,
+            tokenValue,
+            init,
+            0,
+            1,
+            0,
+            tokenStart,
+          );
+        } else {
+          init = parseMemberOrUpdateExpression(parser, context, privateScope, init, 0, 0, tokenStart);
+        }
 
         // `for of` only allows LeftHandSideExpressions which do not start with `let`, and no other production matches
         if (parser.getToken() === Token.OfKeyword) parser.report(Errors.ForOfLet);
