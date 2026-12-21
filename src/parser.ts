@@ -1542,8 +1542,10 @@ function parseStaticBlock(
   //   StatementList[~Yield, +Await, ~Return]opt
 
   // A static block is a var scope of its own, like a function body: `var` and
-  // top-level function declarations stay inside it
-  scope = scope ? parser.createScope(ScopeKind.FunctionRoot).createChildScope(ScopeKind.FunctionBody) : void 0;
+  // top-level function declarations stay inside it. Key off the lexical
+  // option, not the incoming scope: class expressions reach here without a
+  // scope, and their static blocks still need duplicate-binding checks
+  scope = parser.createScopeIfLexical(ScopeKind.FunctionRoot)?.createChildScope(ScopeKind.FunctionBody);
 
   const ctorContext =
     Context.SuperCall |
