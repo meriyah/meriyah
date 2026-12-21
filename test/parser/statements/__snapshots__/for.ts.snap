@@ -230,9 +230,9 @@ exports[`Statements - For > Statements - For (pass) > for ((x) => b, c in d;;); 
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ((x)=>{} in y); 1`] = `
-"SyntaxError [1:13-1:15]: Unexpected token: 'in'
+"SyntaxError [1:5-1:12]: Invalid left-hand side in for-in
 > 1 | for ((x)=>{} in y);
-    |              ^^ Unexpected token: 'in'"
+    |      ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
 exports[`Statements - For > Statements - For (pass) > for ((x)=>{} of y); 1`] = `
