@@ -2278,7 +2278,8 @@ function parseForStatement(
         const ofEnd = parser.currentLocation;
         const ofToken = parser.getToken();
         const ofValue = parser.tokenValue;
-        const ofIdentifier = parseIdentifier(parser, context);
+        // `for (using of /a/);`: `of` can be the for-of keyword, so a regular expression can follow it
+        const ofIdentifier = parseIdentifier(parser, context, /* allowRegExp */ 1);
 
         if (
           parser.getToken() !== Token.Assign &&
