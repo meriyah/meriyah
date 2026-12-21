@@ -1543,7 +1543,12 @@ function parseStaticBlock(
 
   // A static block is a var scope of its own, like a function body: `var` and
   // top-level function declarations stay inside it
-  scope = scope ? parser.createScope(ScopeKind.FunctionRoot).createChildScope(ScopeKind.FunctionBody) : void 0;
+  // Class expressions reach here without a scope, so key off the lexical
+  // option as well, or duplicate bindings in their static blocks go unchecked
+  scope =
+    scope || parser.options.lexical
+      ? parser.createScope(ScopeKind.FunctionRoot).createChildScope(ScopeKind.FunctionBody)
+      : void 0;
 
   const ctorContext =
     Context.SuperCall |

@@ -48,6 +48,11 @@ describe('Lexical - Class', () => {
     { code: 'class o {f(){ var x; const x = y; }}', options: { lexical: true } },
     { code: 'class o {f(){ let x; function x(){} }}', options: { lexical: true } },
     { code: 'class o {f(){ function x(){} let x; }}', options: { lexical: true } },
+    { code: 'x = class { static { let x; let x; } };', options: { lexical: true } },
+    { code: 'x = class { static { let x; var x; } };', options: { lexical: true } },
+    { code: 'x = class { static { var x; let x; } };', options: { lexical: true } },
+    { code: 'x = class { static { let x; { var x; } } };', options: { lexical: true } },
+    { code: 'x = class B { static { const x = 1; var x; } };', options: { lexical: true } },
   ]);
 
   for (const text of [
@@ -64,6 +69,8 @@ describe('Lexical - Class', () => {
     '{ let x; } var x;',
     'class x {} function y() { let x; }',
     'class x {} function y() { let y; }',
+    'x = class { static { let x; { let x; } var y; } };',
+    'x = class { static { var x; function f() { var x; } } };',
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
