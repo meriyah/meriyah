@@ -1,48 +1,48 @@
-import * as t from 'node:assert/strict';
-import { outdent } from 'outdent';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
-import { fail } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { outdent } from "outdent";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
+import { fail } from "../../test-utils.ts";
 
-describe('Expressions - Generators', () => {
-  fail('Expressions - Generators (pass)', ['foo\n++', 'if (foo\n++);']);
+describe("Expressions - Generators", () => {
+  fail("Expressions - Generators (pass)", ["foo\n++", "if (foo\n++);"]);
 
   for (const text of [
-    'var yield;',
-    'var foo, yield;',
-    'try { } catch (yield) { }',
-    'function yield() { }',
-    '(function * yield() { })',
-    'function * foo(yield) { }',
-    '(function * foo(yield) { })',
-    'yield = 1;',
-    'var foo = yield = 1;',
-    '++yield;',
-    'yield++;',
-    'yield *',
-    '(yield *)',
-    'yield 3 + yield 4;',
-    'yield: 34',
-    'yield ? 1 : 2',
-    'yield / yield',
-    '+ yield',
-    '+ yield 3',
-    'yield\n{yield: 42}',
-    'yield /* comment */\n {yield: 42}',
-    'yield //comment\n {yield: 42}',
-    'var [yield] = [42];',
-    'var {foo: yield} = {a: 42};',
-    '[yield] = [42];',
-    '({a: yield} = {a: 42});',
-    'var [yield 24] = [42];',
-    'var {foo: yield 24} = {a: 42};',
-    '[yield 24] = [42];',
-    '({a: yield 24} = {a: 42});',
+    "var yield;",
+    "var foo, yield;",
+    "try { } catch (yield) { }",
+    "function yield() { }",
+    "(function * yield() { })",
+    "function * foo(yield) { }",
+    "(function * foo(yield) { })",
+    "yield = 1;",
+    "var foo = yield = 1;",
+    "++yield;",
+    "yield++;",
+    "yield *",
+    "(yield *)",
+    "yield 3 + yield 4;",
+    "yield: 34",
+    "yield ? 1 : 2",
+    "yield / yield",
+    "+ yield",
+    "+ yield 3",
+    "yield\n{yield: 42}",
+    "yield /* comment */\n {yield: 42}",
+    "yield //comment\n {yield: 42}",
+    "var [yield] = [42];",
+    "var {foo: yield} = {a: 42};",
+    "[yield] = [42];",
+    "({a: yield} = {a: 42});",
+    "var [yield 24] = [42];",
+    "var {foo: yield 24} = {a: 42};",
+    "[yield 24] = [42];",
+    "({a: yield 24} = {a: 42});",
     "for (yield 'x' in {});",
     "for (yield 'x' of {});",
     "for (yield 'x' in {} in {});",
     "for (yield 'x' in {} of {});",
-    'class C extends yield { }',
+    "class C extends yield { }",
   ]) {
     it(`function * icefapper() {${text}}`, () => {
       t.throws(() => {
@@ -58,24 +58,24 @@ describe('Expressions - Generators', () => {
   }
 
   const invalidSyntax = [
-    'f = function*([...{ x } = []]) {}',
-    'f = function*([...{ x } = []] = []) {}',
-    'f = function*([...x = []] = []) {}',
-    'f = function*([...x, y] = [1, 2, 3]) {}',
-    'f = function*([...{ x }, y] = [1, 2, 3]) {}',
-    'f = function*([...{ x } = []]) {}',
+    "f = function*([...{ x } = []]) {}",
+    "f = function*([...{ x } = []] = []) {}",
+    "f = function*([...x = []] = []) {}",
+    "f = function*([...x, y] = [1, 2, 3]) {}",
+    "f = function*([...{ x }, y] = [1, 2, 3]) {}",
+    "f = function*([...{ x } = []]) {}",
     outdent`
       var gen = function *g() {
         var yield;
       };
     `,
-    'var g = function*() { yield 3 + yield 4; };',
+    "var g = function*() { yield 3 + yield 4; };",
     "'use strict'; (function *g() { ( x, y=yield ) => {} });",
-    '(function *g() { ( x, y=yield ) => {} });',
+    "(function *g() { ( x, y=yield ) => {} });",
     '"use strict"; (function *g() { ( x = class { [(yield, 1)]() { }  ) => {} });',
-    'var g = function*(yield) {};',
-    'var gen = function *() { void yield; };',
-    'let gfe = function* yield() { }',
+    "var g = function*(yield) {};",
+    "var gen = function *() { void yield; };",
+    "let gfe = function* yield() { }",
   ];
 
   for (const text of invalidSyntax) {
@@ -87,50 +87,50 @@ describe('Expressions - Generators', () => {
   }
 
   const validYieldInGenerator = [
-    '',
+    "",
     // Valid yield expressions inside generators.
-    'yield 2;',
-    'yield * 2;',
-    'yield * \n 2;',
-    'yield yield 1;',
-    'yield * yield * 1;',
-    'yield 3 + (yield 4);',
-    'yield * 3 + (yield * 4);',
-    '(yield * 3) + (yield * 4);',
-    'yield 3; yield 4;',
-    'yield * 3; yield * 4;',
-    '(function (yield) { })',
-    '(function yield() { })',
-    'yield { yield: 12 }',
-    'yield /* comment */ { yield: 12 }',
-    'yield * \n { yield: 12 }',
-    'yield /* comment */ * \n { yield: 12 }',
-    'yield 1; return',
-    'yield * 1; return',
-    'yield 1; return 37',
-    'yield * 1; return 37',
+    "yield 2;",
+    "yield * 2;",
+    "yield * \n 2;",
+    "yield yield 1;",
+    "yield * yield * 1;",
+    "yield 3 + (yield 4);",
+    "yield * 3 + (yield * 4);",
+    "(yield * 3) + (yield * 4);",
+    "yield 3; yield 4;",
+    "yield * 3; yield * 4;",
+    "(function (yield) { })",
+    "(function yield() { })",
+    "yield { yield: 12 }",
+    "yield /* comment */ { yield: 12 }",
+    "yield * \n { yield: 12 }",
+    "yield /* comment */ * \n { yield: 12 }",
+    "yield 1; return",
+    "yield * 1; return",
+    "yield 1; return 37",
+    "yield * 1; return 37",
     "yield 1; return 37; yield 'dead';",
     "yield * 1; return 37; yield * 'dead';",
-    '({ yield: 1 })',
-    '({ get yield() { } })',
-    '({ [yield]: x } = { })',
-    'yield;',
-    'yield',
-    'yield\n',
-    'yield /* comment */',
-    'yield // comment\n',
-    '(yield)',
-    '[yield]',
-    '{yield}',
-    'yield, yield',
-    'yield; yield',
-    '(yield) ? yield : yield',
-    '(yield) \n ? yield : yield',
-    'yield\nfor (;;) {}',
-    'x = class extends (yield) {}',
-    'x = class extends f(yield) {}',
-    'x = class extends (null, yield) { }',
-    'x = class extends (a ? null : yield) { }',
+    "({ yield: 1 })",
+    "({ get yield() { } })",
+    "({ [yield]: x } = { })",
+    "yield;",
+    "yield",
+    "yield\n",
+    "yield /* comment */",
+    "yield // comment\n",
+    "(yield)",
+    "[yield]",
+    "{yield}",
+    "yield, yield",
+    "yield; yield",
+    "(yield) ? yield : yield",
+    "(yield) \n ? yield : yield",
+    "yield\nfor (;;) {}",
+    "x = class extends (yield) {}",
+    "x = class extends f(yield) {}",
+    "x = class extends (null, yield) { }",
+    "x = class extends (a ? null : yield) { }",
   ];
 
   for (const text of validYieldInGenerator) {
@@ -159,19 +159,19 @@ describe('Expressions - Generators', () => {
         yield [...yield yield];
       };
     `,
-    '(function* () { yield\nv })',
+    "(function* () { yield\nv })",
     outdent`
       var gen = function *() {
         yield [...yield];
       };
     `,
-    '(function* () { yield *v });',
-    '(function* () { fn(yield); });',
-    '(function* () { yield; });',
-    '(function* () { yield yield 10 });',
-    '(function* () { yield });',
-    '(function* () { yield v });',
-    '(function* () { yield; });',
+    "(function* () { yield *v });",
+    "(function* () { fn(yield); });",
+    "(function* () { yield; });",
+    "(function* () { yield yield 10 });",
+    "(function* () { yield });",
+    "(function* () { yield v });",
+    "(function* () { yield; });",
     outdent`
       var g1 = function*() { yield; };
       var g2 = function*() { yield 1; };
@@ -190,32 +190,32 @@ describe('Expressions - Generators', () => {
           };
       };
     `,
-    '(function* () { yield *v });',
-    'var gfe = function* () { switch (1) { case yield: break; } }',
+    "(function* () { yield *v });",
+    "var gfe = function* () { switch (1) { case yield: break; } }",
     "var gfe = function* () { switch (1) { case yield* 'foo': break; } }",
     "var o = { *gf() { yield* 'foo'; } }",
-    'f = function*([[,] = g()]) {}',
-    'f = function*([[x, y, z] = [4, 5, 6]]) {}',
-    'f = function*([[] = function() { return  function*() {}(); }()]) {}',
-    'f = function*([[] = function() {}()]) {}',
-    'f = function*([x = 23]) {}',
-    'f = function*([...[x, y, z]]) {}',
-    'f = function*([...x]) {}',
-    'f = function*([[,] = g()] = []) {}',
-    'f = function*([,]) {}',
-    'var f = function*([...x]) {};',
-    'f = function*([...{ 0: v, 1: w, 2: x, 3: y, length: z }]) {}',
-    'f = function*([[...x] = function() { initCount += 1; }()] = [[2, 1, 3]]) {}',
-    'f = function*([x = 23] = [,]) {}',
-    'f = function*([{ x, y, z } = { x: 44, y: 55, z: 66 }] = [{ x: 11, y: 22, z: 33 }]) {}',
-    'f = function*({ w: [x, y, z] = [4, 5, 6] } = {}) {}',
-    'f = function*({ x, } = { x: 23 }) {}',
-    'f = function*({ x: y = 33 } = { }) {}',
-    'f = function*({a, b, ...rest} = {x: 1, y: 2, a: 5, b: 3}) {}',
-    'var f = function*({}) {};',
-    'f = function*({ w: [x, y, z] = [4, 5, 6] }) {}',
-    'f = function*({ x: y }) {}',
-    'var f = function *(a) { yield a+1; return; };',
+    "f = function*([[,] = g()]) {}",
+    "f = function*([[x, y, z] = [4, 5, 6]]) {}",
+    "f = function*([[] = function() { return  function*() {}(); }()]) {}",
+    "f = function*([[] = function() {}()]) {}",
+    "f = function*([x = 23]) {}",
+    "f = function*([...[x, y, z]]) {}",
+    "f = function*([...x]) {}",
+    "f = function*([[,] = g()] = []) {}",
+    "f = function*([,]) {}",
+    "var f = function*([...x]) {};",
+    "f = function*([...{ 0: v, 1: w, 2: x, 3: y, length: z }]) {}",
+    "f = function*([[...x] = function() { initCount += 1; }()] = [[2, 1, 3]]) {}",
+    "f = function*([x = 23] = [,]) {}",
+    "f = function*([{ x, y, z } = { x: 44, y: 55, z: 66 }] = [{ x: 11, y: 22, z: 33 }]) {}",
+    "f = function*({ w: [x, y, z] = [4, 5, 6] } = {}) {}",
+    "f = function*({ x, } = { x: 23 }) {}",
+    "f = function*({ x: y = 33 } = { }) {}",
+    "f = function*({a, b, ...rest} = {x: 1, y: 2, a: 5, b: 3}) {}",
+    "var f = function*({}) {};",
+    "f = function*({ w: [x, y, z] = [4, 5, 6] }) {}",
+    "f = function*({ x: y }) {}",
+    "var f = function *(a) { yield a+1; return; };",
     outdent`
       var gen = function *g() {
         yield [...yield];
@@ -235,12 +235,12 @@ describe('Expressions - Generators', () => {
         yield [...yield];
       };
     `,
-    'ref = function*(a,) {};',
+    "ref = function*(a,) {};",
     outdent`
       var g1 = function*() { yield; };
       var g2 = function*() { yield 1; };
     `,
-    'var g = function*() { yield yield 1; };',
+    "var g = function*() { yield yield 1; };",
     outdent`
       var gen = function *() {
         yield {

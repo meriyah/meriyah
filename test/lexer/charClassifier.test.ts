@@ -1,9 +1,9 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { type Context } from '../../src/common.ts';
-import { CharFlags, CharTypes } from '../../src/lexer/charClassifier.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { type Context } from "../../src/common.ts";
+import { CharFlags, CharTypes } from "../../src/lexer/charClassifier.ts";
 
-describe('Lexer - charClassifier', () => {
+describe("Lexer - charClassifier", () => {
   const tokens: [Context, number][] = [
     [CharFlags.LineTerminator, 10],
     [CharFlags.LineTerminator, 10],

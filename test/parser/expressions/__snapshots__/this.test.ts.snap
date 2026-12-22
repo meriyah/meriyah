@@ -1,28 +1,28 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - This > Expressions - This (pass) > this
-/foo/g; 1`] = `
+exports[`Expressions - This Expressions - This (pass) this._global = _global; 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "left": {
+          "computed": false,
+          "object": {
             "type": "ThisExpression",
           },
-          "operator": "/",
-          "right": {
-            "name": "foo",
+          "optional": false,
+          "property": {
+            "name": "_global",
             "type": "Identifier",
           },
-          "type": "BinaryExpression",
+          "type": "MemberExpression",
         },
-        "operator": "/",
+        "operator": "=",
         "right": {
-          "name": "g",
+          "name": "_global",
           "type": "Identifier",
         },
-        "type": "BinaryExpression",
+        "type": "AssignmentExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -32,7 +32,7 @@ exports[`Expressions - This > Expressions - This (pass) > this
 }
 `;
 
-exports[`Expressions - This > Expressions - This (pass) > this
+exports[`Expressions - This Expressions - This (pass) this
 /foo; 1`] = `
 {
   "body": [
@@ -56,29 +56,29 @@ exports[`Expressions - This > Expressions - This (pass) > this
 }
 `;
 
-exports[`Expressions - This > Expressions - This (pass) > this._global = _global; 1`] = `
+exports[`Expressions - This Expressions - This (pass) this
+/foo/g; 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "computed": false,
-          "object": {
+          "left": {
             "type": "ThisExpression",
           },
-          "optional": false,
-          "property": {
-            "name": "_global",
+          "operator": "/",
+          "right": {
+            "name": "foo",
             "type": "Identifier",
           },
-          "type": "MemberExpression",
+          "type": "BinaryExpression",
         },
-        "operator": "=",
+        "operator": "/",
         "right": {
-          "name": "_global",
+          "name": "g",
           "type": "Identifier",
         },
-        "type": "AssignmentExpression",
+        "type": "BinaryExpression",
       },
       "type": "ExpressionStatement",
     },

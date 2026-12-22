@@ -1,10 +1,15 @@
-import { Chars } from '../chars.ts';
-import { Context, type Location } from '../common.ts';
-import { Errors } from '../errors.ts';
-import type * as ESTree from '../estree.ts';
-import { type Parser } from '../parser/parser.ts';
-import { CharFlags, CharTypes } from './charClassifier.ts';
-import { advanceChar, consumeLineFeed, LexerState, scanNewLine } from './common.ts';
+import { Chars } from "../chars.ts";
+import { Context, type Location } from "../common.ts";
+import { Errors } from "../errors.ts";
+import type * as ESTree from "../estree.ts";
+import { type Parser } from "../parser/parser.ts";
+import { CharFlags, CharTypes } from "./charClassifier.ts";
+import {
+  advanceChar,
+  consumeLineFeed,
+  LexerState,
+  scanNewLine,
+} from "./common.ts";
 
 export const enum CommentType {
   Single,
@@ -14,7 +19,13 @@ export const enum CommentType {
   HashBang,
 }
 
-const CommentTypes: ESTree.CommentType[] = ['SingleLine', 'MultiLine', 'HTMLOpen', 'HTMLClose', 'HashbangComment'];
+const CommentTypes: ESTree.CommentType[] = [
+  "SingleLine",
+  "MultiLine",
+  "HTMLOpen",
+  "HTMLClose",
+  "HashbangComment",
+];
 
 /**
  * Skips hashbang (stage 3)
@@ -25,10 +36,19 @@ export function skipHashBang(parser: Parser): void {
   // HashbangComment ::
   //   #!  SingleLineCommentChars_opt
   const { source } = parser;
-  if (parser.currentChar === Chars.Hash && source.charCodeAt(parser.index + 1) === Chars.Exclamation) {
+  if (
+    parser.currentChar === Chars.Hash &&
+    source.charCodeAt(parser.index + 1) === Chars.Exclamation
+  ) {
     advanceChar(parser);
     advanceChar(parser);
-    skipSingleLineComment(parser, source, LexerState.None, CommentType.HashBang, parser.tokenStart);
+    skipSingleLineComment(
+      parser,
+      source,
+      LexerState.None,
+      CommentType.HashBang,
+      parser.tokenStart,
+    );
   }
 }
 
@@ -65,7 +85,11 @@ export function skipSingleLineComment(
     if (CharTypes[parser.currentChar] & CharFlags.LineTerminator) {
       const isCR = parser.currentChar === Chars.CarriageReturn;
       scanNewLine(parser);
-      if (isCR && parser.index < parser.end && parser.currentChar === Chars.LineFeed)
+      if (
+        isCR &&
+        parser.index < parser.end &&
+        parser.currentChar === Chars.LineFeed
+      )
         parser.currentChar = source.charCodeAt(++parser.index);
       break;
     } else if ((parser.currentChar ^ Chars.LineSeparator) <= 1) {
@@ -108,7 +132,11 @@ export function skipSingleLineComment(
  * @param parser Parser object
  * @param state Lexer state
  */
-export function skipMultiLineComment(parser: Parser, source: string, state: LexerState): LexerState | void {
+export function skipMultiLineComment(
+  parser: Parser,
+  source: string,
+  state: LexerState,
+): LexerState | void {
   const { index } = parser;
   while (parser.index < parser.end) {
     if (parser.currentChar < 0x2b) {

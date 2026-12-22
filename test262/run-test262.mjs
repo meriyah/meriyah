@@ -1,7 +1,7 @@
-import * as path from 'node:path';
-import run from 'test262-parser-runner';
-import downloadTest262 from './download-test262.mjs';
-import { shouldSkip, TEST262_DIRECTORY, whitelist } from './shared.mjs';
+import * as path from "node:path";
+import run from "test262-parser-runner";
+import downloadTest262 from "./download-test262.mjs";
+import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.mjs";
 
 async function runTest(meriyah) {
   await downloadTest262();
@@ -12,13 +12,16 @@ async function runTest(meriyah) {
         webcompat: true,
         lexical: true,
         next: true,
-        module: sourceType === 'module',
+        module: sourceType === "module",
       });
     },
     {
       testsDirectory: TEST262_DIRECTORY,
       skip: shouldSkip,
-      whitelist: path.sep === '/' ? whitelist : whitelist.map((file) => file.replaceAll('/', path.sep)),
+      whitelist:
+        path.sep === "/"
+          ? whitelist
+          : whitelist.map((file) => file.replaceAll("/", path.sep)),
     },
   );
 

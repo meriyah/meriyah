@@ -1,0 +1,12 @@
+[lint.rules]
+"no-fallthrough" = "off"
+"@typescript-eslint/no-explicit-any" = "off"
+"prefer-const" = "off"
+
+[test]
+root = "./test"
+coverageReporter = ["text", "lcov"]
+coveragePathIgnorePatterns = ["dist/**", "scripts/**", "test262/**", "test/**"]
+
+[test.reporter]
+dots = true

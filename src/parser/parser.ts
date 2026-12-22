@@ -1,21 +1,27 @@
-import { AssignmentTargetKind, DestructuringKind, Flags, type Location } from '../common.ts';
-import { Errors, ParseError } from '../errors.ts';
-import type * as ESTree from '../estree.ts';
-import { Features } from '../features.ts';
-import { convertTokenType } from '../lexer/index.ts';
+import {
+  AssignmentTargetKind,
+  DestructuringKind,
+  Flags,
+  type Location,
+} from "../common.ts";
+import { Errors, ParseError } from "../errors.ts";
+import type * as ESTree from "../estree.ts";
+import { Features } from "../features.ts";
+import { convertTokenType } from "../lexer/index.ts";
 import {
   type InternalOptions,
   type NormalizedOptions,
   normalizeOptions,
   type OnComment,
   type OnToken,
-} from '../options.ts';
-import { Token } from '../token.ts';
-import { PrivateScope } from './private-scope.ts';
-import { Scope, type ScopeKind } from './scope.ts';
+} from "../options.ts";
+import { Token } from "../token.ts";
+import { PrivateScope } from "./private-scope.ts";
+import { Scope, type ScopeKind } from "./scope.ts";
 
 export class Parser {
-  private lastOnToken: [string, number, number, ESTree.SourceLocation] | null = null;
+  private lastOnToken: [string, number, number, ESTree.SourceLocation] | null =
+    null;
 
   options: NormalizedOptions;
 
@@ -83,12 +89,12 @@ export class Parser {
   /**
    * Holds the scanned token value
    */
-  tokenValue: any = '';
+  tokenValue: any = "";
 
   /**
    * Holds the raw text that have been scanned by the lexer
    */
-  tokenRaw = '';
+  tokenRaw = "";
 
   /**
    * Holds the error for an invalid escape sequence in the scanned template token.
@@ -193,7 +199,10 @@ export class Parser {
 
     // Accepts either a callback function to be invoked or an array to collect comments (as the node is constructed)
     if (Array.isArray(this.options.onComment)) {
-      this.options.onComment = pushComment(this.options.onComment, this.options);
+      this.options.onComment = pushComment(
+        this.options.onComment,
+        this.options,
+      );
     }
 
     // Accepts either a callback function to be invoked or an array to collect tokens
@@ -237,7 +246,12 @@ export class Parser {
         if (!replaceLast && this.lastOnToken) {
           onToken(...this.lastOnToken);
         }
-        this.lastOnToken = [convertTokenType(value), this.tokenIndex, this.index, loc];
+        this.lastOnToken = [
+          convertTokenType(value),
+          this.tokenIndex,
+          this.index,
+          loc,
+        ];
       } else {
         if (this.lastOnToken) {
           onToken(...this.lastOnToken);
@@ -268,7 +282,11 @@ export class Parser {
     return { index: this.index, line: this.line, column: this.column };
   }
 
-  finishNode<T extends ESTree.Node>(node: T, start: Location, end: Location | void): T {
+  finishNode<T extends ESTree.Node>(
+    node: T,
+    start: Location,
+    end: Location | void,
+  ): T {
     const { ranges } = this.options;
     if (ranges) {
       const endIndex = end ? end.index : this.startIndex;
@@ -283,7 +301,9 @@ export class Parser {
           line: start.line,
           column: start.column,
         },
-        end: end ? { line: end.line, column: end.column } : { line: this.startLine, column: this.startColumn },
+        end: end
+          ? { line: end.line, column: end.column }
+          : { line: this.startLine, column: this.startColumn },
       };
 
       if (this.options.source) {
@@ -332,7 +352,12 @@ export class Parser {
    * @returns {never}
    */
   report(type: Errors, ...params: string[]): never {
-    throw new ParseError(this.tokenStart, this.currentLocation, type, ...params);
+    throw new ParseError(
+      this.tokenStart,
+      this.currentLocation,
+      type,
+      ...params,
+    );
   }
 
   createScopeIfLexical(type?: ScopeKind, parent?: Scope) {
@@ -364,8 +389,17 @@ export class Parser {
   }
 }
 
-function pushComment(comments: ESTree.Comment[], options: NormalizedOptions): OnComment {
-  return function (type: ESTree.CommentType, value: string, start: number, end: number, loc: ESTree.SourceLocation) {
+function pushComment(
+  comments: ESTree.Comment[],
+  options: NormalizedOptions,
+): OnComment {
+  return function (
+    type: ESTree.CommentType,
+    value: string,
+    start: number,
+    end: number,
+    loc: ESTree.SourceLocation,
+  ) {
     const comment: ESTree.Comment = {
       type,
       value,
@@ -385,7 +419,12 @@ function pushComment(comments: ESTree.Comment[], options: NormalizedOptions): On
 }
 
 function pushToken(tokens: Token[], options: NormalizedOptions): OnToken {
-  return function (type: string, start: number, end: number, loc: ESTree.SourceLocation) {
+  return function (
+    type: string,
+    start: number,
+    end: number,
+    loc: ESTree.SourceLocation,
+  ) {
     const token: any = {
       token: type,
     };

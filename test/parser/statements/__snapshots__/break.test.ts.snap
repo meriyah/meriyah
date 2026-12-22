@@ -1,18 +1,126 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Break > Declarations - Break > () => {    break    } 1`] = `
-"SyntaxError [1:20-1:21]: Illegal break statement
-> 1 | () => {    break    }
-    |                     ^ Illegal break statement"
+exports[`Statements - Break Declarations - Break break; 1`] = `
+"SyntaxError [1:5-1:6]: Illegal break statement
+> 1 | break;
+    |      ^ Illegal break statement"
 `;
 
-exports[`Statements - Break > Declarations - Break > () => {    if (x) break   } 1`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
-> 1 | () => {    if (x) break   }
-    |                           ^ Illegal break statement"
+exports[`Statements - Break Declarations - Break switch (x){ case z:    break y   } 1`] = `
+"SyntaxError [1:29-1:30]: Undefined label 'y'
+> 1 | switch (x){ case z:    break y   }
+    |                              ^ Undefined label 'y'"
 `;
 
-exports[`Statements - Break > Declarations - Break > (function(){
+exports[`Statements - Break Declarations - Break switch (x){ case z:    if (x) break y   } 1`] = `
+"SyntaxError [1:36-1:37]: Undefined label 'y'
+> 1 | switch (x){ case z:    if (x) break y   }
+    |                                     ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){ switch (x){ case z:       break y   }} 1`] = `
+"SyntaxError [1:46-1:47]: Undefined label 'y'
+> 1 | function f(){ switch (x){ case z:       break y   }}
+    |                                               ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){ switch (x){ case z:       if (x) break y   }} 1`] = `
+"SyntaxError [1:53-1:54]: Undefined label 'y'
+> 1 | function f(){ switch (x){ case z:       if (x) break y   }}
+    |                                                      ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break for (;;)    if (x) break y   } 1`] = `
+"SyntaxError [1:25-1:26]: Undefined label 'y'
+> 1 | for (;;)    if (x) break y   }
+    |                          ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){ while (true)       break y   } 1`] = `
+"SyntaxError [1:39-1:40]: Undefined label 'y'
+> 1 | function f(){ while (true)       break y   }
+    |                                        ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break do     break y   ; while(true); 1`] = `
+"SyntaxError [1:13-1:14]: Undefined label 'y'
+> 1 | do     break y   ; while(true);
+    |              ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break do     if (x) break y   ; while(true); 1`] = `
+"SyntaxError [1:20-1:21]: Undefined label 'y'
+> 1 | do     if (x) break y   ; while(true);
+    |                     ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){ do        if (x) break y   ; while(true);} 1`] = `
+"SyntaxError [1:37-1:38]: Undefined label 'y'
+> 1 | function f(){ do        if (x) break y   ; while(true);}
+    |                                      ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break x: foo; break x; 1`] = `
+"SyntaxError [1:14-1:15]: Undefined label 'x'
+> 1 | x: foo; break x;
+    |               ^ Undefined label 'x'"
+`;
+
+exports[`Statements - Break Declarations - Break loop1: function a() {}  while (true) { continue loop1; } 1`] = `
+"SyntaxError [1:7-1:15]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | loop1: function a() {}  while (true) { continue loop1; }
+    |        ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Break Declarations - Break {  break foo; var y=2; } 1`] = `
+"SyntaxError [1:9-1:12]: Undefined label 'foo'
+> 1 | {  break foo; var y=2; }
+    |          ^^^ Undefined label 'foo'"
+`;
+
+exports[`Statements - Break Declarations - Break loop1: while (true) { loop2: function a() { break loop2; } } 1`] = `
+"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | loop1: while (true) { loop2: function a() { break loop2; } }
+    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Break Declarations - Break while (true) { () => { break; } } 1`] = `
+"SyntaxError [1:28-1:29]: Illegal break statement
+> 1 | while (true) { () => { break; } }
+    |                             ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break while (true) { async () => { break; } } 1`] = `
+"SyntaxError [1:34-1:35]: Illegal break statement
+> 1 | while (true) { async () => { break; } }
+    |                                   ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break for (;;) { ({ m() { break; } }) } 1`] = `
+"SyntaxError [1:25-1:26]: Illegal break statement
+> 1 | for (;;) { ({ m() { break; } }) }
+    |                          ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break for (;;) { (class { m() { break; } }) } 1`] = `
+"SyntaxError [1:31-1:32]: Illegal break statement
+> 1 | for (;;) { (class { m() { break; } }) }
+    |                                ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break for (;;) { (class { get x() { break; } }) } 1`] = `
+"SyntaxError [1:35-1:36]: Illegal break statement
+> 1 | for (;;) { (class { get x() { break; } }) }
+    |                                    ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break for (;;) { (class { x = () => { break; } }) } 1`] = `
+"SyntaxError [1:37-1:38]: Illegal break statement
+> 1 | for (;;) { (class { x = () => { break; } }) }
+    |                                      ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break (function(){
     OuterLabel : var x=0, y=0;
     LABEL_DO_LOOP : do {
         LABEL_IN : x++;
@@ -37,7 +145,21 @@ exports[`Statements - Break > Declarations - Break > (function(){
   10 |     } while(0);"
 `;
 
-exports[`Statements - Break > Declarations - Break > (function(){
+exports[`Statements - Break Declarations - Break LABEL1 : do {
+    x++;
+    (function(){break LABEL1;})();
+    y++;
+} while(0); 1`] = `
+"SyntaxError [3:22-3:28]: Undefined label 'LABEL1'
+  1 | LABEL1 : do {
+  2 |     x++;
+> 3 |     (function(){break LABEL1;})();
+    |                       ^^^^^^ Undefined label 'LABEL1'
+  4 |     y++;
+  5 | } while(0);"
+`;
+
+exports[`Statements - Break Declarations - Break (function(){
   OuterLabel : var x=0, y=0;
   LABEL_DO_LOOP : do {
       LABEL_IN : x++;
@@ -62,7 +184,7 @@ exports[`Statements - Break > Declarations - Break > (function(){
   10 |   } while(0);"
 `;
 
-exports[`Statements - Break > Declarations - Break > (function(){
+exports[`Statements - Break Declarations - Break (function(){
   OuterLabel : var x=0, y=0;
   LABEL_DO_LOOP : do {
       LABEL_IN : x++;
@@ -87,7 +209,7 @@ exports[`Statements - Break > Declarations - Break > (function(){
   10 |   } while(0);"
 `;
 
-exports[`Statements - Break > Declarations - Break > (function(){
+exports[`Statements - Break Declarations - Break (function(){
   OuterLabel : var x=0, y=0;
   LABEL_DO_LOOP : do {
       LABEL_IN : x++;
@@ -112,209 +234,7 @@ exports[`Statements - Break > Declarations - Break > (function(){
   10 |   } while(0);"
 `;
 
-exports[`Statements - Break > Declarations - Break > {  break foo; var y=2; } 1`] = `
-"SyntaxError [1:9-1:12]: Undefined label 'foo'
-> 1 | {  break foo; var y=2; }
-    |          ^^^ Undefined label 'foo'"
-`;
-
-exports[`Statements - Break > Declarations - Break > { break } 1`] = `
-"SyntaxError [1:8-1:9]: Illegal break statement
-> 1 | { break }
-    |         ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > { break } 2`] = `
-"SyntaxError [1:8-1:9]: Illegal break statement
-> 1 | { break }
-    |         ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > LABEL1 : do {
-    x++;
-    (function(){break LABEL1;})();
-    y++;
-} while(0); 1`] = `
-"SyntaxError [3:22-3:28]: Undefined label 'LABEL1'
-  1 | LABEL1 : do {
-  2 |     x++;
-> 3 |     (function(){break LABEL1;})();
-    |                       ^^^^^^ Undefined label 'LABEL1'
-  4 |     y++;
-  5 | } while(0);"
-`;
-
-exports[`Statements - Break > Declarations - Break > break
-break; 1`] = `
-"SyntaxError [2:0-2:5]: Illegal break statement
-  1 | break
-> 2 | break;
-    | ^^^^^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > break 1`] = `
-"SyntaxError [1:0-1:5]: Illegal break statement
-> 1 | break
-    | ^^^^^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > break; 1`] = `
-"SyntaxError [1:5-1:6]: Illegal break statement
-> 1 | break;
-    |      ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > break; break; 1`] = `
-"SyntaxError [1:5-1:6]: Illegal break statement
-> 1 | break; break;
-    |      ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > do     break y   ; while(true); 1`] = `
-"SyntaxError [1:13-1:14]: Undefined label 'y'
-> 1 | do     break y   ; while(true);
-    |              ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > do     if (x) break y   ; while(true); 1`] = `
-"SyntaxError [1:20-1:21]: Undefined label 'y'
-> 1 | do     if (x) break y   ; while(true);
-    |                     ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > for (;;)    if (x) break y   } 1`] = `
-"SyntaxError [1:25-1:26]: Undefined label 'y'
-> 1 | for (;;)    if (x) break y   }
-    |                          ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > for (;;) { ({ m() { break; } }) } 1`] = `
-"SyntaxError [1:25-1:26]: Illegal break statement
-> 1 | for (;;) { ({ m() { break; } }) }
-    |                          ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > for (;;) { (class { get x() { break; } }) } 1`] = `
-"SyntaxError [1:35-1:36]: Illegal break statement
-> 1 | for (;;) { (class { get x() { break; } }) }
-    |                                    ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > for (;;) { (class { m() { break; } }) } 1`] = `
-"SyntaxError [1:31-1:32]: Illegal break statement
-> 1 | for (;;) { (class { m() { break; } }) }
-    |                                ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > for (;;) { (class { x = () => { break; } }) } 1`] = `
-"SyntaxError [1:37-1:38]: Illegal break statement
-> 1 | for (;;) { (class { x = () => { break; } }) }
-    |                                      ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){    break    } 1`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
-> 1 | function f(){    break    }
-    |                           ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){    break    } 2`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
-> 1 | function f(){    break    }
-    |                           ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){    break y   } 1`] = `
-"SyntaxError [1:23-1:24]: Undefined label 'y'
-> 1 | function f(){    break y   }
-    |                        ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){    if (x) break   } 1`] = `
-"SyntaxError [1:32-1:33]: Illegal break statement
-> 1 | function f(){    if (x) break   }
-    |                                 ^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){ do        if (x) break y   ; while(true);} 1`] = `
-"SyntaxError [1:37-1:38]: Undefined label 'y'
-> 1 | function f(){ do        if (x) break y   ; while(true);}
-    |                                      ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){ for (;;)       break y   } 1`] = `
-"SyntaxError [1:35-1:36]: Undefined label 'y'
-> 1 | function f(){ for (;;)       break y   }
-    |                                    ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){ switch (x){ case z:       break y   }} 1`] = `
-"SyntaxError [1:46-1:47]: Undefined label 'y'
-> 1 | function f(){ switch (x){ case z:       break y   }}
-    |                                               ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){ switch (x){ case z:       if (x) break y   }} 1`] = `
-"SyntaxError [1:53-1:54]: Undefined label 'y'
-> 1 | function f(){ switch (x){ case z:       if (x) break y   }}
-    |                                                      ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > function f(){ while (true)       break y   } 1`] = `
-"SyntaxError [1:39-1:40]: Undefined label 'y'
-> 1 | function f(){ while (true)       break y   }
-    |                                        ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > if (x) break 1`] = `
-"SyntaxError [1:7-1:12]: Illegal break statement
-> 1 | if (x) break
-    |        ^^^^^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > if (x) break 2`] = `
-"SyntaxError [1:7-1:12]: Illegal break statement
-> 1 | if (x) break
-    |        ^^^^^ Illegal break statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > loop; while (true) { break loop1; } 1`] = `
-"SyntaxError [1:27-1:32]: Undefined label 'loop1'
-> 1 | loop; while (true) { break loop1; }
-    |                            ^^^^^ Undefined label 'loop1'"
-`;
-
-exports[`Statements - Break > Declarations - Break > loop1: function a() {}  while (true) { continue loop1; } 1`] = `
-"SyntaxError [1:7-1:15]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | loop1: function a() {}  while (true) { continue loop1; }
-    |        ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > loop1: while (true) { loop2: function a() { break loop1; } } 1`] = `
-"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | loop1: while (true) { loop2: function a() { break loop1; } }
-    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > loop1: while (true) { loop2: function a() { break loop2; } } 1`] = `
-"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | loop1: while (true) { loop2: function a() { break loop2; } }
-    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Break > Declarations - Break > switch (x){ case z:    break y   } 1`] = `
-"SyntaxError [1:29-1:30]: Undefined label 'y'
-> 1 | switch (x){ case z:    break y   }
-    |                              ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > switch (x){ case z:    if (x) break y   } 1`] = `
-"SyntaxError [1:36-1:37]: Undefined label 'y'
-> 1 | switch (x){ case z:    if (x) break y   }
-    |                                     ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Break > Declarations - Break > var x=0,y=0;
+exports[`Statements - Break Declarations - Break var x=0,y=0;
 try{
   LABEL1 : do {
     x++;
@@ -339,95 +259,105 @@ try{
   13 |     y++;"
 `;
 
-exports[`Statements - Break > Declarations - Break > while (true) { () => { break; } } 1`] = `
-"SyntaxError [1:28-1:29]: Illegal break statement
-> 1 | while (true) { () => { break; } }
-    |                             ^ Illegal break statement"
+exports[`Statements - Break Declarations - Break loop1: while (true) { loop2: function a() { break loop1; } } 1`] = `
+"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | loop1: while (true) { loop2: function a() { break loop1; } }
+    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Break > Declarations - Break > while (true) { async () => { break; } } 1`] = `
-"SyntaxError [1:34-1:35]: Illegal break statement
-> 1 | while (true) { async () => { break; } }
-    |                                   ^ Illegal break statement"
+exports[`Statements - Break Declarations - Break loop; while (true) { break loop1; } 1`] = `
+"SyntaxError [1:27-1:32]: Undefined label 'loop1'
+> 1 | loop; while (true) { break loop1; }
+    |                            ^^^^^ Undefined label 'loop1'"
 `;
 
-exports[`Statements - Break > Declarations - Break > x: foo; break x; 1`] = `
-"SyntaxError [1:14-1:15]: Undefined label 'x'
-> 1 | x: foo; break x;
-    |               ^ Undefined label 'x'"
+exports[`Statements - Break Declarations - Break function f(){ for (;;)       break y   } 1`] = `
+"SyntaxError [1:35-1:36]: Undefined label 'y'
+> 1 | function f(){ for (;;)       break y   }
+    |                                    ^ Undefined label 'y'"
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > L: let
-x 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "expression": {
-          "name": "let",
-          "type": "Identifier",
-        },
-        "type": "ExpressionStatement",
-      },
-      "label": {
-        "name": "L",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-    {
-      "expression": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Break Declarations - Break break 1`] = `
+"SyntaxError [1:0-1:5]: Illegal break statement
+> 1 | break
+    | ^^^^^ Illegal break statement"
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > a: { for (;;) { break a; } } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "body": {
-              "body": [
-                {
-                  "label": {
-                    "name": "a",
-                    "type": "Identifier",
-                  },
-                  "type": "BreakStatement",
-                },
-              ],
-              "type": "BlockStatement",
-            },
-            "init": null,
-            "test": null,
-            "type": "ForStatement",
-            "update": null,
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Break Declarations - Break { break } 1`] = `
+"SyntaxError [1:8-1:9]: Illegal break statement
+> 1 | { break }
+    |         ^ Illegal break statement"
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > a: if (true) b: { break a; break b; }
+exports[`Statements - Break Declarations - Break if (x) break 1`] = `
+"SyntaxError [1:7-1:12]: Illegal break statement
+> 1 | if (x) break
+    |        ^^^^^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){    break    } 1`] = `
+"SyntaxError [1:26-1:27]: Illegal break statement
+> 1 | function f(){    break    }
+    |                           ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){    if (x) break   } 1`] = `
+"SyntaxError [1:32-1:33]: Illegal break statement
+> 1 | function f(){    if (x) break   }
+    |                                 ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){    break y   } 1`] = `
+"SyntaxError [1:23-1:24]: Undefined label 'y'
+> 1 | function f(){    break y   }
+    |                        ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Break Declarations - Break break; break; 1`] = `
+"SyntaxError [1:5-1:6]: Illegal break statement
+> 1 | break; break;
+    |      ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break break
+break; 1`] = `
+"SyntaxError [2:0-2:5]: Illegal break statement
+  1 | break
+> 2 | break;
+    | ^^^^^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break { break } 2`] = `
+"SyntaxError [1:8-1:9]: Illegal break statement
+> 1 | { break }
+    |         ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break if (x) break 2`] = `
+"SyntaxError [1:7-1:12]: Illegal break statement
+> 1 | if (x) break
+    |        ^^^^^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break function f(){    break    } 2`] = `
+"SyntaxError [1:26-1:27]: Illegal break statement
+> 1 | function f(){    break    }
+    |                           ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break () => {    break    } 1`] = `
+"SyntaxError [1:20-1:21]: Illegal break statement
+> 1 | () => {    break    }
+    |                     ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Declarations - Break () => {    if (x) break   } 1`] = `
+"SyntaxError [1:26-1:27]: Illegal break statement
+> 1 | () => {    if (x) break   }
+    |                           ^ Illegal break statement"
+`;
+
+exports[`Statements - Break Statements - Break (pass) a: if (true) b: { break a; break b; }
 else b: { break a; break b; } 1`] = `
 {
   "body": [
@@ -503,267 +433,7 @@ else b: { break a; break b; } 1`] = `
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > ding: foo: bar: while (true) break foo; 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": {
-            "body": {
-              "end": 39,
-              "label": {
-                "end": 38,
-                "name": "foo",
-                "range": [
-                  35,
-                  38,
-                ],
-                "start": 35,
-                "type": "Identifier",
-              },
-              "range": [
-                29,
-                39,
-              ],
-              "start": 29,
-              "type": "BreakStatement",
-            },
-            "end": 39,
-            "range": [
-              16,
-              39,
-            ],
-            "start": 16,
-            "test": {
-              "end": 27,
-              "range": [
-                23,
-                27,
-              ],
-              "raw": "true",
-              "start": 23,
-              "type": "Literal",
-              "value": true,
-            },
-            "type": "WhileStatement",
-          },
-          "end": 39,
-          "label": {
-            "end": 14,
-            "name": "bar",
-            "range": [
-              11,
-              14,
-            ],
-            "start": 11,
-            "type": "Identifier",
-          },
-          "range": [
-            11,
-            39,
-          ],
-          "start": 11,
-          "type": "LabeledStatement",
-        },
-        "end": 39,
-        "label": {
-          "end": 9,
-          "name": "foo",
-          "range": [
-            6,
-            9,
-          ],
-          "start": 6,
-          "type": "Identifier",
-        },
-        "range": [
-          6,
-          39,
-        ],
-        "start": 6,
-        "type": "LabeledStatement",
-      },
-      "end": 39,
-      "label": {
-        "end": 4,
-        "name": "ding",
-        "range": [
-          0,
-          4,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        39,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 39,
-  "range": [
-    0,
-    39,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > foo: switch (x) { case x: break foo; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "cases": [
-          {
-            "consequent": [
-              {
-                "end": 36,
-                "label": {
-                  "end": 35,
-                  "name": "foo",
-                  "range": [
-                    32,
-                    35,
-                  ],
-                  "start": 32,
-                  "type": "Identifier",
-                },
-                "range": [
-                  26,
-                  36,
-                ],
-                "start": 26,
-                "type": "BreakStatement",
-              },
-            ],
-            "end": 36,
-            "range": [
-              18,
-              36,
-            ],
-            "start": 18,
-            "test": {
-              "end": 24,
-              "name": "x",
-              "range": [
-                23,
-                24,
-              ],
-              "start": 23,
-              "type": "Identifier",
-            },
-            "type": "SwitchCase",
-          },
-        ],
-        "discriminant": {
-          "end": 14,
-          "name": "x",
-          "range": [
-            13,
-            14,
-          ],
-          "start": 13,
-          "type": "Identifier",
-        },
-        "end": 38,
-        "range": [
-          5,
-          38,
-        ],
-        "start": 5,
-        "type": "SwitchStatement",
-      },
-      "end": 38,
-      "label": {
-        "end": 3,
-        "name": "foo",
-        "range": [
-          0,
-          3,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        38,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 38,
-  "range": [
-    0,
-    38,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > foo: switch (x) { case x: if (foo) {break foo;} } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "cases": [
-          {
-            "consequent": [
-              {
-                "alternate": null,
-                "consequent": {
-                  "body": [
-                    {
-                      "label": {
-                        "name": "foo",
-                        "type": "Identifier",
-                      },
-                      "type": "BreakStatement",
-                    },
-                  ],
-                  "type": "BlockStatement",
-                },
-                "test": {
-                  "name": "foo",
-                  "type": "Identifier",
-                },
-                "type": "IfStatement",
-              },
-            ],
-            "test": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "type": "SwitchCase",
-          },
-        ],
-        "discriminant": {
-          "name": "x",
-          "type": "Identifier",
-        },
-        "type": "SwitchStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > foo: while (true) if (x) break foo; 1`] = `
+exports[`Statements - Break Statements - Break (pass) foo: while (true) if (x) break foo; 1`] = `
 {
   "body": [
     {
@@ -801,7 +471,7 @@ exports[`Statements - Break > Statements - Break (pass) > foo: while (true) if (
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > foo: while(true)break foo; 1`] = `
+exports[`Statements - Break Statements - Break (pass) foo: while(true)break foo; 1`] = `
 {
   "body": [
     {
@@ -831,7 +501,75 @@ exports[`Statements - Break > Statements - Break (pass) > foo: while(true)break 
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > function f(){ for (;;)       if (x) break   } 1`] = `
+exports[`Statements - Break Statements - Break (pass) function f(){ while (true)       if (x) break   } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "body": {
+              "alternate": null,
+              "consequent": {
+                "label": null,
+                "type": "BreakStatement",
+              },
+              "test": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "type": "IfStatement",
+            },
+            "test": {
+              "type": "Literal",
+              "value": true,
+            },
+            "type": "WhileStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) while (true)    { break }    1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "label": null,
+            "type": "BreakStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": true,
+      },
+      "type": "WhileStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) function f(){ for (;;)       if (x) break   } 1`] = `
 {
   "body": [
     {
@@ -873,42 +611,30 @@ exports[`Statements - Break > Statements - Break (pass) > function f(){ for (;;)
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > function f(){ while (true)       if (x) break   } 1`] = `
+exports[`Statements - Break Statements - Break (pass) L: let
+x 1`] = `
 {
   "body": [
     {
-      "async": false,
       "body": {
-        "body": [
-          {
-            "body": {
-              "alternate": null,
-              "consequent": {
-                "label": null,
-                "type": "BreakStatement",
-              },
-              "test": {
-                "name": "x",
-                "type": "Identifier",
-              },
-              "type": "IfStatement",
-            },
-            "test": {
-              "type": "Literal",
-              "value": true,
-            },
-            "type": "WhileStatement",
-          },
-        ],
-        "type": "BlockStatement",
+        "expression": {
+          "name": "let",
+          "type": "Identifier",
+        },
+        "type": "ExpressionStatement",
       },
-      "generator": false,
-      "id": {
-        "name": "f",
+      "label": {
+        "name": "L",
         "type": "Identifier",
       },
-      "params": [],
-      "type": "FunctionDeclaration",
+      "type": "LabeledStatement",
+    },
+    {
+      "expression": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
@@ -916,7 +642,7 @@ exports[`Statements - Break > Statements - Break (pass) > function f(){ while (t
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > switch (a) { case 10 /* StringLiteral */:
+exports[`Statements - Break Statements - Break (pass) switch (a) { case 10 /* StringLiteral */:
         if (lookAhead(function () { return nextToken() !== 57 /* ColonToken */; })) {
             statement.expression = parseLiteralNode();
             break;
@@ -1032,7 +758,7 @@ exports[`Statements - Break > Statements - Break (pass) > switch (a) { case 10 /
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > switch (a) { case 123: { if (a) {} break } } 1`] = `
+exports[`Statements - Break Statements - Break (pass) switch (a) { case 123: { if (a) {} break } } 1`] = `
 {
   "body": [
     {
@@ -1140,7 +866,185 @@ exports[`Statements - Break > Statements - Break (pass) > switch (a) { case 123:
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > switch (x) { case x: {break;} } 1`] = `
+exports[`Statements - Break Statements - Break (pass) ding: foo: bar: while (true) break foo; 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": {
+            "body": {
+              "end": 39,
+              "label": {
+                "end": 38,
+                "name": "foo",
+                "range": [
+                  35,
+                  38,
+                ],
+                "start": 35,
+                "type": "Identifier",
+              },
+              "range": [
+                29,
+                39,
+              ],
+              "start": 29,
+              "type": "BreakStatement",
+            },
+            "end": 39,
+            "range": [
+              16,
+              39,
+            ],
+            "start": 16,
+            "test": {
+              "end": 27,
+              "range": [
+                23,
+                27,
+              ],
+              "raw": "true",
+              "start": 23,
+              "type": "Literal",
+              "value": true,
+            },
+            "type": "WhileStatement",
+          },
+          "end": 39,
+          "label": {
+            "end": 14,
+            "name": "bar",
+            "range": [
+              11,
+              14,
+            ],
+            "start": 11,
+            "type": "Identifier",
+          },
+          "range": [
+            11,
+            39,
+          ],
+          "start": 11,
+          "type": "LabeledStatement",
+        },
+        "end": 39,
+        "label": {
+          "end": 9,
+          "name": "foo",
+          "range": [
+            6,
+            9,
+          ],
+          "start": 6,
+          "type": "Identifier",
+        },
+        "range": [
+          6,
+          39,
+        ],
+        "start": 6,
+        "type": "LabeledStatement",
+      },
+      "end": 39,
+      "label": {
+        "end": 4,
+        "name": "ding",
+        "range": [
+          0,
+          4,
+        ],
+        "start": 0,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        39,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 39,
+  "range": [
+    0,
+    39,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) switch (x) { default: break; } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "label": null,
+              "type": "BreakStatement",
+            },
+          ],
+          "test": null,
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) switch (x) { case x: if (foo) break; } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "alternate": null,
+              "consequent": {
+                "label": null,
+                "type": "BreakStatement",
+              },
+              "test": {
+                "name": "foo",
+                "type": "Identifier",
+              },
+              "type": "IfStatement",
+            },
+          ],
+          "test": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) switch (x) { case x: {break;} } 1`] = `
 {
   "body": [
     {
@@ -1176,7 +1080,189 @@ exports[`Statements - Break > Statements - Break (pass) > switch (x) { case x: {
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > switch (x) { case x: break; } 1`] = `
+exports[`Statements - Break Statements - Break (pass) foo: switch (x) { case x: break foo; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "cases": [
+          {
+            "consequent": [
+              {
+                "end": 36,
+                "label": {
+                  "end": 35,
+                  "name": "foo",
+                  "range": [
+                    32,
+                    35,
+                  ],
+                  "start": 32,
+                  "type": "Identifier",
+                },
+                "range": [
+                  26,
+                  36,
+                ],
+                "start": 26,
+                "type": "BreakStatement",
+              },
+            ],
+            "end": 36,
+            "range": [
+              18,
+              36,
+            ],
+            "start": 18,
+            "test": {
+              "end": 24,
+              "name": "x",
+              "range": [
+                23,
+                24,
+              ],
+              "start": 23,
+              "type": "Identifier",
+            },
+            "type": "SwitchCase",
+          },
+        ],
+        "discriminant": {
+          "end": 14,
+          "name": "x",
+          "range": [
+            13,
+            14,
+          ],
+          "start": 13,
+          "type": "Identifier",
+        },
+        "end": 38,
+        "range": [
+          5,
+          38,
+        ],
+        "start": 5,
+        "type": "SwitchStatement",
+      },
+      "end": 38,
+      "label": {
+        "end": 3,
+        "name": "foo",
+        "range": [
+          0,
+          3,
+        ],
+        "start": 0,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        38,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 38,
+  "range": [
+    0,
+    38,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) this 1`] = `
+{
+  "body": [
+    {
+      "end": 4,
+      "expression": {
+        "end": 4,
+        "range": [
+          0,
+          4,
+        ],
+        "start": 0,
+        "type": "ThisExpression",
+      },
+      "range": [
+        0,
+        4,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 4,
+  "range": [
+    0,
+    4,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) foo: switch (x) { case x: if (foo) {break foo;} } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "cases": [
+          {
+            "consequent": [
+              {
+                "alternate": null,
+                "consequent": {
+                  "body": [
+                    {
+                      "label": {
+                        "name": "foo",
+                        "type": "Identifier",
+                      },
+                      "type": "BreakStatement",
+                    },
+                  ],
+                  "type": "BlockStatement",
+                },
+                "test": {
+                  "name": "foo",
+                  "type": "Identifier",
+                },
+                "type": "IfStatement",
+              },
+            ],
+            "test": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "type": "SwitchCase",
+          },
+        ],
+        "discriminant": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "SwitchStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Break Statements - Break (pass) switch (x) { case x: break; } 1`] = `
 {
   "body": [
     {
@@ -1243,124 +1329,38 @@ exports[`Statements - Break > Statements - Break (pass) > switch (x) { case x: b
 }
 `;
 
-exports[`Statements - Break > Statements - Break (pass) > switch (x) { case x: if (foo) break; } 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "alternate": null,
-              "consequent": {
-                "label": null,
-                "type": "BreakStatement",
-              },
-              "test": {
-                "name": "foo",
-                "type": "Identifier",
-              },
-              "type": "IfStatement",
-            },
-          ],
-          "test": {
-            "name": "x",
-            "type": "Identifier",
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > switch (x) { default: break; } 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "label": null,
-              "type": "BreakStatement",
-            },
-          ],
-          "test": null,
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > this 1`] = `
-{
-  "body": [
-    {
-      "end": 4,
-      "expression": {
-        "end": 4,
-        "range": [
-          0,
-          4,
-        ],
-        "start": 0,
-        "type": "ThisExpression",
-      },
-      "range": [
-        0,
-        4,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 4,
-  "range": [
-    0,
-    4,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Break > Statements - Break (pass) > while (true)    { break }    1`] = `
+exports[`Statements - Break Statements - Break (pass) a: { for (;;) { break a; } } 1`] = `
 {
   "body": [
     {
       "body": {
         "body": [
           {
-            "label": null,
-            "type": "BreakStatement",
+            "body": {
+              "body": [
+                {
+                  "label": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "type": "BreakStatement",
+                },
+              ],
+              "type": "BlockStatement",
+            },
+            "init": null,
+            "test": null,
+            "type": "ForStatement",
+            "update": null,
           },
         ],
         "type": "BlockStatement",
       },
-      "test": {
-        "type": "Literal",
-        "value": true,
+      "label": {
+        "name": "a",
+        "type": "Identifier",
       },
-      "type": "WhileStatement",
+      "type": "LabeledStatement",
     },
   ],
   "sourceType": "script",

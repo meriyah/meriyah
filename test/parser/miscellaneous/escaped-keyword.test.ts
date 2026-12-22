@@ -1,10 +1,10 @@
-import * as t from 'node:assert/strict';
-import { outdent } from 'outdent';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
-import { fail } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { outdent } from "outdent";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
+import { fail } from "../../test-utils.ts";
 
-describe('Miscellaneous - Escaped keywords', () => {
+describe("Miscellaneous - Escaped keywords", () => {
   for (const text of [
     String.raw`(\u0069mplements = 1);`,
     String.raw`var impl\u0065ments = 1;`,
@@ -31,7 +31,7 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`(st\u0061tic);`,
     String.raw`var st\u0061tic = 1;`,
     String.raw`var { st\u0061tic } = {};`,
-    'l\\u0065t\na',
+    "l\\u0065t\na",
     String.raw`if (true) l\u0065t: ;`,
     String.raw`function l\u0065t() { }`,
     String.raw`(function l\u0065t() { })`,
@@ -81,7 +81,7 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`aw\u0061it: 1;`,
     String.raw`function *a(){({yi\u0065ld: 0})}`,
     String.raw`\u0061sync`,
-    'l\\u0065t\na',
+    "l\\u0065t\na",
     String.raw`l\u0065t`,
     outdent`
       function a() {
@@ -141,15 +141,18 @@ describe('Miscellaneous - Escaped keywords', () => {
     });
   }
 
-  for (const text of [String.raw`obj.bre\u0061k = 42;`, String.raw`for (\u0061sync of [7]);`]) {
+  for (const text of [
+    String.raw`obj.bre\u0061k = 42;`,
+    String.raw`for (\u0061sync of [7]);`,
+  ]) {
     it(text, () => {
       t.doesNotThrow(() => {
-        parseSource(text, { sourceType: 'module' });
+        parseSource(text, { sourceType: "module" });
       });
     });
   }
   //
-  fail('Miscellaneous - Escaped identifiers (failures)', [
+  fail("Miscellaneous - Escaped identifiers (failures)", [
     String.raw`"use strict"; ({l\u0065t})`,
     String.raw`"use strict"; ({st\u0061tic})`,
     String.raw`"use strict"; ({yi\u0065ld})`,
@@ -158,12 +161,15 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`function* g() {({yi\u0065ld} = 1);}`,
     String.raw`function* g() {({yi\u0065ld = 1} = 1);}`,
     String.raw`async function* g() {({yi\u0065ld});}`,
-    { code: String.raw`({l\u0065t})`, options: { sourceType: 'module' } },
+    { code: String.raw`({l\u0065t})`, options: { sourceType: "module" } },
     String.raw`(function* yi\u0065ld() {})`,
     String.raw`(async function* yi\u0065ld() {})`,
     String.raw`(async function aw\u0061it() {})`,
     String.raw`(async function* aw\u0061it() {})`,
-    { code: String.raw`(function aw\u0061it() {})`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`(function aw\u0061it() {})`,
+      options: { sourceType: "module" },
+    },
     String.raw`async (a = aw\u{61}it => {}) => {}`,
     String.raw`async (a = aw\u0061it => {}) => {}`,
     String.raw`async (aw\u{61}it) => {}`,
@@ -171,7 +177,10 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`async aw\u{61}it => {}`,
     String.raw`(x === n\u0075ll);`,
     String.raw`var x = n\u0075ll;`,
-    { code: String.raw`var x = { interf\u0061ce } = { interface: 42 };`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`var x = { interf\u0061ce } = { interface: 42 };`,
+      options: { sourceType: "module" },
+    },
     String.raw`var x = ({ w\u0069th }) => {};`,
     String.raw`var n\u0075ll = 1;`,
     String.raw`var { n\u0075ll } = { 1 };`,
@@ -195,20 +204,35 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`if (this \u0069nstanceof Array) {}`,
     String.raw`(n\u0065w function f() {})`,
     String.raw`(typ\u0065of 123)`,
-    { code: String.raw`(function() {for (let l\u0065t in {}) {}})()`, options: { impliedStrict: true } },
+    {
+      code: String.raw`(function() {for (let l\u0065t in {}) {}})()`,
+      options: { impliedStrict: true },
+    },
     String.raw`cl\u0061ss Foo {}`,
-    { code: String.raw`export function br\u0065ak() {}`, options: { sourceType: 'module' } },
-    { code: String.raw`class aw\u0061it {}`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`export function br\u0065ak() {}`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`class aw\u0061it {}`,
+      options: { sourceType: "module" },
+    },
     { code: String.raw`class l\u0065t {}`, options: { impliedStrict: true } },
-    { code: String.raw`class st\u0061tic {}`, options: { impliedStrict: true } },
+    {
+      code: String.raw`class st\u0061tic {}`,
+      options: { impliedStrict: true },
+    },
     String.raw`class st\u0061tic {}`,
     { code: String.raw`class yi\u0065ld {}`, options: { impliedStrict: true } },
-    { code: String.raw`aw\u0061it: 1;`, options: { sourceType: 'module' } },
+    { code: String.raw`aw\u0061it: 1;`, options: { sourceType: "module" } },
     String.raw`a(1,2\u0063onst foo = 1;`,
     { code: String.raw`let l\u0065t = 1`, options: { impliedStrict: true } },
     { code: String.raw`const l\u0065t = 1`, options: { impliedStrict: true } },
     { code: String.raw`let [l\u0065t] = 1`, options: { impliedStrict: true } },
-    { code: String.raw`for (let l\u0065t in {}) {}`, options: { impliedStrict: true } },
+    {
+      code: String.raw`for (let l\u0065t in {}) {}`,
+      options: { impliedStrict: true },
+    },
     String.raw`(async ()=>{\u0061wait 100})()`,
     String.raw`(async ()=>{var \u0061wait = 100})()`,
     String.raw`\u0063o { } while(0)`,
@@ -217,8 +241,14 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`({\u0073et set(){}})`,
     String.raw`function f(\u0065val) { "use strict"; }`,
     String.raw`"use strict"; var \u0061rguments;`,
-    { code: String.raw`import* \u0061s foo from "./icefapper.js";`, options: { sourceType: 'module' } },
-    { code: String.raw`void \u0061sync function* f(){};`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`import* \u0061s foo from "./icefapper.js";`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`void \u0061sync function* f(){};`,
+      options: { sourceType: "module" },
+    },
     String.raw`a(1,2\u0063onst foo = 1;`,
     String.raw`\u0063o { } while(0)`,
     String.raw`cl\u0061ss Foo {}`,
@@ -236,7 +266,10 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`var v\u0061r = 2000000;`,
     String.raw`var v\u{0061}r = 2000000`,
     String.raw`try { } catch(v\u{0061}r) { }`,
-    { code: String.raw`var obj = { async method() { void \u0061wait; } };`, options: { impliedStrict: true } },
+    {
+      code: String.raw`var obj = { async method() { void \u0061wait; } };`,
+      options: { impliedStrict: true },
+    },
     String.raw`class C { async *gen() { void \u0061wait; }}`,
     String.raw`async() => { void \u0061wait; };`,
     String.raw`{for(o i\u006E {}){}}`,
@@ -246,10 +279,13 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`class X { l\u0065t y }`,
     String.raw`(function* () { y\u0069eld 10 })`,
     String.raw`({ \u0061sync x() { await x } })`,
-    { code: String.raw`export \u0061sync function y() { await x }`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`export \u0061sync function y() { await x }`,
+      options: { sourceType: "module" },
+    },
     String.raw`{for(o i\u006E {}){}}`,
     { code: String.raw`impleme\u{006E}ts`, options: { impliedStrict: true } },
-    { code: String.raw`impleme\u{006E}ts`, options: { sourceType: 'module' } },
+    { code: String.raw`impleme\u{006E}ts`, options: { sourceType: "module" } },
     String.raw`'use strict'; impleme\u{006E}ts`,
     String.raw`[th\u{69}s] = []`,
     String.raw`th\u{69}s`,
@@ -269,10 +305,22 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`var f = f\u0075nction() {}`,
     String.raw`thr\u006fw 'boo';`,
     String.raw`var x = { n\u0065w } = { new: 42 };`,
-    { code: String.raw`var x = { privat\u0065 } = { private: 42 };`, options: { sourceType: 'module' } },
-    { code: String.raw`var x = { sup\u0065r } = { super: 42 };`, options: { sourceType: 'module' } },
-    { code: String.raw`var x = { v\u0061r } = { var: 42 };`, options: { sourceType: 'module' } },
-    { code: String.raw`var x = { privat\u0065 } = { private: 42 };`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`var x = { privat\u0065 } = { private: 42 };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var x = { sup\u0065r } = { super: 42 };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var x = { v\u0061r } = { var: 42 };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var x = { privat\u0065 } = { private: 42 };`,
+      options: { sourceType: "module" },
+    },
     String.raw`w\u0069th (this.scope) { }`,
     String.raw`n\u0075ll = 1;`,
     String.raw`(x === tr\u0075e);`,
@@ -290,9 +338,12 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`var x = ({ tr\u0079 }) => {};`,
     String.raw`var x = ({ typ\u0065of }) => {};`,
     String.raw`def\u0061ult`,
-    { code: String.raw`var x = { \u0069mport } = { import: 42 };`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`var x = { \u0069mport } = { import: 42 };`,
+      options: { sourceType: "module" },
+    },
     String.raw`(v\u006fid 0)`,
-    { code: String.raw`aw\u0061it: 1;`, options: { sourceType: 'module' } },
+    { code: String.raw`aw\u0061it: 1;`, options: { sourceType: "module" } },
     String.raw`var \u{65}\u{6e}\u{75}\u{6d} = 123;`,
     String.raw`do { ; } wh\u0069le (true) { }`,
     String.raw`(function*() { return (n++, y\u0069eld 1); })()`,
@@ -310,8 +361,14 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`(function *gen() { yi\u0065ld: ; })`,
     String.raw`i\u0066 (0)`,
     String.raw`var i\u0066`,
-    { code: String.raw`export {a \u0061s b} from "";`, options: { sourceType: 'module' } },
-    { code: String.raw`export {} fr\u006fm "";`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`export {a \u0061s b} from "";`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`export {} fr\u006fm "";`,
+      options: { sourceType: "module" },
+    },
     String.raw`for (a o\u0066 b);`,
     String.raw`class a { st\u0061tic m(){} }`,
     String.raw`var \u{64}\u{6f} = 123;`,
@@ -320,8 +377,14 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`\u0061sync x => { await x }`,
     String.raw`class X { \u0061sync x() { await x } }`,
     String.raw`class X { static \u0061sync x() { await x } }`,
-    { code: String.raw`export \u0061sync function y() { await x }`, options: { sourceType: 'module' } },
-    { code: String.raw`export default \u0061sync function () { await x }`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`export \u0061sync function y() { await x }`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`export default \u0061sync function () { await x }`,
+      options: { sourceType: "module" },
+    },
     String.raw`for (x \u006ff y) {}`,
     String.raw`(async function() { aw\u0061it x })`,
     String.raw`(function*() { var y\u0069eld = 1; })()`,
@@ -335,22 +398,49 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`if (d\u006f { true }) {}`,
     String.raw`\u{74}rue`,
     String.raw`var \u{64}\u{6f} = 123;`,
-    { code: String.raw`var \u{64}\u{6f} = 123;`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`var \u{64}\u{6f} = 123;`,
+      options: { sourceType: "module" },
+    },
     { code: String.raw`a\u{0022}b=1`, options: { impliedStrict: true } },
-    { code: String.raw`function impl\u0065ments() {}`, options: { impliedStrict: true } },
-    { code: String.raw`function impl\u0065ments() {}`, options: { sourceType: 'module' } },
-    { code: String.raw`var gen = function *() { void yi\u0065ld; };`, options: { sourceType: 'module' } },
-    { code: String.raw`var gen = async function *g() { void \u0061wait; };`, options: { sourceType: 'module' } },
-    { code: String.raw`var gen = async function *g() { void \u0061wait; };`, options: { sourceType: 'module' } },
-    { code: String.raw`\u0061sync function* f(){}`, options: { sourceType: 'module' } },
-    { code: String.raw`class l\u0065t {}`, options: { sourceType: 'module' } },
-    { code: String.raw`class yi\u0065ld {}`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`function impl\u0065ments() {}`,
+      options: { impliedStrict: true },
+    },
+    {
+      code: String.raw`function impl\u0065ments() {}`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var gen = function *() { void yi\u0065ld; };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var gen = async function *g() { void \u0061wait; };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`var gen = async function *g() { void \u0061wait; };`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`\u0061sync function* f(){}`,
+      options: { sourceType: "module" },
+    },
+    { code: String.raw`class l\u0065t {}`, options: { sourceType: "module" } },
+    {
+      code: String.raw`class yi\u0065ld {}`,
+      options: { sourceType: "module" },
+    },
     { code: String.raw`class l\u0065t {}`, options: { impliedStrict: true } },
     { code: String.raw`class yi\u0065ld {}`, options: { impliedStrict: true } },
     String.raw`class l\u0065t {}`,
     String.raw`class yi\u0065ld {}`,
     String.raw`class C { st\u0061tic m() {} }`,
-    { code: String.raw`var C = class aw\u0061it {};`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`var C = class aw\u0061it {};`,
+      options: { sourceType: "module" },
+    },
     String.raw`var gen = async function *() { var yi\u0065ld; };`,
     String.raw`var obj = { *method() { void yi\u0065ld; } };`,
     String.raw`var gen = function *g() { yi\u0065ld: ; };`,
@@ -359,7 +449,10 @@ describe('Miscellaneous - Escaped keywords', () => {
     String.raw`function f() { a \u0069nstanceof b }`,
     String.raw`(function() { for (x \u0069n y); })`,
     String.raw`async function f() { if ("foo" \u0069n this) {} }`,
-    { code: String.raw`function f() { a \u0069n b }`, options: { sourceType: 'module' } },
+    {
+      code: String.raw`function f() { a \u0069n b }`,
+      options: { sourceType: "module" },
+    },
     String.raw`"use strict"; function f() { a \u0069nstanceof b }`,
     String.raw`function f() { () => a \u0069nstanceof b }`,
     String.raw`function f() { class C { m() { a \u0069n b } } }`,

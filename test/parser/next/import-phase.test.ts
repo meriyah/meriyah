@@ -1,12 +1,21 @@
-import { Features } from '../../../src/features.ts';
-import { fail, pass } from '../../test-utils.ts';
+import { Features } from "../../../src/features.ts";
+import { fail, pass } from "../../test-utils.ts";
 
-const enableImportDefer = { sourceType: 'module', features: Features.ImportDefer } as const;
-const enableImportSource = { sourceType: 'module', features: Features.ImportSource } as const;
-const enableBoth = { sourceType: 'module', features: Features.ImportDefer | Features.ImportSource } as const;
-const disableBoth = { sourceType: 'module' } as const;
+const enableImportDefer = {
+  sourceType: "module",
+  features: Features.ImportDefer,
+} as const;
+const enableImportSource = {
+  sourceType: "module",
+  features: Features.ImportSource,
+} as const;
+const enableBoth = {
+  sourceType: "module",
+  features: Features.ImportDefer | Features.ImportSource,
+} as const;
+const disableBoth = { sourceType: "module" } as const;
 
-pass('Import Phase', [
+pass("Import Phase", [
   { code: 'import defer * as ns from "m";', options: enableImportDefer },
   { code: 'import source x from "m";', options: enableImportSource },
   { code: 'import.defer("m")', options: enableImportDefer },
@@ -19,17 +28,29 @@ pass('Import Phase', [
   { code: 'import("m")', options: enableBoth },
 ]);
 
-pass('Import Phase with lexical tracking', [
-  { code: 'import defer * as ns from "m";', options: { ...enableImportDefer, lexical: true } },
-  { code: 'import source x from "m";', options: { ...enableImportSource, lexical: true } },
+pass("Import Phase with lexical tracking", [
+  {
+    code: 'import defer * as ns from "m";',
+    options: { ...enableImportDefer, lexical: true },
+  },
+  {
+    code: 'import source x from "m";',
+    options: { ...enableImportSource, lexical: true },
+  },
 ]);
 
-pass('Import Phase without lexical tracking', [
-  { code: 'import defer * as ns from "m";', options: { ...enableImportDefer, lexical: false } },
-  { code: 'import source x from "m";', options: { ...enableImportSource, lexical: false } },
+pass("Import Phase without lexical tracking", [
+  {
+    code: 'import defer * as ns from "m";',
+    options: { ...enableImportDefer, lexical: false },
+  },
+  {
+    code: 'import source x from "m";',
+    options: { ...enableImportSource, lexical: false },
+  },
 ]);
 
-pass('Import Phase contextual identifiers', [
+pass("Import Phase contextual identifiers", [
   { code: 'import defer from "m";', options: enableImportDefer },
   { code: 'import source from "m";', options: enableImportSource },
   { code: 'import defer from "m" with {};', options: enableImportDefer },
@@ -40,16 +61,16 @@ pass('Import Phase contextual identifiers', [
   { code: 'import * as defer from "m";', options: enableImportDefer },
   { code: 'import source source from "m";', options: enableImportSource },
   { code: 'import source from from "m";', options: enableImportSource },
-  { code: 'let defer = 1; let source = 2;', options: enableBoth },
-  { code: 'import.meta.url', options: enableBoth },
+  { code: "let defer = 1; let source = 2;", options: enableBoth },
+  { code: "import.meta.url", options: enableBoth },
 ]);
 
-pass('Import Phase disabled', [
-  { code: 'import a from "m";', options: { sourceType: 'module' } },
-  { code: 'import("m")', options: { sourceType: 'module' } },
+pass("Import Phase disabled", [
+  { code: 'import a from "m";', options: { sourceType: "module" } },
+  { code: 'import("m")', options: { sourceType: "module" } },
 ]);
 
-pass('Import Phase contextual identifiers with next disabled', [
+pass("Import Phase contextual identifiers with next disabled", [
   { code: 'import defer from "m";', options: disableBoth },
   { code: 'import source from "m";', options: disableBoth },
   { code: 'import defer from "m" with {};', options: disableBoth },
@@ -58,11 +79,11 @@ pass('Import Phase contextual identifiers with next disabled', [
   { code: 'import {defer} from "m";', options: disableBoth },
   { code: 'import {source as s} from "m";', options: disableBoth },
   { code: 'import * as defer from "m";', options: disableBoth },
-  { code: 'let defer = 1; let source = 2;', options: disableBoth },
-  { code: 'import.meta.url', options: disableBoth },
+  { code: "let defer = 1; let source = 2;", options: disableBoth },
+  { code: "import.meta.url", options: disableBoth },
 ]);
 
-fail('Import Phase invalid forms', [
+fail("Import Phase invalid forms", [
   { code: 'import defer * as let from "m";', options: enableImportDefer },
   { code: 'import defer * as yield from "m";', options: enableImportDefer },
   { code: 'import source let from "m";', options: enableImportSource },
@@ -73,11 +94,14 @@ fail('Import Phase invalid forms', [
   { code: 'import source {a} from "m";', options: enableImportSource },
   { code: 'import defer "m";', options: enableImportDefer },
   { code: 'import source "m";', options: enableImportSource },
-  { code: String.raw`import d\u0065fer * as ns from "m";`, options: enableImportDefer },
+  {
+    code: String.raw`import d\u0065fer * as ns from "m";`,
+    options: enableImportDefer,
+  },
   { code: 'new import.defer("m")', options: enableImportDefer },
 ]);
 
-fail('Import Phase syntax with next disabled', [
+fail("Import Phase syntax with next disabled", [
   { code: 'import defer * as ns from "m";', options: disableBoth },
   { code: 'import source x from "m";', options: disableBoth },
   { code: 'import source source from "m";', options: disableBoth },
@@ -86,7 +110,7 @@ fail('Import Phase syntax with next disabled', [
   { code: 'import.source("m")', options: disableBoth },
 ]);
 
-fail('Enable one should not enables another one', [
+fail("Enable one should not enables another one", [
   { code: 'import defer * as ns from "m";', options: enableImportSource },
   { code: 'import source x from "m";', options: enableImportDefer },
   { code: 'import.defer("m")', options: enableImportSource },

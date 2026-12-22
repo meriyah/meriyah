@@ -1,13 +1,13 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { type SourceLocation } from '../../../src/estree.ts';
-import { parseSource } from '../../../src/parser.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { type SourceLocation } from "../../../src/estree.ts";
+import { parseSource } from "../../../src/parser.ts";
 
-describe('Hashbang and HTML close comment records', () => {
-  it('extracts the hashbang and following HTML close comment with positions', () => {
+describe("Hashbang and HTML close comment records", () => {
+  it("extracts the hashbang and following HTML close comment with positions", () => {
     const comments: any[] = [];
     const tokens: any[] = [];
-    parseSource('#!x\n-->y\nz', {
+    parseSource("#!x\n-->y\nz", {
       webcompat: true,
       ranges: true,
       loc: true,
@@ -16,16 +16,16 @@ describe('Hashbang and HTML close comment records', () => {
     });
     t.deepEqual(comments, [
       {
-        type: 'HashbangComment',
-        value: 'x',
+        type: "HashbangComment",
+        value: "x",
         start: 0,
         end: 3,
         range: [0, 3],
         loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 3 } },
       },
       {
-        type: 'HTMLClose',
-        value: 'y',
+        type: "HTMLClose",
+        value: "y",
         start: 4,
         end: 8,
         range: [4, 8],
@@ -34,7 +34,7 @@ describe('Hashbang and HTML close comment records', () => {
     ]);
     t.deepEqual(tokens, [
       {
-        token: 'Identifier',
+        token: "Identifier",
         start: 9,
         end: 10,
         range: [9, 10],
@@ -44,16 +44,22 @@ describe('Hashbang and HTML close comment records', () => {
   });
 });
 
-describe('Miscellaneous - onComment', () => {
-  it('should extract single line comment', () => {
+describe("Miscellaneous - onComment", () => {
+  it("should extract single line comment", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('// Single line comment', {
+      parseSource("// Single line comment", {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'SingleLine');
-          t.deepEqual(value, ' Single line comment');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "SingleLine");
+          t.deepEqual(value, " Single line comment");
           t.equal(start, 0);
           t.equal(end, 22);
           t.deepEqual(loc, {
@@ -65,8 +71,8 @@ describe('Miscellaneous - onComment', () => {
       }),
       {
         body: [],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
         start: 0,
         end: 22,
         range: [0, 22],
@@ -79,15 +85,21 @@ describe('Miscellaneous - onComment', () => {
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract single line empty comment', () => {
+  it("should extract single line empty comment", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('//\n', {
+      parseSource("//\n", {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'SingleLine');
-          t.deepEqual(value, '');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "SingleLine");
+          t.deepEqual(value, "");
           t.equal(start, 0);
           t.equal(end, 2);
           t.deepEqual(loc, {
@@ -99,8 +111,8 @@ describe('Miscellaneous - onComment', () => {
       }),
       {
         body: [],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
         start: 0,
         end: 3,
         range: [0, 3],
@@ -113,15 +125,21 @@ describe('Miscellaneous - onComment', () => {
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract single line comment with trailing new line', () => {
+  it("should extract single line comment with trailing new line", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('// Single line comment\n', {
+      parseSource("// Single line comment\n", {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'SingleLine');
-          t.deepEqual(value, ' Single line comment');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "SingleLine");
+          t.deepEqual(value, " Single line comment");
           t.equal(start, 0);
           t.equal(end, 22);
           t.deepEqual(loc, {
@@ -133,8 +151,8 @@ describe('Miscellaneous - onComment', () => {
       }),
       {
         body: [],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
         start: 0,
         end: 23,
         range: [0, 23],
@@ -147,15 +165,21 @@ describe('Miscellaneous - onComment', () => {
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract single line comment with trailing new line and leading new line', () => {
+  it("should extract single line comment with trailing new line and leading new line", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('a;\n// Single line comment\n', {
+      parseSource("a;\n// Single line comment\n", {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'SingleLine');
-          t.deepEqual(value, ' Single line comment');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "SingleLine");
+          t.deepEqual(value, " Single line comment");
           t.equal(start, 3);
           t.equal(end, 25);
           t.deepEqual(loc, {
@@ -181,10 +205,10 @@ describe('Miscellaneous - onComment', () => {
                   line: 1,
                 },
               },
-              name: 'a',
+              name: "a",
               range: [0, 1],
               start: 0,
-              type: 'Identifier',
+              type: "Identifier",
             },
             loc: {
               end: {
@@ -198,11 +222,11 @@ describe('Miscellaneous - onComment', () => {
             },
             range: [0, 2],
             start: 0,
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
         start: 0,
         end: 26,
         range: [0, 26],
@@ -215,13 +239,19 @@ describe('Miscellaneous - onComment', () => {
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract multiline line comment', () => {
+  it("should extract multiline line comment", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('/* Multi line comment */', {
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'MultiLine');
-          t.deepEqual(value, ' Multi line comment ');
+      parseSource("/* Multi line comment */", {
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "MultiLine");
+          t.deepEqual(value, " Multi line comment ");
           t.equal(start, 0);
           t.equal(end, 24);
           t.deepEqual(loc, {
@@ -233,20 +263,26 @@ describe('Miscellaneous - onComment', () => {
       }),
       {
         body: [],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
       },
     );
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract empty multiline line comment', () => {
+  it("should extract empty multiline line comment", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('/**/', {
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'MultiLine');
-          t.deepEqual(value, '');
+      parseSource("/**/", {
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "MultiLine");
+          t.deepEqual(value, "");
           t.equal(start, 0);
           t.equal(end, 4);
           t.deepEqual(loc, {
@@ -258,22 +294,28 @@ describe('Miscellaneous - onComment', () => {
       }),
       {
         body: [],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
       },
     );
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract multiline line comment', () => {
+  it("should extract multiline line comment", () => {
     let onCommentCount = 0;
     t.deepEqual(
-      parseSource('a;\n/* Multi line comment */\nb;\n', {
+      parseSource("a;\n/* Multi line comment */\nb;\n", {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'MultiLine');
-          t.deepEqual(value, ' Multi line comment ');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "MultiLine");
+          t.deepEqual(value, " Multi line comment ");
           t.deepEqual(start, 3);
           t.deepEqual(end, 27);
           t.deepEqual(loc, {
@@ -299,10 +341,10 @@ describe('Miscellaneous - onComment', () => {
                   line: 1,
                 },
               },
-              name: 'a',
+              name: "a",
               range: [0, 1],
               start: 0,
-              type: 'Identifier',
+              type: "Identifier",
             },
             loc: {
               end: {
@@ -316,7 +358,7 @@ describe('Miscellaneous - onComment', () => {
             },
             range: [0, 2],
             start: 0,
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
           {
             end: 30,
@@ -332,10 +374,10 @@ describe('Miscellaneous - onComment', () => {
                   line: 3,
                 },
               },
-              name: 'b',
+              name: "b",
               range: [28, 29],
               start: 28,
-              type: 'Identifier',
+              type: "Identifier",
             },
             loc: {
               end: {
@@ -349,10 +391,10 @@ describe('Miscellaneous - onComment', () => {
             },
             range: [28, 30],
             start: 28,
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'script',
+        sourceType: "script",
         start: 0,
         end: 31,
         range: [0, 31],
@@ -360,28 +402,28 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 0 },
           end: { line: 4, column: 0 },
         },
-        type: 'Program',
+        type: "Program",
       },
     );
     t.equal(onCommentCount, 1);
   });
 
-  it('should extract multiline line comment in array', () => {
+  it("should extract multiline line comment in array", () => {
     const arr: any[] = [];
-    parseSource('/* Multi line comment */', {
+    parseSource("/* Multi line comment */", {
       onComment: arr,
     });
     t.deepEqual(arr, [
       {
-        type: 'MultiLine',
-        value: ' Multi line comment ',
+        type: "MultiLine",
+        value: " Multi line comment ",
       },
     ]);
   });
 
-  it('should extract multiline line comment in array with ranges', () => {
+  it("should extract multiline line comment in array with ranges", () => {
     const arr: any[] = [];
-    parseSource('/* Multi line comment */', {
+    parseSource("/* Multi line comment */", {
       ranges: true,
       onComment: arr,
     });
@@ -390,19 +432,22 @@ describe('Miscellaneous - onComment', () => {
         start: 0,
         end: 24,
         range: [0, 24],
-        type: 'MultiLine',
-        value: ' Multi line comment ',
+        type: "MultiLine",
+        value: " Multi line comment ",
       },
     ]);
   });
 
-  it('should extract multiple multiline line comment in array with ranges and loc', () => {
+  it("should extract multiple multiline line comment in array with ranges and loc", () => {
     const arr: any[] = [];
-    parseSource('/* a */ function /*b*/foo(/*c*//*d*/) { /* Multi line comment */ } // The end', {
-      ranges: true,
-      loc: true,
-      onComment: arr,
-    });
+    parseSource(
+      "/* a */ function /*b*/foo(/*c*//*d*/) { /* Multi line comment */ } // The end",
+      {
+        ranges: true,
+        loc: true,
+        onComment: arr,
+      },
+    );
     t.deepEqual(arr, [
       {
         start: 0,
@@ -412,8 +457,8 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 0 },
           end: { line: 1, column: 7 },
         },
-        type: 'MultiLine',
-        value: ' a ',
+        type: "MultiLine",
+        value: " a ",
       },
       {
         start: 17,
@@ -423,8 +468,8 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 17 },
           end: { line: 1, column: 22 },
         },
-        type: 'MultiLine',
-        value: 'b',
+        type: "MultiLine",
+        value: "b",
       },
       {
         start: 26,
@@ -434,8 +479,8 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 26 },
           end: { line: 1, column: 31 },
         },
-        type: 'MultiLine',
-        value: 'c',
+        type: "MultiLine",
+        value: "c",
       },
       {
         start: 31,
@@ -445,8 +490,8 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 31 },
           end: { line: 1, column: 36 },
         },
-        type: 'MultiLine',
-        value: 'd',
+        type: "MultiLine",
+        value: "d",
       },
       {
         start: 40,
@@ -456,8 +501,8 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 40 },
           end: { line: 1, column: 64 },
         },
-        type: 'MultiLine',
-        value: ' Multi line comment ',
+        type: "MultiLine",
+        value: " Multi line comment ",
       },
       {
         start: 67,
@@ -467,15 +512,15 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 67 },
           end: { line: 1, column: 77 },
         },
-        type: 'SingleLine',
-        value: ' The end',
+        type: "SingleLine",
+        value: " The end",
       },
     ]);
   });
 
-  it('should extract html comments in array', () => {
+  it("should extract html comments in array", () => {
     const arr: any[] = [];
-    parseSource('<!--comment #1\n--> comment #2', {
+    parseSource("<!--comment #1\n--> comment #2", {
       ranges: true,
       loc: true,
       onComment: arr,
@@ -483,8 +528,8 @@ describe('Miscellaneous - onComment', () => {
     });
     t.deepEqual(arr, [
       {
-        type: 'HTMLOpen',
-        value: 'comment #1',
+        type: "HTMLOpen",
+        value: "comment #1",
         start: 0,
         end: 14,
         range: [0, 14],
@@ -494,8 +539,8 @@ describe('Miscellaneous - onComment', () => {
         },
       },
       {
-        type: 'HTMLClose',
-        value: ' comment #2',
+        type: "HTMLClose",
+        value: " comment #2",
         start: 15,
         end: 29,
         range: [15, 29],
@@ -507,9 +552,9 @@ describe('Miscellaneous - onComment', () => {
     ]);
   });
 
-  it('should extract htmlclose comment on first line', () => {
+  it("should extract htmlclose comment on first line", () => {
     const arr: any[] = [];
-    parseSource('--> comment #2\n', {
+    parseSource("--> comment #2\n", {
       ranges: true,
       loc: true,
       onComment: arr,
@@ -517,8 +562,8 @@ describe('Miscellaneous - onComment', () => {
     });
     t.deepEqual(arr, [
       {
-        type: 'HTMLClose',
-        value: ' comment #2',
+        type: "HTMLClose",
+        value: " comment #2",
         start: 0,
         end: 14,
         range: [0, 14],
@@ -530,9 +575,9 @@ describe('Miscellaneous - onComment', () => {
     ]);
   });
 
-  it('should extract htmlclose comment', () => {
+  it("should extract htmlclose comment", () => {
     const arr: any[] = [];
-    parseSource('a;\n--> comment #2\n', {
+    parseSource("a;\n--> comment #2\n", {
       ranges: true,
       loc: true,
       onComment: arr,
@@ -540,8 +585,8 @@ describe('Miscellaneous - onComment', () => {
     });
     t.deepEqual(arr, [
       {
-        type: 'HTMLClose',
-        value: ' comment #2',
+        type: "HTMLClose",
+        value: " comment #2",
         start: 3,
         end: 17,
         range: [3, 17],
@@ -553,9 +598,9 @@ describe('Miscellaneous - onComment', () => {
     ]);
   });
 
-  it('should extract htmlclose comment after multiline comment', () => {
+  it("should extract htmlclose comment after multiline comment", () => {
     const arr: any[] = [];
-    parseSource('/*\na\n*/\n--> comment #2\n', {
+    parseSource("/*\na\n*/\n--> comment #2\n", {
       ranges: true,
       loc: true,
       onComment: arr,
@@ -570,12 +615,12 @@ describe('Miscellaneous - onComment', () => {
           start: { line: 1, column: 0 },
           end: { line: 3, column: 2 },
         },
-        type: 'MultiLine',
-        value: '\na\n',
+        type: "MultiLine",
+        value: "\na\n",
       },
       {
-        type: 'HTMLClose',
-        value: ' comment #2',
+        type: "HTMLClose",
+        value: " comment #2",
         start: 8,
         end: 22,
         range: [8, 22],
@@ -587,15 +632,21 @@ describe('Miscellaneous - onComment', () => {
     ]);
   });
 
-  it('should extract hashbang comment with next flag', () => {
+  it("should extract hashbang comment with next flag", () => {
     let onCommentCount = 0;
     t.deepEqual(
       parseSource('#!/usr/bin/env node\n"use strict";\n', {
         ranges: true,
         loc: true,
-        onComment: (type: string, value: string, start: number, end: number, loc: SourceLocation) => {
-          t.deepEqual(type, 'HashbangComment');
-          t.deepEqual(value, '/usr/bin/env node');
+        onComment: (
+          type: string,
+          value: string,
+          start: number,
+          end: number,
+          loc: SourceLocation,
+        ) => {
+          t.deepEqual(type, "HashbangComment");
+          t.deepEqual(value, "/usr/bin/env node");
           t.equal(start, 0);
           t.equal(end, 19);
           t.deepEqual(loc, {
@@ -623,10 +674,10 @@ describe('Miscellaneous - onComment', () => {
               },
               range: [20, 32],
               start: 20,
-              type: 'Literal',
-              value: 'use strict',
+              type: "Literal",
+              value: "use strict",
             },
-            directive: 'use strict',
+            directive: "use strict",
             loc: {
               end: {
                 column: 13,
@@ -639,11 +690,11 @@ describe('Miscellaneous - onComment', () => {
             },
             range: [20, 33],
             start: 20,
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
         start: 0,
         end: 34,
         range: [0, 34],
@@ -656,9 +707,9 @@ describe('Miscellaneous - onComment', () => {
     t.equal(onCommentCount, 1);
   });
 
-  it('should respect ranges: { start, end } (no range array)', () => {
+  it("should respect ranges: { start, end } (no range array)", () => {
     const comments: any[] = [];
-    parseSource('/* test */ var x;', {
+    parseSource("/* test */ var x;", {
       ranges: { start: true, end: true },
       onComment: comments,
     });
@@ -668,9 +719,9 @@ describe('Miscellaneous - onComment', () => {
     t.equal(comments[0].range, undefined);
   });
 
-  it('should respect ranges: { range } (no start/end)', () => {
+  it("should respect ranges: { range } (no start/end)", () => {
     const comments: any[] = [];
-    parseSource('/* test */ var x;', {
+    parseSource("/* test */ var x;", {
       ranges: { range: true },
       onComment: comments,
     });

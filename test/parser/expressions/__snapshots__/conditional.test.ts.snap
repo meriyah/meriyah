@@ -1,39 +1,39 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Conditional > Expressions - Conditional (fail) > a ? await x : c 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (fail) a ? await x : c 1`] = `
 "SyntaxError [1:10-1:11]: Expected ':'
 > 1 | a ? await x : c
     |           ^ Expected ':'"
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (fail) > a ? b : await c 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (fail) a ? b : await c 1`] = `
 "SyntaxError [1:14-1:15]: Unexpected token: 'identifier'
 > 1 | a ? b : await c
     |               ^ Unexpected token: 'identifier'"
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (fail) > a ? b : yield c 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (fail) a ? b : yield c 1`] = `
 "SyntaxError [1:14-1:15]: Unexpected token: 'identifier'
 > 1 | a ? b : yield c
     |               ^ Unexpected token: 'identifier'"
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > "1" ? "" : "1" 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) foo?.3:0 1`] = `
 {
   "body": [
     {
       "expression": {
         "alternate": {
           "type": "Literal",
-          "value": "1",
+          "value": 0,
         },
         "consequent": {
           "type": "Literal",
-          "value": "",
+          "value": 0.3,
         },
         "test": {
-          "type": "Literal",
-          "value": "1",
+          "name": "foo",
+          "type": "Identifier",
         },
         "type": "ConditionalExpression",
       },
@@ -45,22 +45,57 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > "1" ? ""
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > "1" ? y : "" 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) foo ? .3 : 0 1`] = `
 {
   "body": [
     {
       "expression": {
         "alternate": {
           "type": "Literal",
-          "value": "",
+          "value": 0,
         },
         "consequent": {
-          "name": "y",
+          "type": "Literal",
+          "value": 0.3,
+        },
+        "test": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a ? b : c = d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "left": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "AssignmentExpression",
+        },
+        "consequent": {
+          "name": "b",
           "type": "Identifier",
         },
         "test": {
-          "type": "Literal",
-          "value": "1",
+          "name": "a",
+          "type": "Identifier",
         },
         "type": "ConditionalExpression",
       },
@@ -72,61 +107,173 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > "1" ? y 
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > ("1" ? "" : "1") 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a ? b = d : c 1`] = `
 {
   "body": [
     {
+      "end": 13,
       "expression": {
         "alternate": {
-          "type": "Literal",
-          "value": "1",
+          "end": 13,
+          "name": "c",
+          "range": [
+            12,
+            13,
+          ],
+          "start": 12,
+          "type": "Identifier",
         },
         "consequent": {
-          "type": "Literal",
-          "value": "",
+          "end": 9,
+          "left": {
+            "end": 5,
+            "name": "b",
+            "range": [
+              4,
+              5,
+            ],
+            "start": 4,
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "range": [
+            4,
+            9,
+          ],
+          "right": {
+            "end": 9,
+            "name": "d",
+            "range": [
+              8,
+              9,
+            ],
+            "start": 8,
+            "type": "Identifier",
+          },
+          "start": 4,
+          "type": "AssignmentExpression",
         },
+        "end": 13,
+        "range": [
+          0,
+          13,
+        ],
+        "start": 0,
         "test": {
-          "type": "Literal",
-          "value": "1",
+          "end": 1,
+          "name": "a",
+          "range": [
+            0,
+            1,
+          ],
+          "start": 0,
+          "type": "Identifier",
         },
         "type": "ConditionalExpression",
       },
+      "range": [
+        0,
+        13,
+      ],
+      "start": 0,
       "type": "ExpressionStatement",
     },
   ],
+  "end": 13,
+  "range": [
+    0,
+    13,
+  ],
   "sourceType": "script",
+  "start": 0,
   "type": "Program",
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > (false ? false : true) 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) x = (0) ? 1 : 2 1`] = `
 {
   "body": [
     {
+      "end": 15,
       "expression": {
-        "alternate": {
-          "type": "Literal",
-          "value": true,
+        "end": 15,
+        "left": {
+          "end": 1,
+          "name": "x",
+          "range": [
+            0,
+            1,
+          ],
+          "start": 0,
+          "type": "Identifier",
         },
-        "consequent": {
-          "type": "Literal",
-          "value": false,
+        "operator": "=",
+        "range": [
+          0,
+          15,
+        ],
+        "right": {
+          "alternate": {
+            "end": 15,
+            "range": [
+              14,
+              15,
+            ],
+            "start": 14,
+            "type": "Literal",
+            "value": 2,
+          },
+          "consequent": {
+            "end": 11,
+            "range": [
+              10,
+              11,
+            ],
+            "start": 10,
+            "type": "Literal",
+            "value": 1,
+          },
+          "end": 15,
+          "range": [
+            4,
+            15,
+          ],
+          "start": 4,
+          "test": {
+            "end": 6,
+            "range": [
+              5,
+              6,
+            ],
+            "start": 5,
+            "type": "Literal",
+            "value": 0,
+          },
+          "type": "ConditionalExpression",
         },
-        "test": {
-          "type": "Literal",
-          "value": false,
-        },
-        "type": "ConditionalExpression",
+        "start": 0,
+        "type": "AssignmentExpression",
       },
+      "range": [
+        0,
+        15,
+      ],
+      "start": 0,
       "type": "ExpressionStatement",
     },
   ],
+  "end": 15,
+  "range": [
+    0,
+    15,
+  ],
   "sourceType": "script",
+  "start": 0,
   "type": "Program",
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > (y ? y : true) 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) (y ? y : true) 1`] = `
 {
   "body": [
     {
@@ -189,7 +336,61 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > (y ? y :
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > Symbol() ? 1 : 2, 1 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) "1" ? y : "" 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "type": "Literal",
+          "value": "",
+        },
+        "consequent": {
+          "name": "y",
+          "type": "Identifier",
+        },
+        "test": {
+          "type": "Literal",
+          "value": "1",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) ("1" ? "" : "1") 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "type": "Literal",
+          "value": "1",
+        },
+        "consequent": {
+          "type": "Literal",
+          "value": "",
+        },
+        "test": {
+          "type": "Literal",
+          "value": "1",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) Symbol() ? 1 : 2, 1 1`] = `
 {
   "body": [
     {
@@ -284,7 +485,519 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > Symbol()
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > Symbol() ? 1 : 2, 1 2`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) (false ? false : true) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "type": "Literal",
+          "value": true,
+        },
+        "consequent": {
+          "type": "Literal",
+          "value": false,
+        },
+        "test": {
+          "type": "Literal",
+          "value": false,
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) foo => bar ? zoo : doo 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "alternate": {
+            "name": "doo",
+            "type": "Identifier",
+          },
+          "consequent": {
+            "name": "zoo",
+            "type": "Identifier",
+          },
+          "test": {
+            "name": "bar",
+            "type": "Identifier",
+          },
+          "type": "ConditionalExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "foo",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) true ? foo : bar 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "test": {
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a?b:c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "test": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a === b ? c : d % e 1`] = `
+{
+  "body": [
+    {
+      "end": 19,
+      "expression": {
+        "alternate": {
+          "end": 19,
+          "left": {
+            "end": 15,
+            "name": "d",
+            "range": [
+              14,
+              15,
+            ],
+            "start": 14,
+            "type": "Identifier",
+          },
+          "operator": "%",
+          "range": [
+            14,
+            19,
+          ],
+          "right": {
+            "end": 19,
+            "name": "e",
+            "range": [
+              18,
+              19,
+            ],
+            "start": 18,
+            "type": "Identifier",
+          },
+          "start": 14,
+          "type": "BinaryExpression",
+        },
+        "consequent": {
+          "end": 11,
+          "name": "c",
+          "range": [
+            10,
+            11,
+          ],
+          "start": 10,
+          "type": "Identifier",
+        },
+        "end": 19,
+        "range": [
+          0,
+          19,
+        ],
+        "start": 0,
+        "test": {
+          "end": 7,
+          "left": {
+            "end": 1,
+            "name": "a",
+            "range": [
+              0,
+              1,
+            ],
+            "start": 0,
+            "type": "Identifier",
+          },
+          "operator": "===",
+          "range": [
+            0,
+            7,
+          ],
+          "right": {
+            "end": 7,
+            "name": "b",
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Identifier",
+          },
+          "start": 0,
+          "type": "BinaryExpression",
+        },
+        "type": "ConditionalExpression",
+      },
+      "range": [
+        0,
+        19,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 19,
+  "range": [
+    0,
+    19,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a=b?c:d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "alternate": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "consequent": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "test": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "ConditionalExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a?b:c=d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "left": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "AssignmentExpression",
+        },
+        "consequent": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "test": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) x && y ? a : b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "test": {
+          "left": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "operator": "&&",
+          "right": {
+            "name": "y",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a === b ? c : d % e 2`] = `
+{
+  "body": [
+    {
+      "end": 19,
+      "expression": {
+        "alternate": {
+          "end": 19,
+          "left": {
+            "end": 15,
+            "name": "d",
+            "range": [
+              14,
+              15,
+            ],
+            "start": 14,
+            "type": "Identifier",
+          },
+          "operator": "%",
+          "range": [
+            14,
+            19,
+          ],
+          "right": {
+            "end": 19,
+            "name": "e",
+            "range": [
+              18,
+              19,
+            ],
+            "start": 18,
+            "type": "Identifier",
+          },
+          "start": 14,
+          "type": "BinaryExpression",
+        },
+        "consequent": {
+          "end": 11,
+          "name": "c",
+          "range": [
+            10,
+            11,
+          ],
+          "start": 10,
+          "type": "Identifier",
+        },
+        "end": 19,
+        "range": [
+          0,
+          19,
+        ],
+        "start": 0,
+        "test": {
+          "end": 7,
+          "left": {
+            "end": 1,
+            "name": "a",
+            "range": [
+              0,
+              1,
+            ],
+            "start": 0,
+            "type": "Identifier",
+          },
+          "operator": "===",
+          "range": [
+            0,
+            7,
+          ],
+          "right": {
+            "end": 7,
+            "name": "b",
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Identifier",
+          },
+          "start": 0,
+          "type": "BinaryExpression",
+        },
+        "type": "ConditionalExpression",
+      },
+      "range": [
+        0,
+        19,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 19,
+  "range": [
+    0,
+    19,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) true ? y : false 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "type": "Literal",
+          "value": false,
+        },
+        "consequent": {
+          "name": "y",
+          "type": "Identifier",
+        },
+        "test": {
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) "1" ? "" : "1" 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "type": "Literal",
+          "value": "1",
+        },
+        "consequent": {
+          "type": "Literal",
+          "value": "",
+        },
+        "test": {
+          "type": "Literal",
+          "value": "1",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) true ? y : z 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "z",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "name": "y",
+          "type": "Identifier",
+        },
+        "test": {
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) Symbol() ? 1 : 2, 1 2`] = `
 {
   "body": [
     {
@@ -325,244 +1038,30 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > Symbol()
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a === b ? c : d % e 1`] = `
-{
-  "body": [
-    {
-      "end": 19,
-      "expression": {
-        "alternate": {
-          "end": 19,
-          "left": {
-            "end": 15,
-            "name": "d",
-            "range": [
-              14,
-              15,
-            ],
-            "start": 14,
-            "type": "Identifier",
-          },
-          "operator": "%",
-          "range": [
-            14,
-            19,
-          ],
-          "right": {
-            "end": 19,
-            "name": "e",
-            "range": [
-              18,
-              19,
-            ],
-            "start": 18,
-            "type": "Identifier",
-          },
-          "start": 14,
-          "type": "BinaryExpression",
-        },
-        "consequent": {
-          "end": 11,
-          "name": "c",
-          "range": [
-            10,
-            11,
-          ],
-          "start": 10,
-          "type": "Identifier",
-        },
-        "end": 19,
-        "range": [
-          0,
-          19,
-        ],
-        "start": 0,
-        "test": {
-          "end": 7,
-          "left": {
-            "end": 1,
-            "name": "a",
-            "range": [
-              0,
-              1,
-            ],
-            "start": 0,
-            "type": "Identifier",
-          },
-          "operator": "===",
-          "range": [
-            0,
-            7,
-          ],
-          "right": {
-            "end": 7,
-            "name": "b",
-            "range": [
-              6,
-              7,
-            ],
-            "start": 6,
-            "type": "Identifier",
-          },
-          "start": 0,
-          "type": "BinaryExpression",
-        },
-        "type": "ConditionalExpression",
-      },
-      "range": [
-        0,
-        19,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 19,
-  "range": [
-    0,
-    19,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a === b ? c : d % e 2`] = `
-{
-  "body": [
-    {
-      "end": 19,
-      "expression": {
-        "alternate": {
-          "end": 19,
-          "left": {
-            "end": 15,
-            "name": "d",
-            "range": [
-              14,
-              15,
-            ],
-            "start": 14,
-            "type": "Identifier",
-          },
-          "operator": "%",
-          "range": [
-            14,
-            19,
-          ],
-          "right": {
-            "end": 19,
-            "name": "e",
-            "range": [
-              18,
-              19,
-            ],
-            "start": 18,
-            "type": "Identifier",
-          },
-          "start": 14,
-          "type": "BinaryExpression",
-        },
-        "consequent": {
-          "end": 11,
-          "name": "c",
-          "range": [
-            10,
-            11,
-          ],
-          "start": 10,
-          "type": "Identifier",
-        },
-        "end": 19,
-        "range": [
-          0,
-          19,
-        ],
-        "start": 0,
-        "test": {
-          "end": 7,
-          "left": {
-            "end": 1,
-            "name": "a",
-            "range": [
-              0,
-              1,
-            ],
-            "start": 0,
-            "type": "Identifier",
-          },
-          "operator": "===",
-          "range": [
-            0,
-            7,
-          ],
-          "right": {
-            "end": 7,
-            "name": "b",
-            "range": [
-              6,
-              7,
-            ],
-            "start": 6,
-            "type": "Identifier",
-          },
-          "start": 0,
-          "type": "BinaryExpression",
-        },
-        "type": "ConditionalExpression",
-      },
-      "range": [
-        0,
-        19,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 19,
-  "range": [
-    0,
-    19,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a === b ? c : d % e; 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) x && y ? 1 : 2 1`] = `
 {
   "body": [
     {
       "expression": {
         "alternate": {
-          "left": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "operator": "%",
-          "right": {
-            "name": "e",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
+          "type": "Literal",
+          "value": 2,
         },
         "consequent": {
-          "name": "c",
-          "type": "Identifier",
+          "type": "Literal",
+          "value": 1,
         },
         "test": {
           "left": {
-            "name": "a",
+            "name": "x",
             "type": "Identifier",
           },
-          "operator": "===",
+          "operator": "&&",
           "right": {
-            "name": "b",
+            "name": "y",
             "type": "Identifier",
           },
-          "type": "BinaryExpression",
+          "type": "LogicalExpression",
         },
         "type": "ConditionalExpression",
       },
@@ -574,7 +1073,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a === b 
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? !b : !c 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a ? !b : !c 1`] = `
 {
   "body": [
     {
@@ -611,7 +1110,155 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? !b :
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? !b : !c; 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a?b=c:d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "AssignmentExpression",
+        },
+        "test": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a === b ? c : d % e; 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "left": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "operator": "%",
+          "right": {
+            "name": "e",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "consequent": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "test": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "===",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a=b?c:d 2`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "alternate": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "consequent": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "test": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "ConditionalExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a?b=c:d 2`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "AssignmentExpression",
+        },
+        "test": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a ? !b : !c; 1`] = `
 {
   "body": [
     {
@@ -689,653 +1336,6 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? !b :
   "range": [
     0,
     12,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? b : c = d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "left": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "operator": "=",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "AssignmentExpression",
-        },
-        "consequent": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "test": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a ? b = d : c 1`] = `
-{
-  "body": [
-    {
-      "end": 13,
-      "expression": {
-        "alternate": {
-          "end": 13,
-          "name": "c",
-          "range": [
-            12,
-            13,
-          ],
-          "start": 12,
-          "type": "Identifier",
-        },
-        "consequent": {
-          "end": 9,
-          "left": {
-            "end": 5,
-            "name": "b",
-            "range": [
-              4,
-              5,
-            ],
-            "start": 4,
-            "type": "Identifier",
-          },
-          "operator": "=",
-          "range": [
-            4,
-            9,
-          ],
-          "right": {
-            "end": 9,
-            "name": "d",
-            "range": [
-              8,
-              9,
-            ],
-            "start": 8,
-            "type": "Identifier",
-          },
-          "start": 4,
-          "type": "AssignmentExpression",
-        },
-        "end": 13,
-        "range": [
-          0,
-          13,
-        ],
-        "start": 0,
-        "test": {
-          "end": 1,
-          "name": "a",
-          "range": [
-            0,
-            1,
-          ],
-          "start": 0,
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "range": [
-        0,
-        13,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 13,
-  "range": [
-    0,
-    13,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a=b?c:d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "alternate": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "consequent": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "test": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "ConditionalExpression",
-        },
-        "type": "AssignmentExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a=b?c:d 2`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "alternate": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "consequent": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "test": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "ConditionalExpression",
-        },
-        "type": "AssignmentExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a?b:c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "test": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a?b:c=d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "left": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "operator": "=",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "AssignmentExpression",
-        },
-        "consequent": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "test": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a?b=c:d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "=",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "AssignmentExpression",
-        },
-        "test": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a?b=c:d 2`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "=",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "AssignmentExpression",
-        },
-        "test": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > foo => bar ? zoo : doo 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": false,
-        "body": {
-          "alternate": {
-            "name": "doo",
-            "type": "Identifier",
-          },
-          "consequent": {
-            "name": "zoo",
-            "type": "Identifier",
-          },
-          "test": {
-            "name": "bar",
-            "type": "Identifier",
-          },
-          "type": "ConditionalExpression",
-        },
-        "expression": true,
-        "generator": false,
-        "params": [
-          {
-            "name": "foo",
-            "type": "Identifier",
-          },
-        ],
-        "type": "ArrowFunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > foo ? .3 : 0 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "type": "Literal",
-          "value": 0,
-        },
-        "consequent": {
-          "type": "Literal",
-          "value": 0.3,
-        },
-        "test": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > foo?.3:0 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "type": "Literal",
-          "value": 0,
-        },
-        "consequent": {
-          "type": "Literal",
-          "value": 0.3,
-        },
-        "test": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > true ? foo : bar 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "test": {
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > true ? y : false 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "type": "Literal",
-          "value": false,
-        },
-        "consequent": {
-          "name": "y",
-          "type": "Identifier",
-        },
-        "test": {
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > true ? y : z 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "z",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "name": "y",
-          "type": "Identifier",
-        },
-        "test": {
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x && y ? 1 : 2 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "type": "Literal",
-          "value": 2,
-        },
-        "consequent": {
-          "type": "Literal",
-          "value": 1,
-        },
-        "test": {
-          "left": {
-            "name": "x",
-            "type": "Identifier",
-          },
-          "operator": "&&",
-          "right": {
-            "name": "y",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x && y ? a : b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "test": {
-          "left": {
-            "name": "x",
-            "type": "Identifier",
-          },
-          "operator": "&&",
-          "right": {
-            "name": "y",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x = (0) ? 1 : 2 1`] = `
-{
-  "body": [
-    {
-      "end": 15,
-      "expression": {
-        "end": 15,
-        "left": {
-          "end": 1,
-          "name": "x",
-          "range": [
-            0,
-            1,
-          ],
-          "start": 0,
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "range": [
-          0,
-          15,
-        ],
-        "right": {
-          "alternate": {
-            "end": 15,
-            "range": [
-              14,
-              15,
-            ],
-            "start": 14,
-            "type": "Literal",
-            "value": 2,
-          },
-          "consequent": {
-            "end": 11,
-            "range": [
-              10,
-              11,
-            ],
-            "start": 10,
-            "type": "Literal",
-            "value": 1,
-          },
-          "end": 15,
-          "range": [
-            4,
-            15,
-          ],
-          "start": 4,
-          "test": {
-            "end": 6,
-            "range": [
-              5,
-              6,
-            ],
-            "start": 5,
-            "type": "Literal",
-            "value": 0,
-          },
-          "type": "ConditionalExpression",
-        },
-        "start": 0,
-        "type": "AssignmentExpression",
-      },
-      "range": [
-        0,
-        15,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 15,
-  "range": [
-    0,
-    15,
   ],
   "sourceType": "script",
   "start": 0,

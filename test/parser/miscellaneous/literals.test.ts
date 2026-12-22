@@ -1,9 +1,9 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
-import { pass } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
+import { pass } from "../../test-utils.ts";
 
-describe('Miscellaneous - Literal', () => {
+describe("Miscellaneous - Literal", () => {
   for (const text of [
     String.raw`('\u{0000000000F8}')`,
     String.raw`('\u{00F8}')`,
@@ -57,5 +57,10 @@ describe('Miscellaneous - Literal', () => {
     });
   }
 
-  pass('Miscellaneous - Literal (pass)', [String.raw`('\\\'')`, '("x")', String.raw`('\0')`, String.raw`('\7a')`]);
+  pass("Miscellaneous - Literal (pass)", [
+    String.raw`('\\\'')`,
+    '("x")',
+    String.raw`('\0')`,
+    String.raw`('\7a')`,
+  ]);
 });

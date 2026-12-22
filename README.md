@@ -56,6 +56,19 @@ Use `validateRegex: false` if you want consistent behavior in different environm
 npm install meriyah --save-dev
 ```
 
+Note since v8.0.0, meriyah only ships ESM build. If users want to use UMD or CommonJS builds, please use v7.4.7.
+
+For those who really want alternative format from latest release, you may bundle with following commands:
+
+```sh
+# CommonJS
+bun build node_modules/meriyah/dist/meriyah.mjs --format=cjs --outfile=meriyah.cjs
+# UMD (Rollup)
+bunx rollup node_modules/meriyah/dist/meriyah.mjs --format=umd --name=meriyah --file meriyah.umd.js
+# UMD (Rolldown)
+bunx rolldown node_modules/meriyah/dist/meriyah.mjs --format=umd --name=meriyah --file meriyah.umd.js
+```
+
 ## API
 
 Meriyah generates `AST` according to [ESTree AST format](https://github.com/estree/estree), and can be used to perform [syntactic analysis](https://en.wikipedia.org/wiki/Parsing) (parsing) of a JavaScript program, and with `ES2015` and later a JavaScript program can be either [a script or a module](https://tc39.github.io/ecma262/index.html#sec-ecmascript-language-scripts-and-modules).
@@ -63,7 +76,7 @@ Meriyah generates `AST` according to [ESTree AST format](https://github.com/estr
 The `parse` method exposed by meriyah takes an optional `options` object which allows you to specify whether to parse in [`script`](https://tc39.github.io/ecma262/#sec-parse-script) mode (the default) or in [`module`](https://tc39.github.io/ecma262/#sec-parsemodule) mode.
 
 ```js
-import { parse } from 'meriyah';
+import { parse } from "meriyah";
 const result = parse('let some = "code";', { ranges: true });
 ```
 
@@ -127,9 +140,20 @@ If an array is supplied, comments/tokens will be pushed to the array, the item i
 If a function callback is supplied, the signature must be
 
 ```ts
-declare function onComment(type: string, value: string, start: number, end: number, loc: SourceLocation): void;
+declare function onComment(
+  type: string,
+  value: string,
+  start: number,
+  end: number,
+  loc: SourceLocation,
+): void;
 
-declare function onToken(token: string, start: number, end: number, loc: SourceLocation): void;
+declare function onToken(
+  token: string,
+  start: number,
+  end: number,
+  loc: SourceLocation,
+): void;
 ```
 
 Note the `start/end/loc` information are provided to the function callback regardless of the settings on ranges and loc flags. onComment callback has one extra argument `value: string` for the body string of the comment.
@@ -139,11 +163,14 @@ Note the `start/end/loc` information are provided to the function callback regar
 Comments are not part of the AST. To find the comments that belong to a node, collect them with `onComment` and attach them by position, for example with [estree-util-attach-comments](https://github.com/syntax-tree/estree-util-attach-comments):
 
 ```js
-import { parse } from 'meriyah';
-import { attachComments } from 'estree-util-attach-comments';
+import { parse } from "meriyah";
+import { attachComments } from "estree-util-attach-comments";
 
 const comments = [];
-const ast = parse('const a = /* @__PURE__ */ f();', { ranges: true, onComment: comments });
+const ast = parse("const a = /* @__PURE__ */ f();", {
+  ranges: true,
+  onComment: comments,
+});
 attachComments(ast, comments);
 
 console.log(ast.body[0].declarations[0].init.comments);
@@ -165,10 +192,10 @@ declare function onInsertedSemicolon(position: number): void;
 Exposed for error instance checking.
 
 ```js
-import { parse, isParseError } from './meriyah';
+import { parse, isParseError } from "./meriyah";
 
 try {
-  parse('invalid code');
+  parse("invalid code");
 } catch (error) {
   if (isParseError(error)) {
     console.error(error.description);
@@ -181,9 +208,9 @@ try {
 ## Example usage
 
 ```js
-import { parse } from './meriyah';
+import { parse } from "./meriyah";
 
-parse('({x: [y] = 0} = 1)');
+parse("({x: [y] = 0} = 1)");
 ```
 
 This will return when serialized in json:
@@ -239,3 +266,7 @@ This will return when serialized in json:
     ]
 }
 ```
+
+## Development
+
+For contributors, please read [DEVELOPMENT.md](./DEVELOPMENT.md) file.

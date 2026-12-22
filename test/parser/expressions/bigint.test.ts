@@ -1,66 +1,66 @@
-import * as t from 'node:assert/strict';
-import { outdent } from 'outdent';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
-import { pass } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { outdent } from "outdent";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
+import { pass } from "../../test-utils.ts";
 
-describe('Expressions - BigInt', () => {
+describe("Expressions - BigInt", () => {
   for (const text of [
-    '-1n',
-    'const minus_one = BigInt(-1);',
+    "-1n",
+    "const minus_one = BigInt(-1);",
     'x(30n, "foo", "bar");',
-    '18757382984821n',
-    '0b1111n',
-    'a.b(c(0b1), 1n);',
-    '340282366920938463463374607431768211456n',
-    'a(3, 14n)',
-    '431768211456n - 431768211456n',
-    'class X { static async await(){} }',
-    '(function x() { if (a === 0) return (1n / a) === (1n / b); })',
-    '(function x() { for (var i = 0n; i < a.length; i++) { if (!x(a[i], b[i])) return false; } })',
-    'var x = 2n ** 1000000000n;',
-    '5n % 1n',
-    '5n, 5n / 1n',
-    'foo(5n, -5n / -1n);',
-    '0n, 5n % 1n',
-    '0n, -5n % -1n',
-    '0n === 0n',
-    'var x = 2n ** 31n - 1n;',
-    'var x = kMaxInt - 32n - 2n;',
-    'x = [2n ** 64n - 1n, 2n ** 64n - 2n, 4n, 3n, 2n, 1n, 0n]',
-    'let x = 2n ** 30n - 1n;',
-    'let x = 2n ** 30n;',
-    '-4n',
-    '-9007199254740992n',
-    '(-9007199254740992n)',
-    'a(-b.c - 3n) === -9007199254740994n',
-    '1n + 1;',
-    '1n + Object(1);',
-    '1n + true;',
-    '1 & Object(1n)',
-    ' NaN | 1n;',
-    'a(0b101n) << b(1n)',
-    '0n << 128n === 0n',
-    '0x246n << 127n === 0x12300000000000000000000000000000000n',
-    '0b101n << 1n === 0b1010n',
-    '0x246n << 0n === 0x246n',
-    '0x123456789abcdef0fedcba9876543212345678n << -128n, 0x123456n',
-    '-0x246n << 127n === -0x12300000000000000000000000000000000n',
-    '-0x123456789abcdef0fedcba9876543212345678n << 64n, -0x123456789abcdef0fedcba98765432123456780000000000000000n',
-    '-1n >>> -128n;',
-    'a(1, 3n), -1n;',
-    'a(async.await, 3n), -1n;',
-    'a.b(BigInt(-9007199254740991), -9007199254740991n);',
+    "18757382984821n",
+    "0b1111n",
+    "a.b(c(0b1), 1n);",
+    "340282366920938463463374607431768211456n",
+    "a(3, 14n)",
+    "431768211456n - 431768211456n",
+    "class X { static async await(){} }",
+    "(function x() { if (a === 0) return (1n / a) === (1n / b); })",
+    "(function x() { for (var i = 0n; i < a.length; i++) { if (!x(a[i], b[i])) return false; } })",
+    "var x = 2n ** 1000000000n;",
+    "5n % 1n",
+    "5n, 5n / 1n",
+    "foo(5n, -5n / -1n);",
+    "0n, 5n % 1n",
+    "0n, -5n % -1n",
+    "0n === 0n",
+    "var x = 2n ** 31n - 1n;",
+    "var x = kMaxInt - 32n - 2n;",
+    "x = [2n ** 64n - 1n, 2n ** 64n - 2n, 4n, 3n, 2n, 1n, 0n]",
+    "let x = 2n ** 30n - 1n;",
+    "let x = 2n ** 30n;",
+    "-4n",
+    "-9007199254740992n",
+    "(-9007199254740992n)",
+    "a(-b.c - 3n) === -9007199254740994n",
+    "1n + 1;",
+    "1n + Object(1);",
+    "1n + true;",
+    "1 & Object(1n)",
+    " NaN | 1n;",
+    "a(0b101n) << b(1n)",
+    "0n << 128n === 0n",
+    "0x246n << 127n === 0x12300000000000000000000000000000000n",
+    "0b101n << 1n === 0b1010n",
+    "0x246n << 0n === 0x246n",
+    "0x123456789abcdef0fedcba9876543212345678n << -128n, 0x123456n",
+    "-0x246n << 127n === -0x12300000000000000000000000000000000n",
+    "-0x123456789abcdef0fedcba9876543212345678n << 64n, -0x123456789abcdef0fedcba98765432123456780000000000000000n",
+    "-1n >>> -128n;",
+    "a(1, 3n), -1n;",
+    "a(async.await, 3n), -1n;",
+    "a.b(BigInt(-9007199254740991), -9007199254740991n);",
     '(("0xf", 0), 0xfn);',
-    'a(Number(0n), 0);',
-    'let {} = 0n;',
-    '() => 1n / 0n',
-    'a(1n != false);',
-    'a(1n != async);',
-    '() => 1n ** -1n',
-    '1n >= 1',
-    'a(0n <= 1);',
-    'a(1 <= 1n);',
+    "a(Number(0n), 0);",
+    "let {} = 0n;",
+    "() => 1n / 0n",
+    "a(1n != false);",
+    "a(1n != async);",
+    "() => 1n ** -1n",
+    "1n >= 1",
+    "a(0n <= 1);",
+    "a(1 <= 1n);",
     outdent`
       var data = [{
         a: 0x26ffcdbd233a53e7ca4612f2b02e1f2c1d885c3177e7n,
@@ -139,14 +139,14 @@ describe('Expressions - BigInt', () => {
 
     it(text, () => {
       t.doesNotThrow(() => {
-        parseSource(text, { sourceType: 'module' });
+        parseSource(text, { sourceType: "module" });
       });
     });
   }
 
-  pass('Expressions - BigInt (pass)', [
-    { code: '1n', options: { ranges: true } },
-    { code: '1n + 2333333n', options: { ranges: true } },
-    { code: '0xdead_BEEFn', options: { ranges: true, raw: true } },
+  pass("Expressions - BigInt (pass)", [
+    { code: "1n", options: { ranges: true } },
+    { code: "1n + 2333333n", options: { ranges: true } },
+    { code: "0xdead_BEEFn", options: { ranges: true, raw: true } },
   ]);
 });

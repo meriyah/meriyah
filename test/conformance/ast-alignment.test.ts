@@ -1,10 +1,12 @@
-import * as t from 'node:assert/strict';
-import * as acorn from 'acorn';
-import { it } from 'vitest';
-import type * as ESTree from '../../src/estree.ts';
-import * as meriyah from '../../src/meriyah.ts';
-import getTest262Fixtures, { type TestCase } from '../../test262/get-test262-fixtures.mjs';
-import { visitNode } from '../test-utils.ts';
+import * as t from "node:assert/strict";
+import * as acorn from "acorn";
+import { it } from "bun:test";
+import type * as ESTree from "../../src/estree.ts";
+import * as meriyah from "../../src/meriyah.ts";
+import getTest262Fixtures, {
+  type TestCase,
+} from "../../test262/get-test262-fixtures.mjs";
+import { visitNode } from "../test-utils.ts";
 
 const { TEST262_FILE } = process.env;
 
@@ -22,12 +24,16 @@ const MINIMUM_COMPARED_RATIO = 0.9;
 
 let comparedCount = 0;
 
+console.debug("Running AST alignment tests with Acorn");
+
 it(
-  'AST alignment with Acorn',
+  "AST alignment with Acorn",
   async () => {
     // For some unknown reason, can't run tests directly inside the `for..await..of` loop
     const tests = [];
-    for await (const testCase of getTest262Fixtures(TEST262_FILE ? [TEST262_FILE] : undefined)) {
+    for await (const testCase of getTest262Fixtures(
+      TEST262_FILE ? [TEST262_FILE] : undefined,
+    )) {
       tests.push(testCase);
     }
 
@@ -44,12 +50,12 @@ it(
       t.ok(
         tests.length >= MINIMUM_FIXTURE_COUNT,
         `Loaded ${tests.length} test262 fixtures, expected at least ${MINIMUM_FIXTURE_COUNT}. ` +
-          'Nothing is compared when the fixtures are missing, so this has to be checked separately from the ratio below.',
+          "Nothing is compared when the fixtures are missing, so this has to be checked separately from the ratio below.",
       );
       t.ok(
         comparedCount >= tests.length * MINIMUM_COMPARED_RATIO,
         `Compared ${comparedCount} of ${tests.length} test262 fixtures against Acorn, expected at least ${MINIMUM_COMPARED_RATIO * 100}%. ` +
-          'Fixtures Acorn cannot parse are skipped, so a drop means Acorn is no longer parsing them and this test is comparing nothing.',
+          "Fixtures Acorn cannot parse are skipped, so a drop means Acorn is no longer parsing them and this test is comparing nothing.",
       );
     }
   },
@@ -61,7 +67,7 @@ function runTest(testCase: TestCase) {
   try {
     acornAst = parseAcorn(testCase.contents, testCase.sourceType);
   } catch (error) {
-    if (error instanceof SyntaxError && 'loc' in error) {
+    if (error instanceof SyntaxError && "loc" in error) {
       return;
     }
     throw error;
@@ -88,7 +94,7 @@ function runTest(testCase: TestCase) {
   } catch (error) {
     if (!TEST262_FILE)
       console.log(
-        `Test faild, use this commmand to debug\n$ TEST262_FILE=${testCase.file} npx vitest test/test262-parser-tests/ast-alignment-test.ts`,
+        `Test faild, use this commmand to debug\n$ TEST262_FILE=${testCase.file} bun test ./test/conformance/ast-alignment.test.ts`,
       );
     console.error(testCase);
     throw error;
@@ -96,7 +102,7 @@ function runTest(testCase: TestCase) {
 }
 
 type MeriyahAst = ESTree.Program & { comments: ESTree.Comment[] };
-function parseMeriyah(text: string, sourceType: 'module' | 'script') {
+function parseMeriyah(text: string, sourceType: "module" | "script") {
   const comments: ESTree.Comment[] = [];
   const ast = meriyah.parse(text, {
     sourceType,
@@ -116,10 +122,10 @@ function parseMeriyah(text: string, sourceType: 'module' | 'script') {
 }
 
 type AcornAst = acorn.Program & { comments: acorn.Comment[] };
-function parseAcorn(text: string, sourceType: acorn.Options['sourceType']) {
+function parseAcorn(text: string, sourceType: acorn.Options["sourceType"]) {
   const comments: acorn.Comment[] = [];
   const ast = acorn.parse(text, {
-    ecmaVersion: 'latest',
+    ecmaVersion: "latest",
     sourceType,
     locations: true,
     ranges: true,
@@ -132,26 +138,29 @@ function parseAcorn(text: string, sourceType: acorn.Options['sourceType']) {
   return fixAcornAst(ast, text);
 }
 
-const getSingleLineCommentType = (comment: acorn.Comment, text: string): ESTree.CommentType => {
+const getSingleLineCommentType = (
+  comment: acorn.Comment,
+  text: string,
+): ESTree.CommentType => {
   const firstFourCharacters = text.slice(comment.start, comment.start + 4);
 
-  if (firstFourCharacters === '<!--') {
-    return 'HTMLOpen';
+  if (firstFourCharacters === "<!--") {
+    return "HTMLOpen";
   }
 
   const firstThreeCharacters = firstFourCharacters.slice(0, -1);
 
-  if (firstThreeCharacters === '-->') {
-    return 'HTMLClose';
+  if (firstThreeCharacters === "-->") {
+    return "HTMLClose";
   }
 
   const firstTwoCharacters = firstThreeCharacters.slice(0, -1);
 
-  if (firstTwoCharacters === '#!') {
-    return 'HashbangComment';
+  if (firstTwoCharacters === "#!") {
+    return "HashbangComment";
   }
 
-  return 'SingleLine';
+  return "SingleLine";
 };
 
 function fixAcornAst(ast: acorn.Program, text: string): MeriyahAst {
@@ -163,37 +172,37 @@ function fixAcornAst(ast: acorn.Program, text: string): MeriyahAst {
     };
 
     switch (node.type) {
-      case 'Block':
-        return Object.assign(node, { type: 'MultiLine' });
-      case 'Line': {
+      case "Block":
+        return Object.assign(node, { type: "MultiLine" });
+      case "Line": {
         const type = getSingleLineCommentType(node as acorn.Comment, text);
         return Object.assign(node, { type });
       }
-      case 'FunctionExpression':
-      case 'FunctionDeclaration':
+      case "FunctionExpression":
+      case "FunctionDeclaration":
         // Depreacted property https://github.com/acornjs/acorn/pull/1361
         if (node.expression === false) {
           delete node.expression;
         }
         return node;
-      case 'ArrowFunctionExpression':
+      case "ArrowFunctionExpression":
         // Not in ESTree
         if (node.id === null) {
           delete node.id;
         }
         return node;
-      case 'ImportDeclaration':
-      case 'ImportExpression':
-        if (!('phase' in node)) {
+      case "ImportDeclaration":
+      case "ImportExpression":
+        if (!("phase" in node)) {
           node.phase = null;
         }
         return node;
-      case 'ClassExpression':
-      case 'ClassDeclaration':
-      case 'AccessorProperty':
-      case 'PropertyDefinition':
-      case 'MethodDefinition':
-        if (!('decorators' in node)) {
+      case "ClassExpression":
+      case "ClassDeclaration":
+      case "AccessorProperty":
+      case "PropertyDefinition":
+      case "MethodDefinition":
+        if (!("decorators" in node)) {
           node.decorators = [];
         }
         return node;

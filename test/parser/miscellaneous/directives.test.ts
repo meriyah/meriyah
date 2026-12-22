@@ -1,10 +1,10 @@
-import * as t from 'node:assert/strict';
-import { outdent } from 'outdent';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
-import { fail, pass } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { outdent } from "outdent";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
+import { fail, pass } from "../../test-utils.ts";
 
-describe('Miscellaneous - Directives', () => {
+describe("Miscellaneous - Directives", () => {
   // A `"use strict"` directive only applies to its own code unit, so a legacy octal
   // in enclosing sloppy code must not be reported against a nested function's prologue.
   for (const sloppy of [
@@ -13,8 +13,8 @@ describe('Miscellaneous - Directives', () => {
     String.raw`"\08"`,
     String.raw`"\8"`,
     String.raw`"\9"`,
-    '08',
-    '09',
+    "08",
+    "09",
   ]) {
     for (const nested of [
       'function g() { "use strict"; }',
@@ -30,7 +30,10 @@ describe('Miscellaneous - Directives', () => {
       'class C { m() { "use strict"; } }',
       'class C { static m() { "use strict"; } }',
     ]) {
-      for (const source of [`5; ${sloppy}; ${nested}`, `function outer() { 5; ${sloppy}; ${nested} }`]) {
+      for (const source of [
+        `5; ${sloppy}; ${nested}`,
+        `function outer() { 5; ${sloppy}; ${nested} }`,
+      ]) {
         it(source, () => {
           t.doesNotThrow(() => {
             parseSource(source);
@@ -42,7 +45,13 @@ describe('Miscellaneous - Directives', () => {
 
   // The token right after a strict function or class body belongs to the enclosing code,
   // so it is scanned with the enclosing (sloppy) strictness.
-  for (const sloppy of [String.raw`"\145"`, String.raw`"\08"`, String.raw`"\8"`, '08', '0777']) {
+  for (const sloppy of [
+    String.raw`"\145"`,
+    String.raw`"\08"`,
+    String.raw`"\8"`,
+    "08",
+    "0777",
+  ]) {
     for (const nested of [
       'function g() { "use strict"; }',
       'function* g() { "use strict"; }',
@@ -50,11 +59,14 @@ describe('Miscellaneous - Directives', () => {
       'async function* g() { "use strict"; }',
       'x = function () { "use strict"; }',
       'x = () => { "use strict"; }',
-      'class C {}',
-      'class C { m() {} }',
-      'x = class {}',
+      "class C {}",
+      "class C { m() {} }",
+      "x = class {}",
     ]) {
-      for (const source of [`${nested}\n${sloppy}`, `function outer() { ${nested}\n${sloppy} }`]) {
+      for (const source of [
+        `${nested}\n${sloppy}`,
+        `function outer() { ${nested}\n${sloppy} }`,
+      ]) {
         it(source, () => {
           t.doesNotThrow(() => {
             parseSource(source);
@@ -69,7 +81,7 @@ describe('Miscellaneous - Directives', () => {
     '"use strict"; class C {}\n08',
     'function f() { "use strict"; function g() {}\n08 }',
     'function f() { "use strict"; class C {}\n08 }',
-    'class C { m() { function g() {}\n08 } }',
+    "class C { m() { function g() {}\n08 } }",
     'function g() { "use strict"; 08 }',
   ]) {
     it(source, () => {
@@ -79,7 +91,10 @@ describe('Miscellaneous - Directives', () => {
     });
   }
 
-  for (const source of ['class C {}\nl\\u0065t = 1', 'function f(){"use strict"}\nst\\u0061tic = 1']) {
+  for (const source of [
+    "class C {}\nl\\u0065t = 1",
+    'function f(){"use strict"}\nst\\u0061tic = 1',
+  ]) {
     it(source, () => {
       t.doesNotThrow(() => {
         parseSource(source);
@@ -201,7 +216,7 @@ describe('Miscellaneous - Directives', () => {
 
     it(`function foo() { ${text} }`, () => {
       t.throws(() => {
-        parseSource(`function foo() { ${text} }`, { sourceType: 'module' });
+        parseSource(`function foo() { ${text} }`, { sourceType: "module" });
       });
     });
   }
@@ -290,42 +305,69 @@ describe('Miscellaneous - Directives', () => {
 
     it(`/* comment in front */ ${text}`, () => {
       t.doesNotThrow(() => {
-        parseSource(`/* comment in front */ ${text}`, { webcompat: true, raw: true });
+        parseSource(`/* comment in front */ ${text}`, {
+          webcompat: true,
+          raw: true,
+        });
       });
     });
   }
 
-  for (const text of ['.foo', '[foo]', '()', '`x`', ' + x', '/f', '/f/g']) {
+  for (const text of [".foo", "[foo]", "()", "`x`", " + x", "/f", "/f/g"]) {
     t.throws(() => {
-      parseSource(`function f(){ "use strict" \n /* suffix = */   ${text} ; eval = 1; }`, { impliedStrict: true });
+      parseSource(
+        `function f(){ "use strict" \n /* suffix = */   ${text} ; eval = 1; }`,
+        { impliedStrict: true },
+      );
     });
   }
 
-  for (const text of ['foo', '++x', '--x', 'function f(){}', '{x}', ';', '25', 'true']) {
+  for (const text of [
+    "foo",
+    "++x",
+    "--x",
+    "function f(){}",
+    "{x}",
+    ";",
+    "25",
+    "true",
+  ]) {
     t.throws(() => {
       parseSource(`function f(){ "use strict" \n  ${text} ; eval = 1; }`);
     });
   }
 
-  fail('Miscellaneous - Directives (fail)', [
+  fail("Miscellaneous - Directives (fail)", [
     '"use strict"; var static;',
     String.raw`\u0061sync function f(){}`,
     String.raw`"use strict" "Hello\312World"`,
     '"use strict" \n "Hello\\312World"',
     String.raw`function a() { "use strict" "Hello\312World" }`,
     'function a() { "use strict" \n "Hello\\312World" }',
-    { code: String.raw`"use strict" + "Hello\312World"`, options: { ranges: true, raw: true, sourceType: 'module' } },
+    {
+      code: String.raw`"use strict" + "Hello\312World"`,
+      options: { ranges: true, raw: true, sourceType: "module" },
+    },
   ]);
 
-  pass('Miscellaneous - Directives (pass)', [
-    { code: String.raw`"use strict" + "Hello\312World"`, options: { ranges: true, raw: true } },
-    { code: '("use strict"); foo = 42;', options: { sourceType: 'module', ranges: true, raw: true } },
-    { code: String.raw`"use strict", "Hello\312World"`, options: { ranges: true, raw: true } },
+  pass("Miscellaneous - Directives (pass)", [
+    {
+      code: String.raw`"use strict" + "Hello\312World"`,
+      options: { ranges: true, raw: true },
+    },
+    {
+      code: '("use strict"); foo = 42;',
+      options: { sourceType: "module", ranges: true, raw: true },
+    },
+    {
+      code: String.raw`"use strict", "Hello\312World"`,
+      options: { ranges: true, raw: true },
+    },
     { code: '"use asm" \n "use strict"', options: { ranges: true, raw: true } },
     { code: '"use strict"; + 1', options: { ranges: true } },
     { code: '("use strict"); foo = 42;', options: { ranges: true } },
     '"\\u0061b"\n"c\\u0064"',
-    { code: '"\\u0061b"\n"c\\u0064"', options: { sourceType: 'module' } },
+    { code: '"\\u0061b"\n"c\\u0064"', options: { sourceType: "module" } },
     // A line break doesn't end the directive when the next token continues the expression
     { code: '"use strict"\n+1; with (a) {}', options: { ranges: true } },
     'function f() { "use strict"\n.length; with (a) {} }',
@@ -336,6 +378,6 @@ describe('Miscellaneous - Directives', () => {
     // The directive prologue ends at the first statement that isn't just a string literal
     { code: '"a" + 1;\n"use strict"; with (a) {}', options: { ranges: true } },
     'function f() { "a".x; "use strict"; with (a) {} }',
-    { code: '"a" + 1;\n"b"', options: { sourceType: 'module' } },
+    { code: '"a" + 1;\n"b"', options: { sourceType: "module" } },
   ]);
 });

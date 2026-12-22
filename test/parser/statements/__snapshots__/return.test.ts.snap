@@ -1,321 +1,24 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Return > Statements - Return (fail) > () => return 1`] = `
-"SyntaxError [1:6-1:12]: Unexpected token: 'return'
-> 1 | () => return
-    |       ^^^^^^ Unexpected token: 'return'"
-`;
-
-exports[`Statements - Return > Statements - Return (fail) > *() => {return} 1`] = `
-"SyntaxError [1:0-1:1]: Unexpected token: '*'
-> 1 | *() => {return}
-    | ^ Unexpected token: '*'"
-`;
-
-exports[`Statements - Return > Statements - Return (fail) > return 1`] = `
+exports[`Statements - Return Statements - Return (fail) return 1`] = `
 "SyntaxError [1:0-1:6]: Illegal return statement
 > 1 | return
     | ^^^^^^ Illegal return statement"
 `;
 
-exports[`Statements - Return > Statements - Return (pass) > () => {return} 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": false,
-        "body": {
-          "body": [
-            {
-              "argument": null,
-              "type": "ReturnStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "expression": false,
-        "generator": false,
-        "params": [],
-        "type": "ArrowFunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Return Statements - Return (fail) () => return 1`] = `
+"SyntaxError [1:6-1:12]: Unexpected token: 'return'
+> 1 | () => return
+    |       ^^^^^^ Unexpected token: 'return'"
 `;
 
-exports[`Statements - Return > Statements - Return (pass) > (a, b) => {return} 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": false,
-        "body": {
-          "body": [
-            {
-              "argument": null,
-              "type": "ReturnStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "expression": false,
-        "generator": false,
-        "params": [
-          {
-            "name": "a",
-            "type": "Identifier",
-          },
-          {
-            "name": "b",
-            "type": "Identifier",
-          },
-        ],
-        "type": "ArrowFunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Return Statements - Return (fail) *() => {return} 1`] = `
+"SyntaxError [1:0-1:1]: Unexpected token: '*'
+> 1 | *() => {return}
+    | ^ Unexpected token: '*'"
 `;
 
-exports[`Statements - Return > Statements - Return (pass) > //
-function a() {
-    return;
-}; 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-    {
-      "type": "EmptyStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > {return} 1`] = `
-{
-  "body": [
-    {
-      "body": [
-        {
-          "argument": null,
-          "type": "ReturnStatement",
-        },
-      ],
-      "type": "BlockStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > async function f(){ return; } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > class x { constructor(){ return }} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "key": {
-              "name": "constructor",
-              "type": "Identifier",
-            },
-            "kind": "constructor",
-            "static": false,
-            "type": "MethodDefinition",
-            "value": {
-              "async": false,
-              "body": {
-                "body": [
-                  {
-                    "argument": null,
-                    "type": "ReturnStatement",
-                  },
-                ],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "type": "ClassBody",
-      },
-      "id": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "superClass": null,
-      "type": "ClassDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > class x {foo(){ return }} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "key": {
-              "name": "foo",
-              "type": "Identifier",
-            },
-            "kind": "method",
-            "static": false,
-            "type": "MethodDefinition",
-            "value": {
-              "async": false,
-              "body": {
-                "body": [
-                  {
-                    "argument": null,
-                    "type": "ReturnStatement",
-                  },
-                ],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "type": "ClassBody",
-      },
-      "id": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "superClass": null,
-      "type": "ClassDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function *f() { return } 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function *f() { return } 2`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function a() { return a, b, c; } 1`] = `
+exports[`Statements - Return Statements - Return (pass) function a() { return a, b, c; } 1`] = `
 {
   "body": [
     {
@@ -413,7 +116,469 @@ exports[`Statements - Return > Statements - Return (pass) > function a() { retur
 }
 `;
 
-exports[`Statements - Return > Statements - Return (pass) > function a(x) { return x+y; } 1`] = `
+exports[`Statements - Return Statements - Return (pass) x => {return} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "argument": null,
+              "type": "ReturnStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "x",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) (a, b) => {return} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "argument": null,
+              "type": "ReturnStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function *f() { return } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) {return} 1`] = `
+{
+  "body": [
+    {
+      "body": [
+        {
+          "argument": null,
+          "type": "ReturnStatement",
+        },
+      ],
+      "type": "BlockStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function f(){   {return}    } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "body": [
+              {
+                "argument": null,
+                "type": "ReturnStatement",
+              },
+            ],
+            "type": "BlockStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function f(){   return 15;    } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": {
+              "type": "Literal",
+              "value": 15,
+            },
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function *f() { return } 2`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) async function f(){ return; } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) class x { constructor(){ return }} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "argument": null,
+                    "type": "ReturnStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) class x {foo(){ return }} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "foo",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "argument": null,
+                    "type": "ReturnStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) () => {return} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "argument": null,
+              "type": "ReturnStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function f(){   return;return    }; 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+    {
+      "type": "EmptyStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function f(){   return
+return   } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) //
+function a() {
+    return;
+}; 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "argument": null,
+            "type": "ReturnStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+    {
+      "type": "EmptyStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Return Statements - Return (pass) function a(x) { return x+y; } 1`] = `
 {
   "body": [
     {
@@ -597,171 +762,6 @@ exports[`Statements - Return > Statements - Return (pass) > function a(x) { retu
   ],
   "sourceType": "script",
   "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function f(){   {return}    } 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "body": [
-              {
-                "argument": null,
-                "type": "ReturnStatement",
-              },
-            ],
-            "type": "BlockStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function f(){   return
-return   } 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function f(){   return 15;    } 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": {
-              "type": "Literal",
-              "value": 15,
-            },
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > function f(){   return;return    }; 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-          {
-            "argument": null,
-            "type": "ReturnStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-    {
-      "type": "EmptyStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Return > Statements - Return (pass) > x => {return} 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": false,
-        "body": {
-          "body": [
-            {
-              "argument": null,
-              "type": "ReturnStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "expression": false,
-        "generator": false,
-        "params": [
-          {
-            "name": "x",
-            "type": "Identifier",
-          },
-        ],
-        "type": "ArrowFunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
   "type": "Program",
 }
 `;

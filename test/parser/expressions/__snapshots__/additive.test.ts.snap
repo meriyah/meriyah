@@ -1,27 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Additive > Expressions - Additive (pass) > --a 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "--",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Additive > Expressions - Additive (pass) > async = a + await;  a = async++; 1`] = `
+exports[`Expressions - Additive Expressions - Additive (pass) async = a + await;  a = async++; 1`] = `
 {
   "body": [
     {
@@ -73,7 +52,7 @@ exports[`Expressions - Additive > Expressions - Additive (pass) > async = a + aw
 }
 `;
 
-exports[`Expressions - Additive > Expressions - Additive (pass) > d = a + b;  a = b; 1`] = `
+exports[`Expressions - Additive Expressions - Additive (pass) d = a + b;  a = b; 1`] = `
 {
   "body": [
     {
@@ -182,6 +161,27 @@ exports[`Expressions - Additive > Expressions - Additive (pass) > d = a + b;  a 
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Additive Expressions - Additive (pass) --a 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "--",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;
