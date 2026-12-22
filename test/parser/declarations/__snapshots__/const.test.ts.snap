@@ -1,6 +1,156 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Declarations - const > Declarations - const (fail) > const
+exports[`Declarations - const Declarations - const (fail) const {foo,,} = x; 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: ','
+> 1 | const {foo,,} = x;
+    |            ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [.x] = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: '.'
+> 1 | const [.x] = obj;
+    |        ^ Unexpected token: '.'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [..x] = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: '.'
+> 1 | const [..x] = obj;
+    |        ^ Unexpected token: '.'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...] = obj; 1`] = `
+"SyntaxError [1:10-1:11]: The rest operator is missing an argument
+> 1 | const [...] = obj;
+    |           ^ The rest operator is missing an argument"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [... ...foo] = obj; 1`] = `
+"SyntaxError [1:11-1:14]: Unexpected token: '...'
+> 1 | const [... ...foo] = obj;
+    |            ^^^ Unexpected token: '...'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...[a, b],,] = obj; 1`] = `
+"SyntaxError [1:20-1:21]: The binding declaration is not destructible
+> 1 | const [...[a, b],,] = obj;
+    |                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...foo,] = obj; 1`] = `
+"SyntaxError [1:16-1:17]: The binding declaration is not destructible
+> 1 | const [...foo,] = obj;
+    |                 ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) for (const {};;); 1`] = `
+"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+> 1 | for (const {};;);
+    |              ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {}; 1`] = `
+"SyntaxError [1:8-1:9]: Missing initializer in const declaration
+> 1 | const {};
+    |         ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo; 1`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo;
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) do const x = 1; while (false) 1`] = `
+"SyntaxError [1:3-1:8]: Unexpected token: 'const'
+> 1 | do const x = 1; while (false)
+    |    ^^^^^ Unexpected token: 'const'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) while (false) const x = 1; 1`] = `
+"SyntaxError [1:14-1:19]: Unexpected token: 'const'
+> 1 | while (false) const x = 1;
+    |               ^^^^^ Unexpected token: 'const'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) label: const x; 1`] = `
+"SyntaxError [1:7-1:12]: Unexpected token: 'const'
+> 1 | label: const x;
+    |        ^^^^^ Unexpected token: 'const'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) while (false) const x; 1`] = `
+"SyntaxError [1:14-1:19]: Unexpected token: 'const'
+> 1 | while (false) const x;
+    |               ^^^^^ Unexpected token: 'const'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...x = []] = []; 1`] = `
+"SyntaxError [1:18-1:19]: The binding declaration is not destructible
+> 1 | const [...x = []] = [];
+    |                   ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...[x], y] = [1, 2, 3]; 1`] = `
+"SyntaxError [1:18-1:19]: The binding declaration is not destructible
+> 1 | const [...[x], y] = [1, 2, 3];
+    |                   ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const x, y = 1; 1`] = `
+"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+> 1 | const x, y = 1;
+    |        ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) do const x = 1; while (false) 2`] = `
+"SyntaxError [1:3-1:8]: Unexpected token: 'const'
+> 1 | do const x = 1; while (false)
+    |    ^^^^^ Unexpected token: 'const'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...{ x }, y] = [1, 2, 3]; 1`] = `
+"SyntaxError [1:20-1:21]: The binding declaration is not destructible
+> 1 | const [...{ x }, y] = [1, 2, 3];
+    |                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...x, y] = [1, 2, 3]; 1`] = `
+"SyntaxError [1:16-1:17]: The binding declaration is not destructible
+> 1 | const [...x, y] = [1, 2, 3];
+    |                 ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const { foo: enum } = bar(); 1`] = `
+"SyntaxError [1:13-1:17]: Unexpected token: 'enum'
+> 1 | const { foo: enum } = bar();
+    |              ^^^^ Unexpected token: 'enum'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) function foo({ bar: enum }) {} 1`] = `
+"SyntaxError [1:20-1:24]: Unexpected token: 'enum'
+> 1 | function foo({ bar: enum }) {}
+    |                     ^^^^ Unexpected token: 'enum'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo 1`] = `
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
+> 1 | const foo
+    |       ^^^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo, bar; 1`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo, bar;
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo, bar 1`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo, bar
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const
 foo 1`] = `
 "SyntaxError [2:0-2:3]: Missing initializer in const declaration
   1 | const
@@ -8,7 +158,7 @@ foo 1`] = `
     | ^^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const
+exports[`Declarations - const Declarations - const (fail) const
 foo() 1`] = `
 "SyntaxError [2:3-2:4]: Missing initializer in const declaration
   1 | const
@@ -16,497 +166,403 @@ foo() 1`] = `
     |    ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const [(x)] = [] 1`] = `
-"SyntaxError [1:12-1:13]: The binding declaration is not destructible
-> 1 | const [(x)] = []
-    |             ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [++a] = []; 1`] = `
-"SyntaxError [1:12-1:13]: The binding declaration is not destructible
-> 1 | const [++a] = [];
-    |             ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [... ...foo] = obj; 1`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: '...'
-> 1 | const [... ...foo] = obj;
-    |            ^^^ Unexpected token: '...'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [... ...foo] = obj; 2`] = `
-"SyntaxError [1:11-1:14]: Unexpected token: '...'
-> 1 | const [... ...foo] = obj;
-    |            ^^^ Unexpected token: '...'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...,] = obj; 1`] = `
-"SyntaxError [1:10-1:11]: Unexpected token: ','
-> 1 | const [...,] = obj;
-    |           ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...[a, b],,] = obj; 1`] = `
-"SyntaxError [1:20-1:21]: The binding declaration is not destructible
-> 1 | const [...[a, b],,] = obj;
-    |                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...[foo + bar]] = obj; 1`] = `
-"SyntaxError [1:23-1:24]: The binding declaration is not destructible
-> 1 | const [...[foo + bar]] = obj;
-    |                        ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...[foo, bar],,] = obj; 1`] = `
-"SyntaxError [1:24-1:25]: The binding declaration is not destructible
-> 1 | const [...[foo, bar],,] = obj;
-    |                         ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...[foo, bar],] = obj; 1`] = `
-"SyntaxError [1:23-1:24]: The binding declaration is not destructible
-> 1 | const [...[foo, bar],] = obj;
-    |                        ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...[x], y] = [1, 2, 3]; 1`] = `
-"SyntaxError [1:18-1:19]: The binding declaration is not destructible
-> 1 | const [...[x], y] = [1, 2, 3];
-    |                   ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...] = obj; 1`] = `
-"SyntaxError [1:10-1:11]: The rest operator is missing an argument
-> 1 | const [...] = obj;
-    |           ^ The rest operator is missing an argument"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...] = obj; 2`] = `
-"SyntaxError [1:10-1:11]: The rest operator is missing an argument
-> 1 | const [...] = obj;
-    |           ^ The rest operator is missing an argument"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...{ x }, y] = [1, 2, 3]; 1`] = `
-"SyntaxError [1:20-1:21]: The binding declaration is not destructible
-> 1 | const [...{ x }, y] = [1, 2, 3];
-    |                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...a, b] = []; 1`] = `
-"SyntaxError [1:16-1:17]: The binding declaration is not destructible
-> 1 | const [...a, b] = [];
-    |                 ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...bar = foo] = obj; 1`] = `
-"SyntaxError [1:21-1:22]: The binding declaration is not destructible
-> 1 | const [...bar = foo] = obj;
-    |                      ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...foo, bar] = obj; 1`] = `
-"SyntaxError [1:20-1:21]: The binding declaration is not destructible
-> 1 | const [...foo, bar] = obj;
-    |                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...foo,,] = obj; 1`] = `
-"SyntaxError [1:17-1:18]: The binding declaration is not destructible
-> 1 | const [...foo,,] = obj;
-    |                  ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...foo,] = obj; 1`] = `
-"SyntaxError [1:16-1:17]: The binding declaration is not destructible
-> 1 | const [...foo,] = obj;
-    |                 ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...foo,] = obj; 2`] = `
-"SyntaxError [1:16-1:17]: The binding declaration is not destructible
-> 1 | const [...foo,] = obj;
-    |                 ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...x = []] = []; 1`] = `
-"SyntaxError [1:18-1:19]: The binding declaration is not destructible
-> 1 | const [...x = []] = [];
-    |                   ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [...x, y] = [1, 2, 3]; 1`] = `
-"SyntaxError [1:16-1:17]: The binding declaration is not destructible
-> 1 | const [...x, y] = [1, 2, 3];
-    |                 ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [..x] = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: '.'
-> 1 | const [..x] = obj;
-    |        ^ Unexpected token: '.'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [..x] = obj; 2`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: '.'
-> 1 | const [..x] = obj;
-    |        ^ Unexpected token: '.'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [.x] = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: '.'
-> 1 | const [.x] = obj;
-    |        ^ Unexpected token: '.'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [.x] = obj; 2`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: '.'
-> 1 | const [.x] = obj;
-    |        ^ Unexpected token: '.'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [[(a)], ((((((([b])))))))] = [[],[]]; 1`] = `
-"SyntaxError [1:33-1:34]: The binding declaration is not destructible
-> 1 | const [[(a)], ((((((([b])))))))] = [[],[]];
-    |                                  ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [1, a] = []; 1`] = `
-"SyntaxError [1:13-1:14]: The binding declaration is not destructible
-> 1 | const [1, a] = [];
-    |              ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [a)] = []; 1`] = `
-"SyntaxError [1:8-1:9]: Expected ']'
-> 1 | const [a)] = [];
-    |         ^ Expected ']'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [a, let, b] = [1, 2, 3]; 1`] = `
-"SyntaxError [1:13-1:14]: 'A lexical declaration can't define a 'let' binding
-> 1 | const [a, let, b] = [1, 2, 3];
-    |              ^ 'A lexical declaration can't define a 'let' binding"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [a--] = []; 1`] = `
-"SyntaxError [1:12-1:13]: The binding declaration is not destructible
-> 1 | const [a--] = [];
-    |             ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [foo = x]; 1`] = `
-"SyntaxError [1:15-1:16]: Missing initializer in const declaration
-> 1 | const [foo = x];
-    |                ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [foo:bar] = obj; 1`] = `
-"SyntaxError [1:10-1:11]: Expected ']'
-> 1 | const [foo:bar] = obj;
-    |           ^ Expected ']'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [foo] = arr, bar; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const [foo] = arr, bar; 1`] = `
 "SyntaxError [1:22-1:23]: Missing initializer in const declaration
 > 1 | const [foo] = arr, bar;
     |                       ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const [foo], bar; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
-> 1 | const [foo], bar;
-    |            ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [foo]; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
-> 1 | const [foo];
-    |            ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const [x]
-of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const [x]
-> 2 | of
-    | ^^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const { foo: enum } = bar(); 1`] = `
-"SyntaxError [1:13-1:17]: Unexpected token: 'enum'
-> 1 | const { foo: enum } = bar();
-    |              ^^^^ Unexpected token: 'enum'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {,,} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ','
-> 1 | const {,,} = obj;
-    |        ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {,,x} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ','
-> 1 | const {,,x} = obj;
-    |        ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {,} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ','
-> 1 | const {,} = obj;
-    |        ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {,x} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ','
-> 1 | const {,x} = obj;
-    |        ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...[a]} = x 1`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...[a]} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...[a]} = x 2`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...[a]} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...{a}} = x 1`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...{a}} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...{a}} = x 2`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...{a}} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...a+b} = x 1`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...a+b} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {...a=b} = x 1`] = `
-"SyntaxError [1:15-1:16]: The binding declaration is not destructible
-> 1 | const {...a=b} = x
-    |                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {[x] = y} = z; 1`] = `
-"SyntaxError [1:11-1:12]: A computed property name must be followed by a colon or paren
-> 1 | const {[x] = y} = z;
-    |            ^ A computed property name must be followed by a colon or paren"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {[x] = y} = z; 2`] = `
-"SyntaxError [1:11-1:12]: A computed property name must be followed by a colon or paren
-> 1 | const {[x] = y} = z;
-    |            ^ A computed property name must be followed by a colon or paren"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {[x]: y = z}; 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
-> 1 | const {[x]: y = z};
-    |                   ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {[x]: y}; 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
-> 1 | const {[x]: y};
-    |               ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {[x]} = z; 1`] = `
-"SyntaxError [1:10-1:11]: A computed property name must be followed by a colon or paren
-> 1 | const {[x]} = z;
-    |           ^ A computed property name must be followed by a colon or paren"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {}; 1`] = `
-"SyntaxError [1:8-1:9]: Missing initializer in const declaration
-> 1 | const {};
-    |         ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {a:=c} = z; 1`] = `
-"SyntaxError [1:9-1:10]: Unexpected token: '='
-> 1 | const {a:=c} = z;
-    |          ^ Unexpected token: '='"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {foo,,} = x; 1`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: ','
-> 1 | const {foo,,} = x;
-    |            ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {let} = 1; 1`] = `
-"SyntaxError [1:10-1:11]: 'A lexical declaration can't define a 'let' binding
-> 1 | const {let} = 1;
-    |           ^ 'A lexical declaration can't define a 'let' binding"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x,, y} = obj; 1`] = `
-"SyntaxError [1:9-1:10]: Unexpected token: ','
-> 1 | const {x,, y} = obj;
-    |          ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x,,} = obj; 1`] = `
-"SyntaxError [1:9-1:10]: Unexpected token: ','
-> 1 | const {x,,} = obj;
-    |          ^ Unexpected token: ','"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x:y=z} = obj, {a:b=c}; 1`] = `
-"SyntaxError [1:28-1:29]: Missing initializer in const declaration
-> 1 | const {x:y=z} = obj, {a:b=c};
-    |                             ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x:y=z}; 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in const declaration
-> 1 | const {x:y=z};
-    |              ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x=y}; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
-> 1 | const {x=y};
-    |            ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x}
-of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const {x}
-> 2 | of
-    | ^^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x} = a, obj; 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
-> 1 | const {x} = a, obj;
-    |                   ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x}, {y} = z; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const {x}, {y} = z;
-    |          ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x}, y; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const {x}, y;
-    |          ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const {x}; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const {x};
-    |          ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const 1`] = `
-"SyntaxError [1:0-1:5]: Unexpected token: 'end of source'
-> 1 | const
-    | ^^^^^ Unexpected token: 'end of source'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const a = 2, 1`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: 'end of source'
-> 1 | const a = 2,
-    |            ^ Unexpected token: 'end of source'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const a, [...x] = y 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
-> 1 | const a, [...x] = y
-    |        ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const const 1`] = `
-"SyntaxError [1:6-1:11]: Invalid keyword
-> 1 | const const
-    |       ^^^^^ Invalid keyword"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const foo =x, bar; 1`] = `
-"SyntaxError [1:17-1:18]: Missing initializer in const declaration
-> 1 | const foo =x, bar;
-    |                  ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const foo 1`] = `
-"SyntaxError [1:6-1:9]: Missing initializer in const declaration
-> 1 | const foo
-    |       ^^^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const foo, [bar] = arr2; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const foo, [bar] = arr2; 1`] = `
 "SyntaxError [1:9-1:10]: Missing initializer in const declaration
 > 1 | const foo, [bar] = arr2;
     |          ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo, [bar]; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const [foo]; 1`] = `
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+> 1 | const [foo];
+    |            ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [foo = x]; 1`] = `
+"SyntaxError [1:15-1:16]: Missing initializer in const declaration
+> 1 | const [foo = x];
+    |                ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [foo], bar; 1`] = `
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+> 1 | const [foo], bar;
+    |            ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo, [bar]; 1`] = `
 "SyntaxError [1:9-1:10]: Missing initializer in const declaration
 > 1 | const foo, [bar];
     |          ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo, bar = x; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const [foo:bar] = obj; 1`] = `
+"SyntaxError [1:10-1:11]: Expected ']'
+> 1 | const [foo:bar] = obj;
+    |           ^ Expected ']'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...foo, bar] = obj; 1`] = `
+"SyntaxError [1:20-1:21]: The binding declaration is not destructible
+> 1 | const [...foo, bar] = obj;
+    |                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...foo,] = obj; 2`] = `
+"SyntaxError [1:16-1:17]: The binding declaration is not destructible
+> 1 | const [...foo,] = obj;
+    |                 ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...foo,,] = obj; 1`] = `
+"SyntaxError [1:17-1:18]: The binding declaration is not destructible
+> 1 | const [...foo,,] = obj;
+    |                  ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...[foo + bar]] = obj; 1`] = `
+"SyntaxError [1:23-1:24]: The binding declaration is not destructible
+> 1 | const [...[foo + bar]] = obj;
+    |                        ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...[foo, bar],] = obj; 1`] = `
+"SyntaxError [1:23-1:24]: The binding declaration is not destructible
+> 1 | const [...[foo, bar],] = obj;
+    |                        ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...[foo, bar],,] = obj; 1`] = `
+"SyntaxError [1:24-1:25]: The binding declaration is not destructible
+> 1 | const [...[foo, bar],,] = obj;
+    |                         ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...bar = foo] = obj; 1`] = `
+"SyntaxError [1:21-1:22]: The binding declaration is not destructible
+> 1 | const [...bar = foo] = obj;
+    |                      ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [... ...foo] = obj; 2`] = `
+"SyntaxError [1:11-1:14]: Unexpected token: '...'
+> 1 | const [... ...foo] = obj;
+    |            ^^^ Unexpected token: '...'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...] = obj; 2`] = `
+"SyntaxError [1:10-1:11]: The rest operator is missing an argument
+> 1 | const [...] = obj;
+    |           ^ The rest operator is missing an argument"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const const 1`] = `
+"SyntaxError [1:6-1:11]: Invalid keyword
+> 1 | const const
+    |       ^^^^^ Invalid keyword"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const 1`] = `
+"SyntaxError [1:0-1:5]: Unexpected token: 'end of source'
+> 1 | const
+    | ^^^^^ Unexpected token: 'end of source'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const a = 2, 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: 'end of source'
+> 1 | const a = 2,
+    |            ^ Unexpected token: 'end of source'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...,] = obj; 1`] = `
+"SyntaxError [1:10-1:11]: Unexpected token: ','
+> 1 | const [...,] = obj;
+    |           ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [.x] = obj; 2`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: '.'
+> 1 | const [.x] = obj;
+    |        ^ Unexpected token: '.'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [..x] = obj; 2`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: '.'
+> 1 | const [..x] = obj;
+    |        ^ Unexpected token: '.'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {,} = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ','
+> 1 | const {,} = obj;
+    |        ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {,,} = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ','
+> 1 | const {,,} = obj;
+    |        ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x,,} = obj; 1`] = `
+"SyntaxError [1:9-1:10]: Unexpected token: ','
+> 1 | const {x,,} = obj;
+    |          ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {,x} = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ','
+> 1 | const {,x} = obj;
+    |        ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {,,x} = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ','
+> 1 | const {,,x} = obj;
+    |        ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x,, y} = obj; 1`] = `
+"SyntaxError [1:9-1:10]: Unexpected token: ','
+> 1 | const {x,, y} = obj;
+    |          ^ Unexpected token: ','"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x} = a, obj; 1`] = `
+"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+> 1 | const {x} = a, obj;
+    |                   ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const x, {y} = obj; 1`] = `
+"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+> 1 | const x, {y} = obj;
+    |        ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x}; 1`] = `
 "SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo, bar = x;
+> 1 | const {x};
     |          ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo, bar 1`] = `
+exports[`Declarations - const Declarations - const (fail) const {x}, {y} = z; 1`] = `
 "SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo, bar
+> 1 | const {x}, {y} = z;
     |          ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo, bar; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const x, {y}; 1`] = `
+"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+> 1 | const x, {y};
+    |        ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x}, y; 1`] = `
 "SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo, bar;
+> 1 | const {x}, y;
     |          ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo, bar; 2`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo, bar;
-    |          ^ Missing initializer in const declaration"
+exports[`Declarations - const Declarations - const (fail) const x = y, {z}; 1`] = `
+"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+> 1 | const x = y, {z};
+    |                 ^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const foo; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo;
-    |          ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const foo; 2`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
-> 1 | const foo;
-    |          ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const let = 1; 1`] = `
+exports[`Declarations - const Declarations - const (fail) const let = 1; 1`] = `
 "SyntaxError [1:6-1:9]: Unexpected strict mode reserved word
 > 1 | const let = 1;
     |       ^^^ Unexpected strict mode reserved word"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const x
+exports[`Declarations - const Declarations - const (fail) let let = 1; 1`] = `
+"SyntaxError [1:4-1:7]: Unexpected strict mode reserved word
+> 1 | let let = 1;
+    |     ^^^ Unexpected strict mode reserved word"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x=y}; 1`] = `
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+> 1 | const {x=y};
+    |            ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x:y=z}; 1`] = `
+"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+> 1 | const {x:y=z};
+    |              ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {x:y=z} = obj, {a:b=c}; 1`] = `
+"SyntaxError [1:28-1:29]: Missing initializer in const declaration
+> 1 | const {x:y=z} = obj, {a:b=c};
+    |                             ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {a:=c} = z; 1`] = `
+"SyntaxError [1:9-1:10]: Unexpected token: '='
+> 1 | const {a:=c} = z;
+    |          ^ Unexpected token: '='"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {[x] = y} = z; 1`] = `
+"SyntaxError [1:11-1:12]: A computed property name must be followed by a colon or paren
+> 1 | const {[x] = y} = z;
+    |            ^ A computed property name must be followed by a colon or paren"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {[x]: y}; 1`] = `
+"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+> 1 | const {[x]: y};
+    |               ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {[x]} = z; 1`] = `
+"SyntaxError [1:10-1:11]: A computed property name must be followed by a colon or paren
+> 1 | const {[x]} = z;
+    |           ^ A computed property name must be followed by a colon or paren"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {[x] = y} = z; 2`] = `
+"SyntaxError [1:11-1:12]: A computed property name must be followed by a colon or paren
+> 1 | const {[x] = y} = z;
+    |            ^ A computed property name must be followed by a colon or paren"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {[x]: y = z}; 1`] = `
+"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+> 1 | const {[x]: y = z};
+    |                   ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...[a]} = x 1`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...[a]} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...{a}} = x 1`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...{a}} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...[a]} = x 2`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...[a]} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...{a}} = x 2`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...{a}} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...a=b} = x 1`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...a=b} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {...a+b} = x 1`] = `
+"SyntaxError [1:15-1:16]: The binding declaration is not destructible
+> 1 | const {...a+b} = x
+    |                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [(x)] = [] 1`] = `
+"SyntaxError [1:12-1:13]: The binding declaration is not destructible
+> 1 | const [(x)] = []
+    |             ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const a, [...x] = y 1`] = `
+"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+> 1 | const a, [...x] = y
+    |        ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo; 2`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo;
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo, bar = x; 1`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo, bar = x;
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [a)] = []; 1`] = `
+"SyntaxError [1:8-1:9]: Expected ']'
+> 1 | const [a)] = [];
+    |         ^ Expected ']'"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [[(a)], ((((((([b])))))))] = [[],[]]; 1`] = `
+"SyntaxError [1:33-1:34]: The binding declaration is not destructible
+> 1 | const [[(a)], ((((((([b])))))))] = [[],[]];
+    |                                  ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [a--] = []; 1`] = `
+"SyntaxError [1:12-1:13]: The binding declaration is not destructible
+> 1 | const [a--] = [];
+    |             ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [++a] = []; 1`] = `
+"SyntaxError [1:12-1:13]: The binding declaration is not destructible
+> 1 | const [++a] = [];
+    |             ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [1, a] = []; 1`] = `
+"SyntaxError [1:13-1:14]: The binding declaration is not destructible
+> 1 | const [1, a] = [];
+    |              ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [...a, b] = []; 1`] = `
+"SyntaxError [1:16-1:17]: The binding declaration is not destructible
+> 1 | const [...a, b] = [];
+    |                 ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo =x, bar; 1`] = `
+"SyntaxError [1:17-1:18]: Missing initializer in const declaration
+> 1 | const foo =x, bar;
+    |                  ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo, bar; 2`] = `
+"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+> 1 | const foo, bar;
+    |          ^ Missing initializer in const declaration"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const [a, let, b] = [1, 2, 3]; 1`] = `
+"SyntaxError [1:13-1:14]: 'A lexical declaration can't define a 'let' binding
+> 1 | const [a, let, b] = [1, 2, 3];
+    |              ^ 'A lexical declaration can't define a 'let' binding"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const {let} = 1; 1`] = `
+"SyntaxError [1:10-1:11]: 'A lexical declaration can't define a 'let' binding
+> 1 | const {let} = 1;
+    |           ^ 'A lexical declaration can't define a 'let' binding"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const x
 of 1`] = `
 "SyntaxError [2:0-2:2]: Missing initializer in const declaration
   1 | const x
@@ -514,7 +570,7 @@ of 1`] = `
     | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const x = 1, y
+exports[`Declarations - const Declarations - const (fail) const x = 1, y
 of 1`] = `
 "SyntaxError [2:0-2:2]: Missing initializer in const declaration
   1 | const x = 1, y
@@ -522,75 +578,23 @@ of 1`] = `
     | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > const x = y, {z}; 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
-> 1 | const x = y, {z};
-    |                 ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const x, {y} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
-> 1 | const x, {y} = obj;
-    |        ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const x, {y}; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
-> 1 | const x, {y};
-    |        ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > const x, y = 1; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
-> 1 | const x, y = 1;
-    |        ^ Missing initializer in const declaration"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > do const x = 1; while (false) 1`] = `
-"SyntaxError [1:3-1:8]: Unexpected token: 'const'
-> 1 | do const x = 1; while (false)
-    |    ^^^^^ Unexpected token: 'const'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > do const x = 1; while (false) 2`] = `
-"SyntaxError [1:3-1:8]: Unexpected token: 'const'
-> 1 | do const x = 1; while (false)
-    |    ^^^^^ Unexpected token: 'const'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > export const x
+exports[`Declarations - const Declarations - const (fail) const [x]
 of 1`] = `
 "SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | export const x
+  1 | const [x]
 > 2 | of
     | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > for (const {};;); 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in const declaration
-> 1 | for (const {};;);
-    |              ^ Missing initializer in const declaration"
+exports[`Declarations - const Declarations - const (fail) const {x}
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | const {x}
+> 2 | of
+    | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > function foo({ bar: enum }) {} 1`] = `
-"SyntaxError [1:20-1:24]: Unexpected token: 'enum'
-> 1 | function foo({ bar: enum }) {}
-    |                     ^^^^ Unexpected token: 'enum'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > label: const x; 1`] = `
-"SyntaxError [1:7-1:12]: Unexpected token: 'const'
-> 1 | label: const x;
-    |        ^^^^^ Unexpected token: 'const'"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > let let = 1; 1`] = `
-"SyntaxError [1:4-1:7]: Unexpected strict mode reserved word
-> 1 | let let = 1;
-    |     ^^^ Unexpected strict mode reserved word"
-`;
-
-exports[`Declarations - const > Declarations - const (fail) > switch (0) { case 0: const x
+exports[`Declarations - const Declarations - const (fail) switch (0) { case 0: const x
 of } 1`] = `
 "SyntaxError [2:0-2:2]: Missing initializer in const declaration
   1 | switch (0) { case 0: const x
@@ -598,19 +602,15 @@ of } 1`] = `
     | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > while (false) const x = 1; 1`] = `
-"SyntaxError [1:14-1:19]: Unexpected token: 'const'
-> 1 | while (false) const x = 1;
-    |               ^^^^^ Unexpected token: 'const'"
+exports[`Declarations - const Declarations - const (fail) export const x
+of 1`] = `
+"SyntaxError [2:0-2:2]: Missing initializer in const declaration
+  1 | export const x
+> 2 | of
+    | ^^ Missing initializer in const declaration"
 `;
 
-exports[`Declarations - const > Declarations - const (fail) > while (false) const x; 1`] = `
-"SyntaxError [1:14-1:19]: Unexpected token: 'const'
-> 1 | while (false) const x;
-    |               ^^^^^ Unexpected token: 'const'"
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > "use strict"; const { [eval]: []} = a; 1`] = `
+exports[`Declarations - const Declarations - const (pass) "use strict"; const { [eval]: []} = a; 1`] = `
 {
   "body": [
     {
@@ -660,848 +660,148 @@ exports[`Declarations - const > Declarations - const (pass) > "use strict"; cons
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > // ForXStatement
-for (var {a, ...b} of []) {}
-for ({a, ...b} of []) {}
-async function a() {
-  for await ({a, ...b} of []) {}
-}
-
-// skip
-for ({a} in {}) {}
-for ({a} of []) {}
-async function a() {
-  for await ({a} of []) {}
-}
-
-for (a in {}) {}
-for (a of []) {}
-async function a() {
-  for await (a of []) {}
-} 1`] = `
-{
-  "body": [
-    {
-      "await": false,
-      "body": {
-        "body": [],
-        "end": 45,
-        "range": [
-          43,
-          45,
-        ],
-        "start": 43,
-        "type": "BlockStatement",
-      },
-      "end": 45,
-      "left": {
-        "declarations": [
-          {
-            "end": 35,
-            "id": {
-              "end": 35,
-              "properties": [
-                {
-                  "computed": false,
-                  "end": 28,
-                  "key": {
-                    "end": 28,
-                    "name": "a",
-                    "range": [
-                      27,
-                      28,
-                    ],
-                    "start": 27,
-                    "type": "Identifier",
-                  },
-                  "kind": "init",
-                  "method": false,
-                  "range": [
-                    27,
-                    28,
-                  ],
-                  "shorthand": true,
-                  "start": 27,
-                  "type": "Property",
-                  "value": {
-                    "end": 28,
-                    "name": "a",
-                    "range": [
-                      27,
-                      28,
-                    ],
-                    "start": 27,
-                    "type": "Identifier",
-                  },
-                },
-                {
-                  "argument": {
-                    "end": 34,
-                    "name": "b",
-                    "range": [
-                      33,
-                      34,
-                    ],
-                    "start": 33,
-                    "type": "Identifier",
-                  },
-                  "end": 34,
-                  "range": [
-                    30,
-                    34,
-                  ],
-                  "start": 30,
-                  "type": "RestElement",
-                },
-              ],
-              "range": [
-                26,
-                35,
-              ],
-              "start": 26,
-              "type": "ObjectPattern",
-            },
-            "init": null,
-            "range": [
-              26,
-              35,
-            ],
-            "start": 26,
-            "type": "VariableDeclarator",
-          },
-        ],
-        "end": 35,
-        "kind": "var",
-        "range": [
-          22,
-          35,
-        ],
-        "start": 22,
-        "type": "VariableDeclaration",
-      },
-      "range": [
-        17,
-        45,
-      ],
-      "right": {
-        "elements": [],
-        "end": 41,
-        "range": [
-          39,
-          41,
-        ],
-        "start": 39,
-        "type": "ArrayExpression",
-      },
-      "start": 17,
-      "type": "ForOfStatement",
-    },
-    {
-      "await": false,
-      "body": {
-        "body": [],
-        "end": 70,
-        "range": [
-          68,
-          70,
-        ],
-        "start": 68,
-        "type": "BlockStatement",
-      },
-      "end": 70,
-      "left": {
-        "end": 60,
-        "properties": [
-          {
-            "computed": false,
-            "end": 53,
-            "key": {
-              "end": 53,
-              "name": "a",
-              "range": [
-                52,
-                53,
-              ],
-              "start": 52,
-              "type": "Identifier",
-            },
-            "kind": "init",
-            "method": false,
-            "range": [
-              52,
-              53,
-            ],
-            "shorthand": true,
-            "start": 52,
-            "type": "Property",
-            "value": {
-              "end": 53,
-              "name": "a",
-              "range": [
-                52,
-                53,
-              ],
-              "start": 52,
-              "type": "Identifier",
-            },
-          },
-          {
-            "argument": {
-              "end": 59,
-              "name": "b",
-              "range": [
-                58,
-                59,
-              ],
-              "start": 58,
-              "type": "Identifier",
-            },
-            "end": 59,
-            "range": [
-              55,
-              59,
-            ],
-            "start": 55,
-            "type": "RestElement",
-          },
-        ],
-        "range": [
-          51,
-          60,
-        ],
-        "start": 51,
-        "type": "ObjectPattern",
-      },
-      "range": [
-        46,
-        70,
-      ],
-      "right": {
-        "elements": [],
-        "end": 66,
-        "range": [
-          64,
-          66,
-        ],
-        "start": 64,
-        "type": "ArrayExpression",
-      },
-      "start": 46,
-      "type": "ForOfStatement",
-    },
-    {
-      "async": true,
-      "body": {
-        "body": [
-          {
-            "await": true,
-            "body": {
-              "body": [],
-              "end": 124,
-              "range": [
-                122,
-                124,
-              ],
-              "start": 122,
-              "type": "BlockStatement",
-            },
-            "end": 124,
-            "left": {
-              "end": 114,
-              "properties": [
-                {
-                  "computed": false,
-                  "end": 107,
-                  "key": {
-                    "end": 107,
-                    "name": "a",
-                    "range": [
-                      106,
-                      107,
-                    ],
-                    "start": 106,
-                    "type": "Identifier",
-                  },
-                  "kind": "init",
-                  "method": false,
-                  "range": [
-                    106,
-                    107,
-                  ],
-                  "shorthand": true,
-                  "start": 106,
-                  "type": "Property",
-                  "value": {
-                    "end": 107,
-                    "name": "a",
-                    "range": [
-                      106,
-                      107,
-                    ],
-                    "start": 106,
-                    "type": "Identifier",
-                  },
-                },
-                {
-                  "argument": {
-                    "end": 113,
-                    "name": "b",
-                    "range": [
-                      112,
-                      113,
-                    ],
-                    "start": 112,
-                    "type": "Identifier",
-                  },
-                  "end": 113,
-                  "range": [
-                    109,
-                    113,
-                  ],
-                  "start": 109,
-                  "type": "RestElement",
-                },
-              ],
-              "range": [
-                105,
-                114,
-              ],
-              "start": 105,
-              "type": "ObjectPattern",
-            },
-            "range": [
-              94,
-              124,
-            ],
-            "right": {
-              "elements": [],
-              "end": 120,
-              "range": [
-                118,
-                120,
-              ],
-              "start": 118,
-              "type": "ArrayExpression",
-            },
-            "start": 94,
-            "type": "ForOfStatement",
-          },
-        ],
-        "end": 126,
-        "range": [
-          90,
-          126,
-        ],
-        "start": 90,
-        "type": "BlockStatement",
-      },
-      "end": 126,
-      "generator": false,
-      "id": {
-        "end": 87,
-        "name": "a",
-        "range": [
-          86,
-          87,
-        ],
-        "start": 86,
-        "type": "Identifier",
-      },
-      "params": [],
-      "range": [
-        71,
-        126,
-      ],
-      "start": 71,
-      "type": "FunctionDeclaration",
-    },
-    {
-      "body": {
-        "body": [],
-        "end": 154,
-        "range": [
-          152,
-          154,
-        ],
-        "start": 152,
-        "type": "BlockStatement",
-      },
-      "end": 154,
-      "left": {
-        "end": 144,
-        "properties": [
-          {
-            "computed": false,
-            "end": 143,
-            "key": {
-              "end": 143,
-              "name": "a",
-              "range": [
-                142,
-                143,
-              ],
-              "start": 142,
-              "type": "Identifier",
-            },
-            "kind": "init",
-            "method": false,
-            "range": [
-              142,
-              143,
-            ],
-            "shorthand": true,
-            "start": 142,
-            "type": "Property",
-            "value": {
-              "end": 143,
-              "name": "a",
-              "range": [
-                142,
-                143,
-              ],
-              "start": 142,
-              "type": "Identifier",
-            },
-          },
-        ],
-        "range": [
-          141,
-          144,
-        ],
-        "start": 141,
-        "type": "ObjectPattern",
-      },
-      "range": [
-        136,
-        154,
-      ],
-      "right": {
-        "end": 150,
-        "properties": [],
-        "range": [
-          148,
-          150,
-        ],
-        "start": 148,
-        "type": "ObjectExpression",
-      },
-      "start": 136,
-      "type": "ForInStatement",
-    },
-    {
-      "await": false,
-      "body": {
-        "body": [],
-        "end": 173,
-        "range": [
-          171,
-          173,
-        ],
-        "start": 171,
-        "type": "BlockStatement",
-      },
-      "end": 173,
-      "left": {
-        "end": 163,
-        "properties": [
-          {
-            "computed": false,
-            "end": 162,
-            "key": {
-              "end": 162,
-              "name": "a",
-              "range": [
-                161,
-                162,
-              ],
-              "start": 161,
-              "type": "Identifier",
-            },
-            "kind": "init",
-            "method": false,
-            "range": [
-              161,
-              162,
-            ],
-            "shorthand": true,
-            "start": 161,
-            "type": "Property",
-            "value": {
-              "end": 162,
-              "name": "a",
-              "range": [
-                161,
-                162,
-              ],
-              "start": 161,
-              "type": "Identifier",
-            },
-          },
-        ],
-        "range": [
-          160,
-          163,
-        ],
-        "start": 160,
-        "type": "ObjectPattern",
-      },
-      "range": [
-        155,
-        173,
-      ],
-      "right": {
-        "elements": [],
-        "end": 169,
-        "range": [
-          167,
-          169,
-        ],
-        "start": 167,
-        "type": "ArrayExpression",
-      },
-      "start": 155,
-      "type": "ForOfStatement",
-    },
-    {
-      "async": true,
-      "body": {
-        "body": [
-          {
-            "await": true,
-            "body": {
-              "body": [],
-              "end": 221,
-              "range": [
-                219,
-                221,
-              ],
-              "start": 219,
-              "type": "BlockStatement",
-            },
-            "end": 221,
-            "left": {
-              "end": 211,
-              "properties": [
-                {
-                  "computed": false,
-                  "end": 210,
-                  "key": {
-                    "end": 210,
-                    "name": "a",
-                    "range": [
-                      209,
-                      210,
-                    ],
-                    "start": 209,
-                    "type": "Identifier",
-                  },
-                  "kind": "init",
-                  "method": false,
-                  "range": [
-                    209,
-                    210,
-                  ],
-                  "shorthand": true,
-                  "start": 209,
-                  "type": "Property",
-                  "value": {
-                    "end": 210,
-                    "name": "a",
-                    "range": [
-                      209,
-                      210,
-                    ],
-                    "start": 209,
-                    "type": "Identifier",
-                  },
-                },
-              ],
-              "range": [
-                208,
-                211,
-              ],
-              "start": 208,
-              "type": "ObjectPattern",
-            },
-            "range": [
-              197,
-              221,
-            ],
-            "right": {
-              "elements": [],
-              "end": 217,
-              "range": [
-                215,
-                217,
-              ],
-              "start": 215,
-              "type": "ArrayExpression",
-            },
-            "start": 197,
-            "type": "ForOfStatement",
-          },
-        ],
-        "end": 223,
-        "range": [
-          193,
-          223,
-        ],
-        "start": 193,
-        "type": "BlockStatement",
-      },
-      "end": 223,
-      "generator": false,
-      "id": {
-        "end": 190,
-        "name": "a",
-        "range": [
-          189,
-          190,
-        ],
-        "start": 189,
-        "type": "Identifier",
-      },
-      "params": [],
-      "range": [
-        174,
-        223,
-      ],
-      "start": 174,
-      "type": "FunctionDeclaration",
-    },
-    {
-      "body": {
-        "body": [],
-        "end": 241,
-        "range": [
-          239,
-          241,
-        ],
-        "start": 239,
-        "type": "BlockStatement",
-      },
-      "end": 241,
-      "left": {
-        "end": 231,
-        "name": "a",
-        "range": [
-          230,
-          231,
-        ],
-        "start": 230,
-        "type": "Identifier",
-      },
-      "range": [
-        225,
-        241,
-      ],
-      "right": {
-        "end": 237,
-        "properties": [],
-        "range": [
-          235,
-          237,
-        ],
-        "start": 235,
-        "type": "ObjectExpression",
-      },
-      "start": 225,
-      "type": "ForInStatement",
-    },
-    {
-      "await": false,
-      "body": {
-        "body": [],
-        "end": 258,
-        "range": [
-          256,
-          258,
-        ],
-        "start": 256,
-        "type": "BlockStatement",
-      },
-      "end": 258,
-      "left": {
-        "end": 248,
-        "name": "a",
-        "range": [
-          247,
-          248,
-        ],
-        "start": 247,
-        "type": "Identifier",
-      },
-      "range": [
-        242,
-        258,
-      ],
-      "right": {
-        "elements": [],
-        "end": 254,
-        "range": [
-          252,
-          254,
-        ],
-        "start": 252,
-        "type": "ArrayExpression",
-      },
-      "start": 242,
-      "type": "ForOfStatement",
-    },
-    {
-      "async": true,
-      "body": {
-        "body": [
-          {
-            "await": true,
-            "body": {
-              "body": [],
-              "end": 304,
-              "range": [
-                302,
-                304,
-              ],
-              "start": 302,
-              "type": "BlockStatement",
-            },
-            "end": 304,
-            "left": {
-              "end": 294,
-              "name": "a",
-              "range": [
-                293,
-                294,
-              ],
-              "start": 293,
-              "type": "Identifier",
-            },
-            "range": [
-              282,
-              304,
-            ],
-            "right": {
-              "elements": [],
-              "end": 300,
-              "range": [
-                298,
-                300,
-              ],
-              "start": 298,
-              "type": "ArrayExpression",
-            },
-            "start": 282,
-            "type": "ForOfStatement",
-          },
-        ],
-        "end": 306,
-        "range": [
-          278,
-          306,
-        ],
-        "start": 278,
-        "type": "BlockStatement",
-      },
-      "end": 306,
-      "generator": false,
-      "id": {
-        "end": 275,
-        "name": "a",
-        "range": [
-          274,
-          275,
-        ],
-        "start": 274,
-        "type": "Identifier",
-      },
-      "params": [],
-      "range": [
-        259,
-        306,
-      ],
-      "start": 259,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 306,
-  "range": [
-    0,
-    306,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const [...bar] = obj; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const { [eval]: []} = a; 1`] = `
 {
   "body": [
     {
       "declarations": [
         {
-          "end": 20,
+          "id": {
+            "properties": [
+              {
+                "computed": true,
+                "key": {
+                  "name": "eval",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "elements": [],
+                  "type": "ArrayPattern",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+          "init": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "const",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) const [foo] = x, [bar] = y; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "end": 15,
           "id": {
             "elements": [
               {
-                "argument": {
-                  "end": 13,
-                  "name": "bar",
-                  "range": [
-                    10,
-                    13,
-                  ],
-                  "start": 10,
-                  "type": "Identifier",
-                },
-                "end": 13,
+                "end": 10,
+                "name": "foo",
                 "range": [
                   7,
-                  13,
+                  10,
                 ],
                 "start": 7,
-                "type": "RestElement",
+                "type": "Identifier",
               },
             ],
-            "end": 14,
+            "end": 11,
             "range": [
               6,
-              14,
+              11,
             ],
             "start": 6,
             "type": "ArrayPattern",
           },
           "init": {
-            "end": 20,
-            "name": "obj",
+            "end": 15,
+            "name": "x",
             "range": [
-              17,
-              20,
+              14,
+              15,
             ],
-            "start": 17,
+            "start": 14,
             "type": "Identifier",
           },
           "range": [
             6,
-            20,
+            15,
           ],
           "start": 6,
           "type": "VariableDeclarator",
         },
+        {
+          "end": 26,
+          "id": {
+            "elements": [
+              {
+                "end": 21,
+                "name": "bar",
+                "range": [
+                  18,
+                  21,
+                ],
+                "start": 18,
+                "type": "Identifier",
+              },
+            ],
+            "end": 22,
+            "range": [
+              17,
+              22,
+            ],
+            "start": 17,
+            "type": "ArrayPattern",
+          },
+          "init": {
+            "end": 26,
+            "name": "y",
+            "range": [
+              25,
+              26,
+            ],
+            "start": 25,
+            "type": "Identifier",
+          },
+          "range": [
+            17,
+            26,
+          ],
+          "start": 17,
+          "type": "VariableDeclarator",
+        },
       ],
-      "end": 21,
+      "end": 27,
       "kind": "const",
       "range": [
         0,
-        21,
+        27,
       ],
       "start": 0,
       "type": "VariableDeclaration",
     },
   ],
-  "end": 21,
+  "end": 27,
   "range": [
     0,
-    21,
+    27,
   ],
   "sourceType": "script",
   "start": 0,
@@ -1509,7 +809,103 @@ exports[`Declarations - const > Declarations - const (pass) > const [...bar] = o
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const [foo=a,bar=b] = x; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const x = y, [foo] = z; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "end": 11,
+          "id": {
+            "end": 7,
+            "name": "x",
+            "range": [
+              6,
+              7,
+            ],
+            "start": 6,
+            "type": "Identifier",
+          },
+          "init": {
+            "end": 11,
+            "name": "y",
+            "range": [
+              10,
+              11,
+            ],
+            "start": 10,
+            "type": "Identifier",
+          },
+          "range": [
+            6,
+            11,
+          ],
+          "start": 6,
+          "type": "VariableDeclarator",
+        },
+        {
+          "end": 22,
+          "id": {
+            "elements": [
+              {
+                "end": 17,
+                "name": "foo",
+                "range": [
+                  14,
+                  17,
+                ],
+                "start": 14,
+                "type": "Identifier",
+              },
+            ],
+            "end": 18,
+            "range": [
+              13,
+              18,
+            ],
+            "start": 13,
+            "type": "ArrayPattern",
+          },
+          "init": {
+            "end": 22,
+            "name": "z",
+            "range": [
+              21,
+              22,
+            ],
+            "start": 21,
+            "type": "Identifier",
+          },
+          "range": [
+            13,
+            22,
+          ],
+          "start": 13,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "end": 23,
+      "kind": "const",
+      "range": [
+        0,
+        23,
+      ],
+      "start": 0,
+      "type": "VariableDeclaration",
+    },
+  ],
+  "end": 23,
+  "range": [
+    0,
+    23,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) const [foo=a,bar=b] = x; 1`] = `
 {
   "body": [
     {
@@ -1624,106 +1020,75 @@ exports[`Declarations - const > Declarations - const (pass) > const [foo=a,bar=b
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const [foo] = x, [bar] = y; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const [...bar] = obj; 1`] = `
 {
   "body": [
     {
       "declarations": [
         {
-          "end": 15,
+          "end": 20,
           "id": {
             "elements": [
               {
-                "end": 10,
-                "name": "foo",
+                "argument": {
+                  "end": 13,
+                  "name": "bar",
+                  "range": [
+                    10,
+                    13,
+                  ],
+                  "start": 10,
+                  "type": "Identifier",
+                },
+                "end": 13,
                 "range": [
                   7,
-                  10,
+                  13,
                 ],
                 "start": 7,
-                "type": "Identifier",
+                "type": "RestElement",
               },
             ],
-            "end": 11,
+            "end": 14,
             "range": [
               6,
-              11,
+              14,
             ],
             "start": 6,
             "type": "ArrayPattern",
           },
           "init": {
-            "end": 15,
-            "name": "x",
+            "end": 20,
+            "name": "obj",
             "range": [
-              14,
-              15,
+              17,
+              20,
             ],
-            "start": 14,
+            "start": 17,
             "type": "Identifier",
           },
           "range": [
             6,
-            15,
+            20,
           ],
           "start": 6,
           "type": "VariableDeclarator",
         },
-        {
-          "end": 26,
-          "id": {
-            "elements": [
-              {
-                "end": 21,
-                "name": "bar",
-                "range": [
-                  18,
-                  21,
-                ],
-                "start": 18,
-                "type": "Identifier",
-              },
-            ],
-            "end": 22,
-            "range": [
-              17,
-              22,
-            ],
-            "start": 17,
-            "type": "ArrayPattern",
-          },
-          "init": {
-            "end": 26,
-            "name": "y",
-            "range": [
-              25,
-              26,
-            ],
-            "start": 25,
-            "type": "Identifier",
-          },
-          "range": [
-            17,
-            26,
-          ],
-          "start": 17,
-          "type": "VariableDeclarator",
-        },
       ],
-      "end": 27,
+      "end": 21,
       "kind": "const",
       "range": [
         0,
-        27,
+        21,
       ],
       "start": 0,
       "type": "VariableDeclaration",
     },
   ],
-  "end": 27,
+  "end": 21,
   "range": [
     0,
-    27,
+    21,
   ],
   "sourceType": "script",
   "start": 0,
@@ -1731,391 +1096,126 @@ exports[`Declarations - const > Declarations - const (pass) > const [foo] = x, [
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const {
-  [({ ...rest }) => {
-    let { ...b } = {};
-  }]: a,
-  [({ ...d } = {})]: c,
-} = {}; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const x = y, {foo} = z; 1`] = `
 {
   "body": [
     {
       "declarations": [
         {
+          "end": 11,
           "id": {
-            "properties": [
-              {
-                "computed": true,
-                "key": {
-                  "async": false,
-                  "body": {
-                    "body": [
-                      {
-                        "declarations": [
-                          {
-                            "id": {
-                              "properties": [
-                                {
-                                  "argument": {
-                                    "name": "b",
-                                    "type": "Identifier",
-                                  },
-                                  "type": "RestElement",
-                                },
-                              ],
-                              "type": "ObjectPattern",
-                            },
-                            "init": {
-                              "properties": [],
-                              "type": "ObjectExpression",
-                            },
-                            "type": "VariableDeclarator",
-                          },
-                        ],
-                        "kind": "let",
-                        "type": "VariableDeclaration",
-                      },
-                    ],
-                    "type": "BlockStatement",
-                  },
-                  "expression": false,
-                  "generator": false,
-                  "params": [
-                    {
-                      "properties": [
-                        {
-                          "argument": {
-                            "name": "rest",
-                            "type": "Identifier",
-                          },
-                          "type": "RestElement",
-                        },
-                      ],
-                      "type": "ObjectPattern",
-                    },
-                  ],
-                  "type": "ArrowFunctionExpression",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "name": "a",
-                  "type": "Identifier",
-                },
-              },
-              {
-                "computed": true,
-                "key": {
-                  "left": {
-                    "properties": [
-                      {
-                        "argument": {
-                          "name": "d",
-                          "type": "Identifier",
-                        },
-                        "type": "RestElement",
-                      },
-                    ],
-                    "type": "ObjectPattern",
-                  },
-                  "operator": "=",
-                  "right": {
-                    "properties": [],
-                    "type": "ObjectExpression",
-                  },
-                  "type": "AssignmentExpression",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "name": "c",
-                  "type": "Identifier",
-                },
-              },
+            "end": 7,
+            "name": "x",
+            "range": [
+              6,
+              7,
             ],
-            "type": "ObjectPattern",
-          },
-          "init": {
-            "properties": [],
-            "type": "ObjectExpression",
-          },
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "const",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const {
-  a = ({ ...rest }) => {
-    let { ...b } = {};
-  },
-  c = ({ ...d } = {}),
-} = {}; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "id": {
-            "properties": [
-              {
-                "computed": false,
-                "key": {
-                  "name": "a",
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": true,
-                "type": "Property",
-                "value": {
-                  "left": {
-                    "name": "a",
-                    "type": "Identifier",
-                  },
-                  "right": {
-                    "async": false,
-                    "body": {
-                      "body": [
-                        {
-                          "declarations": [
-                            {
-                              "id": {
-                                "properties": [
-                                  {
-                                    "argument": {
-                                      "name": "b",
-                                      "type": "Identifier",
-                                    },
-                                    "type": "RestElement",
-                                  },
-                                ],
-                                "type": "ObjectPattern",
-                              },
-                              "init": {
-                                "properties": [],
-                                "type": "ObjectExpression",
-                              },
-                              "type": "VariableDeclarator",
-                            },
-                          ],
-                          "kind": "let",
-                          "type": "VariableDeclaration",
-                        },
-                      ],
-                      "type": "BlockStatement",
-                    },
-                    "expression": false,
-                    "generator": false,
-                    "params": [
-                      {
-                        "properties": [
-                          {
-                            "argument": {
-                              "name": "rest",
-                              "type": "Identifier",
-                            },
-                            "type": "RestElement",
-                          },
-                        ],
-                        "type": "ObjectPattern",
-                      },
-                    ],
-                    "type": "ArrowFunctionExpression",
-                  },
-                  "type": "AssignmentPattern",
-                },
-              },
-              {
-                "computed": false,
-                "key": {
-                  "name": "c",
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": true,
-                "type": "Property",
-                "value": {
-                  "left": {
-                    "name": "c",
-                    "type": "Identifier",
-                  },
-                  "right": {
-                    "left": {
-                      "properties": [
-                        {
-                          "argument": {
-                            "name": "d",
-                            "type": "Identifier",
-                          },
-                          "type": "RestElement",
-                        },
-                      ],
-                      "type": "ObjectPattern",
-                    },
-                    "operator": "=",
-                    "right": {
-                      "properties": [],
-                      "type": "ObjectExpression",
-                    },
-                    "type": "AssignmentExpression",
-                  },
-                  "type": "AssignmentPattern",
-                },
-              },
-            ],
-            "type": "ObjectPattern",
-          },
-          "init": {
-            "properties": [],
-            "type": "ObjectExpression",
-          },
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "const",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const { [eval]: []} = a; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "id": {
-            "properties": [
-              {
-                "computed": true,
-                "key": {
-                  "name": "eval",
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "elements": [],
-                  "type": "ArrayPattern",
-                },
-              },
-            ],
-            "type": "ObjectPattern",
-          },
-          "init": {
-            "name": "a",
+            "start": 6,
             "type": "Identifier",
           },
+          "init": {
+            "end": 11,
+            "name": "y",
+            "range": [
+              10,
+              11,
+            ],
+            "start": 10,
+            "type": "Identifier",
+          },
+          "range": [
+            6,
+            11,
+          ],
+          "start": 6,
           "type": "VariableDeclarator",
         },
-      ],
-      "kind": "const",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const { a: { ...bar }, b: { ...baz }, ...foo } = obj; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
         {
+          "end": 22,
           "id": {
+            "end": 18,
             "properties": [
               {
                 "computed": false,
+                "end": 17,
                 "key": {
-                  "name": "a",
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "properties": [
-                    {
-                      "argument": {
-                        "name": "bar",
-                        "type": "Identifier",
-                      },
-                      "type": "RestElement",
-                    },
-                  ],
-                  "type": "ObjectPattern",
-                },
-              },
-              {
-                "computed": false,
-                "key": {
-                  "name": "b",
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "properties": [
-                    {
-                      "argument": {
-                        "name": "baz",
-                        "type": "Identifier",
-                      },
-                      "type": "RestElement",
-                    },
-                  ],
-                  "type": "ObjectPattern",
-                },
-              },
-              {
-                "argument": {
+                  "end": 17,
                   "name": "foo",
+                  "range": [
+                    14,
+                    17,
+                  ],
+                  "start": 14,
                   "type": "Identifier",
                 },
-                "type": "RestElement",
+                "kind": "init",
+                "method": false,
+                "range": [
+                  14,
+                  17,
+                ],
+                "shorthand": true,
+                "start": 14,
+                "type": "Property",
+                "value": {
+                  "end": 17,
+                  "name": "foo",
+                  "range": [
+                    14,
+                    17,
+                  ],
+                  "start": 14,
+                  "type": "Identifier",
+                },
               },
             ],
+            "range": [
+              13,
+              18,
+            ],
+            "start": 13,
             "type": "ObjectPattern",
           },
           "init": {
-            "name": "obj",
+            "end": 22,
+            "name": "z",
+            "range": [
+              21,
+              22,
+            ],
+            "start": 21,
             "type": "Identifier",
           },
+          "range": [
+            13,
+            22,
+          ],
+          "start": 13,
           "type": "VariableDeclarator",
         },
       ],
+      "end": 23,
       "kind": "const",
+      "range": [
+        0,
+        23,
+      ],
+      "start": 0,
       "type": "VariableDeclaration",
     },
   ],
+  "end": 23,
+  "range": [
+    0,
+    23,
+  ],
   "sourceType": "script",
+  "start": 0,
   "type": "Program",
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const {foo:a,bar:b} = x; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const {foo:a,bar:b} = x; 1`] = `
 {
   "body": [
     {
@@ -2348,7 +1448,7 @@ exports[`Declarations - const > Declarations - const (pass) > const {foo:a,bar:b
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const a = b 1`] = `
+exports[`Declarations - const Declarations - const (pass) const a = b 1`] = `
 {
   "body": [
     {
@@ -2374,248 +1474,7 @@ exports[`Declarations - const > Declarations - const (pass) > const a = b 1`] = 
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > const foo = bar; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "id": {
-            "name": "foo",
-            "type": "Identifier",
-          },
-          "init": {
-            "name": "bar",
-            "type": "Identifier",
-          },
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "const",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const x = y, [foo] = z; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "end": 11,
-          "id": {
-            "end": 7,
-            "name": "x",
-            "range": [
-              6,
-              7,
-            ],
-            "start": 6,
-            "type": "Identifier",
-          },
-          "init": {
-            "end": 11,
-            "name": "y",
-            "range": [
-              10,
-              11,
-            ],
-            "start": 10,
-            "type": "Identifier",
-          },
-          "range": [
-            6,
-            11,
-          ],
-          "start": 6,
-          "type": "VariableDeclarator",
-        },
-        {
-          "end": 22,
-          "id": {
-            "elements": [
-              {
-                "end": 17,
-                "name": "foo",
-                "range": [
-                  14,
-                  17,
-                ],
-                "start": 14,
-                "type": "Identifier",
-              },
-            ],
-            "end": 18,
-            "range": [
-              13,
-              18,
-            ],
-            "start": 13,
-            "type": "ArrayPattern",
-          },
-          "init": {
-            "end": 22,
-            "name": "z",
-            "range": [
-              21,
-              22,
-            ],
-            "start": 21,
-            "type": "Identifier",
-          },
-          "range": [
-            13,
-            22,
-          ],
-          "start": 13,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "end": 23,
-      "kind": "const",
-      "range": [
-        0,
-        23,
-      ],
-      "start": 0,
-      "type": "VariableDeclaration",
-    },
-  ],
-  "end": 23,
-  "range": [
-    0,
-    23,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > const x = y, {foo} = z; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "end": 11,
-          "id": {
-            "end": 7,
-            "name": "x",
-            "range": [
-              6,
-              7,
-            ],
-            "start": 6,
-            "type": "Identifier",
-          },
-          "init": {
-            "end": 11,
-            "name": "y",
-            "range": [
-              10,
-              11,
-            ],
-            "start": 10,
-            "type": "Identifier",
-          },
-          "range": [
-            6,
-            11,
-          ],
-          "start": 6,
-          "type": "VariableDeclarator",
-        },
-        {
-          "end": 22,
-          "id": {
-            "end": 18,
-            "properties": [
-              {
-                "computed": false,
-                "end": 17,
-                "key": {
-                  "end": 17,
-                  "name": "foo",
-                  "range": [
-                    14,
-                    17,
-                  ],
-                  "start": 14,
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "range": [
-                  14,
-                  17,
-                ],
-                "shorthand": true,
-                "start": 14,
-                "type": "Property",
-                "value": {
-                  "end": 17,
-                  "name": "foo",
-                  "range": [
-                    14,
-                    17,
-                  ],
-                  "start": 14,
-                  "type": "Identifier",
-                },
-              },
-            ],
-            "range": [
-              13,
-              18,
-            ],
-            "start": 13,
-            "type": "ObjectPattern",
-          },
-          "init": {
-            "end": 22,
-            "name": "z",
-            "range": [
-              21,
-              22,
-            ],
-            "start": 21,
-            "type": "Identifier",
-          },
-          "range": [
-            13,
-            22,
-          ],
-          "start": 13,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "end": 23,
-      "kind": "const",
-      "range": [
-        0,
-        23,
-      ],
-      "start": 0,
-      "type": "VariableDeclaration",
-    },
-  ],
-  "end": 23,
-  "range": [
-    0,
-    23,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > for (const [,,] of x); 1`] = `
+exports[`Declarations - const Declarations - const (pass) for (const [,,] of x); 1`] = `
 {
   "body": [
     {
@@ -2652,7 +1511,7 @@ exports[`Declarations - const > Declarations - const (pass) > for (const [,,] of
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > for (const [,] of x); 1`] = `
+exports[`Declarations - const Declarations - const (pass) for (const [,] of x); 1`] = `
 {
   "body": [
     {
@@ -2688,46 +1547,7 @@ exports[`Declarations - const > Declarations - const (pass) > for (const [,] of 
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > for (const [x]
-in y); 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "type": "EmptyStatement",
-      },
-      "left": {
-        "declarations": [
-          {
-            "id": {
-              "elements": [
-                {
-                  "name": "x",
-                  "type": "Identifier",
-                },
-              ],
-              "type": "ArrayPattern",
-            },
-            "init": null,
-            "type": "VariableDeclarator",
-          },
-        ],
-        "kind": "const",
-        "type": "VariableDeclaration",
-      },
-      "right": {
-        "name": "y",
-        "type": "Identifier",
-      },
-      "type": "ForInStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - const > Declarations - const (pass) > for (const {a, [x]: y} in obj); 1`] = `
+exports[`Declarations - const Declarations - const (pass) for (const {a, [x]: y} in obj); 1`] = `
 {
   "body": [
     {
@@ -2791,7 +1611,7 @@ exports[`Declarations - const > Declarations - const (pass) > for (const {a, [x]
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > for (const {x : y, z, a : b = c} in obj); 1`] = `
+exports[`Declarations - const Declarations - const (pass) for (const {x : y, z, a : b = c} in obj); 1`] = `
 {
   "body": [
     {
@@ -2985,34 +1805,123 @@ exports[`Declarations - const > Declarations - const (pass) > for (const {x : y,
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > for (const x
-of y); 1`] = `
+exports[`Declarations - const Declarations - const (pass) const {
+  [({ ...rest }) => {
+    let { ...b } = {};
+  }]: a,
+  [({ ...d } = {})]: c,
+} = {}; 1`] = `
 {
   "body": [
     {
-      "await": false,
-      "body": {
-        "type": "EmptyStatement",
-      },
-      "left": {
-        "declarations": [
-          {
-            "id": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "init": null,
-            "type": "VariableDeclarator",
+      "declarations": [
+        {
+          "id": {
+            "properties": [
+              {
+                "computed": true,
+                "key": {
+                  "async": false,
+                  "body": {
+                    "body": [
+                      {
+                        "declarations": [
+                          {
+                            "id": {
+                              "properties": [
+                                {
+                                  "argument": {
+                                    "name": "b",
+                                    "type": "Identifier",
+                                  },
+                                  "type": "RestElement",
+                                },
+                              ],
+                              "type": "ObjectPattern",
+                            },
+                            "init": {
+                              "properties": [],
+                              "type": "ObjectExpression",
+                            },
+                            "type": "VariableDeclarator",
+                          },
+                        ],
+                        "kind": "let",
+                        "type": "VariableDeclaration",
+                      },
+                    ],
+                    "type": "BlockStatement",
+                  },
+                  "expression": false,
+                  "generator": false,
+                  "params": [
+                    {
+                      "properties": [
+                        {
+                          "argument": {
+                            "name": "rest",
+                            "type": "Identifier",
+                          },
+                          "type": "RestElement",
+                        },
+                      ],
+                      "type": "ObjectPattern",
+                    },
+                  ],
+                  "type": "ArrowFunctionExpression",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+              },
+              {
+                "computed": true,
+                "key": {
+                  "left": {
+                    "properties": [
+                      {
+                        "argument": {
+                          "name": "d",
+                          "type": "Identifier",
+                        },
+                        "type": "RestElement",
+                      },
+                    ],
+                    "type": "ObjectPattern",
+                  },
+                  "operator": "=",
+                  "right": {
+                    "properties": [],
+                    "type": "ObjectExpression",
+                  },
+                  "type": "AssignmentExpression",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
           },
-        ],
-        "kind": "const",
-        "type": "VariableDeclaration",
-      },
-      "right": {
-        "name": "y",
-        "type": "Identifier",
-      },
-      "type": "ForOfStatement",
+          "init": {
+            "properties": [],
+            "type": "ObjectExpression",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "const",
+      "type": "VariableDeclaration",
     },
   ],
   "sourceType": "script",
@@ -3020,14 +1929,12 @@ of y); 1`] = `
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > let {
-  a: [b, ...arrayRest],
-  c = function(...functionRest){},
-  ...objectRest
-} = {
-  a: [1, 2, 3, 4],
-  d: "oyez"
-}; 1`] = `
+exports[`Declarations - const Declarations - const (pass) const {
+  a = ({ ...rest }) => {
+    let { ...b } = {};
+  },
+  c = ({ ...d } = {}),
+} = {}; 1`] = `
 {
   "body": [
     {
@@ -3043,23 +1950,64 @@ exports[`Declarations - const > Declarations - const (pass) > let {
                 },
                 "kind": "init",
                 "method": false,
-                "shorthand": false,
+                "shorthand": true,
                 "type": "Property",
                 "value": {
-                  "elements": [
-                    {
-                      "name": "b",
-                      "type": "Identifier",
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [
+                        {
+                          "declarations": [
+                            {
+                              "id": {
+                                "properties": [
+                                  {
+                                    "argument": {
+                                      "name": "b",
+                                      "type": "Identifier",
+                                    },
+                                    "type": "RestElement",
+                                  },
+                                ],
+                                "type": "ObjectPattern",
+                              },
+                              "init": {
+                                "properties": [],
+                                "type": "ObjectExpression",
+                              },
+                              "type": "VariableDeclarator",
+                            },
+                          ],
+                          "kind": "let",
+                          "type": "VariableDeclaration",
+                        },
+                      ],
+                      "type": "BlockStatement",
                     },
-                    {
-                      "argument": {
-                        "name": "arrayRest",
-                        "type": "Identifier",
+                    "expression": false,
+                    "generator": false,
+                    "params": [
+                      {
+                        "properties": [
+                          {
+                            "argument": {
+                              "name": "rest",
+                              "type": "Identifier",
+                            },
+                            "type": "RestElement",
+                          },
+                        ],
+                        "type": "ObjectPattern",
                       },
-                      "type": "RestElement",
-                    },
-                  ],
-                  "type": "ArrayPattern",
+                    ],
+                    "type": "ArrowFunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
                 },
               },
               {
@@ -3078,38 +2026,54 @@ exports[`Declarations - const > Declarations - const (pass) > let {
                     "type": "Identifier",
                   },
                   "right": {
-                    "async": false,
-                    "body": {
-                      "body": [],
-                      "type": "BlockStatement",
-                    },
-                    "generator": false,
-                    "id": null,
-                    "params": [
-                      {
-                        "argument": {
-                          "name": "functionRest",
-                          "type": "Identifier",
+                    "left": {
+                      "properties": [
+                        {
+                          "argument": {
+                            "name": "d",
+                            "type": "Identifier",
+                          },
+                          "type": "RestElement",
                         },
-                        "type": "RestElement",
-                      },
-                    ],
-                    "type": "FunctionExpression",
+                      ],
+                      "type": "ObjectPattern",
+                    },
+                    "operator": "=",
+                    "right": {
+                      "properties": [],
+                      "type": "ObjectExpression",
+                    },
+                    "type": "AssignmentExpression",
                   },
                   "type": "AssignmentPattern",
                 },
-              },
-              {
-                "argument": {
-                  "name": "objectRest",
-                  "type": "Identifier",
-                },
-                "type": "RestElement",
               },
             ],
             "type": "ObjectPattern",
           },
           "init": {
+            "properties": [],
+            "type": "ObjectExpression",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "const",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) const { a: { ...bar }, b: { ...baz }, ...foo } = obj; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
             "properties": [
               {
                 "computed": false,
@@ -3122,31 +2086,22 @@ exports[`Declarations - const > Declarations - const (pass) > let {
                 "shorthand": false,
                 "type": "Property",
                 "value": {
-                  "elements": [
+                  "properties": [
                     {
-                      "type": "Literal",
-                      "value": 1,
-                    },
-                    {
-                      "type": "Literal",
-                      "value": 2,
-                    },
-                    {
-                      "type": "Literal",
-                      "value": 3,
-                    },
-                    {
-                      "type": "Literal",
-                      "value": 4,
+                      "argument": {
+                        "name": "bar",
+                        "type": "Identifier",
+                      },
+                      "type": "RestElement",
                     },
                   ],
-                  "type": "ArrayExpression",
+                  "type": "ObjectPattern",
                 },
               },
               {
                 "computed": false,
                 "key": {
-                  "name": "d",
+                  "name": "b",
                   "type": "Identifier",
                 },
                 "kind": "init",
@@ -3154,17 +2109,36 @@ exports[`Declarations - const > Declarations - const (pass) > let {
                 "shorthand": false,
                 "type": "Property",
                 "value": {
-                  "type": "Literal",
-                  "value": "oyez",
+                  "properties": [
+                    {
+                      "argument": {
+                        "name": "baz",
+                        "type": "Identifier",
+                      },
+                      "type": "RestElement",
+                    },
+                  ],
+                  "type": "ObjectPattern",
                 },
               },
+              {
+                "argument": {
+                  "name": "foo",
+                  "type": "Identifier",
+                },
+                "type": "RestElement",
+              },
             ],
-            "type": "ObjectExpression",
+            "type": "ObjectPattern",
+          },
+          "init": {
+            "name": "obj",
+            "type": "Identifier",
           },
           "type": "VariableDeclarator",
         },
       ],
-      "kind": "let",
+      "kind": "const",
       "type": "VariableDeclaration",
     },
   ],
@@ -3173,7 +2147,7 @@ exports[`Declarations - const > Declarations - const (pass) > let {
 }
 `;
 
-exports[`Declarations - const > Declarations - const (pass) > var z = {};
+exports[`Declarations - const Declarations - const (pass) var z = {};
 var { ...x } = z;
 var { ...a } = { a: 1 };
 var { ...x } = a.b;
@@ -4480,6 +3454,1032 @@ let { x4: { ...y4 } } = z; 1`] = `
   ],
   "sourceType": "script",
   "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) let {
+  a: [b, ...arrayRest],
+  c = function(...functionRest){},
+  ...objectRest
+} = {
+  a: [1, 2, 3, 4],
+  d: "oyez"
+}; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "elements": [
+                    {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    {
+                      "argument": {
+                        "name": "arrayRest",
+                        "type": "Identifier",
+                      },
+                      "type": "RestElement",
+                    },
+                  ],
+                  "type": "ArrayPattern",
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": true,
+                "type": "Property",
+                "value": {
+                  "left": {
+                    "name": "c",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [
+                      {
+                        "argument": {
+                          "name": "functionRest",
+                          "type": "Identifier",
+                        },
+                        "type": "RestElement",
+                      },
+                    ],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              },
+              {
+                "argument": {
+                  "name": "objectRest",
+                  "type": "Identifier",
+                },
+                "type": "RestElement",
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+          "init": {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "elements": [
+                    {
+                      "type": "Literal",
+                      "value": 1,
+                    },
+                    {
+                      "type": "Literal",
+                      "value": 2,
+                    },
+                    {
+                      "type": "Literal",
+                      "value": 3,
+                    },
+                    {
+                      "type": "Literal",
+                      "value": 4,
+                    },
+                  ],
+                  "type": "ArrayExpression",
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "d",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "type": "Literal",
+                  "value": "oyez",
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "let",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) // ForXStatement
+for (var {a, ...b} of []) {}
+for ({a, ...b} of []) {}
+async function a() {
+  for await ({a, ...b} of []) {}
+}
+
+// skip
+for ({a} in {}) {}
+for ({a} of []) {}
+async function a() {
+  for await ({a} of []) {}
+}
+
+for (a in {}) {}
+for (a of []) {}
+async function a() {
+  for await (a of []) {}
+} 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "body": [],
+        "end": 45,
+        "range": [
+          43,
+          45,
+        ],
+        "start": 43,
+        "type": "BlockStatement",
+      },
+      "end": 45,
+      "left": {
+        "declarations": [
+          {
+            "end": 35,
+            "id": {
+              "end": 35,
+              "properties": [
+                {
+                  "computed": false,
+                  "end": 28,
+                  "key": {
+                    "end": 28,
+                    "name": "a",
+                    "range": [
+                      27,
+                      28,
+                    ],
+                    "start": 27,
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "range": [
+                    27,
+                    28,
+                  ],
+                  "shorthand": true,
+                  "start": 27,
+                  "type": "Property",
+                  "value": {
+                    "end": 28,
+                    "name": "a",
+                    "range": [
+                      27,
+                      28,
+                    ],
+                    "start": 27,
+                    "type": "Identifier",
+                  },
+                },
+                {
+                  "argument": {
+                    "end": 34,
+                    "name": "b",
+                    "range": [
+                      33,
+                      34,
+                    ],
+                    "start": 33,
+                    "type": "Identifier",
+                  },
+                  "end": 34,
+                  "range": [
+                    30,
+                    34,
+                  ],
+                  "start": 30,
+                  "type": "RestElement",
+                },
+              ],
+              "range": [
+                26,
+                35,
+              ],
+              "start": 26,
+              "type": "ObjectPattern",
+            },
+            "init": null,
+            "range": [
+              26,
+              35,
+            ],
+            "start": 26,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "end": 35,
+        "kind": "var",
+        "range": [
+          22,
+          35,
+        ],
+        "start": 22,
+        "type": "VariableDeclaration",
+      },
+      "range": [
+        17,
+        45,
+      ],
+      "right": {
+        "elements": [],
+        "end": 41,
+        "range": [
+          39,
+          41,
+        ],
+        "start": 39,
+        "type": "ArrayExpression",
+      },
+      "start": 17,
+      "type": "ForOfStatement",
+    },
+    {
+      "await": false,
+      "body": {
+        "body": [],
+        "end": 70,
+        "range": [
+          68,
+          70,
+        ],
+        "start": 68,
+        "type": "BlockStatement",
+      },
+      "end": 70,
+      "left": {
+        "end": 60,
+        "properties": [
+          {
+            "computed": false,
+            "end": 53,
+            "key": {
+              "end": 53,
+              "name": "a",
+              "range": [
+                52,
+                53,
+              ],
+              "start": 52,
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "range": [
+              52,
+              53,
+            ],
+            "shorthand": true,
+            "start": 52,
+            "type": "Property",
+            "value": {
+              "end": 53,
+              "name": "a",
+              "range": [
+                52,
+                53,
+              ],
+              "start": 52,
+              "type": "Identifier",
+            },
+          },
+          {
+            "argument": {
+              "end": 59,
+              "name": "b",
+              "range": [
+                58,
+                59,
+              ],
+              "start": 58,
+              "type": "Identifier",
+            },
+            "end": 59,
+            "range": [
+              55,
+              59,
+            ],
+            "start": 55,
+            "type": "RestElement",
+          },
+        ],
+        "range": [
+          51,
+          60,
+        ],
+        "start": 51,
+        "type": "ObjectPattern",
+      },
+      "range": [
+        46,
+        70,
+      ],
+      "right": {
+        "elements": [],
+        "end": 66,
+        "range": [
+          64,
+          66,
+        ],
+        "start": 64,
+        "type": "ArrayExpression",
+      },
+      "start": 46,
+      "type": "ForOfStatement",
+    },
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "await": true,
+            "body": {
+              "body": [],
+              "end": 124,
+              "range": [
+                122,
+                124,
+              ],
+              "start": 122,
+              "type": "BlockStatement",
+            },
+            "end": 124,
+            "left": {
+              "end": 114,
+              "properties": [
+                {
+                  "computed": false,
+                  "end": 107,
+                  "key": {
+                    "end": 107,
+                    "name": "a",
+                    "range": [
+                      106,
+                      107,
+                    ],
+                    "start": 106,
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "range": [
+                    106,
+                    107,
+                  ],
+                  "shorthand": true,
+                  "start": 106,
+                  "type": "Property",
+                  "value": {
+                    "end": 107,
+                    "name": "a",
+                    "range": [
+                      106,
+                      107,
+                    ],
+                    "start": 106,
+                    "type": "Identifier",
+                  },
+                },
+                {
+                  "argument": {
+                    "end": 113,
+                    "name": "b",
+                    "range": [
+                      112,
+                      113,
+                    ],
+                    "start": 112,
+                    "type": "Identifier",
+                  },
+                  "end": 113,
+                  "range": [
+                    109,
+                    113,
+                  ],
+                  "start": 109,
+                  "type": "RestElement",
+                },
+              ],
+              "range": [
+                105,
+                114,
+              ],
+              "start": 105,
+              "type": "ObjectPattern",
+            },
+            "range": [
+              94,
+              124,
+            ],
+            "right": {
+              "elements": [],
+              "end": 120,
+              "range": [
+                118,
+                120,
+              ],
+              "start": 118,
+              "type": "ArrayExpression",
+            },
+            "start": 94,
+            "type": "ForOfStatement",
+          },
+        ],
+        "end": 126,
+        "range": [
+          90,
+          126,
+        ],
+        "start": 90,
+        "type": "BlockStatement",
+      },
+      "end": 126,
+      "generator": false,
+      "id": {
+        "end": 87,
+        "name": "a",
+        "range": [
+          86,
+          87,
+        ],
+        "start": 86,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        71,
+        126,
+      ],
+      "start": 71,
+      "type": "FunctionDeclaration",
+    },
+    {
+      "body": {
+        "body": [],
+        "end": 154,
+        "range": [
+          152,
+          154,
+        ],
+        "start": 152,
+        "type": "BlockStatement",
+      },
+      "end": 154,
+      "left": {
+        "end": 144,
+        "properties": [
+          {
+            "computed": false,
+            "end": 143,
+            "key": {
+              "end": 143,
+              "name": "a",
+              "range": [
+                142,
+                143,
+              ],
+              "start": 142,
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "range": [
+              142,
+              143,
+            ],
+            "shorthand": true,
+            "start": 142,
+            "type": "Property",
+            "value": {
+              "end": 143,
+              "name": "a",
+              "range": [
+                142,
+                143,
+              ],
+              "start": 142,
+              "type": "Identifier",
+            },
+          },
+        ],
+        "range": [
+          141,
+          144,
+        ],
+        "start": 141,
+        "type": "ObjectPattern",
+      },
+      "range": [
+        136,
+        154,
+      ],
+      "right": {
+        "end": 150,
+        "properties": [],
+        "range": [
+          148,
+          150,
+        ],
+        "start": 148,
+        "type": "ObjectExpression",
+      },
+      "start": 136,
+      "type": "ForInStatement",
+    },
+    {
+      "await": false,
+      "body": {
+        "body": [],
+        "end": 173,
+        "range": [
+          171,
+          173,
+        ],
+        "start": 171,
+        "type": "BlockStatement",
+      },
+      "end": 173,
+      "left": {
+        "end": 163,
+        "properties": [
+          {
+            "computed": false,
+            "end": 162,
+            "key": {
+              "end": 162,
+              "name": "a",
+              "range": [
+                161,
+                162,
+              ],
+              "start": 161,
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "range": [
+              161,
+              162,
+            ],
+            "shorthand": true,
+            "start": 161,
+            "type": "Property",
+            "value": {
+              "end": 162,
+              "name": "a",
+              "range": [
+                161,
+                162,
+              ],
+              "start": 161,
+              "type": "Identifier",
+            },
+          },
+        ],
+        "range": [
+          160,
+          163,
+        ],
+        "start": 160,
+        "type": "ObjectPattern",
+      },
+      "range": [
+        155,
+        173,
+      ],
+      "right": {
+        "elements": [],
+        "end": 169,
+        "range": [
+          167,
+          169,
+        ],
+        "start": 167,
+        "type": "ArrayExpression",
+      },
+      "start": 155,
+      "type": "ForOfStatement",
+    },
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "await": true,
+            "body": {
+              "body": [],
+              "end": 221,
+              "range": [
+                219,
+                221,
+              ],
+              "start": 219,
+              "type": "BlockStatement",
+            },
+            "end": 221,
+            "left": {
+              "end": 211,
+              "properties": [
+                {
+                  "computed": false,
+                  "end": 210,
+                  "key": {
+                    "end": 210,
+                    "name": "a",
+                    "range": [
+                      209,
+                      210,
+                    ],
+                    "start": 209,
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "range": [
+                    209,
+                    210,
+                  ],
+                  "shorthand": true,
+                  "start": 209,
+                  "type": "Property",
+                  "value": {
+                    "end": 210,
+                    "name": "a",
+                    "range": [
+                      209,
+                      210,
+                    ],
+                    "start": 209,
+                    "type": "Identifier",
+                  },
+                },
+              ],
+              "range": [
+                208,
+                211,
+              ],
+              "start": 208,
+              "type": "ObjectPattern",
+            },
+            "range": [
+              197,
+              221,
+            ],
+            "right": {
+              "elements": [],
+              "end": 217,
+              "range": [
+                215,
+                217,
+              ],
+              "start": 215,
+              "type": "ArrayExpression",
+            },
+            "start": 197,
+            "type": "ForOfStatement",
+          },
+        ],
+        "end": 223,
+        "range": [
+          193,
+          223,
+        ],
+        "start": 193,
+        "type": "BlockStatement",
+      },
+      "end": 223,
+      "generator": false,
+      "id": {
+        "end": 190,
+        "name": "a",
+        "range": [
+          189,
+          190,
+        ],
+        "start": 189,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        174,
+        223,
+      ],
+      "start": 174,
+      "type": "FunctionDeclaration",
+    },
+    {
+      "body": {
+        "body": [],
+        "end": 241,
+        "range": [
+          239,
+          241,
+        ],
+        "start": 239,
+        "type": "BlockStatement",
+      },
+      "end": 241,
+      "left": {
+        "end": 231,
+        "name": "a",
+        "range": [
+          230,
+          231,
+        ],
+        "start": 230,
+        "type": "Identifier",
+      },
+      "range": [
+        225,
+        241,
+      ],
+      "right": {
+        "end": 237,
+        "properties": [],
+        "range": [
+          235,
+          237,
+        ],
+        "start": 235,
+        "type": "ObjectExpression",
+      },
+      "start": 225,
+      "type": "ForInStatement",
+    },
+    {
+      "await": false,
+      "body": {
+        "body": [],
+        "end": 258,
+        "range": [
+          256,
+          258,
+        ],
+        "start": 256,
+        "type": "BlockStatement",
+      },
+      "end": 258,
+      "left": {
+        "end": 248,
+        "name": "a",
+        "range": [
+          247,
+          248,
+        ],
+        "start": 247,
+        "type": "Identifier",
+      },
+      "range": [
+        242,
+        258,
+      ],
+      "right": {
+        "elements": [],
+        "end": 254,
+        "range": [
+          252,
+          254,
+        ],
+        "start": 252,
+        "type": "ArrayExpression",
+      },
+      "start": 242,
+      "type": "ForOfStatement",
+    },
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "await": true,
+            "body": {
+              "body": [],
+              "end": 304,
+              "range": [
+                302,
+                304,
+              ],
+              "start": 302,
+              "type": "BlockStatement",
+            },
+            "end": 304,
+            "left": {
+              "end": 294,
+              "name": "a",
+              "range": [
+                293,
+                294,
+              ],
+              "start": 293,
+              "type": "Identifier",
+            },
+            "range": [
+              282,
+              304,
+            ],
+            "right": {
+              "elements": [],
+              "end": 300,
+              "range": [
+                298,
+                300,
+              ],
+              "start": 298,
+              "type": "ArrayExpression",
+            },
+            "start": 282,
+            "type": "ForOfStatement",
+          },
+        ],
+        "end": 306,
+        "range": [
+          278,
+          306,
+        ],
+        "start": 278,
+        "type": "BlockStatement",
+      },
+      "end": 306,
+      "generator": false,
+      "id": {
+        "end": 275,
+        "name": "a",
+        "range": [
+          274,
+          275,
+        ],
+        "start": 274,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        259,
+        306,
+      ],
+      "start": 259,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 306,
+  "range": [
+    0,
+    306,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) const foo = bar; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "foo",
+            "type": "Identifier",
+          },
+          "init": {
+            "name": "bar",
+            "type": "Identifier",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "const",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) for (const x
+of y); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "const",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - const Declarations - const (pass) for (const [x]
+in y); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "declarations": [
+          {
+            "id": {
+              "elements": [
+                {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+            "init": null,
+            "type": "VariableDeclarator",
+          },
+        ],
+        "kind": "const",
+        "type": "VariableDeclaration",
+      },
+      "right": {
+        "name": "y",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

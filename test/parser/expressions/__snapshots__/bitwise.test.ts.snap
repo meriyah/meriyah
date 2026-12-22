@@ -1,67 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > ~a 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "loc": {
-            "end": {
-              "column": 2,
-              "line": 1,
-            },
-            "start": {
-              "column": 1,
-              "line": 1,
-            },
-          },
-          "name": "a",
-          "type": "Identifier",
-        },
-        "loc": {
-          "end": {
-            "column": 2,
-            "line": 1,
-          },
-          "start": {
-            "column": 0,
-            "line": 1,
-          },
-        },
-        "operator": "~",
-        "prefix": true,
-        "type": "UnaryExpression",
-      },
-      "loc": {
-        "end": {
-          "column": 2,
-          "line": 1,
-        },
-        "start": {
-          "column": 0,
-          "line": 1,
-        },
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "loc": {
-    "end": {
-      "column": 2,
-      "line": 1,
-    },
-    "start": {
-      "column": 0,
-      "line": 1,
-    },
-  },
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a&b 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a&b 1`] = `
 {
   "body": [
     {
@@ -115,85 +54,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a&b 1`] 
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a>>>b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": ">>>",
-        "right": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a>>b 1`] = `
-{
-  "body": [
-    {
-      "end": 4,
-      "expression": {
-        "end": 4,
-        "left": {
-          "end": 1,
-          "name": "a",
-          "range": [
-            0,
-            1,
-          ],
-          "start": 0,
-          "type": "Identifier",
-        },
-        "operator": ">>",
-        "range": [
-          0,
-          4,
-        ],
-        "right": {
-          "end": 4,
-          "name": "b",
-          "range": [
-            3,
-            4,
-          ],
-          "start": 3,
-          "type": "Identifier",
-        },
-        "start": 0,
-        "type": "BinaryExpression",
-      },
-      "range": [
-        0,
-        4,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 4,
-  "range": [
-    0,
-    4,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a^b 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a^b 1`] = `
 {
   "body": [
     {
@@ -267,7 +128,122 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a^b 1`] 
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > a|b 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) ~a 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "loc": {
+            "end": {
+              "column": 2,
+              "line": 1,
+            },
+            "start": {
+              "column": 1,
+              "line": 1,
+            },
+          },
+          "name": "a",
+          "type": "Identifier",
+        },
+        "loc": {
+          "end": {
+            "column": 2,
+            "line": 1,
+          },
+          "start": {
+            "column": 0,
+            "line": 1,
+          },
+        },
+        "operator": "~",
+        "prefix": true,
+        "type": "UnaryExpression",
+      },
+      "loc": {
+        "end": {
+          "column": 2,
+          "line": 1,
+        },
+        "start": {
+          "column": 0,
+          "line": 1,
+        },
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "loc": {
+    "end": {
+      "column": 2,
+      "line": 1,
+    },
+    "start": {
+      "column": 0,
+      "line": 1,
+    },
+  },
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a>>b 1`] = `
+{
+  "body": [
+    {
+      "end": 4,
+      "expression": {
+        "end": 4,
+        "left": {
+          "end": 1,
+          "name": "a",
+          "range": [
+            0,
+            1,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "operator": ">>",
+        "range": [
+          0,
+          4,
+        ],
+        "right": {
+          "end": 4,
+          "name": "b",
+          "range": [
+            3,
+            4,
+          ],
+          "start": 3,
+          "type": "Identifier",
+        },
+        "start": 0,
+        "type": "BinaryExpression",
+      },
+      "range": [
+        0,
+        4,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 4,
+  "range": [
+    0,
+    4,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) a|b 1`] = `
 {
   "body": [
     {
@@ -291,7 +267,31 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > a|b 1`] 
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x != y 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) a>>>b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": ">>>",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Conditional Expressions - Conditional (pass) x != y 1`] = `
 {
   "body": [
     {
@@ -315,7 +315,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > x != y 1
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x << y 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) x <= y 1`] = `
 {
   "body": [
     {
@@ -324,7 +324,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > x << y 1
           "name": "x",
           "type": "Identifier",
         },
-        "operator": "<<",
+        "operator": "<=",
         "right": {
           "name": "y",
           "type": "Identifier",
@@ -339,7 +339,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > x << y 1
 }
 `;
 
-exports[`Expressions - Conditional > Expressions - Conditional (pass) > x <= y 1`] = `
+exports[`Expressions - Conditional Expressions - Conditional (pass) x << y 1`] = `
 {
   "body": [
     {
@@ -348,7 +348,7 @@ exports[`Expressions - Conditional > Expressions - Conditional (pass) > x <= y 1
           "name": "x",
           "type": "Identifier",
         },
-        "operator": "<=",
+        "operator": "<<",
         "right": {
           "name": "y",
           "type": "Identifier",

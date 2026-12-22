@@ -1,158 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a !== b === c != d == e 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "left": {
-              "left": {
-                "name": "a",
-                "type": "Identifier",
-              },
-              "operator": "!==",
-              "right": {
-                "name": "b",
-                "type": "Identifier",
-              },
-              "type": "BinaryExpression",
-            },
-            "operator": "===",
-            "right": {
-              "name": "c",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": "!=",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "==",
-        "right": {
-          "name": "e",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a % b / c * d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "left": {
-              "name": "a",
-              "type": "Identifier",
-            },
-            "operator": "%",
-            "right": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": "/",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "*",
-        "right": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a & b == c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "&",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "==",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a & b == c 2`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "&",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "==",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a && b | c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a&&b 1`] = `
 {
   "body": [
     {
@@ -163,298 +11,10 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a && b | c 1`] =
         },
         "operator": "&&",
         "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "|",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a && b || c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "&&",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "operator": "||",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a * b + c * d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "*",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "+",
-        "right": {
-          "left": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "operator": "*",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a * b / c % d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "left": {
-              "name": "a",
-              "type": "Identifier",
-            },
-            "operator": "*",
-            "right": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": "/",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "%",
-        "right": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b * c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "*",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b ** c + d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "left": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "operator": "**",
-            "right": {
-              "name": "c",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "+",
-        "right": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b ** c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "**",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b + c ** d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "+",
-        "right": {
-          "left": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "**",
-        "right": {
           "name": "b",
           "type": "Identifier",
         },
-        "type": "BinaryExpression",
+        "type": "LogicalExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -464,359 +24,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a ** b 1`] = `
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a + b * c * d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "+",
-        "right": {
-          "left": {
-            "left": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "operator": "*",
-            "right": {
-              "name": "c",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": "*",
-          "right": {
-            "name": "d",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a + b ** c ** d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "+",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "left": {
-              "name": "c",
-              "type": "Identifier",
-            },
-            "operator": "**",
-            "right": {
-              "name": "d",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a + b ** c ** d 2`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "+",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "**",
-          "right": {
-            "left": {
-              "name": "c",
-              "type": "Identifier",
-            },
-            "operator": "**",
-            "right": {
-              "name": "d",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a + b + c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "+",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "+",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a + b - c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "+",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "-",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a < b << c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "<",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "<<",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a < b == c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "<",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "==",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a << b + c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "<<",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "+",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a << b < c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "<<",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "<",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a << b >> c >>> d 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "left": {
-              "name": "a",
-              "type": "Identifier",
-            },
-            "operator": "<<",
-            "right": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": ">>",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": ">>>",
-        "right": {
-          "name": "d",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a == b != c === d !== e 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a == b != c === d !== e 1`] = `
 {
   "body": [
     {
@@ -930,7 +138,39 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a == b != c === 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a == b != c === d !== e 2`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a & b == c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "&",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "==",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a == b != c === d !== e 2`] = `
 {
   "body": [
     {
@@ -978,7 +218,55 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a == b != c === 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a == b & c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a !== b === c != d == e 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "left": {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "operator": "!==",
+              "right": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "BinaryExpression",
+            },
+            "operator": "===",
+            "right": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": "!=",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "==",
+        "right": {
+          "name": "e",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a == b & c 1`] = `
 {
   "body": [
     {
@@ -1010,7 +298,119 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a == b & c 1`] =
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a == b <= c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a & b == c 2`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "&",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "==",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) x / z 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "/",
+        "right": {
+          "name": "z",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a||b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "||",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a < b == c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "<",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "==",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a == b <= c 1`] = `
 {
   "body": [
     {
@@ -1042,7 +442,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a == b <= c 1`] 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a == b >= c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a == b >= c 1`] = `
 {
   "body": [
     {
@@ -1074,7 +474,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a == b >= c 1`] 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a >= b !== c >= d 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a >= b !== c >= d 1`] = `
 {
   "body": [
     {
@@ -1114,7 +514,111 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a >= b !== c >= 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a >>> b >> c << d 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a << b < c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "<<",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "<",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a < b << c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "<",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "<<",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a << b >> c >>> d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "<<",
+            "right": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": ">>",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": ">>>",
+        "right": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a >>> b >> c << d 1`] = `
 {
   "body": [
     {
@@ -1154,71 +658,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a >>> b >> c << 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a ^ b | c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "^",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "|",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a | b && c 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "|",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "operator": "&&",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > a | b ^ c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a << b + c 1`] = `
 {
   "body": [
     {
@@ -1227,13 +667,13 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a | b ^ c 1`] = 
           "name": "a",
           "type": "Identifier",
         },
-        "operator": "|",
+        "operator": "<<",
         "right": {
           "left": {
             "name": "b",
             "type": "Identifier",
           },
-          "operator": "^",
+          "operator": "+",
           "right": {
             "name": "c",
             "type": "Identifier",
@@ -1250,29 +690,29 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a | b ^ c 1`] = 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a || b && c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a + b - c 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "||",
-        "right": {
           "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "+",
+          "right": {
             "name": "b",
             "type": "Identifier",
           },
-          "operator": "&&",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
+          "type": "BinaryExpression",
         },
-        "type": "LogicalExpression",
+        "operator": "-",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -1282,7 +722,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a || b && c 1`] 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a - b + c 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a - b + c 1`] = `
 {
   "body": [
     {
@@ -1314,7 +754,572 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a - b + c 1`] = 
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a&&(b=c) 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a * b / c % d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "*",
+            "right": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": "/",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "%",
+        "right": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a % b / c * d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "%",
+            "right": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": "/",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "*",
+        "right": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ** b * c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "*",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ** b ** c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "**",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ** b ** c + d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "left": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "**",
+            "right": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "+",
+        "right": {
+          "name": "d",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ** b + c ** d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "+",
+        "right": {
+          "left": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a + b ** c ** d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "+",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "left": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "operator": "**",
+            "right": {
+              "name": "d",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a + b ** c ** d 2`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "+",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "**",
+          "right": {
+            "left": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "operator": "**",
+            "right": {
+              "name": "d",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ** b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "**",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) x() ** b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "arguments": [],
+          "callee": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "type": "CallExpression",
+        },
+        "operator": "**",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a + b + c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "+",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "+",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a + b * c * d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "+",
+        "right": {
+          "left": {
+            "left": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "*",
+            "right": {
+              "name": "c",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": "*",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a * b + c * d 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "*",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "+",
+        "right": {
+          "left": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "operator": "*",
+          "right": {
+            "name": "d",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a && b || c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "&&",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
+        },
+        "operator": "||",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a || b && c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "||",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "&&",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a | b && c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "|",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "&&",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a && b | c 1`] = `
 {
   "body": [
     {
@@ -1329,12 +1334,12 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a&&(b=c) 1`] = `
             "name": "b",
             "type": "Identifier",
           },
-          "operator": "=",
+          "operator": "|",
           "right": {
             "name": "c",
             "type": "Identifier",
           },
-          "type": "AssignmentExpression",
+          "type": "BinaryExpression",
         },
         "type": "LogicalExpression",
       },
@@ -1346,7 +1351,125 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a&&(b=c) 1`] = `
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a&&b 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) x ? g / f : f * g 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "left": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "operator": "*",
+          "right": {
+            "name": "g",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "consequent": {
+          "left": {
+            "name": "g",
+            "type": "Identifier",
+          },
+          "operator": "/",
+          "right": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "test": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) x * y / z ? a : b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "alternate": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "consequent": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "test": {
+          "left": {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "operator": "*",
+            "right": {
+              "name": "y",
+              "type": "Identifier",
+            },
+            "type": "BinaryExpression",
+          },
+          "operator": "/",
+          "right": {
+            "name": "z",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "type": "ConditionalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a ^ b | c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "^",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "|",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a | b ^ c 1`] = `
 {
   "body": [
     {
@@ -1355,12 +1478,20 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a&&b 1`] = `
           "name": "a",
           "type": "Identifier",
         },
-        "operator": "&&",
+        "operator": "|",
         "right": {
-          "name": "b",
-          "type": "Identifier",
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "^",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
         },
-        "type": "LogicalExpression",
+        "type": "BinaryExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -1370,7 +1501,40 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a&&b 1`] = `
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a[b, c] 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) x.y / z 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "computed": false,
+          "object": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "property": {
+            "name": "y",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
+        },
+        "operator": "/",
+        "right": {
+          "name": "z",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Logical Expressions - Logical (pass) a[b, c] 1`] = `
 {
   "body": [
     {
@@ -1404,7 +1568,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a[b, c] 1`] = `
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a[b]||(c[d]=e) 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a[b]||(c[d]=e) 1`] = `
 {
   "body": [
     {
@@ -1454,7 +1618,7 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a[b]||(c[d]=e) 1
 }
 `;
 
-exports[`Expressions - Logical > Expressions - Logical (pass) > a||b 1`] = `
+exports[`Expressions - Logical Expressions - Logical (pass) a&&(b=c) 1`] = `
 {
   "body": [
     {
@@ -1463,184 +1627,20 @@ exports[`Expressions - Logical > Expressions - Logical (pass) > a||b 1`] = `
           "name": "a",
           "type": "Identifier",
         },
-        "operator": "||",
+        "operator": "&&",
         "right": {
-          "name": "b",
-          "type": "Identifier",
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "AssignmentExpression",
         },
         "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > x * y / z ? a : b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "consequent": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "test": {
-          "left": {
-            "left": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "operator": "*",
-            "right": {
-              "name": "y",
-              "type": "Identifier",
-            },
-            "type": "BinaryExpression",
-          },
-          "operator": "/",
-          "right": {
-            "name": "z",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > x / z 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "x",
-          "type": "Identifier",
-        },
-        "operator": "/",
-        "right": {
-          "name": "z",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > x ? g / f : f * g 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "alternate": {
-          "left": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "operator": "*",
-          "right": {
-            "name": "g",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "consequent": {
-          "left": {
-            "name": "g",
-            "type": "Identifier",
-          },
-          "operator": "/",
-          "right": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "type": "BinaryExpression",
-        },
-        "test": {
-          "name": "x",
-          "type": "Identifier",
-        },
-        "type": "ConditionalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > x() ** b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "arguments": [],
-          "callee": {
-            "name": "x",
-            "type": "Identifier",
-          },
-          "optional": false,
-          "type": "CallExpression",
-        },
-        "operator": "**",
-        "right": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Logical > Expressions - Logical (pass) > x.y / z 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "computed": false,
-          "object": {
-            "name": "x",
-            "type": "Identifier",
-          },
-          "optional": false,
-          "property": {
-            "name": "y",
-            "type": "Identifier",
-          },
-          "type": "MemberExpression",
-        },
-        "operator": "/",
-        "right": {
-          "name": "z",
-          "type": "Identifier",
-        },
-        "type": "BinaryExpression",
       },
       "type": "ExpressionStatement",
     },

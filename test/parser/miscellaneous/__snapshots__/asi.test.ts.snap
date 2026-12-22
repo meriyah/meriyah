@@ -1,86 +1,19 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > 
- while(false) 1`] = `
-"SyntaxError [2:12-2:13]: Unexpected token: 'end of source'
-  1 |
-> 2 |  while(false)
-    |             ^ Unexpected token: 'end of source'"
+exports[`Miscellaneous - ASI Expressions - ASI (fail) var x=0, y=0;
+var z=
+x
+++
+++
+y 1`] = `
+"SyntaxError [6:0-6:1]: Invalid increment/decrement operand
+  4 | ++
+  5 | ++
+> 6 | y
+    | ^ Invalid increment/decrement operand"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > {} * 1 1`] = `
-"SyntaxError [1:3-1:4]: Unexpected token: '*'
-> 1 | {} * 1
-    |    ^ Unexpected token: '*'"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > do
-while (false) 1`] = `
-"SyntaxError [2:12-2:13]: Unexpected token: 'end of source'
-  1 | do
-> 2 | while (false)
-    |             ^ Unexpected token: 'end of source'"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > do {}; 
- while(false) 1`] = `
-"SyntaxError [1:5-1:6]: Expected 'while'
-> 1 | do {}; 
-    |      ^ Expected 'while'
-  2 |  while(false)"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for header is (false 
- false 
-) 1`] = `
-"SyntaxError [1:4-1:10]: Expected '('
-> 1 | for header is (false 
-    |     ^^^^^^ Expected '('
-  2 |  false 
-  3 | )"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(
-    ;
-) {
-  break;
-} 1`] = `
-"SyntaxError [3:0-3:1]: Unexpected token: ')'
-  1 | for(
-  2 |     ;
-> 3 | ) {
-    | ^ Unexpected token: ')'
-  4 |   break;
-  5 | }"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(
-    false
-;) {
-  break;
-} 1`] = `
-"SyntaxError [3:1-3:2]: Unexpected token: ')'
-  1 | for(
-  2 |     false
-> 3 | ;) {
-    |  ^ Unexpected token: ')'
-  4 |   break;
-  5 | }"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(
-) {
-  break;
-} 1`] = `
-"SyntaxError [2:0-2:1]: Unexpected token: ')'
-  1 | for(
-> 2 | ) {
-    | ^ Unexpected token: ')'
-  3 |   break;
-  4 | }"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(
 false
 ) {
 break;
@@ -94,45 +27,51 @@ break;
   5 | }"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(;
-) {
-  break;
-} 1`] = `
-"SyntaxError [2:0-2:1]: Unexpected token: ')'
-  1 | for(;
-> 2 | ) {
-    | ^ Unexpected token: ')'
-  3 |   break;
-  4 | }"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(false
-    false
-) {
-  break;
-} 1`] = `
-"SyntaxError [2:4-2:9]: Expected ';'
-  1 | for(false
-> 2 |     false
-    |     ^^^^^ Expected ';'
-  3 | ) {
-  4 |   break;
-  5 | }"
-`;
-
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > for(false;false;;false) { break; } 1`] = `
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(false;false;;false) { break; } 1`] = `
 "SyntaxError [1:16-1:17]: Unexpected token: ';'
 > 1 | for(false;false;;false) { break; }
     |                 ^ Unexpected token: ';'"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > if (false) x = 1 else x = -1 1`] = `
+exports[`Miscellaneous - ASI Expressions - ASI (fail) 
+ while(false) 1`] = `
+"SyntaxError [2:12-2:13]: Unexpected token: 'end of source'
+  1 |
+> 2 |  while(false)
+    |             ^ Unexpected token: 'end of source'"
+`;
+
+exports[`Miscellaneous - ASI Expressions - ASI (fail) do {}; 
+ while(false) 1`] = `
+"SyntaxError [1:5-1:6]: Expected 'while'
+> 1 | do {}; 
+    |      ^ Expected 'while'
+  2 |  while(false)"
+`;
+
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for header is (false 
+ false 
+) 1`] = `
+"SyntaxError [1:4-1:10]: Expected '('
+> 1 | for header is (false 
+    |     ^^^^^^ Expected '('
+  2 |  false 
+  3 | )"
+`;
+
+exports[`Miscellaneous - ASI Expressions - ASI (fail) {} * 1 1`] = `
+"SyntaxError [1:3-1:4]: Unexpected token: '*'
+> 1 | {} * 1
+    |    ^ Unexpected token: '*'"
+`;
+
+exports[`Miscellaneous - ASI Expressions - ASI (fail) if (false) x = 1 else x = -1 1`] = `
 "SyntaxError [1:17-1:21]: Unexpected token: 'else'
 > 1 | if (false) x = 1 else x = -1
     |                  ^^^^ Unexpected token: 'else'"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > try {
+exports[`Miscellaneous - ASI Expressions - ASI (fail) try {
   throw
   1;
 } catch(e) {
@@ -146,7 +85,7 @@ exports[`Miscellaneous - ASI > Expressions - ASI (fail) > try {
   5 | }"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > var x = 0;
+exports[`Miscellaneous - ASI Expressions - ASI (fail) var x = 0;
 x
 ++; 1`] = `
 "SyntaxError [3:2-3:3]: Unexpected token: ';'
@@ -156,7 +95,7 @@ x
     |   ^ Unexpected token: ';'"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > var x = 1;
+exports[`Miscellaneous - ASI Expressions - ASI (fail) var x = 1;
 x
 --; 1`] = `
 "SyntaxError [3:2-3:3]: Unexpected token: ';'
@@ -166,332 +105,81 @@ x
     |   ^ Unexpected token: ';'"
 `;
 
-exports[`Miscellaneous - ASI > Expressions - ASI (fail) > var x=0, y=0;
-var z=
-x
-++
-++
-y 1`] = `
-"SyntaxError [6:0-6:1]: Invalid increment/decrement operand
-  4 | ++
-  5 | ++
-> 6 | y
-    | ^ Invalid increment/decrement operand"
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(;
+) {
+  break;
+} 1`] = `
+"SyntaxError [2:0-2:1]: Unexpected token: ')'
+  1 | for(;
+> 2 | ) {
+    | ^ Unexpected token: ')'
+  3 |   break;
+  4 | }"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > "USE STRICT";  var public = 1; 1`] = `
-{
-  "body": [
-    {
-      "directive": "USE STRICT",
-      "expression": {
-        "raw": ""USE STRICT"",
-        "type": "Literal",
-        "value": "USE STRICT",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "declarations": [
-        {
-          "id": {
-            "name": "public",
-            "type": "Identifier",
-          },
-          "init": {
-            "raw": "1",
-            "type": "Literal",
-            "value": 1,
-          },
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "var",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(
+    false
+;) {
+  break;
+} 1`] = `
+"SyntaxError [3:1-3:2]: Unexpected token: ')'
+  1 | for(
+  2 |     false
+> 3 | ;) {
+    |  ^ Unexpected token: ')'
+  4 |   break;
+  5 | }"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > "foo"
-x 1`] = `
-{
-  "body": [
-    {
-      "directive": "foo",
-      "end": 5,
-      "expression": {
-        "end": 5,
-        "range": [
-          0,
-          5,
-        ],
-        "raw": ""foo"",
-        "start": 0,
-        "type": "Literal",
-        "value": "foo",
-      },
-      "range": [
-        0,
-        5,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-    {
-      "end": 7,
-      "expression": {
-        "end": 7,
-        "name": "x",
-        "range": [
-          6,
-          7,
-        ],
-        "start": 6,
-        "type": "Identifier",
-      },
-      "range": [
-        6,
-        7,
-      ],
-      "start": 6,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 7,
-  "range": [
-    0,
-    7,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(
+    ;
+) {
+  break;
+} 1`] = `
+"SyntaxError [3:0-3:1]: Unexpected token: ')'
+  1 | for(
+  2 |     ;
+> 3 | ) {
+    | ^ Unexpected token: ')'
+  4 |   break;
+  5 | }"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > "ignore me"
-++x 1`] = `
-{
-  "body": [
-    {
-      "directive": "ignore me",
-      "expression": {
-        "raw": ""ignore me"",
-        "type": "Literal",
-        "value": "ignore me",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "argument": {
-          "name": "x",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(
+) {
+  break;
+} 1`] = `
+"SyntaxError [2:0-2:1]: Unexpected token: ')'
+  1 | for(
+> 2 | ) {
+    | ^ Unexpected token: ')'
+  3 |   break;
+  4 | }"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > ("use strict"); eval = 42; 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "raw": ""use strict"",
-        "type": "Literal",
-        "value": "use strict",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "left": {
-          "name": "eval",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "raw": "42",
-          "type": "Literal",
-          "value": 42,
-        },
-        "type": "AssignmentExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Miscellaneous - ASI Expressions - ASI (fail) for(false
+    false
+) {
+  break;
+} 1`] = `
+"SyntaxError [2:4-2:9]: Expected ';'
+  1 | for(false
+> 2 |     false
+    |     ^^^^^ Expected ';'
+  3 | ) {
+  4 |   break;
+  5 | }"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > ("use strict"); foo = 42; 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "raw": ""use strict"",
-        "type": "Literal",
-        "value": "use strict",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "left": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "raw": "42",
-          "type": "Literal",
-          "value": 42,
-        },
-        "type": "AssignmentExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Miscellaneous - ASI Expressions - ASI (fail) do
+while (false) 1`] = `
+"SyntaxError [2:12-2:13]: Unexpected token: 'end of source'
+  1 | do
+> 2 | while (false)
+    |             ^ Unexpected token: 'end of source'"
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > () => { "use strict"; } 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": false,
-        "body": {
-          "body": [
-            {
-              "directive": "use strict",
-              "expression": {
-                "raw": ""use strict"",
-                "type": "Literal",
-                "value": "use strict",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "expression": false,
-        "generator": false,
-        "params": [],
-        "type": "ArrowFunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > ({x:function(){"use strict";}}) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "properties": [
-          {
-            "computed": false,
-            "key": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "kind": "init",
-            "method": false,
-            "shorthand": false,
-            "type": "Property",
-            "value": {
-              "async": false,
-              "body": {
-                "body": [
-                  {
-                    "directive": "use strict",
-                    "expression": {
-                      "raw": ""use strict"",
-                      "type": "Literal",
-                      "value": "use strict",
-                    },
-                    "type": "ExpressionStatement",
-                  },
-                ],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "type": "ObjectExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > +function f(){"use strict";} 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "async": false,
-          "body": {
-            "body": [
-              {
-                "directive": "use strict",
-                "expression": {
-                  "raw": ""use strict"",
-                  "type": "Literal",
-                  "value": "use strict",
-                },
-                "type": "ExpressionStatement",
-              },
-            ],
-            "type": "BlockStatement",
-          },
-          "generator": false,
-          "id": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "params": [],
-          "type": "FunctionExpression",
-        },
-        "operator": "+",
-        "prefix": true,
-        "type": "UnaryExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > ;;1;;1;;1 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI ;;1;;1;;1 1`] = `
 {
   "body": [
     {
@@ -599,21 +287,132 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > ;;1;;1;;1 1`] = `
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > { "use strict"; } 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI var a
+/b/g 1`] = `
 {
   "body": [
     {
-      "body": [
+      "declarations": [
         {
-          "expression": {
-            "raw": ""use strict"",
-            "type": "Literal",
-            "value": "use strict",
+          "end": 5,
+          "id": {
+            "end": 5,
+            "name": "a",
+            "range": [
+              4,
+              5,
+            ],
+            "start": 4,
+            "type": "Identifier",
           },
-          "type": "ExpressionStatement",
+          "init": null,
+          "range": [
+            4,
+            5,
+          ],
+          "start": 4,
+          "type": "VariableDeclarator",
         },
       ],
-      "type": "BlockStatement",
+      "end": 5,
+      "kind": "var",
+      "range": [
+        0,
+        5,
+      ],
+      "start": 0,
+      "type": "VariableDeclaration",
+    },
+    {
+      "end": 10,
+      "expression": {
+        "end": 10,
+        "range": [
+          6,
+          10,
+        ],
+        "regex": {
+          "flags": "g",
+          "pattern": "b",
+        },
+        "start": 6,
+        "type": "Literal",
+        "value": /b/g,
+      },
+      "range": [
+        6,
+        10,
+      ],
+      "start": 6,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 10,
+  "range": [
+    0,
+    10,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI let a, b
+/c/.test(d) 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+        {
+          "id": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "let",
+      "type": "VariableDeclaration",
+    },
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "d",
+            "type": "Identifier",
+          },
+        ],
+        "callee": {
+          "computed": false,
+          "object": {
+            "regex": {
+              "flags": "",
+              "pattern": "c",
+            },
+            "type": "Literal",
+            "value": /c/,
+          },
+          "optional": false,
+          "property": {
+            "name": "test",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
@@ -621,7 +420,93 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > { "use strict"; } 1`] = `
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > L: var a
+exports[`Miscellaneous - ASI Miscellaneous - ASI let [a] = b, c
+/d/ 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "elements": [
+              {
+                "name": "a",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrayPattern",
+          },
+          "init": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "VariableDeclarator",
+        },
+        {
+          "id": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "let",
+      "type": "VariableDeclaration",
+    },
+    {
+      "expression": {
+        "regex": {
+          "flags": "",
+          "pattern": "d",
+        },
+        "type": "Literal",
+        "value": /d/,
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI var a
+/=b/ 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+    {
+      "expression": {
+        "regex": {
+          "flags": "",
+          "pattern": "=b",
+        },
+        "type": "Literal",
+        "value": /=b/,
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI L: var a
 /b/g 1`] = `
 {
   "body": [
@@ -663,7 +548,7 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > L: var a
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > for (;;) { continue
+exports[`Miscellaneous - ASI Miscellaneous - ASI for (;;) { continue
 /b/g } 1`] = `
 {
   "body": [
@@ -735,90 +620,63 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > for (;;) { continue
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function a() { "use strict" } "use strict"; foo; 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI "foo"
+x 1`] = `
 {
   "body": [
     {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "directive": "use strict",
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-    {
+      "directive": "foo",
+      "end": 5,
       "expression": {
-        "raw": ""use strict"",
+        "end": 5,
+        "range": [
+          0,
+          5,
+        ],
+        "raw": ""foo"",
+        "start": 0,
         "type": "Literal",
-        "value": "use strict",
+        "value": "foo",
       },
+      "range": [
+        0,
+        5,
+      ],
+      "start": 0,
       "type": "ExpressionStatement",
     },
     {
+      "end": 7,
       "expression": {
-        "name": "foo",
+        "end": 7,
+        "name": "x",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
         "type": "Identifier",
       },
+      "range": [
+        6,
+        7,
+      ],
+      "start": 6,
       "type": "ExpressionStatement",
     },
   ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){
-"foo"
-} 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "directive": "foo",
-            "expression": {
-              "raw": ""foo"",
-              "type": "Literal",
-              "value": "foo",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
+  "end": 7,
+  "range": [
+    0,
+    7,
   ],
   "sourceType": "script",
+  "start": 0,
   "type": "Program",
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(){
 'foo';
 } 1`] = `
 {
@@ -853,7 +711,9 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){ "Esprima uses directives"; "use strict";} 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(){
+"foo"
+} 1`] = `
 {
   "body": [
     {
@@ -861,20 +721,11 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){ "Esprima uses
       "body": {
         "body": [
           {
-            "directive": "Esprima uses directives",
+            "directive": "foo",
             "expression": {
-              "raw": ""Esprima uses directives"",
+              "raw": ""foo"",
               "type": "Literal",
-              "value": "Esprima uses directives",
-            },
-            "type": "ExpressionStatement",
-          },
-          {
-            "directive": "use strict",
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
+              "value": "foo",
             },
             "type": "ExpressionStatement",
           },
@@ -895,110 +746,30 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){ "Esprima uses
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){ 123; "use strict";} 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI "ignore me"
+++x 1`] = `
 {
   "body": [
     {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "expression": {
-              "raw": "123",
-              "type": "Literal",
-              "value": 123,
-            },
-            "type": "ExpressionStatement",
-          },
-          {
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
+      "directive": "ignore me",
+      "expression": {
+        "raw": ""ignore me"",
+        "type": "Literal",
+        "value": "ignore me",
       },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
+      "type": "ExpressionStatement",
     },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(){"use strict";} 1`] = `
-{
-  "body": [
     {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "directive": "use strict",
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(x){"use strict";} 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "directive": "use strict",
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
+      "expression": {
+        "argument": {
           "name": "x",
           "type": "Identifier",
         },
-      ],
-      "type": "FunctionDeclaration",
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
@@ -1006,41 +777,32 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(x){"use strict";
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(x, y){"use strict";} 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI ("use strict"); foo = 42; 1`] = `
 {
   "body": [
     {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "directive": "use strict",
-            "expression": {
-              "raw": ""use strict"",
-              "type": "Literal",
-              "value": "use strict",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
-        "type": "BlockStatement",
+      "expression": {
+        "raw": ""use strict"",
+        "type": "Literal",
+        "value": "use strict",
       },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "name": "x",
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "left": {
+          "name": "foo",
           "type": "Identifier",
         },
-        {
-          "name": "y",
-          "type": "Identifier",
+        "operator": "=",
+        "right": {
+          "raw": "42",
+          "type": "Literal",
+          "value": 42,
         },
-      ],
-      "type": "FunctionDeclaration",
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
@@ -1048,7 +810,109 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function f(x, y){"use stric
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > function wrap() { "use asm"; "use strict"; foo } 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI ("use strict"); eval = 42; 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "raw": ""use strict"",
+        "type": "Literal",
+        "value": "use strict",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "left": {
+          "name": "eval",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "raw": "42",
+          "type": "Literal",
+          "value": 42,
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI "USE STRICT";  var public = 1; 1`] = `
+{
+  "body": [
+    {
+      "directive": "USE STRICT",
+      "expression": {
+        "raw": ""USE STRICT"",
+        "type": "Literal",
+        "value": "USE STRICT",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "public",
+            "type": "Identifier",
+          },
+          "init": {
+            "raw": "1",
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI () => { "use strict"; } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "directive": "use strict",
+              "expression": {
+                "raw": ""use strict"",
+                "type": "Literal",
+                "value": "use strict",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function wrap() { "use asm"; "use strict"; foo } 1`] = `
 {
   "body": [
     {
@@ -1157,48 +1021,223 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > function wrap() { "use asm"
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > let [a] = b, c
-/d/ 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI { "use strict"; } 1`] = `
 {
   "body": [
     {
-      "declarations": [
+      "body": [
         {
-          "id": {
-            "elements": [
+          "expression": {
+            "raw": ""use strict"",
+            "type": "Literal",
+            "value": "use strict",
+          },
+          "type": "ExpressionStatement",
+        },
+      ],
+      "type": "BlockStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function a() { "use strict" } "use strict"; foo; 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "directive": "use strict",
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+    {
+      "expression": {
+        "raw": ""use strict"",
+        "type": "Literal",
+        "value": "use strict",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(){ "Esprima uses directives"; "use strict";} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "directive": "Esprima uses directives",
+            "expression": {
+              "raw": ""Esprima uses directives"",
+              "type": "Literal",
+              "value": "Esprima uses directives",
+            },
+            "type": "ExpressionStatement",
+          },
+          {
+            "directive": "use strict",
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(){ 123; "use strict";} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "raw": "123",
+              "type": "Literal",
+              "value": 123,
+            },
+            "type": "ExpressionStatement",
+          },
+          {
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(){"use strict";} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "directive": "use strict",
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI +function f(){"use strict";} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "async": false,
+          "body": {
+            "body": [
               {
-                "name": "a",
-                "type": "Identifier",
+                "directive": "use strict",
+                "expression": {
+                  "raw": ""use strict"",
+                  "type": "Literal",
+                  "value": "use strict",
+                },
+                "type": "ExpressionStatement",
               },
             ],
-            "type": "ArrayPattern",
+            "type": "BlockStatement",
           },
-          "init": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "VariableDeclarator",
-        },
-        {
+          "generator": false,
           "id": {
-            "name": "c",
+            "name": "f",
             "type": "Identifier",
           },
-          "init": null,
-          "type": "VariableDeclarator",
+          "params": [],
+          "type": "FunctionExpression",
         },
-      ],
-      "kind": "let",
-      "type": "VariableDeclaration",
-    },
-    {
-      "expression": {
-        "regex": {
-          "flags": "",
-          "pattern": "d",
-        },
-        "type": "Literal",
-        "value": /d/,
+        "operator": "+",
+        "prefix": true,
+        "type": "UnaryExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -1208,170 +1247,131 @@ exports[`Miscellaneous - ASI > Miscellaneous - ASI > let [a] = b, c
 }
 `;
 
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > let a, b
-/c/.test(d) 1`] = `
+exports[`Miscellaneous - ASI Miscellaneous - ASI ({x:function(){"use strict";}}) 1`] = `
 {
   "body": [
     {
-      "declarations": [
-        {
-          "id": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "init": null,
-          "type": "VariableDeclarator",
-        },
-        {
-          "id": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "init": null,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "let",
-      "type": "VariableDeclaration",
-    },
-    {
       "expression": {
-        "arguments": [
+        "properties": [
           {
-            "name": "d",
-            "type": "Identifier",
-          },
-        ],
-        "callee": {
-          "computed": false,
-          "object": {
-            "regex": {
-              "flags": "",
-              "pattern": "c",
+            "computed": false,
+            "key": {
+              "name": "x",
+              "type": "Identifier",
             },
-            "type": "Literal",
-            "value": /c/,
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "directive": "use strict",
+                    "expression": {
+                      "raw": ""use strict"",
+                      "type": "Literal",
+                      "value": "use strict",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
           },
-          "optional": false,
-          "property": {
-            "name": "test",
-            "type": "Identifier",
-          },
-          "type": "MemberExpression",
-        },
-        "optional": false,
-        "type": "CallExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > var a
-/=b/ 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "id": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "init": null,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "var",
-      "type": "VariableDeclaration",
-    },
-    {
-      "expression": {
-        "regex": {
-          "flags": "",
-          "pattern": "=b",
-        },
-        "type": "Literal",
-        "value": /=b/,
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - ASI > Miscellaneous - ASI > var a
-/b/g 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "end": 5,
-          "id": {
-            "end": 5,
-            "name": "a",
-            "range": [
-              4,
-              5,
-            ],
-            "start": 4,
-            "type": "Identifier",
-          },
-          "init": null,
-          "range": [
-            4,
-            5,
-          ],
-          "start": 4,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "end": 5,
-      "kind": "var",
-      "range": [
-        0,
-        5,
-      ],
-      "start": 0,
-      "type": "VariableDeclaration",
-    },
-    {
-      "end": 10,
-      "expression": {
-        "end": 10,
-        "range": [
-          6,
-          10,
         ],
-        "regex": {
-          "flags": "g",
-          "pattern": "b",
-        },
-        "start": 6,
-        "type": "Literal",
-        "value": /b/g,
+        "type": "ObjectExpression",
       },
-      "range": [
-        6,
-        10,
-      ],
-      "start": 6,
       "type": "ExpressionStatement",
     },
   ],
-  "end": 10,
-  "range": [
-    0,
-    10,
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(x){"use strict";} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "directive": "use strict",
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "name": "x",
+          "type": "Identifier",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
   ],
   "sourceType": "script",
-  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - ASI Miscellaneous - ASI function f(x, y){"use strict";} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "directive": "use strict",
+            "expression": {
+              "raw": ""use strict"",
+              "type": "Literal",
+              "value": "use strict",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "name": "x",
+          "type": "Identifier",
+        },
+        {
+          "name": "y",
+          "type": "Identifier",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
   "type": "Program",
 }
 `;

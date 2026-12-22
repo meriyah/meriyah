@@ -1,72 +1,54 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async function foo() { } () => 1) 1`] = `
-"SyntaxError [1:43-1:45]: Expected ')'
-> 1 | "use strict"; (async function foo() { } () => 1)
-    |                                            ^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) async function a(){     (foo = [{m: 5 + t(await bar)}]) => {}     } 1`] = `
+"SyntaxError [1:42-1:47]: Await expression not allowed in formal parameter
+> 1 | async function a(){     (foo = [{m: 5 + t(await bar)}]) => {}     }
+    |                                           ^^^^^ Await expression not allowed in formal parameter"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async function foo() { } => 1) 1`] = `
-"SyntaxError [1:40-1:42]: Expected ')'
-> 1 | "use strict"; (async function foo() { } => 1)
-    |                                         ^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) class C { async constructor() {} } 1`] = `
+"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+> 1 | class C { async constructor() {} }
+    |                            ^ Class constructor may not be a accessor"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async function foo() { } bar => 1) 1`] = `
-"SyntaxError [1:40-1:43]: Expected ')'
-> 1 | "use strict"; (async function foo() { } bar => 1)
-    |                                         ^^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function(...x = []) {}) 1`] = `
+"SyntaxError [1:25-1:26]: The binding declaration is not destructible
+> 1 | (async function(...x = []) {})
+    |                          ^ The binding declaration is not destructible"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async function() { } () => 1) 1`] = `
-"SyntaxError [1:39-1:41]: Expected ')'
-> 1 | "use strict"; (async function() { } () => 1)
-    |                                        ^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function f (...a,) {  }) 1`] = `
+"SyntaxError [1:23-1:24]: The binding declaration is not destructible
+> 1 | (async function f (...a,) {  })
+    |                        ^ The binding declaration is not destructible"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async function() { } => 1) 1`] = `
-"SyntaxError [1:36-1:38]: Expected ')'
-> 1 | "use strict"; (async function() { } => 1)
-    |                                     ^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) export async function() {} 1`] = `
+"SyntaxError [1:21-1:22]: Function declaration must have a name in this context
+> 1 | export async function() {}
+    |                      ^ Function declaration must have a name in this context"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; (async.foo bar => 1) 1`] = `
-"SyntaxError [1:25-1:28]: Expected ')'
-> 1 | "use strict"; (async.foo bar => 1)
-    |                          ^^^ Expected ')'"
+exports[`Expressions - Async function Expressions - Async function (fail) async while (1) {} 1`] = `
+"SyntaxError [1:6-1:11]: Unexpected token: 'while'
+> 1 | async while (1) {}
+    |       ^^^^^ Unexpected token: 'while'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > "use strict"; async function asyncFunctionDeclaration(await) {} 1`] = `
-"SyntaxError [1:54-1:59]: cannot use "await" as identifier inside an async function
-> 1 | "use strict"; async function asyncFunctionDeclaration(await) {}
-    |                                                       ^^^^^ cannot use "await" as identifier inside an async function"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function() { } () => 1) 1`] = `
+"SyntaxError [1:25-1:27]: Expected ')'
+> 1 | (async function() { } () => 1)
+    |                          ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > 'use strict'; (async function eval() {}) 1`] = `
-"SyntaxError [1:30-1:34]: Unexpected eval or arguments in strict mode
-> 1 | 'use strict'; (async function eval() {})
-    |                               ^^^^ Unexpected eval or arguments in strict mode"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function *() { var await; }) 1`] = `
+"SyntaxError [1:26-1:31]: cannot use "await" as identifier inside an async function
+> 1 | (async function *() { var await; })
+    |                           ^^^^^ cannot use "await" as identifier inside an async function"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > ({async async = 0} = {}) 1`] = `
-"SyntaxError [1:14-1:15]: Expected '('
-> 1 | ({async async = 0} = {})
-    |               ^ Expected '('"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > ({async async: 0}) 1`] = `
-"SyntaxError [1:13-1:14]: Expected '('
-> 1 | ({async async: 0})
-    |              ^ Expected '('"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > ({async async}) 1`] = `
-"SyntaxError [1:13-1:14]: Expected '('
-> 1 | ({async async})
-    |              ^ Expected '('"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async 
+exports[`Expressions - Async function Expressions - Async function (fail) (async 
  function(){}) 1`] = `
 "SyntaxError [2:1-2:9]: Expected ')'
   1 | (async 
@@ -74,259 +56,117 @@ exports[`Expressions - Async function > Expressions - Async function (fail) > (a
     |  ^^^^^^^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function (x = 1) {"use strict"}) 1`] = `
-"SyntaxError [1:25-1:38]: Illegal 'use strict' directive in function with non-simple parameter list
-> 1 | (async function (x = 1) {"use strict"})
-    |                          ^^^^^^^^^^^^^ Illegal 'use strict' directive in function with non-simple parameter list"
+exports[`Expressions - Async function Expressions - Async function (fail) if (async 
+ () => x) x 1`] = `
+"SyntaxError [2:4-2:6]: No line break is allowed after '=>'
+  1 | if (async 
+> 2 |  () => x) x
+    |     ^^ No line break is allowed after '=>'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function *() { var await; }) 1`] = `
-"SyntaxError [1:26-1:31]: cannot use "await" as identifier inside an async function
-> 1 | (async function *() { var await; })
-    |                           ^^^^^ cannot use "await" as identifier inside an async function"
+exports[`Expressions - Async function Expressions - Async function (fail) async function(){} 1`] = `
+"SyntaxError [1:14-1:15]: Function declaration must have a name in this context
+> 1 | async function(){}
+    |               ^ Function declaration must have a name in this context"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function a() { super(); }) 1`] = `
-"SyntaxError [1:27-1:28]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | (async function a() { super(); })
-    |                            ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+exports[`Expressions - Async function Expressions - Async function (fail) async function wrap() { async function await() { } }; 1`] = `
+"SyntaxError [1:39-1:44]: Can not use \`await\` as identifier in module or async func
+> 1 | async function wrap() { async function await() { } };
+    |                                        ^^^^^ Can not use \`await\` as identifier in module or async func"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function a() { super.prop(); }) 1`] = `
-"SyntaxError [1:27-1:28]: Member access on super must be in a method
-> 1 | (async function a() { super.prop(); })
-    |                            ^ Member access on super must be in a method"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function a(k = await 3) {}) 1`] = `
-"SyntaxError [1:22-1:27]: Await expression not allowed in formal parameter
-> 1 | (async function a(k = await 3) {})
-    |                       ^^^^^ Await expression not allowed in formal parameter"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function a(k = super()) {}) 1`] = `
-"SyntaxError [1:27-1:28]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | (async function a(k = super()) {})
-    |                            ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function a(k = super.prop) {}) 1`] = `
-"SyntaxError [1:27-1:28]: Member access on super must be in a method
-> 1 | (async function a(k = super.prop) {})
-    |                            ^ Member access on super must be in a method"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function arguments () { "use strict"; }) 1`] = `
-"SyntaxError [1:45-1:46]: Unexpected eval or arguments in strict mode
-> 1 | (async function arguments () { "use strict"; })
-    |                                              ^ Unexpected eval or arguments in strict mode"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function await() { }) 1`] = `
-"SyntaxError [1:16-1:21]: Can not use \`await\` as identifier in module or async func
-> 1 | (async function await() { })
-    |                 ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function f (...a,) {  }) 1`] = `
-"SyntaxError [1:23-1:24]: The binding declaration is not destructible
-> 1 | (async function f (...a,) {  })
-    |                        ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function foo() { return {await} }) 1`] = `
-"SyntaxError [1:37-1:38]: Can not use \`await\` as identifier in module or async func
-> 1 | (async function foo() { return {await} })
-    |                                      ^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function foo(await) { }) 1`] = `
-"SyntaxError [1:20-1:25]: cannot use "await" as identifier inside an async function
-> 1 | (async function foo(await) { })
-    |                     ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function foo4() { } => 1) 1`] = `
-"SyntaxError [1:27-1:29]: Expected ')'
-> 1 | (async function foo4() { } => 1)
-    |                            ^^ Expected ')'"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function() { } () => 1) 1`] = `
-"SyntaxError [1:25-1:27]: Expected ')'
-> 1 | (async function() { } () => 1)
-    |                          ^^ Expected ')'"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function() { } () => 1) 2`] = `
-"SyntaxError [1:25-1:27]: Expected ')'
-> 1 | (async function() { } () => 1)
-    |                          ^^ Expected ')'"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function() { } => 1) 1`] = `
-"SyntaxError [1:22-1:24]: Expected ')'
-> 1 | (async function() { } => 1)
-    |                       ^^ Expected ')'"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function() { } foo5 => 1) 1`] = `
-"SyntaxError [1:22-1:26]: Expected ')'
-> 1 | (async function() { } foo5 => 1)
-    |                       ^^^^ Expected ')'"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function(...x = []) {}) 1`] = `
-"SyntaxError [1:25-1:26]: The binding declaration is not destructible
-> 1 | (async function(...x = []) {})
-    |                          ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function(...x = []) {}) 2`] = `
-"SyntaxError [1:25-1:26]: The binding declaration is not destructible
-> 1 | (async function(...x = []) {})
-    |                          ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function(k = await 3) {}) 1`] = `
-"SyntaxError [1:20-1:25]: Await expression not allowed in formal parameter
-> 1 | (async function(k = await 3) {})
-    |                     ^^^^^ Await expression not allowed in formal parameter"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function(k = super()) {}) 1`] = `
-"SyntaxError [1:25-1:26]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | (async function(k = super()) {})
-    |                          ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async function(k = super.prop) {}) 1`] = `
-"SyntaxError [1:25-1:26]: Member access on super must be in a method
-> 1 | (async function(k = super.prop) {})
-    |                          ^ Member access on super must be in a method"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async.foo6 => 1) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (fail) (async.foo6 => 1) 1`] = `
 "SyntaxError [1:12-1:14]: Expected ')'
 > 1 | (async.foo6 => 1)
     |             ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > (async.foo7 foo8 => 1) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (fail) (async.foo7 foo8 => 1) 1`] = `
 "SyntaxError [1:12-1:16]: Expected ')'
 > 1 | (async.foo7 foo8 => 1)
     |             ^^^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = (async (p\\u0061ckage) => { "use strict" }) 1`] = `
-"SyntaxError [1:44-1:45]: Unexpected strict mode reserved word
-> 1 | a = (async (p\\u0061ckage) => { "use strict" })
-    |                                             ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function foo4() { } => 1) 1`] = `
+"SyntaxError [1:27-1:29]: Expected ')'
+> 1 | (async function foo4() { } => 1)
+    |                            ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = (async (package) => { "use strict" }) 1`] = `
-"SyntaxError [1:39-1:40]: Unexpected strict mode reserved word
-> 1 | a = (async (package) => { "use strict" })
-    |                                        ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function() { } foo5 => 1) 1`] = `
+"SyntaxError [1:22-1:26]: Expected ')'
+> 1 | (async function() { } foo5 => 1)
+    |                       ^^^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = async (p\\u0061ckage) => { "use strict" } 1`] = `
-"SyntaxError [1:43-1:44]: Unexpected strict mode reserved word
-> 1 | a = async (p\\u0061ckage) => { "use strict" }
-    |                                            ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function() { } () => 1) 2`] = `
+"SyntaxError [1:25-1:27]: Expected ')'
+> 1 | (async function() { } () => 1)
+    |                          ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = async (package) => { "use strict" } 1`] = `
-"SyntaxError [1:38-1:39]: Unexpected strict mode reserved word
-> 1 | a = async (package) => { "use strict" }
-    |                                       ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function() { } => 1) 1`] = `
+"SyntaxError [1:22-1:24]: Expected ')'
+> 1 | (async function() { } => 1)
+    |                       ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = async p\\u0061ckage => { "use strict" } 1`] = `
-"SyntaxError [1:41-1:42]: Unexpected strict mode reserved word
-> 1 | a = async p\\u0061ckage => { "use strict" }
-    |                                          ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; async function asyncFunctionDeclaration(await) {} 1`] = `
+"SyntaxError [1:54-1:59]: cannot use "await" as identifier inside an async function
+> 1 | "use strict"; async function asyncFunctionDeclaration(await) {}
+    |                                                       ^^^^^ cannot use "await" as identifier inside an async function"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > a = async package => { "use strict" } 1`] = `
-"SyntaxError [1:36-1:37]: Unexpected strict mode reserved word
-> 1 | a = async package => { "use strict" }
-    |                                     ^ Unexpected strict mode reserved word"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async function foo() { } bar => 1) 1`] = `
+"SyntaxError [1:40-1:43]: Expected ')'
+> 1 | "use strict"; (async function foo() { } bar => 1)
+    |                                         ^^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function *f(){ new await; } 1`] = `
-"SyntaxError [1:25-1:30]: cannot use "await" as identifier inside an async function
-> 1 | async function *f(){ new await; }
-    |                          ^^^^^ cannot use "await" as identifier inside an async function"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async function foo() { } () => 1) 1`] = `
+"SyntaxError [1:43-1:45]: Expected ')'
+> 1 | "use strict"; (async function foo() { } () => 1)
+    |                                            ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function *f(await){} 1`] = `
-"SyntaxError [1:18-1:23]: cannot use "await" as identifier inside an async function
-> 1 | async function *f(await){}
-    |                   ^^^^^ cannot use "await" as identifier inside an async function"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async function foo() { } => 1) 1`] = `
+"SyntaxError [1:40-1:42]: Expected ')'
+> 1 | "use strict"; (async function foo() { } => 1)
+    |                                         ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function a() { super(); } 1`] = `
-"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | async function a() { super(); }
-    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async function() { } () => 1) 1`] = `
+"SyntaxError [1:39-1:41]: Expected ')'
+> 1 | "use strict"; (async function() { } () => 1)
+    |                                        ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function a(){     (foo = [{m: 5 + t(await bar)}]) => {}     } 1`] = `
-"SyntaxError [1:42-1:47]: Await expression not allowed in formal parameter
-> 1 | async function a(){     (foo = [{m: 5 + t(await bar)}]) => {}     }
-    |                                           ^^^^^ Await expression not allowed in formal parameter"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async function() { } => 1) 1`] = `
+"SyntaxError [1:36-1:38]: Expected ')'
+> 1 | "use strict"; (async function() { } => 1)
+    |                                     ^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function a(k = await 3) {} 1`] = `
-"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
-> 1 | async function a(k = await 3) {}
-    |                      ^^^^^ Await expression not allowed in formal parameter"
+exports[`Expressions - Async function Expressions - Async function (fail) "use strict"; (async.foo bar => 1) 1`] = `
+"SyntaxError [1:25-1:28]: Expected ')'
+> 1 | "use strict"; (async.foo bar => 1)
+    |                          ^^^ Expected ')'"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function f() { function g() { await 3; } } 1`] = `
-"SyntaxError [1:36-1:41]: Await is only valid in async functions
-> 1 | async function f() { function g() { await 3; } }
-    |                                     ^^^^^ Await is only valid in async functions"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function arguments () { "use strict"; }) 1`] = `
+"SyntaxError [1:45-1:46]: Unexpected eval or arguments in strict mode
+> 1 | (async function arguments () { "use strict"; })
+    |                                              ^ Unexpected eval or arguments in strict mode"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function f(){ (new await foo) } 1`] = `
-"SyntaxError [1:25-1:30]: Unexpected token
-> 1 | async function f(){ (new await foo) }
-    |                          ^^^^^ Unexpected token"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function (x = 1) {"use strict"}) 1`] = `
+"SyntaxError [1:25-1:38]: Illegal 'use strict' directive in function with non-simple parameter list
+> 1 | (async function (x = 1) {"use strict"})
+    |                          ^^^^^^^^^^^^^ Illegal 'use strict' directive in function with non-simple parameter list"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function f(){ [new await foo] } 1`] = `
-"SyntaxError [1:25-1:30]: Unexpected token
-> 1 | async function f(){ [new await foo] }
-    |                          ^^^^^ Unexpected token"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function f(){ new await x; } 1`] = `
-"SyntaxError [1:24-1:29]: Unexpected token
-> 1 | async function f(){ new await x; }
-    |                         ^^^^^ Unexpected token"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function f(await){} 1`] = `
-"SyntaxError [1:17-1:22]: cannot use "await" as identifier inside an async function
-> 1 | async function f(await){}
-    |                  ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function foo() { return {await} } 1`] = `
-"SyntaxError [1:36-1:37]: Can not use \`await\` as identifier in module or async func
-> 1 | async function foo() { return {await} }
-    |                                     ^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function foo(await) { } 1`] = `
-"SyntaxError [1:19-1:24]: cannot use "await" as identifier inside an async function
-> 1 | async function foo(await) { }
-    |                    ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function wrap() {
+exports[`Expressions - Async function Expressions - Async function (fail) async function wrap() {
 async function await() { }
 } 1`] = `
 "SyntaxError [2:15-2:20]: Can not use \`await\` as identifier in module or async func
@@ -336,94 +176,249 @@ async function await() { }
   3 | }"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function wrap() { async function await() { } }; 1`] = `
-"SyntaxError [1:39-1:44]: Can not use \`await\` as identifier in module or async func
-> 1 | async function wrap() { async function await() { } };
-    |                                        ^^^^^ Can not use \`await\` as identifier in module or async func"
+exports[`Expressions - Async function Expressions - Async function (fail) async function foo(await) { } 1`] = `
+"SyntaxError [1:19-1:24]: cannot use "await" as identifier inside an async function
+> 1 | async function foo(await) { }
+    |                    ^^^^^ cannot use "await" as identifier inside an async function"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async function(){} 1`] = `
-"SyntaxError [1:14-1:15]: Function declaration must have a name in this context
-> 1 | async function(){}
-    |               ^ Function declaration must have a name in this context"
+exports[`Expressions - Async function Expressions - Async function (fail) async function foo() { return {await} } 1`] = `
+"SyntaxError [1:36-1:37]: Can not use \`await\` as identifier in module or async func
+> 1 | async function foo() { return {await} }
+    |                                     ^ Can not use \`await\` as identifier in module or async func"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async while (1) {} 1`] = `
-"SyntaxError [1:6-1:11]: Unexpected token: 'while'
-> 1 | async while (1) {}
-    |       ^^^^^ Unexpected token: 'while'"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function await() { }) 1`] = `
+"SyntaxError [1:16-1:21]: Can not use \`await\` as identifier in module or async func
+> 1 | (async function await() { })
+    |                 ^^^^^ Can not use \`await\` as identifier in module or async func"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > async(...a, b) => b 1`] = `
-"SyntaxError [1:15-1:17]: Invalid left-hand side in async arrow
-> 1 | async(...a, b) => b
-    |                ^^ Invalid left-hand side in async arrow"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function foo(await) { }) 1`] = `
+"SyntaxError [1:20-1:25]: cannot use "await" as identifier inside an async function
+> 1 | (async function foo(await) { })
+    |                     ^^^^^ cannot use "await" as identifier inside an async function"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > class C { async constructor() {} } 1`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
-> 1 | class C { async constructor() {} }
-    |                            ^ Class constructor may not be a accessor"
+exports[`Expressions - Async function Expressions - Async function (fail) (async function foo() { return {await} }) 1`] = `
+"SyntaxError [1:37-1:38]: Can not use \`await\` as identifier in module or async func
+> 1 | (async function foo() { return {await} })
+    |                                      ^ Can not use \`await\` as identifier in module or async func"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > export async function() {} 1`] = `
-"SyntaxError [1:21-1:22]: Function declaration must have a name in this context
-> 1 | export async function() {}
-    |                      ^ Function declaration must have a name in this context"
+exports[`Expressions - Async function Expressions - Async function (fail) async function a(k = await 3) {} 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async function a(k = await 3) {}
+    |                      ^^^^^ Await expression not allowed in formal parameter"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > function f() { await 5; } 1`] = `
+exports[`Expressions - Async function Expressions - Async function (fail) (async function(k = await 3) {}) 1`] = `
+"SyntaxError [1:20-1:25]: Await expression not allowed in formal parameter
+> 1 | (async function(k = await 3) {})
+    |                     ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function a(k = await 3) {}) 1`] = `
+"SyntaxError [1:22-1:27]: Await expression not allowed in formal parameter
+> 1 | (async function a(k = await 3) {})
+    |                       ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) 'use strict'; (async function eval() {}) 1`] = `
+"SyntaxError [1:30-1:34]: Unexpected eval or arguments in strict mode
+> 1 | 'use strict'; (async function eval() {})
+    |                               ^^^^ Unexpected eval or arguments in strict mode"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function(k = super.prop) {}) 1`] = `
+"SyntaxError [1:25-1:26]: Member access on super must be in a method
+> 1 | (async function(k = super.prop) {})
+    |                          ^ Member access on super must be in a method"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function a(k = super.prop) {}) 1`] = `
+"SyntaxError [1:27-1:28]: Member access on super must be in a method
+> 1 | (async function a(k = super.prop) {})
+    |                            ^ Member access on super must be in a method"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function a() { super.prop(); }) 1`] = `
+"SyntaxError [1:27-1:28]: Member access on super must be in a method
+> 1 | (async function a() { super.prop(); })
+    |                            ^ Member access on super must be in a method"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function a(k = super()) {}) 1`] = `
+"SyntaxError [1:27-1:28]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | (async function a(k = super()) {})
+    |                            ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function(k = super()) {}) 1`] = `
+"SyntaxError [1:25-1:26]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | (async function(k = super()) {})
+    |                          ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function a() { super(); } 1`] = `
+"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | async function a() { super(); }
+    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function a() { super(); }) 1`] = `
+"SyntaxError [1:27-1:28]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | (async function a() { super(); })
+    |                            ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) ({async async: 0}) 1`] = `
+"SyntaxError [1:13-1:14]: Expected '('
+> 1 | ({async async: 0})
+    |              ^ Expected '('"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) ({async async}) 1`] = `
+"SyntaxError [1:13-1:14]: Expected '('
+> 1 | ({async async})
+    |              ^ Expected '('"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) ({async async = 0} = {}) 1`] = `
+"SyntaxError [1:14-1:15]: Expected '('
+> 1 | ({async async = 0} = {})
+    |               ^ Expected '('"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) function f() { await 5; } 1`] = `
 "SyntaxError [1:15-1:20]: Await is only valid in async functions
 > 1 | function f() { await 5; }
     |                ^^^^^ Await is only valid in async functions"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (fail) > if (async 
- () => x) x 1`] = `
-"SyntaxError [2:4-2:6]: No line break is allowed after '=>'
-  1 | if (async 
-> 2 |  () => x) x
-    |     ^^ No line break is allowed after '=>'"
+exports[`Expressions - Async function Expressions - Async function (fail) async function f() { function g() { await 3; } } 1`] = `
+"SyntaxError [1:36-1:41]: Await is only valid in async functions
+> 1 | async function f() { function g() { await 3; } }
+    |                                     ^^^^^ Await is only valid in async functions"
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > "use strict"; ({ async yield() {} }); 1`] = `
+exports[`Expressions - Async function Expressions - Async function (fail) async function f(){ new await x; } 1`] = `
+"SyntaxError [1:24-1:29]: Unexpected token
+> 1 | async function f(){ new await x; }
+    |                         ^^^^^ Unexpected token"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function f(){ [new await foo] } 1`] = `
+"SyntaxError [1:25-1:30]: Unexpected token
+> 1 | async function f(){ [new await foo] }
+    |                          ^^^^^ Unexpected token"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function f(){ (new await foo) } 1`] = `
+"SyntaxError [1:25-1:30]: Unexpected token
+> 1 | async function f(){ (new await foo) }
+    |                          ^^^^^ Unexpected token"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function *f(){ new await; } 1`] = `
+"SyntaxError [1:25-1:30]: cannot use "await" as identifier inside an async function
+> 1 | async function *f(){ new await; }
+    |                          ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function f(await){} 1`] = `
+"SyntaxError [1:17-1:22]: cannot use "await" as identifier inside an async function
+> 1 | async function f(await){}
+    |                  ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async function *f(await){} 1`] = `
+"SyntaxError [1:18-1:23]: cannot use "await" as identifier inside an async function
+> 1 | async function *f(await){}
+    |                   ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) async(...a, b) => b 1`] = `
+"SyntaxError [1:15-1:17]: Invalid left-hand side in async arrow
+> 1 | async(...a, b) => b
+    |                ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) (async function(...x = []) {}) 2`] = `
+"SyntaxError [1:25-1:26]: The binding declaration is not destructible
+> 1 | (async function(...x = []) {})
+    |                          ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = async package => { "use strict" } 1`] = `
+"SyntaxError [1:36-1:37]: Unexpected strict mode reserved word
+> 1 | a = async package => { "use strict" }
+    |                                     ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = async p\\u0061ckage => { "use strict" } 1`] = `
+"SyntaxError [1:41-1:42]: Unexpected strict mode reserved word
+> 1 | a = async p\\u0061ckage => { "use strict" }
+    |                                          ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = async (package) => { "use strict" } 1`] = `
+"SyntaxError [1:38-1:39]: Unexpected strict mode reserved word
+> 1 | a = async (package) => { "use strict" }
+    |                                       ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = async (p\\u0061ckage) => { "use strict" } 1`] = `
+"SyntaxError [1:43-1:44]: Unexpected strict mode reserved word
+> 1 | a = async (p\\u0061ckage) => { "use strict" }
+    |                                            ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = (async (package) => { "use strict" }) 1`] = `
+"SyntaxError [1:39-1:40]: Unexpected strict mode reserved word
+> 1 | a = (async (package) => { "use strict" })
+    |                                        ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (fail) a = (async (p\\u0061ckage) => { "use strict" }) 1`] = `
+"SyntaxError [1:44-1:45]: Unexpected strict mode reserved word
+> 1 | a = (async (p\\u0061ckage) => { "use strict" })
+    |                                             ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (async function foo(a, b = 39,) {}) 1`] = `
 {
   "body": [
     {
-      "directive": "use strict",
       "expression": {
-        "type": "Literal",
-        "value": "use strict",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "properties": [
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": false,
+        "id": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "params": [
           {
-            "computed": false,
-            "key": {
-              "name": "yield",
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "left": {
+              "name": "b",
               "type": "Identifier",
             },
-            "kind": "init",
-            "method": true,
-            "shorthand": false,
-            "type": "Property",
-            "value": {
-              "async": true,
-              "body": {
-                "body": [],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
+            "right": {
+              "type": "Literal",
+              "value": 39,
             },
+            "type": "AssignmentPattern",
           },
         ],
-        "type": "ObjectExpression",
+        "type": "FunctionExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -433,36 +428,221 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > "u
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > ({ async [yield]() {} }); 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) async function f() { let y = await x * x } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [
+          {
+            "declarations": [
+              {
+                "id": {
+                  "name": "y",
+                  "type": "Identifier",
+                },
+                "init": {
+                  "left": {
+                    "argument": {
+                      "name": "x",
+                      "type": "Identifier",
+                    },
+                    "type": "AwaitExpression",
+                  },
+                  "operator": "*",
+                  "right": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                  "type": "BinaryExpression",
+                },
+                "type": "VariableDeclarator",
+              },
+            ],
+            "kind": "let",
+            "type": "VariableDeclaration",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) async function f() {} var f; 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "init": null,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) function g() {   async function f() {} var f;   } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "async": true,
+            "body": {
+              "body": [],
+              "end": 38,
+              "range": [
+                36,
+                38,
+              ],
+              "start": 36,
+              "type": "BlockStatement",
+            },
+            "end": 38,
+            "generator": false,
+            "id": {
+              "end": 33,
+              "name": "f",
+              "range": [
+                32,
+                33,
+              ],
+              "start": 32,
+              "type": "Identifier",
+            },
+            "params": [],
+            "range": [
+              17,
+              38,
+            ],
+            "start": 17,
+            "type": "FunctionDeclaration",
+          },
+          {
+            "declarations": [
+              {
+                "end": 44,
+                "id": {
+                  "end": 44,
+                  "name": "f",
+                  "range": [
+                    43,
+                    44,
+                  ],
+                  "start": 43,
+                  "type": "Identifier",
+                },
+                "init": null,
+                "range": [
+                  43,
+                  44,
+                ],
+                "start": 43,
+                "type": "VariableDeclarator",
+              },
+            ],
+            "end": 45,
+            "kind": "var",
+            "range": [
+              39,
+              45,
+            ],
+            "start": 39,
+            "type": "VariableDeclaration",
+          },
+        ],
+        "end": 49,
+        "range": [
+          13,
+          49,
+        ],
+        "start": 13,
+        "type": "BlockStatement",
+      },
+      "end": 49,
+      "generator": false,
+      "id": {
+        "end": 10,
+        "name": "g",
+        "range": [
+          9,
+          10,
+        ],
+        "start": 9,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        0,
+        49,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 49,
+  "range": [
+    0,
+    49,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (async function(){}) 1`] = `
 {
   "body": [
     {
       "expression": {
-        "properties": [
-          {
-            "computed": true,
-            "key": {
-              "name": "yield",
-              "type": "Identifier",
-            },
-            "kind": "init",
-            "method": true,
-            "shorthand": false,
-            "type": "Property",
-            "value": {
-              "async": true,
-              "body": {
-                "body": [],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": null,
-              "params": [],
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "type": "ObjectExpression",
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": false,
+        "id": null,
+        "params": [],
+        "type": "FunctionExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -472,7 +652,7 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > ({
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function foo() { }.prototype) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) (async function foo() { }.prototype) 1`] = `
 {
   "body": [
     {
@@ -549,46 +729,200 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > (a
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function foo(_ = (function() {}())) { }) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) async function foo(a = class {async bar() { await b }}) {} 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "end": 58,
+        "range": [
+          56,
+          58,
+        ],
+        "start": 56,
+        "type": "BlockStatement",
+      },
+      "end": 58,
+      "generator": false,
+      "id": {
+        "end": 18,
+        "name": "foo",
+        "range": [
+          15,
+          18,
+        ],
+        "start": 15,
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "end": 54,
+          "left": {
+            "end": 20,
+            "name": "a",
+            "range": [
+              19,
+              20,
+            ],
+            "start": 19,
+            "type": "Identifier",
+          },
+          "range": [
+            19,
+            54,
+          ],
+          "right": {
+            "body": {
+              "body": [
+                {
+                  "computed": false,
+                  "end": 53,
+                  "key": {
+                    "end": 39,
+                    "name": "bar",
+                    "range": [
+                      36,
+                      39,
+                    ],
+                    "start": 36,
+                    "type": "Identifier",
+                  },
+                  "kind": "method",
+                  "range": [
+                    30,
+                    53,
+                  ],
+                  "start": 30,
+                  "static": false,
+                  "type": "MethodDefinition",
+                  "value": {
+                    "async": true,
+                    "body": {
+                      "body": [
+                        {
+                          "end": 51,
+                          "expression": {
+                            "argument": {
+                              "end": 51,
+                              "name": "b",
+                              "range": [
+                                50,
+                                51,
+                              ],
+                              "start": 50,
+                              "type": "Identifier",
+                            },
+                            "end": 51,
+                            "range": [
+                              44,
+                              51,
+                            ],
+                            "start": 44,
+                            "type": "AwaitExpression",
+                          },
+                          "range": [
+                            44,
+                            51,
+                          ],
+                          "start": 44,
+                          "type": "ExpressionStatement",
+                        },
+                      ],
+                      "end": 53,
+                      "range": [
+                        42,
+                        53,
+                      ],
+                      "start": 42,
+                      "type": "BlockStatement",
+                    },
+                    "end": 53,
+                    "generator": false,
+                    "id": null,
+                    "params": [],
+                    "range": [
+                      39,
+                      53,
+                    ],
+                    "start": 39,
+                    "type": "FunctionExpression",
+                  },
+                },
+              ],
+              "end": 54,
+              "range": [
+                29,
+                54,
+              ],
+              "start": 29,
+              "type": "ClassBody",
+            },
+            "end": 54,
+            "id": null,
+            "range": [
+              23,
+              54,
+            ],
+            "start": 23,
+            "superClass": null,
+            "type": "ClassExpression",
+          },
+          "start": 19,
+          "type": "AssignmentPattern",
+        },
+      ],
+      "range": [
+        0,
+        58,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 58,
+  "range": [
+    0,
+    58,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (function f() { async function yield() {} }) 1`] = `
 {
   "body": [
     {
       "expression": {
-        "async": true,
+        "async": false,
         "body": {
-          "body": [],
+          "body": [
+            {
+              "async": true,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": {
+                "name": "yield",
+                "type": "Identifier",
+              },
+              "params": [],
+              "type": "FunctionDeclaration",
+            },
+          ],
           "type": "BlockStatement",
         },
         "generator": false,
         "id": {
-          "name": "foo",
+          "name": "f",
           "type": "Identifier",
         },
-        "params": [
-          {
-            "left": {
-              "name": "_",
-              "type": "Identifier",
-            },
-            "right": {
-              "arguments": [],
-              "callee": {
-                "async": false,
-                "body": {
-                  "body": [],
-                  "type": "BlockStatement",
-                },
-                "generator": false,
-                "id": null,
-                "params": [],
-                "type": "FunctionExpression",
-              },
-              "optional": false,
-              "type": "CallExpression",
-            },
-            "type": "AssignmentPattern",
-          },
-        ],
+        "params": [],
         "type": "FunctionExpression",
       },
       "type": "ExpressionStatement",
@@ -599,7 +933,549 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > (a
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function foo(a, b = 39,) { }) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) ({ async [yield]() {} }); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": true,
+            "key": {
+              "name": "yield",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": true,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "async": true,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) f(async function(x) { await x }) 1`] = `
+{
+  "body": [
+    {
+      "end": 32,
+      "expression": {
+        "arguments": [
+          {
+            "async": true,
+            "body": {
+              "body": [
+                {
+                  "end": 29,
+                  "expression": {
+                    "argument": {
+                      "end": 29,
+                      "name": "x",
+                      "range": [
+                        28,
+                        29,
+                      ],
+                      "start": 28,
+                      "type": "Identifier",
+                    },
+                    "end": 29,
+                    "range": [
+                      22,
+                      29,
+                    ],
+                    "start": 22,
+                    "type": "AwaitExpression",
+                  },
+                  "range": [
+                    22,
+                    29,
+                  ],
+                  "start": 22,
+                  "type": "ExpressionStatement",
+                },
+              ],
+              "end": 31,
+              "range": [
+                20,
+                31,
+              ],
+              "start": 20,
+              "type": "BlockStatement",
+            },
+            "end": 31,
+            "generator": false,
+            "id": null,
+            "params": [
+              {
+                "end": 18,
+                "name": "x",
+                "range": [
+                  17,
+                  18,
+                ],
+                "start": 17,
+                "type": "Identifier",
+              },
+            ],
+            "range": [
+              2,
+              31,
+            ],
+            "start": 2,
+            "type": "FunctionExpression",
+          },
+        ],
+        "callee": {
+          "end": 1,
+          "name": "f",
+          "range": [
+            0,
+            1,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 32,
+        "optional": false,
+        "range": [
+          0,
+          32,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        32,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 32,
+  "range": [
+    0,
+    32,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (function* g() { (async function yield() {}); }) 1`] = `
+{
+  "body": [
+    {
+      "end": 48,
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "end": 45,
+              "expression": {
+                "async": true,
+                "body": {
+                  "body": [],
+                  "end": 43,
+                  "range": [
+                    41,
+                    43,
+                  ],
+                  "start": 41,
+                  "type": "BlockStatement",
+                },
+                "end": 43,
+                "generator": false,
+                "id": {
+                  "end": 38,
+                  "name": "yield",
+                  "range": [
+                    33,
+                    38,
+                  ],
+                  "start": 33,
+                  "type": "Identifier",
+                },
+                "params": [],
+                "range": [
+                  18,
+                  43,
+                ],
+                "start": 18,
+                "type": "FunctionExpression",
+              },
+              "range": [
+                17,
+                45,
+              ],
+              "start": 17,
+              "type": "ExpressionStatement",
+            },
+          ],
+          "end": 47,
+          "range": [
+            15,
+            47,
+          ],
+          "start": 15,
+          "type": "BlockStatement",
+        },
+        "end": 47,
+        "generator": true,
+        "id": {
+          "end": 12,
+          "name": "g",
+          "range": [
+            11,
+            12,
+          ],
+          "start": 11,
+          "type": "Identifier",
+        },
+        "params": [],
+        "range": [
+          1,
+          47,
+        ],
+        "start": 1,
+        "type": "FunctionExpression",
+      },
+      "range": [
+        0,
+        48,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 48,
+  "range": [
+    0,
+    48,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) "use strict"; ({ async yield() {} }); 1`] = `
+{
+  "body": [
+    {
+      "directive": "use strict",
+      "expression": {
+        "type": "Literal",
+        "value": "use strict",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "yield",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": true,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "async": true,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (function f() { ({ async [yield]() {} }); }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "expression": {
+                "properties": [
+                  {
+                    "computed": true,
+                    "key": {
+                      "name": "yield",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": true,
+                    "shorthand": false,
+                    "type": "Property",
+                    "value": {
+                      "async": true,
+                      "body": {
+                        "body": [],
+                        "type": "BlockStatement",
+                      },
+                      "generator": false,
+                      "id": null,
+                      "params": [],
+                      "type": "FunctionExpression",
+                    },
+                  },
+                ],
+                "type": "ObjectExpression",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "generator": false,
+        "id": {
+          "name": "f",
+          "type": "Identifier",
+        },
+        "params": [],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) x = async function(a) { await a } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "x",
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "right": {
+          "async": true,
+          "body": {
+            "body": [
+              {
+                "expression": {
+                  "argument": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "type": "AwaitExpression",
+                },
+                "type": "ExpressionStatement",
+              },
+            ],
+            "type": "BlockStatement",
+          },
+          "generator": false,
+          "id": null,
+          "params": [
+            {
+              "name": "a",
+              "type": "Identifier",
+            },
+          ],
+          "type": "FunctionExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) class X { static async await(){} } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "end": 32,
+            "key": {
+              "end": 28,
+              "name": "await",
+              "range": [
+                23,
+                28,
+              ],
+              "start": 23,
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "range": [
+              10,
+              32,
+            ],
+            "start": 10,
+            "static": true,
+            "type": "MethodDefinition",
+            "value": {
+              "async": true,
+              "body": {
+                "body": [],
+                "end": 32,
+                "range": [
+                  30,
+                  32,
+                ],
+                "start": 30,
+                "type": "BlockStatement",
+              },
+              "end": 32,
+              "generator": false,
+              "id": null,
+              "params": [],
+              "range": [
+                28,
+                32,
+              ],
+              "start": 28,
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "end": 34,
+        "range": [
+          8,
+          34,
+        ],
+        "start": 8,
+        "type": "ClassBody",
+      },
+      "end": 34,
+      "id": {
+        "end": 7,
+        "name": "X",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        34,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 34,
+  "range": [
+    0,
+    34,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) var O = { async 0(eval) {} } 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "name": "O",
+            "type": "Identifier",
+          },
+          "init": {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "type": "Literal",
+                  "value": 0,
+                },
+                "kind": "init",
+                "method": true,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "async": true,
+                  "body": {
+                    "body": [],
+                    "type": "BlockStatement",
+                  },
+                  "generator": false,
+                  "id": null,
+                  "params": [
+                    {
+                      "name": "eval",
+                      "type": "Identifier",
+                    },
+                  ],
+                  "type": "FunctionExpression",
+                },
+              },
+            ],
+            "type": "ObjectExpression",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "var",
+      "type": "VariableDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async function Expressions - Async function (pass) (async function foo(a, b = 39,) { }) 1`] = `
 {
   "body": [
     {
@@ -695,103 +1571,7 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > (a
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function foo(a, b = 39,) {}) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": false,
-        "id": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "params": [
-          {
-            "name": "a",
-            "type": "Identifier",
-          },
-          {
-            "left": {
-              "name": "b",
-              "type": "Identifier",
-            },
-            "right": {
-              "type": "Literal",
-              "value": 39,
-            },
-            "type": "AssignmentPattern",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function foo(a,) {}) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": false,
-        "id": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "params": [
-          {
-            "name": "a",
-            "type": "Identifier",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function(){}) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": false,
-        "id": null,
-        "params": [],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > (async function*(a = b +=1, c = d += 1, e = f += 1, g = h += 1, i = j += 1, k = l +=1) {}) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) (async function*(a = b +=1, c = d += 1, e = f += 1, g = h += 1, i = j += 1, k = l +=1) {}) 1`] = `
 {
   "body": [
     {
@@ -1133,53 +1913,27 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > (a
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (function f() { ({ async [yield]() {} }); }) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) (async function foo(a,) {}) 1`] = `
 {
   "body": [
     {
       "expression": {
-        "async": false,
+        "async": true,
         "body": {
-          "body": [
-            {
-              "expression": {
-                "properties": [
-                  {
-                    "computed": true,
-                    "key": {
-                      "name": "yield",
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": true,
-                    "shorthand": false,
-                    "type": "Property",
-                    "value": {
-                      "async": true,
-                      "body": {
-                        "body": [],
-                        "type": "BlockStatement",
-                      },
-                      "generator": false,
-                      "id": null,
-                      "params": [],
-                      "type": "FunctionExpression",
-                    },
-                  },
-                ],
-                "type": "ObjectExpression",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
+          "body": [],
           "type": "BlockStatement",
         },
         "generator": false,
         "id": {
-          "name": "f",
+          "name": "foo",
           "type": "Identifier",
         },
-        "params": [],
+        "params": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+        ],
         "type": "FunctionExpression",
       },
       "type": "ExpressionStatement",
@@ -1190,801 +1944,47 @@ exports[`Expressions - Async function > Expressions - Async function (pass) > (f
 }
 `;
 
-exports[`Expressions - Async function > Expressions - Async function (pass) > (function f() { async function yield() {} }) 1`] = `
+exports[`Expressions - Async function Expressions - Async function (pass) (async function foo(_ = (function() {}())) { }) 1`] = `
 {
   "body": [
     {
       "expression": {
-        "async": false,
+        "async": true,
         "body": {
-          "body": [
-            {
-              "async": true,
-              "body": {
-                "body": [],
-                "type": "BlockStatement",
-              },
-              "generator": false,
-              "id": {
-                "name": "yield",
-                "type": "Identifier",
-              },
-              "params": [],
-              "type": "FunctionDeclaration",
-            },
-          ],
+          "body": [],
           "type": "BlockStatement",
         },
         "generator": false,
         "id": {
-          "name": "f",
+          "name": "foo",
           "type": "Identifier",
         },
-        "params": [],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > (function* g() { (async function yield() {}); }) 1`] = `
-{
-  "body": [
-    {
-      "end": 48,
-      "expression": {
-        "async": false,
-        "body": {
-          "body": [
-            {
-              "end": 45,
-              "expression": {
-                "async": true,
+        "params": [
+          {
+            "left": {
+              "name": "_",
+              "type": "Identifier",
+            },
+            "right": {
+              "arguments": [],
+              "callee": {
+                "async": false,
                 "body": {
                   "body": [],
-                  "end": 43,
-                  "range": [
-                    41,
-                    43,
-                  ],
-                  "start": 41,
                   "type": "BlockStatement",
                 },
-                "end": 43,
                 "generator": false,
-                "id": {
-                  "end": 38,
-                  "name": "yield",
-                  "range": [
-                    33,
-                    38,
-                  ],
-                  "start": 33,
-                  "type": "Identifier",
-                },
+                "id": null,
                 "params": [],
-                "range": [
-                  18,
-                  43,
-                ],
-                "start": 18,
                 "type": "FunctionExpression",
               },
-              "range": [
-                17,
-                45,
-              ],
-              "start": 17,
-              "type": "ExpressionStatement",
+              "optional": false,
+              "type": "CallExpression",
             },
-          ],
-          "end": 47,
-          "range": [
-            15,
-            47,
-          ],
-          "start": 15,
-          "type": "BlockStatement",
-        },
-        "end": 47,
-        "generator": true,
-        "id": {
-          "end": 12,
-          "name": "g",
-          "range": [
-            11,
-            12,
-          ],
-          "start": 11,
-          "type": "Identifier",
-        },
-        "params": [],
-        "range": [
-          1,
-          47,
+            "type": "AssignmentPattern",
+          },
         ],
-        "start": 1,
         "type": "FunctionExpression",
-      },
-      "range": [
-        0,
-        48,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 48,
-  "range": [
-    0,
-    48,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > async function f() { let y = await x * x } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [
-          {
-            "declarations": [
-              {
-                "id": {
-                  "name": "y",
-                  "type": "Identifier",
-                },
-                "init": {
-                  "left": {
-                    "argument": {
-                      "name": "x",
-                      "type": "Identifier",
-                    },
-                    "type": "AwaitExpression",
-                  },
-                  "operator": "*",
-                  "right": {
-                    "name": "x",
-                    "type": "Identifier",
-                  },
-                  "type": "BinaryExpression",
-                },
-                "type": "VariableDeclarator",
-              },
-            ],
-            "kind": "let",
-            "type": "VariableDeclaration",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > async function f() {} var f; 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-    {
-      "declarations": [
-        {
-          "id": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "init": null,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "var",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > async function foo(a = class {async bar() { await b }}) {} 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "end": 58,
-        "range": [
-          56,
-          58,
-        ],
-        "start": 56,
-        "type": "BlockStatement",
-      },
-      "end": 58,
-      "generator": false,
-      "id": {
-        "end": 18,
-        "name": "foo",
-        "range": [
-          15,
-          18,
-        ],
-        "start": 15,
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "end": 54,
-          "left": {
-            "end": 20,
-            "name": "a",
-            "range": [
-              19,
-              20,
-            ],
-            "start": 19,
-            "type": "Identifier",
-          },
-          "range": [
-            19,
-            54,
-          ],
-          "right": {
-            "body": {
-              "body": [
-                {
-                  "computed": false,
-                  "end": 53,
-                  "key": {
-                    "end": 39,
-                    "name": "bar",
-                    "range": [
-                      36,
-                      39,
-                    ],
-                    "start": 36,
-                    "type": "Identifier",
-                  },
-                  "kind": "method",
-                  "range": [
-                    30,
-                    53,
-                  ],
-                  "start": 30,
-                  "static": false,
-                  "type": "MethodDefinition",
-                  "value": {
-                    "async": true,
-                    "body": {
-                      "body": [
-                        {
-                          "end": 51,
-                          "expression": {
-                            "argument": {
-                              "end": 51,
-                              "name": "b",
-                              "range": [
-                                50,
-                                51,
-                              ],
-                              "start": 50,
-                              "type": "Identifier",
-                            },
-                            "end": 51,
-                            "range": [
-                              44,
-                              51,
-                            ],
-                            "start": 44,
-                            "type": "AwaitExpression",
-                          },
-                          "range": [
-                            44,
-                            51,
-                          ],
-                          "start": 44,
-                          "type": "ExpressionStatement",
-                        },
-                      ],
-                      "end": 53,
-                      "range": [
-                        42,
-                        53,
-                      ],
-                      "start": 42,
-                      "type": "BlockStatement",
-                    },
-                    "end": 53,
-                    "generator": false,
-                    "id": null,
-                    "params": [],
-                    "range": [
-                      39,
-                      53,
-                    ],
-                    "start": 39,
-                    "type": "FunctionExpression",
-                  },
-                },
-              ],
-              "end": 54,
-              "range": [
-                29,
-                54,
-              ],
-              "start": 29,
-              "type": "ClassBody",
-            },
-            "end": 54,
-            "id": null,
-            "range": [
-              23,
-              54,
-            ],
-            "start": 23,
-            "superClass": null,
-            "type": "ClassExpression",
-          },
-          "start": 19,
-          "type": "AssignmentPattern",
-        },
-      ],
-      "range": [
-        0,
-        58,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 58,
-  "range": [
-    0,
-    58,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > class X { static async await(){} } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "end": 32,
-            "key": {
-              "end": 28,
-              "name": "await",
-              "range": [
-                23,
-                28,
-              ],
-              "start": 23,
-              "type": "Identifier",
-            },
-            "kind": "method",
-            "range": [
-              10,
-              32,
-            ],
-            "start": 10,
-            "static": true,
-            "type": "MethodDefinition",
-            "value": {
-              "async": true,
-              "body": {
-                "body": [],
-                "end": 32,
-                "range": [
-                  30,
-                  32,
-                ],
-                "start": 30,
-                "type": "BlockStatement",
-              },
-              "end": 32,
-              "generator": false,
-              "id": null,
-              "params": [],
-              "range": [
-                28,
-                32,
-              ],
-              "start": 28,
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "end": 34,
-        "range": [
-          8,
-          34,
-        ],
-        "start": 8,
-        "type": "ClassBody",
-      },
-      "end": 34,
-      "id": {
-        "end": 7,
-        "name": "X",
-        "range": [
-          6,
-          7,
-        ],
-        "start": 6,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        34,
-      ],
-      "start": 0,
-      "superClass": null,
-      "type": "ClassDeclaration",
-    },
-  ],
-  "end": 34,
-  "range": [
-    0,
-    34,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > f(async function(x) { await x }) 1`] = `
-{
-  "body": [
-    {
-      "end": 32,
-      "expression": {
-        "arguments": [
-          {
-            "async": true,
-            "body": {
-              "body": [
-                {
-                  "end": 29,
-                  "expression": {
-                    "argument": {
-                      "end": 29,
-                      "name": "x",
-                      "range": [
-                        28,
-                        29,
-                      ],
-                      "start": 28,
-                      "type": "Identifier",
-                    },
-                    "end": 29,
-                    "range": [
-                      22,
-                      29,
-                    ],
-                    "start": 22,
-                    "type": "AwaitExpression",
-                  },
-                  "range": [
-                    22,
-                    29,
-                  ],
-                  "start": 22,
-                  "type": "ExpressionStatement",
-                },
-              ],
-              "end": 31,
-              "range": [
-                20,
-                31,
-              ],
-              "start": 20,
-              "type": "BlockStatement",
-            },
-            "end": 31,
-            "generator": false,
-            "id": null,
-            "params": [
-              {
-                "end": 18,
-                "name": "x",
-                "range": [
-                  17,
-                  18,
-                ],
-                "start": 17,
-                "type": "Identifier",
-              },
-            ],
-            "range": [
-              2,
-              31,
-            ],
-            "start": 2,
-            "type": "FunctionExpression",
-          },
-        ],
-        "callee": {
-          "end": 1,
-          "name": "f",
-          "range": [
-            0,
-            1,
-          ],
-          "start": 0,
-          "type": "Identifier",
-        },
-        "end": 32,
-        "optional": false,
-        "range": [
-          0,
-          32,
-        ],
-        "start": 0,
-        "type": "CallExpression",
-      },
-      "range": [
-        0,
-        32,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 32,
-  "range": [
-    0,
-    32,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > function g() {   async function f() {} var f;   } 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "async": true,
-            "body": {
-              "body": [],
-              "end": 38,
-              "range": [
-                36,
-                38,
-              ],
-              "start": 36,
-              "type": "BlockStatement",
-            },
-            "end": 38,
-            "generator": false,
-            "id": {
-              "end": 33,
-              "name": "f",
-              "range": [
-                32,
-                33,
-              ],
-              "start": 32,
-              "type": "Identifier",
-            },
-            "params": [],
-            "range": [
-              17,
-              38,
-            ],
-            "start": 17,
-            "type": "FunctionDeclaration",
-          },
-          {
-            "declarations": [
-              {
-                "end": 44,
-                "id": {
-                  "end": 44,
-                  "name": "f",
-                  "range": [
-                    43,
-                    44,
-                  ],
-                  "start": 43,
-                  "type": "Identifier",
-                },
-                "init": null,
-                "range": [
-                  43,
-                  44,
-                ],
-                "start": 43,
-                "type": "VariableDeclarator",
-              },
-            ],
-            "end": 45,
-            "kind": "var",
-            "range": [
-              39,
-              45,
-            ],
-            "start": 39,
-            "type": "VariableDeclaration",
-          },
-        ],
-        "end": 49,
-        "range": [
-          13,
-          49,
-        ],
-        "start": 13,
-        "type": "BlockStatement",
-      },
-      "end": 49,
-      "generator": false,
-      "id": {
-        "end": 10,
-        "name": "g",
-        "range": [
-          9,
-          10,
-        ],
-        "start": 9,
-        "type": "Identifier",
-      },
-      "params": [],
-      "range": [
-        0,
-        49,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 49,
-  "range": [
-    0,
-    49,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > var O = { async 0(eval) {} } 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "id": {
-            "name": "O",
-            "type": "Identifier",
-          },
-          "init": {
-            "properties": [
-              {
-                "computed": false,
-                "key": {
-                  "type": "Literal",
-                  "value": 0,
-                },
-                "kind": "init",
-                "method": true,
-                "shorthand": false,
-                "type": "Property",
-                "value": {
-                  "async": true,
-                  "body": {
-                    "body": [],
-                    "type": "BlockStatement",
-                  },
-                  "generator": false,
-                  "id": null,
-                  "params": [
-                    {
-                      "name": "eval",
-                      "type": "Identifier",
-                    },
-                  ],
-                  "type": "FunctionExpression",
-                },
-              },
-            ],
-            "type": "ObjectExpression",
-          },
-          "type": "VariableDeclarator",
-        },
-      ],
-      "kind": "var",
-      "type": "VariableDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async function > Expressions - Async function (pass) > x = async function(a) { await a } 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "x",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "async": true,
-          "body": {
-            "body": [
-              {
-                "expression": {
-                  "argument": {
-                    "name": "a",
-                    "type": "Identifier",
-                  },
-                  "type": "AwaitExpression",
-                },
-                "type": "ExpressionStatement",
-              },
-            ],
-            "type": "BlockStatement",
-          },
-          "generator": false,
-          "id": null,
-          "params": [
-            {
-              "name": "a",
-              "type": "Identifier",
-            },
-          ],
-          "type": "FunctionExpression",
-        },
-        "type": "AssignmentExpression",
       },
       "type": "ExpressionStatement",
     },

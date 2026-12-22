@@ -1,6 +1,30 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > "use strict";
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*(a = super()) { }); 1`] = `
+"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | (async function*(a = super()) { });
+    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) 0, async function* g(...a,) {}; 1`] = `
+"SyntaxError [1:25-1:26]: The binding declaration is not destructible
+> 1 | 0, async function* g(...a,) {};
+    |                          ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* yield() { }); 1`] = `
+"SyntaxError [1:17-1:22]: 'yield' may not be used as an identifier in this context
+> 1 | (async function* yield() { });
+    |                  ^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* g() { var await; }); 1`] = `
+"SyntaxError [1:27-1:32]: cannot use "await" as identifier inside an async function
+> 1 | (async function* g() { var await; });
+    |                            ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) "use strict";
   async function *g() {
   return {
        ...(function() {
@@ -18,334 +42,193 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
   8 | };"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *() { var await; }) 1`] = `
-"SyntaxError [1:26-1:31]: cannot use "await" as identifier inside an async function
-> 1 | (async function *() { var await; })
-    |                           ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *([{ x }]) { }) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": true,
-        "id": null,
-        "params": [
-          {
-            "elements": [
-              {
-                "properties": [
-                  {
-                    "computed": false,
-                    "key": {
-                      "name": "x",
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "shorthand": true,
-                    "type": "Property",
-                    "value": {
-                      "name": "x",
-                      "type": "Identifier",
-                    },
-                  },
-                ],
-                "type": "ObjectPattern",
-              },
-            ],
-            "type": "ArrayPattern",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo() { }.prototype) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "computed": false,
-        "object": {
-          "async": true,
-          "body": {
-            "body": [],
-            "type": "BlockStatement",
-          },
-          "generator": true,
-          "id": {
-            "name": "foo",
-            "type": "Identifier",
-          },
-          "params": [],
-          "type": "FunctionExpression",
-        },
-        "optional": false,
-        "property": {
-          "name": "prototype",
-          "type": "Identifier",
-        },
-        "type": "MemberExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo(...a,) {}) 1`] = `
-"SyntaxError [1:25-1:26]: The binding declaration is not destructible
-> 1 | (async function *foo(...a,) {})
-    |                          ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo(...a,) {}) 2`] = `
-"SyntaxError [1:25-1:26]: The binding declaration is not destructible
-> 1 | (async function *foo(...a,) {})
-    |                          ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...[ x ] = []]) 1`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...[ x ] = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...[x], y] = [1, 2, 3]) {}) 1`] = `
-"SyntaxError [1:33-1:34]: The binding declaration is not destructible
-> 1 | (async function *foo([...[x], y] = [1, 2, 3]) {})
-    |                                  ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []] = []) {}) 1`] = `
-"SyntaxError [1:37-1:38]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []] = []) {})
-    |                                      ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []] = []) 1`] = `
-"SyntaxError [1:37-1:38]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []] = [])
-    |                                      ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) {}) 1`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []]) {})
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) 1`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) 2`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) 3`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) 4`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x } = []]) 5`] = `
-"SyntaxError [1:36-1:37]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x } = []])
-    |                                     ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x }, y] = [1, 2, 3]) 1`] = `
-"SyntaxError [1:35-1:36]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x }, y] = [1, 2, 3])
-    |                                    ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...{ x }, y]) 1`] = `
-"SyntaxError [1:34-1:35]: The binding declaration is not destructible
-> 1 | (async function *foo([...{ x }, y])
-    |                                   ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...x = []] = []) {}) 1`] = `
-"SyntaxError [1:33-1:34]: The binding declaration is not destructible
-> 1 | (async function *foo([...x = []] = []) {})
-    |                                  ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...x, y]) {}) 1`] = `
-"SyntaxError [1:30-1:31]: The binding declaration is not destructible
-> 1 | (async function *foo([...x, y]) {})
-    |                               ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo([...x] = 123) { }) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": true,
-        "id": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "params": [
-          {
-            "left": {
-              "elements": [
-                {
-                  "argument": {
-                    "name": "x",
-                    "type": "Identifier",
-                  },
-                  "type": "RestElement",
-                },
-              ],
-              "type": "ArrayPattern",
-            },
-            "right": {
-              "type": "Literal",
-              "value": 123,
-            },
-            "type": "AssignmentPattern",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function *foo(x, y = x, z = y) { }) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": true,
-        "id": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "params": [
-          {
-            "name": "x",
-            "type": "Identifier",
-          },
-          {
-            "left": {
-              "name": "y",
-              "type": "Identifier",
-            },
-            "right": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "type": "AssignmentPattern",
-          },
-          {
-            "left": {
-              "name": "z",
-              "type": "Identifier",
-            },
-            "right": {
-              "name": "y",
-              "type": "Identifier",
-            },
-            "type": "AssignmentPattern",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* g() { var await; }); 1`] = `
-"SyntaxError [1:27-1:32]: cannot use "await" as identifier inside an async function
-> 1 | (async function* g() { var await; });
-    |                            ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* g() { var await; }); 2`] = `
-"SyntaxError [1:27-1:32]: cannot use "await" as identifier inside an async function
-> 1 | (async function* g() { var await; });
-    |                            ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* g() { var yield; }); 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* g() { var yield; }); 1`] = `
 "SyntaxError [1:27-1:32]: Yield expression not allowed in formal parameter
 > 1 | (async function* g() { var yield; });
     |                            ^^^^^ Yield expression not allowed in formal parameter"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* g() { void await; }); 1`] = `
-"SyntaxError [1:28-1:33]: cannot use "await" as identifier inside an async function
-> 1 | (async function* g() { void await; });
-    |                             ^^^^^ cannot use "await" as identifier inside an async function"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*(a = super()) { }); 2`] = `
+"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | (async function*(a = super()) { });
+    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* g() { void yield; }); 1`] = `
-"SyntaxError [1:28-1:33]: Invalid left-hand side in assignment
-> 1 | (async function* g() { void yield; });
-    |                             ^^^^^ Invalid left-hand side in assignment"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*() { } = 1); 1`] = `
+"SyntaxError [1:1-1:22]: Invalid left-hand side in assignment
+> 1 | (async function*() { } = 1);
+    |  ^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([...{ x } = []] = []) {}) 1`] = `
-"SyntaxError [1:35-1:36]: The binding declaration is not destructible
-> 1 | (async function* h([...{ x } = []] = []) {})
-    |                                    ^ The binding declaration is not destructible"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *() { var await; }) 1`] = `
+"SyntaxError [1:26-1:31]: cannot use "await" as identifier inside an async function
+> 1 | (async function *() { var await; })
+    |                           ^^^^^ cannot use "await" as identifier inside an async function"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([...{ x } = []]) {}) 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*([...x, y] = [1, 2, 3]) {}) 1`] = `
+"SyntaxError [1:27-1:28]: The binding declaration is not destructible
+> 1 | (async function*([...x, y] = [1, 2, 3]) {})
+    |                            ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([...{ x } = []]) {}) 1`] = `
 "SyntaxError [1:34-1:35]: The binding declaration is not destructible
 > 1 | (async function* h([...{ x } = []]) {})
     |                                   ^ The binding declaration is not destructible"
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([]) { }) 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async.foo6 => 1) 1`] = `
+"SyntaxError [1:12-1:14]: Expected ')'
+> 1 | (async.foo6 => 1)
+    |             ^^ Expected ')'"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([...{ x } = []] = []) {}) 1`] = `
+"SyntaxError [1:35-1:36]: The binding declaration is not destructible
+> 1 | (async function* h([...{ x } = []] = []) {})
+    |                                    ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*(x = await 1) { }); 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | (async function*(x = await 1) { });
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*() { await: 1; }); 1`] = `
+"SyntaxError [1:21-1:26]: cannot use "await" as identifier inside an async function
+> 1 | (async function*() { await: 1; });
+    |                      ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo(...a,) {}) 1`] = `
+"SyntaxError [1:25-1:26]: The binding declaration is not destructible
+> 1 | (async function *foo(...a,) {})
+    |                          ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...[ x ] = []]) 1`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...[ x ] = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) {}) 1`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []]) {})
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []] = []) {}) 1`] = `
+"SyntaxError [1:37-1:38]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []] = []) {})
+    |                                      ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...x, y]) {}) 1`] = `
+"SyntaxError [1:30-1:31]: The binding declaration is not destructible
+> 1 | (async function *foo([...x, y]) {})
+    |                               ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...x = []] = []) {}) 1`] = `
+"SyntaxError [1:33-1:34]: The binding declaration is not destructible
+> 1 | (async function *foo([...x = []] = []) {})
+    |                                  ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo(...a,) {}) 2`] = `
+"SyntaxError [1:25-1:26]: The binding declaration is not destructible
+> 1 | (async function *foo(...a,) {})
+    |                          ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...[x], y] = [1, 2, 3]) {}) 1`] = `
+"SyntaxError [1:33-1:34]: The binding declaration is not destructible
+> 1 | (async function *foo([...[x], y] = [1, 2, 3]) {})
+    |                                  ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x }, y] = [1, 2, 3]) 1`] = `
+"SyntaxError [1:35-1:36]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x }, y] = [1, 2, 3])
+    |                                    ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x }, y]) 1`] = `
+"SyntaxError [1:34-1:35]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x }, y])
+    |                                   ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []] = []) 1`] = `
+"SyntaxError [1:37-1:38]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []] = [])
+    |                                      ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) 1`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* yield() { }); 2`] = `
+"SyntaxError [1:17-1:22]: 'yield' may not be used as an identifier in this context
+> 1 | (async function* yield() { });
+    |                  ^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* g() { var await; }); 2`] = `
+"SyntaxError [1:27-1:32]: cannot use "await" as identifier inside an async function
+> 1 | (async function* g() { var await; });
+    |                            ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* g() { void await; }); 1`] = `
+"SyntaxError [1:28-1:33]: cannot use "await" as identifier inside an async function
+> 1 | (async function* g() { void await; });
+    |                             ^^^^^ cannot use "await" as identifier inside an async function"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* g() { void yield; }); 1`] = `
+"SyntaxError [1:28-1:33]: Invalid left-hand side in assignment
+> 1 | (async function* g() { void yield; });
+    |                             ^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) 0, async function* g(...x = []) {} 1`] = `
+"SyntaxError [1:30-1:31]: The binding declaration is not destructible
+> 1 | 0, async function* g(...x = []) {}
+    |                               ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) 2`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) 3`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) 4`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...{ x } = []]) 5`] = `
+"SyntaxError [1:36-1:37]: The binding declaration is not destructible
+> 1 | (async function *foo([...{ x } = []])
+    |                                     ^ The binding declaration is not destructible"
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([cls = class {}, xCls = class X {}, xCls2 = class { static name() {} }]) { }) 1`] = `
 {
   "body": [
     {
@@ -362,7 +245,81 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
         },
         "params": [
           {
-            "elements": [],
+            "elements": [
+              {
+                "left": {
+                  "name": "cls",
+                  "type": "Identifier",
+                },
+                "right": {
+                  "body": {
+                    "body": [],
+                    "type": "ClassBody",
+                  },
+                  "id": null,
+                  "superClass": null,
+                  "type": "ClassExpression",
+                },
+                "type": "AssignmentPattern",
+              },
+              {
+                "left": {
+                  "name": "xCls",
+                  "type": "Identifier",
+                },
+                "right": {
+                  "body": {
+                    "body": [],
+                    "type": "ClassBody",
+                  },
+                  "id": {
+                    "name": "X",
+                    "type": "Identifier",
+                  },
+                  "superClass": null,
+                  "type": "ClassExpression",
+                },
+                "type": "AssignmentPattern",
+              },
+              {
+                "left": {
+                  "name": "xCls2",
+                  "type": "Identifier",
+                },
+                "right": {
+                  "body": {
+                    "body": [
+                      {
+                        "computed": false,
+                        "key": {
+                          "name": "name",
+                          "type": "Identifier",
+                        },
+                        "kind": "method",
+                        "static": true,
+                        "type": "MethodDefinition",
+                        "value": {
+                          "async": false,
+                          "body": {
+                            "body": [],
+                            "type": "BlockStatement",
+                          },
+                          "generator": false,
+                          "id": null,
+                          "params": [],
+                          "type": "FunctionExpression",
+                        },
+                      },
+                    ],
+                    "type": "ClassBody",
+                  },
+                  "id": null,
+                  "superClass": null,
+                  "type": "ClassExpression",
+                },
+                "type": "AssignmentPattern",
+              },
+            ],
             "type": "ArrayPattern",
           },
         ],
@@ -376,7 +333,85 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
 }
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([{ x, y, z } = { x: 44, y: 55, z: 66 }]) { }) 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([fn = function () {}, xFn = function x() {}] = []) { }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": true,
+        "id": {
+          "name": "h",
+          "type": "Identifier",
+        },
+        "params": [
+          {
+            "left": {
+              "elements": [
+                {
+                  "left": {
+                    "name": "fn",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+                {
+                  "left": {
+                    "name": "xFn",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": {
+                      "name": "x",
+                      "type": "Identifier",
+                    },
+                    "params": [],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+            "right": {
+              "elements": [],
+              "type": "ArrayExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([{ x, y, z } = { x: 44, y: 55, z: 66 }]) { }) 1`] = `
 {
   "body": [
     {
@@ -511,7 +546,7 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
 }
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([cls = class {}, xCls = class X {}, xCls2 = class { static name() {} }]) { }) 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *([{ x }]) { }) 1`] = `
 {
   "body": [
     {
@@ -522,85 +557,29 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
           "type": "BlockStatement",
         },
         "generator": true,
-        "id": {
-          "name": "h",
-          "type": "Identifier",
-        },
+        "id": null,
         "params": [
           {
             "elements": [
               {
-                "left": {
-                  "name": "cls",
-                  "type": "Identifier",
-                },
-                "right": {
-                  "body": {
-                    "body": [],
-                    "type": "ClassBody",
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "x",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": true,
+                    "type": "Property",
+                    "value": {
+                      "name": "x",
+                      "type": "Identifier",
+                    },
                   },
-                  "id": null,
-                  "superClass": null,
-                  "type": "ClassExpression",
-                },
-                "type": "AssignmentPattern",
-              },
-              {
-                "left": {
-                  "name": "xCls",
-                  "type": "Identifier",
-                },
-                "right": {
-                  "body": {
-                    "body": [],
-                    "type": "ClassBody",
-                  },
-                  "id": {
-                    "name": "X",
-                    "type": "Identifier",
-                  },
-                  "superClass": null,
-                  "type": "ClassExpression",
-                },
-                "type": "AssignmentPattern",
-              },
-              {
-                "left": {
-                  "name": "xCls2",
-                  "type": "Identifier",
-                },
-                "right": {
-                  "body": {
-                    "body": [
-                      {
-                        "computed": false,
-                        "key": {
-                          "name": "name",
-                          "type": "Identifier",
-                        },
-                        "kind": "method",
-                        "static": true,
-                        "type": "MethodDefinition",
-                        "value": {
-                          "async": false,
-                          "body": {
-                            "body": [],
-                            "type": "BlockStatement",
-                          },
-                          "generator": false,
-                          "id": null,
-                          "params": [],
-                          "type": "FunctionExpression",
-                        },
-                      },
-                    ],
-                    "type": "ClassBody",
-                  },
-                  "id": null,
-                  "superClass": null,
-                  "type": "ClassExpression",
-                },
-                "type": "AssignmentPattern",
+                ],
+                "type": "ObjectPattern",
               },
             ],
             "type": "ArrayPattern",
@@ -616,115 +595,7 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
 }
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* h([fn = function () {}, xFn = function x() {}] = []) { }) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": true,
-        "id": {
-          "name": "h",
-          "type": "Identifier",
-        },
-        "params": [
-          {
-            "left": {
-              "elements": [
-                {
-                  "left": {
-                    "name": "fn",
-                    "type": "Identifier",
-                  },
-                  "right": {
-                    "async": false,
-                    "body": {
-                      "body": [],
-                      "type": "BlockStatement",
-                    },
-                    "generator": false,
-                    "id": null,
-                    "params": [],
-                    "type": "FunctionExpression",
-                  },
-                  "type": "AssignmentPattern",
-                },
-                {
-                  "left": {
-                    "name": "xFn",
-                    "type": "Identifier",
-                  },
-                  "right": {
-                    "async": false,
-                    "body": {
-                      "body": [],
-                      "type": "BlockStatement",
-                    },
-                    "generator": false,
-                    "id": {
-                      "name": "x",
-                      "type": "Identifier",
-                    },
-                    "params": [],
-                    "type": "FunctionExpression",
-                  },
-                  "type": "AssignmentPattern",
-                },
-              ],
-              "type": "ArrayPattern",
-            },
-            "right": {
-              "elements": [],
-              "type": "ArrayExpression",
-            },
-            "type": "AssignmentPattern",
-          },
-        ],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* yield() { }); 1`] = `
-"SyntaxError [1:17-1:22]: 'yield' may not be used as an identifier in this context
-> 1 | (async function* yield() { });
-    |                  ^^^^^ 'yield' may not be used as an identifier in this context"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function* yield() { }); 2`] = `
-"SyntaxError [1:17-1:22]: 'yield' may not be used as an identifier in this context
-> 1 | (async function* yield() { });
-    |                  ^^^^^ 'yield' may not be used as an identifier in this context"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*() { } = 1); 1`] = `
-"SyntaxError [1:1-1:22]: Invalid left-hand side in assignment
-> 1 | (async function*() { } = 1);
-    |  ^^^^^^^^^^^^^^^^^^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*() { await: 1; }); 1`] = `
-"SyntaxError [1:21-1:26]: cannot use "await" as identifier inside an async function
-> 1 | (async function*() { await: 1; });
-    |                      ^^^^^ cannot use "await" as identifier inside an async function"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*([...x, y] = [1, 2, 3]) {}) 1`] = `
-"SyntaxError [1:27-1:28]: The binding declaration is not destructible
-> 1 | (async function*([...x, y] = [1, 2, 3]) {})
-    |                            ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*({ w: { x, y, z } = { x: 4, y: 5, z: 6 } } = { w: undefined }) { }) 1`] = `
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function*({ w: { x, y, z } = { x: 4, y: 5, z: 6 } } = { w: undefined }) { }) 1`] = `
 {
   "body": [
     {
@@ -890,38 +761,167 @@ exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 
 }
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*(a = super()) { }); 1`] = `
-"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | (async function*(a = super()) { });
-    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo() { }.prototype) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "computed": false,
+        "object": {
+          "async": true,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "generator": true,
+          "id": {
+            "name": "foo",
+            "type": "Identifier",
+          },
+          "params": [],
+          "type": "FunctionExpression",
+        },
+        "optional": false,
+        "property": {
+          "name": "prototype",
+          "type": "Identifier",
+        },
+        "type": "MemberExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*(a = super()) { }); 2`] = `
-"SyntaxError [1:26-1:27]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
-> 1 | (async function*(a = super()) { });
-    |                           ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo([...x] = 123) { }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": true,
+        "id": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "params": [
+          {
+            "left": {
+              "elements": [
+                {
+                  "argument": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                  "type": "RestElement",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+            "right": {
+              "type": "Literal",
+              "value": 123,
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async function*(x = await 1) { }); 1`] = `
-"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
-> 1 | (async function*(x = await 1) { });
-    |                      ^^^^^ Await expression not allowed in formal parameter"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function *foo(x, y = x, z = y) { }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": true,
+        "id": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "params": [
+          {
+            "name": "x",
+            "type": "Identifier",
+          },
+          {
+            "left": {
+              "name": "y",
+              "type": "Identifier",
+            },
+            "right": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "type": "AssignmentPattern",
+          },
+          {
+            "left": {
+              "name": "z",
+              "type": "Identifier",
+            },
+            "right": {
+              "name": "y",
+              "type": "Identifier",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;
 
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > (async.foo6 => 1) 1`] = `
-"SyntaxError [1:12-1:14]: Expected ')'
-> 1 | (async.foo6 => 1)
-    |             ^^ Expected ')'"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 0, async function* g(...a,) {}; 1`] = `
-"SyntaxError [1:25-1:26]: The binding declaration is not destructible
-> 1 | 0, async function* g(...a,) {};
-    |                          ^ The binding declaration is not destructible"
-`;
-
-exports[`Expressions - Async Generator > Expressions - Async Generator (pass) > 0, async function* g(...x = []) {} 1`] = `
-"SyntaxError [1:30-1:31]: The binding declaration is not destructible
-> 1 | 0, async function* g(...x = []) {}
-    |                               ^ The binding declaration is not destructible"
+exports[`Expressions - Async Generator Expressions - Async Generator (pass) (async function* h([]) { }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": true,
+        "id": {
+          "name": "h",
+          "type": "Identifier",
+        },
+        "params": [
+          {
+            "elements": [],
+            "type": "ArrayPattern",
+          },
+        ],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;

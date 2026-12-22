@@ -1,6 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Generators > Expressions - Generators (pass) > foo
+exports[`Expressions - Generators Expressions - Generators (pass) foo
 ++ 1`] = `
 "SyntaxError [2:0-2:2]: Unexpected token: 'end of source'
   1 | foo
@@ -8,7 +8,7 @@ exports[`Expressions - Generators > Expressions - Generators (pass) > foo
     | ^^ Unexpected token: 'end of source'"
 `;
 
-exports[`Expressions - Generators > Expressions - Generators (pass) > if (foo
+exports[`Expressions - Generators Expressions - Generators (pass) if (foo
 ++); 1`] = `
 "SyntaxError [2:0-2:2]: Expected ')'
   1 | if (foo

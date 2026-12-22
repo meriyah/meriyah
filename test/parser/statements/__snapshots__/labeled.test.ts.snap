@@ -1,1092 +1,372 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > "use strict"; package: while(true) { break package; } 1`] = `
-"SyntaxError [1:14-1:21]: Unexpected token: 'package'
-> 1 | "use strict"; package: while(true) { break package; }
-    |               ^^^^^^^ Unexpected token: 'package'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > "use strict"; super: while(true) { break super; } 1`] = `
-"SyntaxError [1:14-1:19]: Unexpected token: 'super'
-> 1 | "use strict"; super: while(true) { break super; }
-    |               ^^^^^ Unexpected token: 'super'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > () => {super: while(true) { break super; }}" 1`] = `
-"SyntaxError [1:7-1:12]: Unexpected token: 'super'
-> 1 | () => {super: while(true) { break super; }}"
-    |        ^^^^^ Unexpected token: 'super'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > (async function*() { yield: 1; }); 1`] = `
-"SyntaxError [1:26-1:27]: Unexpected token: ':'
-> 1 | (async function*() { yield: 1; });
-    |                           ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a => {} : c 1`] = `
-"SyntaxError [1:8-1:9]: Unexpected token: ':'
-> 1 | a => {} : c
-    |         ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : c 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ':'
-> 1 | a => b : c
-    |        ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : c 2`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ':'
-> 1 | a => b : c
-    |        ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a => b : function f() {} 1`] = `
-"SyntaxError [1:7-1:8]: Unexpected token: ':'
-> 1 | a => b : function f() {}
-    |        ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a: { a: x } 1`] = `
-"SyntaxError [1:6-1:7]: Label 'a' has already been declared
-> 1 | a: { a: x }
-    |       ^ Label 'a' has already been declared"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > a: async function* a(){} 1`] = `
-"SyntaxError [1:9-1:17]: Async functions can only be declared at the top level or inside a block
-> 1 | a: async function* a(){}
-    |          ^^^^^^^^ Async functions can only be declared at the top level or inside a block"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > async () => { \\u{61}wait: x } 1`] = `
-"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
-> 1 | async () => { \\u{61}wait: x }
-    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > async () => { \\u{61}wait: x } 2`] = `
-"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
-> 1 | async () => { \\u{61}wait: x }
-    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > async () => { aw\\u{61}it: x } 1`] = `
-"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
-> 1 | async () => { aw\\u{61}it: x }
-    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > async () => { aw\\u{61}it: x } 2`] = `
-"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
-> 1 | async () => { aw\\u{61}it: x }
-    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > await => b : c 1`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: ':'
-> 1 | await => b : c
-    |            ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > await: 1; 1`] = `
-"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
-> 1 | await: 1;
-    | ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > await: 1; 2`] = `
-"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
-> 1 | await: 1;
-    | ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > await: 1; 3`] = `
-"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
-> 1 | await: 1;
-    | ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > await: x 1`] = `
-"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
-> 1 | await: x
-    | ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > bar: foo: ding: foo: x 1`] = `
-"SyntaxError [1:19-1:20]: Label 'foo' has already been declared
-> 1 | bar: foo: ding: foo: x
-    |                    ^ Label 'foo' has already been declared"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > bar: function* x() {} 1`] = `
-"SyntaxError [1:5-1:13]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | bar: function* x() {}
-    |      ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > do { test262: { continue test262; } } while (false) 1`] = `
-"SyntaxError [1:25-1:32]: Label 'test262' does not denote an iteration statement
-> 1 | do { test262: { continue test262; } } while (false)
-    |                          ^^^^^^^ Label 'test262' does not denote an iteration statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > do async: function f() {} while (a) 1`] = `
-"SyntaxError [1:10-1:18]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
-> 1 | do async: function f() {} while (a)
-    |           ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > false: ; 1`] = `
-"SyntaxError [1:5-1:6]: Unexpected token: ':'
-> 1 | false: ;
-    |      ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > false: x 1`] = `
-"SyntaxError [1:5-1:6]: Unexpected token: ':'
-> 1 | false: x
-    |      ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > foo: { let: foo: x; } 1`] = `
+exports[`Statements - Labeled Statements - Labeled (fail) foo: { let: foo: x; } 1`] = `
 "SyntaxError [1:15-1:16]: Label 'foo' has already been declared
 > 1 | foo: { let: foo: x; }
     |                ^ Label 'foo' has already been declared"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > foo: bar: foo: x 1`] = `
-"SyntaxError [1:13-1:14]: Label 'foo' has already been declared
-> 1 | foo: bar: foo: x
-    |              ^ Label 'foo' has already been declared"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > foo: function f() {} 1`] = `
-"SyntaxError [1:5-1:13]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | foo: function f() {}
-    |      ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > foo:for; 1`] = `
-"SyntaxError [1:7-1:8]: Expected '('
-> 1 | foo:for;
-    |        ^ Expected '('"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > for (;;) x: async: function f() {} 1`] = `
-"SyntaxError [1:19-1:27]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
-> 1 | for (;;) x: async: function f() {}
-    |                    ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > function *f(){ await: x; } 1`] = `
-"SyntaxError [1:15-1:20]: Can not use \`await\` as identifier in module or async func
-> 1 | function *f(){ await: x; }
-    |                ^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > function *f(){ yield: x; } 1`] = `
-"SyntaxError [1:20-1:21]: Unexpected token: ':'
-> 1 | function *f(){ yield: x; }
-    |                     ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > function *gen() { yield: ;} 1`] = `
-"SyntaxError [1:23-1:24]: Unexpected token: ':'
-> 1 | function *gen() { yield: ;}
-    |                        ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > function *gen() { yield: ;} 2`] = `
-"SyntaxError [1:23-1:24]: Unexpected token: ':'
-> 1 | function *gen() { yield: ;}
-    |                        ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > function test_func() { super: while(true) { break super; }}" 1`] = `
-"SyntaxError [1:23-1:28]: Unexpected token: 'super'
-> 1 | function test_func() { super: while(true) { break super; }}"
-    |                        ^^^^^ Unexpected token: 'super'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > if (1) a => b : c 1`] = `
-"SyntaxError [1:14-1:15]: Unexpected token: ':'
-> 1 | if (1) a => b : c
-    |               ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > if (1) let => b : c 1`] = `
-"SyntaxError [1:16-1:17]: Unexpected token: ':'
-> 1 | if (1) let => b : c
-    |                 ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > if (a) async: function f() {} 1`] = `
-"SyntaxError [1:14-1:22]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
-> 1 | if (a) async: function f() {}
-    |               ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > if (false) label1: label2: function test262() {} else ; 1`] = `
-"SyntaxError [1:27-1:35]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | if (false) label1: label2: function test262() {} else ;
-    |                            ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > implements: x 1`] = `
-"SyntaxError [1:0-1:10]: Unexpected token: 'implements'
-> 1 | implements: x
-    | ^^^^^^^^^^ Unexpected token: 'implements'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: class C {}; 1`] = `
-"SyntaxError [1:7-1:12]: Class declaration can't appear in single-statement context
-> 1 | label: class C {};
-    |        ^^^^^ Class declaration can't appear in single-statement context"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: const x = null; 1`] = `
-"SyntaxError [1:7-1:12]: Unexpected token: 'const'
-> 1 | label: const x = null;
-    |        ^^^^^ Unexpected token: 'const'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: function g() {} 1`] = `
-"SyntaxError [1:7-1:15]: In strict mode code, functions can only be declared at top level or inside a block
-> 1 | label: function g() {}
-    |        ^^^^^^^^ In strict mode code, functions can only be declared at top level or inside a block"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: function* g() {} 1`] = `
-"SyntaxError [1:7-1:15]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | label: function* g() {}
-    |        ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: let x; 1`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: 'identifier'
-> 1 | label: let x;
-    |            ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > label: let x; 2`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: 'identifier'
-> 1 | label: let x;
-    |            ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > let: { let: x; } 1`] = `
+exports[`Statements - Labeled Statements - Labeled (fail) let: { let: x; } 1`] = `
 "SyntaxError [1:10-1:11]: Label 'let' has already been declared
 > 1 | let: { let: x; }
     |           ^ Label 'let' has already been declared"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > let: x 1`] = `
-"SyntaxError [1:3-1:4]: \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode
-> 1 | let: x
-    |    ^ \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode"
+exports[`Statements - Labeled Statements - Labeled (fail) label: class C {}; 1`] = `
+"SyntaxError [1:7-1:12]: Class declaration can't appear in single-statement context
+> 1 | label: class C {};
+    |        ^^^^^ Class declaration can't appear in single-statement context"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > package: x 1`] = `
-"SyntaxError [1:0-1:7]: Unexpected token: 'package'
-> 1 | package: x
-    | ^^^^^^^ Unexpected token: 'package'"
+exports[`Statements - Labeled Statements - Labeled (fail) label: let x; 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: 'identifier'
+> 1 | label: let x;
+    |            ^ Unexpected token: 'identifier'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > super: while(true) { break super; }" 1`] = `
-"SyntaxError [1:0-1:5]: Unexpected token: 'super'
-> 1 | super: while(true) { break super; }"
-    | ^^^^^ Unexpected token: 'super'"
+exports[`Statements - Labeled Statements - Labeled (fail) a: async function* a(){} 1`] = `
+"SyntaxError [1:9-1:17]: Async functions can only be declared at the top level or inside a block
+> 1 | a: async function* a(){}
+    |          ^^^^^^^^ Async functions can only be declared at the top level or inside a block"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > true: ; 1`] = `
-"SyntaxError [1:4-1:5]: Unexpected token: ':'
-> 1 | true: ;
-    |     ^ Unexpected token: ':'"
+exports[`Statements - Labeled Statements - Labeled (fail) if (false) label1: label2: function test262() {} else ; 1`] = `
+"SyntaxError [1:27-1:35]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | if (false) label1: label2: function test262() {} else ;
+    |                            ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > var obj = { *method() { yield: ; } }; 1`] = `
-"SyntaxError [1:29-1:30]: Unexpected token: ':'
-> 1 | var obj = { *method() { yield: ; } };
-    |                              ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > var obj = { *method() { yield: ; } }; 2`] = `
-"SyntaxError [1:29-1:30]: Unexpected token: ':'
-> 1 | var obj = { *method() { yield: ; } };
-    |                              ^ Unexpected token: ':'"
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (fail) > while (a) async: function f() {} 1`] = `
+exports[`Statements - Labeled Statements - Labeled (fail) while (a) async: function f() {} 1`] = `
 "SyntaxError [1:17-1:25]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
 > 1 | while (a) async: function f() {}
     |                  ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > x: a => b : c 1`] = `
-"SyntaxError [1:10-1:11]: Unexpected token: ':'
-> 1 | x: a => b : c
-    |           ^ Unexpected token: ':'"
+exports[`Statements - Labeled Statements - Labeled (fail) if (a) async: function f() {} 1`] = `
+"SyntaxError [1:14-1:22]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
+> 1 | if (a) async: function f() {}
+    |               ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield => b : c 1`] = `
-"SyntaxError [1:11-1:12]: Unexpected token: ':'
-> 1 | yield => b : c
-    |            ^ Unexpected token: ':'"
+exports[`Statements - Labeled Statements - Labeled (fail) for (;;) x: async: function f() {} 1`] = `
+"SyntaxError [1:19-1:27]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
+> 1 | for (;;) x: async: function f() {}
+    |                    ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield: { function *f(){ break await; } } 1`] = `
-"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
-> 1 | yield: { function *f(){ break await; } }
-    | ^^^^^ 'yield' may not be used as an identifier in this context"
+exports[`Statements - Labeled Statements - Labeled (fail) do async: function f() {} while (a) 1`] = `
+"SyntaxError [1:10-1:18]: In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement
+> 1 | do async: function f() {} while (a)
+    |           ^^^^^^^^ In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield: { function *f(){ break await; } } 2`] = `
-"SyntaxError [1:30-1:35]: Undefined label 'await'
-> 1 | yield: { function *f(){ break await; } }
-    |                               ^^^^^ Undefined label 'await'"
+exports[`Statements - Labeled Statements - Labeled (fail) label: function* g() {} 1`] = `
+"SyntaxError [1:7-1:15]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | label: function* g() {}
+    |        ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield: { function *f(){ break await; } } 3`] = `
-"SyntaxError [1:30-1:35]: Undefined label 'await'
-> 1 | yield: { function *f(){ break await; } }
-    |                               ^^^^^ Undefined label 'await'"
+exports[`Statements - Labeled Statements - Labeled (fail) label: const x = null; 1`] = `
+"SyntaxError [1:7-1:12]: Unexpected token: 'const'
+> 1 | label: const x = null;
+    |        ^^^^^ Unexpected token: 'const'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield: 1; 1`] = `
+exports[`Statements - Labeled Statements - Labeled (fail) label: function g() {} 1`] = `
+"SyntaxError [1:7-1:15]: In strict mode code, functions can only be declared at top level or inside a block
+> 1 | label: function g() {}
+    |        ^^^^^^^^ In strict mode code, functions can only be declared at top level or inside a block"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) label: let x; 2`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: 'identifier'
+> 1 | label: let x;
+    |            ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) await: 1; 1`] = `
+"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
+> 1 | await: 1;
+    | ^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) bar: function* x() {} 1`] = `
+"SyntaxError [1:5-1:13]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | bar: function* x() {}
+    |      ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) await: 1; 2`] = `
+"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
+> 1 | await: 1;
+    | ^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) yield: 1; 1`] = `
 "SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
 > 1 | yield: 1;
     | ^^^^^ 'yield' may not be used as an identifier in this context"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (fail) > yield: x 1`] = `
+exports[`Statements - Labeled Statements - Labeled (fail) foo:for; 1`] = `
+"SyntaxError [1:7-1:8]: Expected '('
+> 1 | foo:for;
+    |        ^ Expected '('"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) super: while(true) { break super; }" 1`] = `
+"SyntaxError [1:0-1:5]: Unexpected token: 'super'
+> 1 | super: while(true) { break super; }"
+    | ^^^^^ Unexpected token: 'super'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) function test_func() { super: while(true) { break super; }}" 1`] = `
+"SyntaxError [1:23-1:28]: Unexpected token: 'super'
+> 1 | function test_func() { super: while(true) { break super; }}"
+    |                        ^^^^^ Unexpected token: 'super'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) () => {super: while(true) { break super; }}" 1`] = `
+"SyntaxError [1:7-1:12]: Unexpected token: 'super'
+> 1 | () => {super: while(true) { break super; }}"
+    |        ^^^^^ Unexpected token: 'super'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) do { test262: { continue test262; } } while (false) 1`] = `
+"SyntaxError [1:25-1:32]: Label 'test262' does not denote an iteration statement
+> 1 | do { test262: { continue test262; } } while (false)
+    |                          ^^^^^^^ Label 'test262' does not denote an iteration statement"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) "use strict"; super: while(true) { break super; } 1`] = `
+"SyntaxError [1:14-1:19]: Unexpected token: 'super'
+> 1 | "use strict"; super: while(true) { break super; }
+    |               ^^^^^ Unexpected token: 'super'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) "use strict"; package: while(true) { break package; } 1`] = `
+"SyntaxError [1:14-1:21]: Unexpected token: 'package'
+> 1 | "use strict"; package: while(true) { break package; }
+    |               ^^^^^^^ Unexpected token: 'package'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) false: ; 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token: ':'
+> 1 | false: ;
+    |      ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) true: ; 1`] = `
+"SyntaxError [1:4-1:5]: Unexpected token: ':'
+> 1 | true: ;
+    |     ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) (async function*() { yield: 1; }); 1`] = `
+"SyntaxError [1:26-1:27]: Unexpected token: ':'
+> 1 | (async function*() { yield: 1; });
+    |                           ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) function *gen() { yield: ;} 1`] = `
+"SyntaxError [1:23-1:24]: Unexpected token: ':'
+> 1 | function *gen() { yield: ;}
+    |                        ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) function *gen() { yield: ;} 2`] = `
+"SyntaxError [1:23-1:24]: Unexpected token: ':'
+> 1 | function *gen() { yield: ;}
+    |                        ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) var obj = { *method() { yield: ; } }; 1`] = `
+"SyntaxError [1:29-1:30]: Unexpected token: ':'
+> 1 | var obj = { *method() { yield: ; } };
+    |                              ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) var obj = { *method() { yield: ; } }; 2`] = `
+"SyntaxError [1:29-1:30]: Unexpected token: ':'
+> 1 | var obj = { *method() { yield: ; } };
+    |                              ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) foo: function f() {} 1`] = `
+"SyntaxError [1:5-1:13]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | foo: function f() {}
+    |      ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) async () => { \\u{61}wait: x } 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | async () => { \\u{61}wait: x }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) async () => { aw\\u{61}it: x } 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | async () => { aw\\u{61}it: x }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) async () => { \\u{61}wait: x } 2`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | async () => { \\u{61}wait: x }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) async () => { aw\\u{61}it: x } 2`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | async () => { aw\\u{61}it: x }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) function *f(){ await: x; } 1`] = `
+"SyntaxError [1:15-1:20]: Can not use \`await\` as identifier in module or async func
+> 1 | function *f(){ await: x; }
+    |                ^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) await: x 1`] = `
+"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
+> 1 | await: x
+    | ^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) await: 1; 3`] = `
+"SyntaxError [1:0-1:5]: Can not use \`await\` as identifier in module or async func
+> 1 | await: 1;
+    | ^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) false: x 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token: ':'
+> 1 | false: x
+    |      ^ Unexpected token: ':'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) implements: x 1`] = `
+"SyntaxError [1:0-1:10]: Unexpected token: 'implements'
+> 1 | implements: x
+    | ^^^^^^^^^^ Unexpected token: 'implements'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) package: x 1`] = `
+"SyntaxError [1:0-1:7]: Unexpected token: 'package'
+> 1 | package: x
+    | ^^^^^^^ Unexpected token: 'package'"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) let: x 1`] = `
+"SyntaxError [1:3-1:4]: \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode
+> 1 | let: x
+    |    ^ \`let\` declaration not allowed here and \`let\` cannot be a regular var name in strict mode"
+`;
+
+exports[`Statements - Labeled Statements - Labeled (fail) yield: x 1`] = `
 "SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
 > 1 | yield: x
     | ^^^^^ 'yield' may not be used as an identifier in this context"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > __proto__: test 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "expression": {
-          "name": "test",
-          "type": "Identifier",
-        },
-        "type": "ExpressionStatement",
-      },
-      "label": {
-        "name": "__proto__",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) function *f(){ yield: x; } 1`] = `
+"SyntaxError [1:20-1:21]: Unexpected token: ':'
+> 1 | function *f(){ yield: x; }
+    |                     ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > __proto__: while (true) { break __proto__; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "end": 42,
-              "label": {
-                "end": 41,
-                "name": "__proto__",
-                "range": [
-                  32,
-                  41,
-                ],
-                "start": 32,
-                "type": "Identifier",
-              },
-              "range": [
-                26,
-                42,
-              ],
-              "start": 26,
-              "type": "BreakStatement",
-            },
-          ],
-          "end": 44,
-          "range": [
-            24,
-            44,
-          ],
-          "start": 24,
-          "type": "BlockStatement",
-        },
-        "end": 44,
-        "range": [
-          11,
-          44,
-        ],
-        "start": 11,
-        "test": {
-          "end": 22,
-          "range": [
-            18,
-            22,
-          ],
-          "start": 18,
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "WhileStatement",
-      },
-      "end": 44,
-      "label": {
-        "end": 9,
-        "name": "__proto__",
-        "range": [
-          0,
-          9,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        44,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 44,
-  "range": [
-    0,
-    44,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) yield: { function *f(){ break await; } } 1`] = `
+"SyntaxError [1:0-1:5]: 'yield' may not be used as an identifier in this context
+> 1 | yield: { function *f(){ break await; } }
+    | ^^^^^ 'yield' may not be used as an identifier in this context"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > L: async: function f() {} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "async": false,
-          "body": {
-            "body": [],
-            "type": "BlockStatement",
-          },
-          "generator": false,
-          "id": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "params": [],
-          "type": "FunctionDeclaration",
-        },
-        "label": {
-          "name": "async",
-          "type": "Identifier",
-        },
-        "type": "LabeledStatement",
-      },
-      "label": {
-        "name": "L",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) bar: foo: ding: foo: x 1`] = `
+"SyntaxError [1:19-1:20]: Label 'foo' has already been declared
+> 1 | bar: foo: ding: foo: x
+    |                    ^ Label 'foo' has already been declared"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > L: let
-x 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "expression": {
-          "name": "let",
-          "type": "Identifier",
-        },
-        "type": "ExpressionStatement",
-      },
-      "label": {
-        "name": "L",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-    {
-      "expression": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) foo: bar: foo: x 1`] = `
+"SyntaxError [1:13-1:14]: Label 'foo' has already been declared
+> 1 | foo: bar: foo: x
+    |              ^ Label 'foo' has already been declared"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > a:{break a;} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "end": 11,
-            "label": {
-              "end": 10,
-              "name": "a",
-              "range": [
-                9,
-                10,
-              ],
-              "start": 9,
-              "type": "Identifier",
-            },
-            "range": [
-              3,
-              11,
-            ],
-            "start": 3,
-            "type": "BreakStatement",
-          },
-        ],
-        "end": 12,
-        "range": [
-          2,
-          12,
-        ],
-        "start": 2,
-        "type": "BlockStatement",
-      },
-      "end": 12,
-      "label": {
-        "end": 1,
-        "name": "a",
-        "range": [
-          0,
-          1,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        12,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 12,
-  "range": [
-    0,
-    12,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) a: { a: x } 1`] = `
+"SyntaxError [1:6-1:7]: Label 'a' has already been declared
+> 1 | a: { a: x }
+    |       ^ Label 'a' has already been declared"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > a:{break a;} 2`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "label": {
-              "name": "a",
-              "type": "Identifier",
-            },
-            "type": "BreakStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) yield: { function *f(){ break await; } } 2`] = `
+"SyntaxError [1:30-1:35]: Undefined label 'await'
+> 1 | yield: { function *f(){ break await; } }
+    |                               ^^^^^ Undefined label 'await'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > a:package 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "expression": {
-          "name": "package",
-          "type": "Identifier",
-        },
-        "type": "ExpressionStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) yield: { function *f(){ break await; } } 3`] = `
+"SyntaxError [1:30-1:35]: Undefined label 'await'
+> 1 | yield: { function *f(){ break await; } }
+    |                               ^^^^^ Undefined label 'await'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > async: await 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "expression": {
-          "name": "await",
-          "type": "Identifier",
-        },
-        "type": "ExpressionStatement",
-      },
-      "label": {
-        "name": "async",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) a => {} : c 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: ':'
+> 1 | a => {} : c
+    |         ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > async: function f() {} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "async": false,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": false,
-        "id": {
-          "name": "f",
-          "type": "Identifier",
-        },
-        "params": [],
-        "type": "FunctionDeclaration",
-      },
-      "label": {
-        "name": "async",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) a => b : c 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : c
+    |        ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > async: while (async) { continue async; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "label": {
-                "name": "async",
-                "type": "Identifier",
-              },
-              "type": "ContinueStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "test": {
-          "name": "async",
-          "type": "Identifier",
-        },
-        "type": "WhileStatement",
-      },
-      "label": {
-        "name": "async",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) x: a => b : c 1`] = `
+"SyntaxError [1:10-1:11]: Unexpected token: ':'
+> 1 | x: a => b : c
+    |           ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > await: while (await) { continue await; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "end": 38,
-              "label": {
-                "end": 37,
-                "name": "await",
-                "range": [
-                  32,
-                  37,
-                ],
-                "start": 32,
-                "type": "Identifier",
-              },
-              "range": [
-                23,
-                38,
-              ],
-              "start": 23,
-              "type": "ContinueStatement",
-            },
-          ],
-          "end": 40,
-          "range": [
-            21,
-            40,
-          ],
-          "start": 21,
-          "type": "BlockStatement",
-        },
-        "end": 40,
-        "range": [
-          7,
-          40,
-        ],
-        "start": 7,
-        "test": {
-          "end": 19,
-          "name": "await",
-          "range": [
-            14,
-            19,
-          ],
-          "start": 14,
-          "type": "Identifier",
-        },
-        "type": "WhileStatement",
-      },
-      "end": 40,
-      "label": {
-        "end": 5,
-        "name": "await",
-        "range": [
-          0,
-          5,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        40,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 40,
-  "range": [
-    0,
-    40,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) if (1) a => b : c 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: ':'
+> 1 | if (1) a => b : c
+    |               ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: { let: break foo; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "body": {
-              "label": {
-                "name": "foo",
-                "type": "Identifier",
-              },
-              "type": "BreakStatement",
-            },
-            "label": {
-              "name": "let",
-              "type": "Identifier",
-            },
-            "type": "LabeledStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) if (1) let => b : c 1`] = `
+"SyntaxError [1:16-1:17]: Unexpected token: ':'
+> 1 | if (1) let => b : c
+    |                 ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: bar: function f(){} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "async": false,
-          "body": {
-            "body": [],
-            "type": "BlockStatement",
-          },
-          "generator": false,
-          "id": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "params": [],
-          "type": "FunctionDeclaration",
-        },
-        "label": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "type": "LabeledStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) await => b : c 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: ':'
+> 1 | await => b : c
+    |            ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: bar: third: function f(){} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": {
-            "async": false,
-            "body": {
-              "body": [],
-              "type": "BlockStatement",
-            },
-            "generator": false,
-            "id": {
-              "name": "f",
-              "type": "Identifier",
-            },
-            "params": [],
-            "type": "FunctionDeclaration",
-          },
-          "label": {
-            "name": "third",
-            "type": "Identifier",
-          },
-          "type": "LabeledStatement",
-        },
-        "label": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "type": "LabeledStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) yield => b : c 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: ':'
+> 1 | yield => b : c
+    |            ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: for (;;) { let: continue foo; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "body": {
-                "label": {
-                  "name": "foo",
-                  "type": "Identifier",
-                },
-                "type": "ContinueStatement",
-              },
-              "label": {
-                "name": "let",
-                "type": "Identifier",
-              },
-              "type": "LabeledStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "init": null,
-        "test": null,
-        "type": "ForStatement",
-        "update": null,
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) a => b : function f() {} 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : function f() {}
+    |        ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: function bar() {} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "async": false,
-        "body": {
-          "body": [],
-          "end": 22,
-          "range": [
-            20,
-            22,
-          ],
-          "start": 20,
-          "type": "BlockStatement",
-        },
-        "end": 22,
-        "generator": false,
-        "id": {
-          "end": 17,
-          "name": "bar",
-          "range": [
-            14,
-            17,
-          ],
-          "start": 14,
-          "type": "Identifier",
-        },
-        "params": [],
-        "range": [
-          5,
-          22,
-        ],
-        "start": 5,
-        "type": "FunctionDeclaration",
-      },
-      "end": 22,
-      "label": {
-        "end": 3,
-        "name": "foo",
-        "range": [
-          0,
-          3,
-        ],
-        "start": 0,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        22,
-      ],
-      "start": 0,
-      "type": "LabeledStatement",
-    },
-  ],
-  "end": 22,
-  "range": [
-    0,
-    22,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
+exports[`Statements - Labeled Statements - Labeled (fail) a => b : c 2`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: ':'
+> 1 | a => b : c
+    |        ^ Unexpected token: ':'"
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > foo: let: function f() {} 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "async": false,
-          "body": {
-            "body": [],
-            "type": "BlockStatement",
-          },
-          "generator": false,
-          "id": {
-            "name": "f",
-            "type": "Identifier",
-          },
-          "params": [],
-          "type": "FunctionDeclaration",
-        },
-        "label": {
-          "name": "let",
-          "type": "Identifier",
-        },
-        "type": "LabeledStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Labeled > Statements - Labeled (pass) > function *f(){ await: x; } 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) function *f(){ await: x; } 1`] = `
 {
   "body": [
     {
@@ -1172,53 +452,117 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > function *f(){ awa
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > if (false) {
- L: let
-x = 1; 
- } 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) await: while (await) { continue await; } 1`] = `
 {
   "body": [
     {
-      "alternate": null,
-      "consequent": {
-        "body": [
-          {
-            "body": {
-              "expression": {
-                "name": "let",
+      "body": {
+        "body": {
+          "body": [
+            {
+              "end": 38,
+              "label": {
+                "end": 37,
+                "name": "await",
+                "range": [
+                  32,
+                  37,
+                ],
+                "start": 32,
                 "type": "Identifier",
               },
-              "type": "ExpressionStatement",
+              "range": [
+                23,
+                38,
+              ],
+              "start": 23,
+              "type": "ContinueStatement",
             },
-            "label": {
-              "name": "L",
-              "type": "Identifier",
-            },
-            "type": "LabeledStatement",
-          },
-          {
-            "expression": {
-              "left": {
-                "name": "x",
-                "type": "Identifier",
-              },
-              "operator": "=",
-              "right": {
-                "type": "Literal",
-                "value": 1,
-              },
-              "type": "AssignmentExpression",
-            },
-            "type": "ExpressionStatement",
-          },
+          ],
+          "end": 40,
+          "range": [
+            21,
+            40,
+          ],
+          "start": 21,
+          "type": "BlockStatement",
+        },
+        "end": 40,
+        "range": [
+          7,
+          40,
         ],
-        "type": "BlockStatement",
+        "start": 7,
+        "test": {
+          "end": 19,
+          "name": "await",
+          "range": [
+            14,
+            19,
+          ],
+          "start": 14,
+          "type": "Identifier",
+        },
+        "type": "WhileStatement",
       },
-      "test": {
-        "type": "Literal",
-        "value": false,
+      "end": 40,
+      "label": {
+        "end": 5,
+        "name": "await",
+        "range": [
+          0,
+          5,
+        ],
+        "start": 0,
+        "type": "Identifier",
       },
-      "type": "IfStatement",
+      "range": [
+        0,
+        40,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 40,
+  "range": [
+    0,
+    40,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) async: while (async) { continue async; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "label": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "type": "ContinueStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "test": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "async",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
     },
   ],
   "sourceType": "script",
@@ -1226,7 +570,7 @@ x = 1;
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > let, let, let, let 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) let, let, let, let 1`] = `
 {
   "body": [
     {
@@ -1301,7 +645,7 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > let, let, let, let
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > let: foo 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) let: foo 1`] = `
 {
   "body": [
     {
@@ -1354,7 +698,73 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > let: foo 1`] = `
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > let: function f() {} 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) foo: function bar() {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "async": false,
+        "body": {
+          "body": [],
+          "end": 22,
+          "range": [
+            20,
+            22,
+          ],
+          "start": 20,
+          "type": "BlockStatement",
+        },
+        "end": 22,
+        "generator": false,
+        "id": {
+          "end": 17,
+          "name": "bar",
+          "range": [
+            14,
+            17,
+          ],
+          "start": 14,
+          "type": "Identifier",
+        },
+        "params": [],
+        "range": [
+          5,
+          22,
+        ],
+        "start": 5,
+        "type": "FunctionDeclaration",
+      },
+      "end": 22,
+      "label": {
+        "end": 3,
+        "name": "foo",
+        "range": [
+          0,
+          3,
+        ],
+        "start": 0,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        22,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 22,
+  "range": [
+    0,
+    22,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) async: function f() {} 1`] = `
 {
   "body": [
     {
@@ -1373,7 +783,7 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > let: function f() 
         "type": "FunctionDeclaration",
       },
       "label": {
-        "name": "let",
+        "name": "async",
         "type": "Identifier",
       },
       "type": "LabeledStatement",
@@ -1384,7 +794,200 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > let: function f() 
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > start: while (true) break start 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) L: async: function f() {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "async": false,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "generator": false,
+          "id": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "params": [],
+          "type": "FunctionDeclaration",
+        },
+        "label": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "type": "LabeledStatement",
+      },
+      "label": {
+        "name": "L",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) yield: await 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "name": "await",
+          "type": "Identifier",
+        },
+        "type": "ExpressionStatement",
+      },
+      "label": {
+        "name": "yield",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) a:package 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "name": "package",
+          "type": "Identifier",
+        },
+        "type": "ExpressionStatement",
+      },
+      "label": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) __proto__: test 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "name": "test",
+          "type": "Identifier",
+        },
+        "type": "ExpressionStatement",
+      },
+      "label": {
+        "name": "__proto__",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) a:{break a;} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "end": 11,
+            "label": {
+              "end": 10,
+              "name": "a",
+              "range": [
+                9,
+                10,
+              ],
+              "start": 9,
+              "type": "Identifier",
+            },
+            "range": [
+              3,
+              11,
+            ],
+            "start": 3,
+            "type": "BreakStatement",
+          },
+        ],
+        "end": 12,
+        "range": [
+          2,
+          12,
+        ],
+        "start": 2,
+        "type": "BlockStatement",
+      },
+      "end": 12,
+      "label": {
+        "end": 1,
+        "name": "a",
+        "range": [
+          0,
+          1,
+        ],
+        "start": 0,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        12,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 12,
+  "range": [
+    0,
+    12,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) async: await 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "expression": {
+          "name": "await",
+          "type": "Identifier",
+        },
+        "type": "ExpressionStatement",
+      },
+      "label": {
+        "name": "async",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) start: while (true) break start 1`] = `
 {
   "body": [
     {
@@ -1456,7 +1059,209 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > start: while (true
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > switch (0) { case 0: let: function f() {} } 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) if (false) {
+ L: let
+x = 1; 
+ } 1`] = `
+{
+  "body": [
+    {
+      "alternate": null,
+      "consequent": {
+        "body": [
+          {
+            "body": {
+              "expression": {
+                "name": "let",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+            "label": {
+              "name": "L",
+              "type": "Identifier",
+            },
+            "type": "LabeledStatement",
+          },
+          {
+            "expression": {
+              "left": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": false,
+      },
+      "type": "IfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) foo: bar: function f(){} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "async": false,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "generator": false,
+          "id": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "params": [],
+          "type": "FunctionDeclaration",
+        },
+        "label": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "type": "LabeledStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) foo: bar: third: function f(){} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": {
+            "async": false,
+            "body": {
+              "body": [],
+              "type": "BlockStatement",
+            },
+            "generator": false,
+            "id": {
+              "name": "f",
+              "type": "Identifier",
+            },
+            "params": [],
+            "type": "FunctionDeclaration",
+          },
+          "label": {
+            "name": "third",
+            "type": "Identifier",
+          },
+          "type": "LabeledStatement",
+        },
+        "label": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "type": "LabeledStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) let: function f() {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "async": false,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": false,
+        "id": {
+          "name": "f",
+          "type": "Identifier",
+        },
+        "params": [],
+        "type": "FunctionDeclaration",
+      },
+      "label": {
+        "name": "let",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) foo: let: function f() {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "async": false,
+          "body": {
+            "body": [],
+            "type": "BlockStatement",
+          },
+          "generator": false,
+          "id": {
+            "name": "f",
+            "type": "Identifier",
+          },
+          "params": [],
+          "type": "FunctionDeclaration",
+        },
+        "label": {
+          "name": "let",
+          "type": "Identifier",
+        },
+        "type": "LabeledStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) switch (0) { case 0: let: function f() {} } 1`] = `
 {
   "body": [
     {
@@ -1504,19 +1309,214 @@ exports[`Statements - Labeled > Statements - Labeled (pass) > switch (0) { case 
 }
 `;
 
-exports[`Statements - Labeled > Statements - Labeled (pass) > yield: await 1`] = `
+exports[`Statements - Labeled Statements - Labeled (pass) foo: { let: break foo; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "body": {
+              "label": {
+                "name": "foo",
+                "type": "Identifier",
+              },
+              "type": "BreakStatement",
+            },
+            "label": {
+              "name": "let",
+              "type": "Identifier",
+            },
+            "type": "LabeledStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) foo: for (;;) { let: continue foo; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "body": {
+                "label": {
+                  "name": "foo",
+                  "type": "Identifier",
+                },
+                "type": "ContinueStatement",
+              },
+              "label": {
+                "name": "let",
+                "type": "Identifier",
+              },
+              "type": "LabeledStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "init": null,
+        "test": null,
+        "type": "ForStatement",
+        "update": null,
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) L: let
+x 1`] = `
 {
   "body": [
     {
       "body": {
         "expression": {
-          "name": "await",
+          "name": "let",
           "type": "Identifier",
         },
         "type": "ExpressionStatement",
       },
       "label": {
-        "name": "yield",
+        "name": "L",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+    {
+      "expression": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) __proto__: while (true) { break __proto__; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "end": 42,
+              "label": {
+                "end": 41,
+                "name": "__proto__",
+                "range": [
+                  32,
+                  41,
+                ],
+                "start": 32,
+                "type": "Identifier",
+              },
+              "range": [
+                26,
+                42,
+              ],
+              "start": 26,
+              "type": "BreakStatement",
+            },
+          ],
+          "end": 44,
+          "range": [
+            24,
+            44,
+          ],
+          "start": 24,
+          "type": "BlockStatement",
+        },
+        "end": 44,
+        "range": [
+          11,
+          44,
+        ],
+        "start": 11,
+        "test": {
+          "end": 22,
+          "range": [
+            18,
+            22,
+          ],
+          "start": 18,
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "WhileStatement",
+      },
+      "end": 44,
+      "label": {
+        "end": 9,
+        "name": "__proto__",
+        "range": [
+          0,
+          9,
+        ],
+        "start": 0,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        44,
+      ],
+      "start": 0,
+      "type": "LabeledStatement",
+    },
+  ],
+  "end": 44,
+  "range": [
+    0,
+    44,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Labeled Statements - Labeled (pass) a:{break a;} 2`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "label": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "type": "BreakStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "label": {
+        "name": "a",
         "type": "Identifier",
       },
       "type": "LabeledStatement",
