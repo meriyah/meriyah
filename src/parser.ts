@@ -3453,8 +3453,12 @@ function parseImportDeclaration(
   )[] = [];
 
   // 'import' ModuleSpecifier ';'
+  // The semicolon can be omitted before a line break, so a regular expression can follow the module specifier
   if (parser.getToken() === Token.StringLiteral) {
-    source = parseLiteral<ESTree.StringLiteral>(parser, context);
+    source = parseLiteral<ESTree.StringLiteral>(
+      parser,
+      context | Context.AllowRegExp,
+    );
   } else {
     if (parser.getToken() & Token.IsIdentifier) {
       const token = parser.getToken();
@@ -3550,7 +3554,10 @@ function parseImportDeclaration(
             ];
             if (parser.getToken() !== Token.StringLiteral)
               parser.report(Errors.InvalidExportImportSource, "Import");
-            source = parseLiteral<ESTree.StringLiteral>(parser, context);
+            source = parseLiteral<ESTree.StringLiteral>(
+              parser,
+              context | Context.AllowRegExp,
+            );
             sourceParsed = true;
           }
         } else if (parser.getToken() & Token.IsIdentifier) {
@@ -3730,7 +3737,10 @@ function parseModuleSpecifier(
   if (parser.getToken() !== Token.StringLiteral)
     parser.report(Errors.InvalidExportImportSource, "Import");
 
-  return parseLiteral<ESTree.StringLiteral>(parser, context);
+  return parseLiteral<ESTree.StringLiteral>(
+    parser,
+    context | Context.AllowRegExp,
+  );
 }
 
 function parseImportSpecifierOrNamedImports(
@@ -4244,7 +4254,10 @@ function parseExportDeclaration(
       if (parser.getToken() !== Token.StringLiteral)
         parser.report(Errors.InvalidExportImportSource, "Export");
 
-      source = parseLiteral<ESTree.StringLiteral>(parser, context);
+      source = parseLiteral<ESTree.StringLiteral>(
+        parser,
+        context | Context.AllowRegExp,
+      );
 
       const attributes = parseImportAttributes(parser, context);
 
@@ -4334,7 +4347,8 @@ function parseExportDeclaration(
           consume(parser, context, Token.Comma);
       }
 
-      consume(parser, context, Token.RightBrace);
+      // The semicolon can be omitted before a line break, so a regular expression can follow `export {}`
+      consume(parser, context | Context.AllowRegExp, Token.RightBrace);
 
       if (consumeOpt(parser, context, Token.FromKeyword)) {
         //  The left hand side can't be a keyword where there is no
@@ -4342,7 +4356,10 @@ function parseExportDeclaration(
         if (parser.getToken() !== Token.StringLiteral)
           parser.report(Errors.InvalidExportImportSource, "Export");
 
-        source = parseLiteral<ESTree.StringLiteral>(parser, context);
+        source = parseLiteral<ESTree.StringLiteral>(
+          parser,
+          context | Context.AllowRegExp,
+        );
 
         attributes = parseImportAttributes(parser, context);
 
@@ -6614,7 +6631,7 @@ function parseImportAttributes(
     }
   }
 
-  consume(parser, context, Token.RightBrace);
+  consume(parser, context | Context.AllowRegExp, Token.RightBrace);
   return attributes;
 }
 
