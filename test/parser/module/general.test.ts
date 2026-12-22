@@ -1,7 +1,47 @@
-import { describe } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { Features } from '../../../src/features.ts';
+import { parseSource } from '../../../src/parser.ts';
 import { fail } from '../../test-utils.ts';
 
 describe('Module - General', () => {
+  describe('regular expression after a declaration without a semicolon', () => {
+    for (const declaration of [
+      'import "m"',
+      'import a from "m"',
+      'import * as a from "m"',
+      'import { a } from "m"',
+      'import a, { b } from "m"',
+      'import a from "m" with { type: "json" }',
+      'import a from "m" with {}',
+      'export * from "m"',
+      'export * as a from "m"',
+      'export * from "m" with { type: "json" }',
+      'export { a } from "m"',
+      'export {} from "m" with { type: "json" }',
+      'export {}',
+      'var a; export { a }',
+    ]) {
+      it(declaration, () => {
+        const { body } = parseSource(`${declaration}\n/=b/g.test(c)`, { sourceType: 'module' });
+        expect(body.at(-1)).toMatchObject({
+          type: 'ExpressionStatement',
+          expression: { callee: { object: { regex: { pattern: '=b', flags: 'g' } } } },
+        });
+
+        // Without a line break the semicolon is required
+        expect(() => parseSource(`${declaration} /b/g`, { sourceType: 'module' })).toThrow();
+      });
+    }
+
+    it('import source from "m"', () => {
+      const { body } = parseSource('import source from "m"\n/b/g', {
+        sourceType: 'module',
+        features: Features.ImportSource,
+      });
+      expect(body[1]).toMatchObject({ expression: { regex: { pattern: 'b', flags: 'g' } } });
+    });
+  });
+
   fail('Module - Import (fail)', [
     { code: 'function () { import { default } from "module";', options: { sourceType: 'module' } },
     { code: 'import { default } from "module" ++ }', options: { sourceType: 'module' } },
