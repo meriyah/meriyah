@@ -231,6 +231,32 @@ describe("Statements - using declarations", () => {
     });
   });
 
+  it("reads a regular expression after of in a for-of with using as the left side", () => {
+    for (const [code, pattern] of [
+      ["for (using of /a/) {}", "a"],
+      ["for (using of /=a/g) {}", "=a"],
+    ]) {
+      expect(parseSource(code).body[0]).toMatchObject({
+        type: "ForOfStatement",
+        await: false,
+        left: { type: "Identifier", name: "using" },
+        right: expect.objectContaining({
+          regex: expect.objectContaining({ pattern }),
+        }),
+      });
+    }
+
+    const program = parseSource(
+      "async function f() { for await (using of /a/) {} }",
+    );
+    expect((program.body[0] as any).body.body[0]).toMatchObject({
+      type: "ForOfStatement",
+      await: true,
+      left: { type: "Identifier", name: "using" },
+      right: { regex: { pattern: "a", flags: "" } },
+    });
+  });
+
   const duplicateBindingCases = [
     {
       name: "using declarations",

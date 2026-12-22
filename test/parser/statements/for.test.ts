@@ -521,6 +521,9 @@ describe("Statements - For", () => {
   }
 
   fail("Statements - For (pass)", [
+    "for (let => a in b;;);",
+    "for (let => 1 of x);",
+    'for (let => { "use strict" };;);',
     // A binary operator can not continue the arrow initializer in the for head
     // after a line break, and it can not start a statement there either.
     "for (var a = () => {}\n+1;;);",
@@ -857,6 +860,11 @@ describe("Statements - For", () => {
   ]);
 
   pass("Statements - For (pass)", [
+    // `let` is the parameter of an arrow function
+    { code: "for (let => 1;;);", options: { ranges: true } },
+    "for (let => {}, a;;);",
+    "for (let => (a in b);;);",
+    { code: "for (let => 1;;) { let x }", options: { lexical: true } },
     "for (let [,] = x;;);",
     "for(()=>{a in b};;);",
     "for (x = (y) => (b in c);;);",

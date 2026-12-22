@@ -662,6 +662,22 @@ describe("Statements - For in", () => {
   ]);
   fail("Statements - For in (origin state guard fail)", [
     {
+      code: "for (var a = async () => {} in b);",
+      options: { webcompat: false },
+    },
+    {
+      code: "for (var a = async () => {} in b);",
+      options: { webcompat: true, impliedStrict: true },
+    },
+    {
+      code: "for (let a = async () => {} in b);",
+      options: { webcompat: true },
+    },
+    {
+      code: "for (var a = b ? c : () => {} in d);",
+      options: { webcompat: false },
+    },
+    {
       code: "for (var a = {p: () => {} in y};;);",
       options: { webcompat: false },
     },
@@ -699,6 +715,21 @@ describe("Statements - For in", () => {
     { code: "for (var a = b in c);", options: { webcompat: true } },
     { code: "for (var a = (b) => c in d);", options: { webcompat: true } },
     { code: "for (var a = async () => c in d);", options: { webcompat: true } },
+    {
+      code: "for (var a = async () => {} in b);",
+      options: { webcompat: true },
+    },
+    { code: "for (var a = async b => {} in c);", options: { webcompat: true } },
+    { code: "for (var a = async => {} in b);", options: { webcompat: true } },
+    {
+      code: "for (var a = b ? c : () => {} in d);",
+      options: { webcompat: true },
+    },
+    { code: "for (var a = b = () => {} in c);", options: { webcompat: true } },
+    {
+      code: "for (var a = b = async () => {} in c);",
+      options: { webcompat: true },
+    },
     { code: "for (var a = [b] = c in d);", options: { webcompat: true } },
     { code: "for (var [foo,bar] in arr);", options: { ranges: true } },
     { code: "for (let.x in {}) {}", options: { ranges: true } },

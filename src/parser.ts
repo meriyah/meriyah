@@ -1903,12 +1903,12 @@ function parseStaticBlock(
   //   StatementList[~Yield, +Await, ~Return]opt
 
   // A static block is a var scope of its own, like a function body: `var` and
-  // top-level function declarations stay inside it
-  scope = scope
-    ? parser
-        .createScope(ScopeKind.FunctionRoot)
-        .createChildScope(ScopeKind.FunctionBody)
-    : void 0;
+  // top-level function declarations stay inside it. Key off the lexical
+  // option, not the incoming scope: class expressions reach here without a
+  // scope, and their static blocks still need duplicate-binding checks
+  scope = parser
+    .createScopeIfLexical(ScopeKind.FunctionRoot)
+    ?.createChildScope(ScopeKind.FunctionBody);
 
   const ctorContext =
     Context.SuperCall |
@@ -2758,6 +2758,7 @@ function parseForStatement(
 
   if (isVarDecl) {
     if (token === Token.LetKeyword) {
+      const { tokenValue, currentLocation } = parser;
       init = parseIdentifier(parser, context);
       if (
         parser.getToken() & (Token.IsIdentifier | Token.IsPatternStart) &&
@@ -2785,15 +2786,33 @@ function parseForStatement(
       } else {
         isVarDecl = false;
         parser.assignable = AssignmentTargetKind.Simple;
-        init = parseMemberOrUpdateExpression(
-          parser,
-          context,
-          privateScope,
-          init,
-          0,
-          0,
-          tokenStart,
-        );
+
+        if (parser.getToken() === Token.Arrow) {
+          // `for (let => 1;;)`: `let` is the parameter of an arrow function, like in `let => 1;`
+          parser.flags |= Flags.HasStrictReserved;
+          parser.strictReservedRange ??= [tokenStart, currentLocation];
+          init = parseArrowFromIdentifier(
+            parser,
+            context | Context.DisallowIn,
+            privateScope,
+            tokenValue,
+            init,
+            0,
+            1,
+            0,
+            tokenStart,
+          );
+        } else {
+          init = parseMemberOrUpdateExpression(
+            parser,
+            context,
+            privateScope,
+            init,
+            0,
+            0,
+            tokenStart,
+          );
+        }
 
         // `for of` only allows LeftHandSideExpressions which do not start with `let`, and no other production matches
         if (parser.getToken() === Token.OfKeyword)
@@ -2822,7 +2841,12 @@ function parseForStatement(
         const ofEnd = parser.currentLocation;
         const ofToken = parser.getToken();
         const ofValue = parser.tokenValue;
-        const ofIdentifier = parseIdentifier(parser, context);
+        // `for (using of /a/);`: `of` can be the for-of keyword, so a regular expression can follow it
+        const ofIdentifier = parseIdentifier(
+          parser,
+          context,
+          /* allowRegExp */ 1,
+        );
 
         if (
           parser.getToken() !== Token.Assign &&
@@ -4138,25 +4162,14 @@ function parseExportDeclaration(
           );
         } else if (
           (flags & Flags.NewLine) === 0 &&
-          parser.getToken() & Token.IsIdentifier
+          isValidIdentifier(context, parser.getToken())
         ) {
-          if (scope)
-            scope = createArrowHeadParsingScope(
-              parser,
-              context,
-              parser.tokenValue,
-              parser.tokenStart,
-              parser.currentLocation,
-            );
-
-          declaration = parseIdentifier(parser, context);
-          declaration = parseArrowFunctionExpression(
+          // `export default async x => {}`, checked like any other `async x => {}`
+          declaration = parseAsyncArrowAfterIdent(
             parser,
             context,
-            scope,
             undefined,
-            [declaration],
-            1,
+            /* assignable */ 1,
             tokenStart,
           );
         } else {
@@ -10688,6 +10701,9 @@ function parseIdentifierOrArrow(
         )
       : undefined;
 
+    // Like `parseArrowFromIdentifier`, don't keep the flag from an earlier arrow with an
+    // expression body, `(a = 1) => 1; await => { "use strict" }`
+    parser.flags &= ~Flags.NonSimpleParameterList;
     if (isNonSimpleParameterList) parser.flags |= Flags.NonSimpleParameterList;
     if (hasStrictReserved) parser.flags |= Flags.HasStrictReserved;
 
@@ -10971,11 +10987,13 @@ function parseArrowFunctionExpression(
       default: // ignore
     }
     if ((parser.getToken() & Token.IsBinaryOp) === Token.IsBinaryOp) {
+      // for (var a = () => {} in b); will be handled later in parseVariableDeclaration.
+      // `in` is not a binary operator in a for statement head, so it also ends an async
+      // arrow or an arrow nested in the initializer: for (var a = b = async () => {} in c);
       if (
         parser.getToken() !== Token.InKeyword ||
-        origin !== Origin.ForStatement
+        (origin !== Origin.ForStatement && (context & Context.DisallowIn) === 0)
       ) {
-        // for (var a = () => {} in b); will be handled later in parseVariableDeclaration.
         if ((parser.flags & Flags.NewLine) === 0) {
           parser.report(
             Errors.UnexpectedToken,

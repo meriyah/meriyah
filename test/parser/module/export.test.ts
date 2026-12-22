@@ -615,6 +615,31 @@ describe("Module - Export", () => {
       code: "export default async x => { let x; };",
       options: { sourceType: "module", lexical: true },
     },
+    // The parameter is checked like in any other `async x => {}`
+    {
+      code: "export default async eval => {}",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "export default async arguments => 1",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "export default async let => 1",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "export default async static => 1",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "export default async yield => 1",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "export default async await => 1",
+      options: { sourceType: "module" },
+    },
     {
       code: "export default function() {} export default function() {}",
       options: { sourceType: "module", lexical: true },
@@ -1510,6 +1535,16 @@ describe("Module - Export", () => {
     {
       code: "export default async x => y",
       options: { sourceType: "module", ranges: true },
+    },
+    {
+      code: '(a = 1) => 1; export default async x => { "use strict" }',
+      options: { sourceType: "module" },
+    },
+    // `async` is an identifier reference before a keyword operator
+    { code: "export default async in x;", options: { sourceType: "module" } },
+    {
+      code: "export default async instanceof C;",
+      options: { sourceType: "module" },
     },
     {
       code: "export default (a,b) => {}",

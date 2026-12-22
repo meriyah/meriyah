@@ -257,3 +257,33 @@ exports[`Lexical - Class > Lexical - Class (fail) > class o {f(x) { let x }} 2`]
 > 1 | class o {f(x) { let x }}
     |                     ^ Duplicate binding 'x'"
 `;
+
+exports[`Lexical - Class > Lexical - Class (fail) > x = class { static { let x; { var x; } } }; 1`] = `
+"SyntaxError [1:34-1:35]: Duplicate binding 'x'
+> 1 | x = class { static { let x; { var x; } } };
+    |                                   ^ Duplicate binding 'x'"
+`;
+
+exports[`Lexical - Class > Lexical - Class (fail) > x = class { static { let x; let x; } }; 1`] = `
+"SyntaxError [1:32-1:33]: Duplicate binding 'x'
+> 1 | x = class { static { let x; let x; } };
+    |                                 ^ Duplicate binding 'x'"
+`;
+
+exports[`Lexical - Class > Lexical - Class (fail) > x = class { static { let x; var x; } }; 1`] = `
+"SyntaxError [1:32-1:33]: Duplicate binding 'x'
+> 1 | x = class { static { let x; var x; } };
+    |                                 ^ Duplicate binding 'x'"
+`;
+
+exports[`Lexical - Class > Lexical - Class (fail) > x = class { static { var x; let x; } }; 1`] = `
+"SyntaxError [1:32-1:33]: Duplicate binding 'x'
+> 1 | x = class { static { var x; let x; } };
+    |                                 ^ Duplicate binding 'x'"
+`;
+
+exports[`Lexical - Class > Lexical - Class (fail) > x = class B { static { const x = 1; var x; } }; 1`] = `
+"SyntaxError [1:40-1:41]: Duplicate binding 'x'
+> 1 | x = class B { static { const x = 1; var x; } };
+    |                                         ^ Duplicate binding 'x'"
+`;

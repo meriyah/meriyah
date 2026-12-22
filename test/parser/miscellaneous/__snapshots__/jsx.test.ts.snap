@@ -186,15 +186,6 @@ y" 1`] = `
     | ^^ Expected '>'"
 `;
 
-exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b="x
-y" 1`] = `
-"SyntaxError [1:5-2:2]: Expected '>'
-> 1 | <a b="x
-    |      ^^
-> 2 | y"
-    | ^^ Expected '>'"
-`;
-
 exports[`Miscellaneous - JSX > Miscellaneous - JSX (fail) > <a b=: /> 1`] = `
 "SyntaxError [1:5-1:6]: JSX value should be either an expression or a quoted JSX text
 > 1 | <a b=: />
@@ -6260,46 +6251,6 @@ exports[`Miscellaneous - JSX > Miscellaneous - JSX (pass) > <a>=</a> 1`] = `
           {
             "type": "JSXText",
             "value": "=",
-          },
-        ],
-        "closingElement": {
-          "name": {
-            "name": "a",
-            "type": "JSXIdentifier",
-          },
-          "type": "JSXClosingElement",
-        },
-        "openingElement": {
-          "attributes": [],
-          "name": {
-            "name": "a",
-            "type": "JSXIdentifier",
-          },
-          "selfClosing": false,
-          "type": "JSXOpeningElement",
-        },
-        "type": "JSXElement",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Miscellaneous - JSX > Miscellaneous - JSX (pass) > <a>{
-}</a> 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "children": [
-          {
-            "expression": {
-              "type": "JSXEmptyExpression",
-            },
-            "type": "JSXExpressionContainer",
           },
         ],
         "closingElement": {
