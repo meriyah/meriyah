@@ -77,7 +77,7 @@ bun run build
 # "npm run build" also works.
 ```
 
-It will build `meriyah.mjs`, `meriyah.min.mjs`, and many `meriyah.d.mts` files in `dist/` folder. Note Bun doesn't bundle type definition yet, but those individual type definition files in `dist/src/` still work as expected.
+It will build `meriyah.mjs`, `meriyah.min.mjs`, and `meriyah.d.mts` in `dist/` folder. Note Bun doesn't bundle type definition yet, but those individual type definition `.d.mts` files in `dist/src/` still work as expected.
 
 ## Version release
 
