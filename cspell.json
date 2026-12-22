@@ -1,0 +1,32 @@
+{
+  "version": "0.2",
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/master/cspell.schema.json",
+  "words": [
+    "bitmask",
+    "bitmasks",
+    "Chunpeng",
+    "meriyah",
+    "preparse",
+    "quasis",
+    "rescan",
+    "Rollup",
+    "vite",
+    "Vitest",
+    "webcompat",
+    "ZWNJ",
+    "preversion",
+    "postversion",
+    "npmjs",
+    "Fisker",
+    "Cheung",
+    "Alperen",
+    "Bedr"
+  ],
+  "ignoreRegExpList": [],
+  "ignorePaths": [
+    "CHANGELOG.md",
+    "test/**/*",
+    "test262/whitelist.txt",
+    "dist/**/*"
+  ]
+}

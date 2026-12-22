@@ -2,9 +2,12 @@
   "name": "meriyah",
   "version": "7.4.7",
   "description": "A 100% compliant, self-hosted javascript parser with high focus on both performance and stability",
-  "main": "./dist/meriyah.mjs",
-  "exports": "./dist/meriyah.mjs",
   "types": "./dist/meriyah.d.mts",
+  "exports": {
+    "types": "./dist/meriyah.d.mts",
+    "browser": "./dist/meriyah.min.mjs",
+    "default": "./dist/meriyah.mjs"
+  },
   "license": "ISC",
   "homepage": "https://github.com/meriyah/meriyah",
   "repository": {
@@ -62,7 +65,9 @@
   },
   "scripts": {
     "build": "rm -rf dist && bun run build.ts",
-    "check": "bun check && bun lint && bun fmt --check && bun run check:unicode && bun run check:snapshots",
+    "check": "bun check && bun lint && bun fmt --check && bun run check:cspell && bun run check:knip && bun run check:unicode && bun run check:snapshots",
+    "check:cspell": "cspell . --gitignore",
+    "check:knip": "knip",
     "check:unicode": "node scripts/generate-unicode.mjs --check",
     "check:snapshots": "node scripts/lint-snapshots.mjs",
     "check:fix": "bun lint --fix && bun fmt",
@@ -89,8 +94,10 @@
     "acorn": "^8.19.0",
     "acorn-jsx": "^5.3.2",
     "bun": "^1.5.0",
+    "cspell": "^10.7.0",
     "husky": "^9.1.7",
     "jsx-test-suite": "^0.0.2",
+    "knip": "^6.57.0",
     "outdent": "^0.8.0",
     "standard-changelog": "^8.1.0",
     "test262-parser-runner": "^0.5.0",
