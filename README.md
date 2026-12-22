@@ -53,7 +53,19 @@ Use `validateRegex: false` if you want consistent behavior in different environm
 ## Installation
 
 ```sh
+# From NPM
 npm install meriyah --save-dev
+
+# From JSR
+deno add jsr:@meriyah/meriyah
+```
+
+```js
+import * as meriyah from "meriyah";
+// Import from `@meriyah/meriyah` if installed from JSR
+// import * as meriyah from "@meriyah/meriyah";
+
+const result = meriyah.parse('console.log("Hello, world!");');
 ```
 
 Note since v8.0.0, meriyah only ships ESM build. If users want to use UMD or CommonJS builds, please use v7.4.7.
@@ -73,11 +85,14 @@ bunx rolldown node_modules/meriyah/dist/meriyah.mjs --format=umd --name=meriyah 
 
 Meriyah generates `AST` according to [ESTree AST format](https://github.com/estree/estree), and can be used to perform [syntactic analysis](https://en.wikipedia.org/wiki/Parsing) (parsing) of a JavaScript program, and with `ES2015` and later a JavaScript program can be either [a script or a module](https://tc39.github.io/ecma262/index.html#sec-ecmascript-language-scripts-and-modules).
 
-The `parse` method exposed by meriyah takes an optional `options` object which allows you to specify whether to parse in [`script`](https://tc39.github.io/ecma262/#sec-parse-script) mode (the default) or in [`module`](https://tc39.github.io/ecma262/#sec-parsemodule) mode.
+### `parse`
+
+The `parse` method takes an optional `options` object which allows you to specify whether to parse in [`script`](https://tc39.github.io/ecma262/#sec-parse-script) mode (the default) or in [`module`](https://tc39.github.io/ecma262/#sec-parsemodule) mode.
 
 ```js
-import { parse } from "meriyah";
-const result = parse('let some = "code";', { ranges: true });
+import * as meriyah from "meriyah";
+
+const result = meriyah.parse('console.log("Hello, world!");', { ranges: true });
 ```
 
 The available options:
@@ -133,7 +148,7 @@ The available options:
 }
 ```
 
-### onComment and onToken
+#### `onComment` and `onToken` options
 
 If an array is supplied, comments/tokens will be pushed to the array, the item in the array contains `start/end/range` information when ranges flag is true, it will also contain `loc` information when loc flag is true.
 
@@ -163,11 +178,11 @@ Note the `start/end/loc` information are provided to the function callback regar
 Comments are not part of the AST. To find the comments that belong to a node, collect them with `onComment` and attach them by position, for example with [estree-util-attach-comments](https://github.com/syntax-tree/estree-util-attach-comments):
 
 ```js
-import { parse } from "meriyah";
+import * as meriyah from "meriyah";
 import { attachComments } from "estree-util-attach-comments";
 
 const comments = [];
-const ast = parse("const a = /* @__PURE__ */ f();", {
+const ast = meriyah.parse("const a = /* @__PURE__ */ f();", {
   ranges: true,
   onComment: comments,
 });
@@ -179,7 +194,7 @@ console.log(ast.body[0].declarations[0].init.comments);
 
 The comments are matched to nodes by their positions, so `ranges` or `loc` must be enabled. Without them the comments carry no position and nothing is attached.
 
-### onInsertedSemicolon
+### `onInsertedSemicolon`
 
 If a function callback is supplied, the signature must be
 
@@ -187,17 +202,17 @@ If a function callback is supplied, the signature must be
 declare function onInsertedSemicolon(position: number): void;
 ```
 
-### `isParseError`
+## `isParseError`
 
 Exposed for error instance checking.
 
 ```js
-import { parse, isParseError } from "meriyah";
+import * as meriyah from "meriyah";
 
 try {
-  parse("invalid code");
+  meriyah.parse("invalid code");
 } catch (error) {
-  if (isParseError(error)) {
+  if (meriyah.isParseError(error)) {
     console.error(error.description);
   } else {
     throw error;
@@ -208,62 +223,45 @@ try {
 ## Example usage
 
 ```js
-import { parse } from "meriyah";
+import * as meriyah from "meriyah";
 
-parse("({x: [y] = 0} = 1)");
+meriyah.parse('console.log("Hello, world!");');
 ```
 
 This will return when serialized in json:
 
-```js
+```json
 {
-    type: "Program",
-    sourceType: "script",
-    body: [
-        {
-            type: "ExpressionStatement",
-            expression: {
-                type: "AssignmentExpression",
-                left: {
-                    type: "ObjectPattern",
-                    properties: [
-                        {
-                            type: "Property",
-                            key: {
-                                type: "Identifier",
-                                name: "x"
-                            },
-                            value: {
-                                type: "AssignmentPattern",
-                                left: {
-                                    type: "ArrayPattern",
-                                    elements: [
-                                        {
-                                            "type": "Identifier",
-                                            "name": "y"
-                                        }
-                                    ]
-                                },
-                                right: {
-                                    type: "Literal",
-                                    value: 0
-                                }
-                            },
-                            kind: "init",
-                            computed: false,
-                            method: false,
-                            shorthand: false
-                        }
-                    ]
-                },
-                operator: "=",
-                right: {
-                    type: "Literal",
-                    value: 1
-                }
-            }
-        }
-    ]
+  "type": "Program",
+  "sourceType": "script",
+  "body": [
+    {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "object": {
+            "type": "Identifier",
+            "name": "console"
+          },
+          "computed": false,
+          "property": {
+            "type": "Identifier",
+            "name": "log"
+          },
+          "optional": false
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "Hello, world!"
+          }
+        ],
+        "optional": false
+      }
+    }
+  ]
 }
 ```
 

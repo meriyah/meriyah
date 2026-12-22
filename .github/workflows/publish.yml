@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  npm-publish:
     if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
@@ -20,3 +20,13 @@ jobs:
       - run: bun run build
       - run: bun pm pkg delete scripts devDependencies lint-staged
       - run: bun publish
+
+  jsr-publish:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun i
+      - run: bun run build
+      - run: bunx jsr publish

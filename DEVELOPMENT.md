@@ -81,10 +81,10 @@ It will build `meriyah.mjs`, `meriyah.min.mjs`, and `meriyah.d.mts` in `dist/` f
 
 ## Version release
 
-New version release is semi-automatic. First an admin gets latest "main" branch in her/his local computer, then manually run `npm version patch` or `npm version minor` or `npm version major`. Note we didn't use semantic-release to automate this part. Admin needs to pick correctly from patch/minor/major release.
+New version release is semi-automatic. First an admin gets latest "main" branch in her/his local computer, then manually run `npm version patch`, `npm version minor`, or `npm version major`. Note we didn't use semantic-release to automate this part. Admin needs to pick correctly from patch/minor/major release.
 
 The preversion, version, and postversion scripts in package.json will test, build, update change log, then tag and push up to GitHub. Note this doesn't publish the package locally.
 
-Our GitHub "Publish" workflow, defined by `.github/workflows/publish.yml`, then publishes the new version to npmjs.com.
+Our GitHub "Publish" workflow, defined by `.github/workflows/publish.yml`, then publishes the new version to npmjs.com and jsr.io.
 
 A new entry in GitHub releases needs to be created manually.
