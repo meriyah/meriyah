@@ -3188,50 +3188,6 @@ exports[`Expressions - Template > Expressions - Template (pass) > 1\`\\8\` 1`] =
 }
 `;
 
-exports[`Expressions - Template > Expressions - Template (pass) > String.raw\`{
-tf1adeflang1025ansiansicpg1252\\uc1\`; 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "quasi": {
-          "expressions": [],
-          "quasis": [
-            {
-              "tail": true,
-              "type": "TemplateElement",
-              "value": {
-                "cooked": null,
-                "raw": "{
-tf1adeflang1025ansiansicpg1252\\uc1",
-              },
-            },
-          ],
-          "type": "TemplateLiteral",
-        },
-        "tag": {
-          "computed": false,
-          "object": {
-            "name": "String",
-            "type": "Identifier",
-          },
-          "optional": false,
-          "property": {
-            "name": "raw",
-            "type": "Identifier",
-          },
-          "type": "MemberExpression",
-        },
-        "type": "TaggedTemplateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
 exports[`Expressions - Template > Expressions - Template (pass) > String.raw\`{tf1adeflang1025ansiansicpg1252\\uc1\`; 1`] = `
 {
   "body": [
