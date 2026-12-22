@@ -4,7 +4,7 @@
   "description": "A 100% compliant, self-hosted javascript parser with high focus on both performance and stability",
   "main": "./dist/meriyah.mjs",
   "exports": "./dist/meriyah.mjs",
-  "types": "./dist/types/meriyah.d.mts",
+  "types": "./dist/meriyah.d.mts",
   "license": "ISC",
   "homepage": "https://github.com/meriyah/meriyah",
   "repository": {
@@ -52,6 +52,7 @@
   ],
   "files": [
     "dist",
+    "!dist/meriyah.aot.mts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE.md"
