@@ -1,9 +1,11 @@
-import packageJson from "../package.json" with { type: "json" };
+import { version as ver } from "../package.json" with { type: "json" };
 import { type Program } from "./estree.ts";
 import { type Options } from "./options.ts";
 import { parseSource } from "./parser.ts";
 
-export const { version } = packageJson;
+// Make the generated d.mts cleaner
+const version = ver;
+export { version };
 
 /**
  * @deprecated Use `parser()` with `sourceType: 'script'` instead.
