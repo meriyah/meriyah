@@ -1,5 +1,14 @@
+const virtualFiles = {
+  entrypoints: ["./meriyah.ts"],
+  files: {
+    // Bundle from the virtual file entry so the `.d.ts` files can be bundled
+    // into a separate directory instead of next to the JS files.
+    "./meriyah.ts": 'export * from "./src/meriyah.ts";',
+  },
+};
+
 await Bun.build({
-  entrypoints: ["./src/meriyah.ts"],
+  ...virtualFiles,
   format: "esm",
   outdir: "./dist",
   naming: "meriyah.mjs",
@@ -7,11 +16,13 @@ await Bun.build({
 });
 
 await Bun.build({
-  entrypoints: ["./src/meriyah.ts"],
+  ...virtualFiles,
   format: "esm",
   outdir: "./dist",
   naming: "meriyah.min.mjs",
   minify: true,
 });
+
+await Bun.file("./dist/meriyah.aot.mts").delete();
 
 export {};
