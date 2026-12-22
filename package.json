@@ -21,28 +21,6 @@
     "name": "Kenny F.",
     "url": "https://github.com/KFlash"
   },
-  "contributors": [
-    {
-      "name": "Chunpeng Huo",
-      "url": "https://github.com/3cp"
-    },
-    {
-      "name": "Fisker Cheung",
-      "url": "https://github.com/fisker"
-    },
-    {
-      "name": "Alperen",
-      "url": "https://github.com/lprnmns"
-    },
-    {
-      "name": "Morgan Carr",
-      "url": "https://github.com/morgan-coded"
-    },
-    {
-      "name": "Mohamed Bedr",
-      "url": "https://github.com/slaymed"
-    }
-  ],
   "keywords": [
     "parsing",
     "ecmascript",
