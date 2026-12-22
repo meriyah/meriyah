@@ -18,15 +18,6 @@ exports[`Hashbang grammar > Hashbang grammar (fail) >
   3 |"
 `;
 
-exports[`Hashbang grammar > Hashbang grammar (fail) > #!
- 1`] = `
-"SyntaxError [2:0-2:1]: '#' not followed by identifier
-  1 |
-> 2 | #!
-    | ^ '#' not followed by identifier
-  3 |"
-`;
-
 exports[`Hashbang grammar > Hashbang grammar (fail) >  #! 1`] = `
 "SyntaxError [1:1-1:2]: '#' not followed by identifier
 > 1 |  #!
@@ -155,4 +146,23 @@ exports[`Hashbang grammar > Hashbang grammar (fail) > function fn(a = #\\u0021
 > 1 | function fn(a = #\\u0021
     |                  ^^^^^^ Illegal Unicode escape sequence
   2 | ) {}"
+`;
+
+exports[`Hashbang grammar > Hashbang grammar (fail) > 
+#!
+ 1`] = `
+"SyntaxError [2:0-2:1]: '#' not followed by identifier
+  1 |
+> 2 | #!
+    | ^ '#' not followed by identifier
+  3 |"
+`;
+
+exports[`Hashbang grammar > Hashbang grammar (fail) > #!
+ 1`] = `
+"SyntaxError [2:0-2:1]: '#' not followed by identifier
+  1 |
+> 2 | #!
+    | ^ '#' not followed by identifier
+  3 |"
 `;
