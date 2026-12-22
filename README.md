@@ -58,6 +58,17 @@ npm install meriyah --save-dev
 
 Note since v8.0.0, meriyah only ships ESM build. If users want to use UMD or CommonJS builds, please use v7.4.7.
 
+For those who really want alternative format from latest release, you may bundle with following commands:
+
+```sh
+# CommonJS
+bun build node_modules/meriyah/dist/meriyah.mjs --format=cjs --outfile=meriyah.cjs
+# UMD (Rollup)
+bunx rollup node_modules/meriyah/dist/meriyah.mjs --format=umd --name=meriyah --file meriyah.umd.js
+# UMD (Rolldown)
+bunx rolldown node_modules/meriyah/dist/meriyah.mjs --format=umd --name=meriyah --file meriyah.umd.js
+```
+
 ## API
 
 Meriyah generates `AST` according to [ESTree AST format](https://github.com/estree/estree), and can be used to perform [syntactic analysis](https://en.wikipedia.org/wiki/Parsing) (parsing) of a JavaScript program, and with `ES2015` and later a JavaScript program can be either [a script or a module](https://tc39.github.io/ecma262/index.html#sec-ecmascript-language-scripts-and-modules).
