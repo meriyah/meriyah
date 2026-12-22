@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run kinp --version
+      - run: bun run knip --version
       - run: git status
       - run: bun run check
       - name: Lint workflow files
