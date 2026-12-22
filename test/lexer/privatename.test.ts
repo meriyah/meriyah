@@ -1,11 +1,11 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { Context } from '../../src/common.ts';
-import { scanSingleToken } from '../../src/lexer/scan.ts';
-import { Parser } from '../../src/parser/parser.ts';
-import { Token } from '../../src/token.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { Context } from "../../src/common.ts";
+import { scanSingleToken } from "../../src/lexer/scan.ts";
+import { Parser } from "../../src/parser/parser.ts";
+import { Token } from "../../src/token.ts";
 
-describe('lexer - privatename', () => {
+describe("lexer - privatename", () => {
   function pass(name: string, opts: any) {
     it(name, () => {
       const parser = new Parser(opts.source, opts.options);
@@ -25,11 +25,11 @@ describe('lexer - privatename', () => {
     });
   }
 
-  pass('scan identifier with backslash middle', {
-    source: '#hello',
+  pass("scan identifier with backslash middle", {
+    source: "#hello",
     ctx: Context.None,
     token: Token.PrivateField,
-    value: '',
+    value: "",
     newline: false,
     index: 1,
   });
@@ -41,6 +41,6 @@ describe('lexer - privatename', () => {
     });
   }
 
-  fail('fails on # aa', '#123', Context.AllowRegExp);
-  fail('fails on # aa', '# aa', Context.AllowRegExp);
+  fail("fails on # aa", "#123", Context.AllowRegExp);
+  fail("fails on # aa", "# aa", Context.AllowRegExp);
 });

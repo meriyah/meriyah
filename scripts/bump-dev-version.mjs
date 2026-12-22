@@ -1,11 +1,10 @@
-#!/usr/bin/env node
-import fs from 'node:fs/promises';
-import packageJson from '../package.json' with { type: 'json' };
+import fs from "node:fs/promises";
+import packageJson from "../package.json" with { type: "json" };
 
 async function updateJson(file, process) {
   const json = JSON.parse(await fs.readFile(file));
   const updated = process(json);
-  await fs.writeFile(file, JSON.stringify(updated, undefined, 2) + '\n');
+  await fs.writeFile(file, JSON.stringify(updated, undefined, 2) + "\n");
 }
 
 async function run() {
@@ -21,7 +20,7 @@ async function run() {
 
   const raw = new Date()
     .toISOString()
-    .replaceAll(/:|T|\.|-/g, '')
+    .replaceAll(/:|T|\.|-/g, "")
     .slice(0, 8);
   const y = raw.slice(0, 4);
   const m = raw.slice(4, 6);
@@ -30,9 +29,12 @@ async function run() {
   const newVersion = `${major}.${minor}.${patch}-dev.${dateStamp}`;
   console.log(`new version: ${newVersion}`);
 
-  await updateJson(new URL('../package.json', import.meta.url), (json) => ({ ...json, version: newVersion }));
+  await updateJson(new URL("../package.json", import.meta.url), (json) => ({
+    ...json,
+    version: newVersion,
+  }));
 }
 
 await run();
 
-console.log('Done.');
+console.log("Done.");

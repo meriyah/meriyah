@@ -1,37 +1,37 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { Context } from '../../src/common.ts';
-import { scanSingleToken } from '../../src/lexer/scan.ts';
-import { Parser } from '../../src/parser/parser.ts';
-import { Token } from '../../src/token.ts';
-import { type Options } from './../../src/options.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { Context } from "../../src/common.ts";
+import { scanSingleToken } from "../../src/lexer/scan.ts";
+import { Parser } from "../../src/parser/parser.ts";
+import { Token } from "../../src/token.ts";
+import { type Options } from "./../../src/options.ts";
 
-describe('Lexer - Template', () => {
-  describe('Lexer - Template Tail', () => {
+describe("Lexer - Template", () => {
+  describe("Lexer - Template Tail", () => {
     const tokens: [Context, Token, string, string][] = [
-      [Context.None, Token.TemplateSpan, '``', ''],
-      [Context.None, Token.TemplateSpan, '`a`', 'a'],
-      [Context.None, Token.TemplateSpan, '`foo `', 'foo '],
-      [Context.None, Token.TemplateSpan, '`foo `', 'foo '],
-      [Context.None, Token.TemplateSpan, '`f1o2o`', 'f1o2o'],
-      [Context.None, Token.TemplateSpan, '`دیوانه`', 'دیوانه'],
-      [Context.None, Token.TemplateSpan, '`a℮`', 'a℮'],
-      [Context.None, Token.TemplateSpan, '`℘`', '℘'],
-      [Context.None, Token.TemplateSpan, '`a᧚`', 'a᧚'],
-      [Context.None, Token.TemplateSpan, '`foo\\tbar`', 'foo\tbar'],
+      [Context.None, Token.TemplateSpan, "``", ""],
+      [Context.None, Token.TemplateSpan, "`a`", "a"],
+      [Context.None, Token.TemplateSpan, "`foo `", "foo "],
+      [Context.None, Token.TemplateSpan, "`foo `", "foo "],
+      [Context.None, Token.TemplateSpan, "`f1o2o`", "f1o2o"],
+      [Context.None, Token.TemplateSpan, "`دیوانه`", "دیوانه"],
+      [Context.None, Token.TemplateSpan, "`a℮`", "a℮"],
+      [Context.None, Token.TemplateSpan, "`℘`", "℘"],
+      [Context.None, Token.TemplateSpan, "`a᧚`", "a᧚"],
+      [Context.None, Token.TemplateSpan, "`foo\\tbar`", "foo\tbar"],
       // [Context.None, Token.TemplateSpan, '`\\x55a`', 'U'],
-      [Context.None, Token.TemplateSpan, '`a\\nb`', 'a\nb'],
-      [Context.None, Token.TemplateSpan, '`;`', ';'],
-      [Context.None, Token.TemplateSpan, '``', ''],
-      [Context.None, Token.TemplateSpan, '`123`', '123'],
-      [Context.None, Token.TemplateSpan, '`true`', 'true'],
+      [Context.None, Token.TemplateSpan, "`a\\nb`", "a\nb"],
+      [Context.None, Token.TemplateSpan, "`;`", ";"],
+      [Context.None, Token.TemplateSpan, "``", ""],
+      [Context.None, Token.TemplateSpan, "`123`", "123"],
+      [Context.None, Token.TemplateSpan, "`true`", "true"],
       // ECMA-262 TV of LineTerminatorSequence maps <CR> and <CR><LF> to <LF>.
-      [Context.None, Token.TemplateSpan, '`\n\r`', '\n\n'],
-      [Context.None, Token.TemplateSpan, '`\r\n`', '\n'],
-      [Context.None, Token.TemplateSpan, '`$$$a}`', '$$$a}'],
+      [Context.None, Token.TemplateSpan, "`\n\r`", "\n\n"],
+      [Context.None, Token.TemplateSpan, "`\r\n`", "\n"],
+      [Context.None, Token.TemplateSpan, "`$$$a}`", "$$$a}"],
 
       // Russian letters
-      [Context.None, Token.TemplateSpan, '`\\б`', 'б'],
+      [Context.None, Token.TemplateSpan, "`\\б`", "б"],
 
       // Unicode escape sequence - classic
 
@@ -82,11 +82,11 @@ describe('Lexer - Template', () => {
     }
   });
 
-  describe('Lexer - Template Span', () => {
+  describe("Lexer - Template Span", () => {
     const tokens: [Context, Token, string, string][] = [
-      [Context.None, Token.TemplateContinuation, '`${`', ''],
-      [Context.None, Token.TemplateContinuation, '`$$${`', '$$'],
-      [Context.None, Token.TemplateContinuation, '`$$${a}`', '$$'],
+      [Context.None, Token.TemplateContinuation, "`${`", ""],
+      [Context.None, Token.TemplateContinuation, "`$$${`", "$$"],
+      [Context.None, Token.TemplateContinuation, "`$$${a}`", "$$"],
     ];
 
     for (const [ctx, token, op, value] of tokens) {
@@ -108,37 +108,52 @@ describe('Lexer - Template', () => {
     }
   });
 
-  describe('Lexer - Tagged Template', () => {
+  describe("Lexer - Tagged Template", () => {
     const tokens: [Context, Token, string, string | null][] = [
       //[Context.TaggedTemplate, Token.TemplateSpan, '`\\u{70bc`', undefined],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\7${', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\1${', null],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\7${", null],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\1${", null],
       [Context.TaggedTemplate, Token.TemplateContinuation, "`'${", "'"],
       [Context.TaggedTemplate, Token.TemplateContinuation, '`"${', '"'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\`${', '`'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\`${', '`'],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\r`', '\r'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\f${', '\f'],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\f`', '\f'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\v${', '\v'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\n${', '\n'],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\n`', '\n'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\b${', '\b'],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\t`', '\t'],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\u{11ffff}${', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\u{11ffff}`', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\u{11ffff}${', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\u{110000}${', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\u{g0g}`', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\u{0g}${', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\u{g0}`', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\u{g}${', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\u{g}`', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\u{g}`', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\x0g`', null],
-      [Context.TaggedTemplate, Token.TemplateContinuation, '`\\x0g${', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\xg0`', null],
-      [Context.TaggedTemplate, Token.TemplateSpan, '`\\0`', '\u0000'],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\`${", "`"],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\`${", "`"],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\r`", "\r"],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\f${", "\f"],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\f`", "\f"],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\v${", "\v"],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\n${", "\n"],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\n`", "\n"],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\b${", "\b"],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\t`", "\t"],
+      [
+        Context.TaggedTemplate,
+        Token.TemplateContinuation,
+        "`\\u{11ffff}${",
+        null,
+      ],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\u{11ffff}`", null],
+      [
+        Context.TaggedTemplate,
+        Token.TemplateContinuation,
+        "`\\u{11ffff}${",
+        null,
+      ],
+      [
+        Context.TaggedTemplate,
+        Token.TemplateContinuation,
+        "`\\u{110000}${",
+        null,
+      ],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\u{g0g}`", null],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\u{0g}${", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\u{g0}`", null],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\u{g}${", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\u{g}`", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\u{g}`", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\x0g`", null],
+      [Context.TaggedTemplate, Token.TemplateContinuation, "`\\x0g${", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\xg0`", null],
+      [Context.TaggedTemplate, Token.TemplateSpan, "`\\0`", "\u0000"],
     ];
 
     for (const [ctx, token, op, value] of tokens) {
@@ -160,7 +175,12 @@ describe('Lexer - Template', () => {
     }
   });
 
-  function fail(name: string, source: string, context: Context, options: Options = {}) {
+  function fail(
+    name: string,
+    source: string,
+    context: Context,
+    options: Options = {},
+  ) {
     it(name, () => {
       const parser = new Parser(source, options);
       t.throws(() => {
@@ -173,7 +193,11 @@ describe('Lexer - Template', () => {
 
   fail('fails on "foo', '"foo', Context.None);
   fail(String.raw`fails on "\u007"`, String.raw`"\u007"`, Context.None);
-  fail(String.raw`fails on "\u007Xvwxyz"`, String.raw`"\u007Xvwxyz"`, Context.None);
+  fail(
+    String.raw`fails on "\u007Xvwxyz"`,
+    String.raw`"\u007Xvwxyz"`,
+    Context.None,
+  );
   // fail('fails on "abc\\u{}"', '"abc\\u{}"', Context.OptionsNext);
   // fail('fails on "abc\\u}"', '"abc\\u}"', Context.OptionsNext);
   // fail('fails on "abc\\u{', '"abc\\u{"', Context.OptionsNext);
@@ -183,8 +207,16 @@ describe('Lexer - Template', () => {
   fail(String.raw`fails on "\u"`, String.raw`"\u"`, Context.None);
   fail(String.raw`fails on "\"`, String.raw`"\"`, Context.None);
   fail(String.raw`fails on "\u{10401"`, String.raw`"\u{10401"`, Context.None);
-  fail(String.raw`fails on "\u{110000}"`, String.raw`"\u{110000}"`, Context.None);
-  fail(String.raw`fails on "\u0x11ffff"`, String.raw`"\u0x11ffff"`, Context.None);
+  fail(
+    String.raw`fails on "\u{110000}"`,
+    String.raw`"\u{110000}"`,
+    Context.None,
+  );
+  fail(
+    String.raw`fails on "\u0x11ffff"`,
+    String.raw`"\u0x11ffff"`,
+    Context.None,
+  );
   fail(String.raw`fails on "\xCq"`, String.raw`"\xCq"`, Context.None);
   fail(String.raw`fails on "\x"`, String.raw`"\x"`, Context.None);
   fail(String.raw`fails on "\xb"`, String.raw`"\xb"`, Context.None);
@@ -196,7 +228,11 @@ describe('Lexer - Template', () => {
   fail(String.raw`fails on "\u{xxxx}"`, String.raw`"\u{xxxx}"`, Context.None);
   fail(String.raw`fails on "\u{12345"`, String.raw`"\u{12345"`, Context.None);
   fail(String.raw`fails on "\u{123"`, String.raw`"\u{123"`, Context.None);
-  fail(String.raw`fails on "\u{110000}"`, String.raw`"\u{110000}"`, Context.None);
+  fail(
+    String.raw`fails on "\u{110000}"`,
+    String.raw`"\u{110000}"`,
+    Context.None,
+  );
   fail(
     String.raw`fails on "\u{00000000000000000000110000}"`,
     String.raw`"\u{00000000000000000000110000}"`,
@@ -243,22 +279,22 @@ describe('Lexer - Template', () => {
   fail(String.raw`fails on "\xFq"`, String.raw`"\xFq"`, Context.None);
   fail(String.raw`fails on "\xFq"`, String.raw`"\xFq"`, Context.None);
   fail(String.raw`fails on "\xFq"`, String.raw`"\xFq"`, Context.None);
-  fail('fails on `\\u{11ffff}${"', '`\\u{11ffff}${', Context.None);
-  fail('fails on `\\u{110000}${"', '`\\u{110000}${', Context.None);
-  fail('fails on `\\u{g}`', '`\\u{g}`', Context.None);
-  fail('fails on `\\u{g}`', '`\\u11${', Context.None);
-  fail('fails on `\\u{g}`', '`\\uAA`', Context.None);
-  fail('fails on `\\u{g}`', '`\\ufffg${', Context.None);
-  fail('fails on `\\u00g0`', '`\\u00g0`', Context.None);
-  fail('fails on `\\u{g}`', '`\\xgg`', Context.None);
-  fail('fails on `\\u{g}`', '`\\xg0`', Context.None);
-  fail('fails on `\\u{g}`', '`\\x0g`', Context.None);
-  fail('fails on `\\01`', '`\\01`', Context.None);
-  fail('fails on `\\1`', '`\\1`', Context.None);
-  fail('fails on `\\2`', '`\\2`', Context.None);
-  fail('fails on `\\3`', '`\\3`', Context.None);
-  fail('fails on `\\4`', '`\\4`', Context.None);
-  fail('fails on `\\5`', '`\\5`', Context.None);
-  fail('fails on `\\6`', '`\\6`', Context.None);
-  fail('fails on `\\7`', '`\\7`', Context.None);
+  fail('fails on `\\u{11ffff}${"', "`\\u{11ffff}${", Context.None);
+  fail('fails on `\\u{110000}${"', "`\\u{110000}${", Context.None);
+  fail("fails on `\\u{g}`", "`\\u{g}`", Context.None);
+  fail("fails on `\\u{g}`", "`\\u11${", Context.None);
+  fail("fails on `\\u{g}`", "`\\uAA`", Context.None);
+  fail("fails on `\\u{g}`", "`\\ufffg${", Context.None);
+  fail("fails on `\\u00g0`", "`\\u00g0`", Context.None);
+  fail("fails on `\\u{g}`", "`\\xgg`", Context.None);
+  fail("fails on `\\u{g}`", "`\\xg0`", Context.None);
+  fail("fails on `\\u{g}`", "`\\x0g`", Context.None);
+  fail("fails on `\\01`", "`\\01`", Context.None);
+  fail("fails on `\\1`", "`\\1`", Context.None);
+  fail("fails on `\\2`", "`\\2`", Context.None);
+  fail("fails on `\\3`", "`\\3`", Context.None);
+  fail("fails on `\\4`", "`\\4`", Context.None);
+  fail("fails on `\\5`", "`\\5`", Context.None);
+  fail("fails on `\\6`", "`\\6`", Context.None);
+  fail("fails on `\\7`", "`\\7`", Context.None);
 });

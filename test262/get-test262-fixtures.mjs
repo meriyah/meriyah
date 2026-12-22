@@ -1,7 +1,7 @@
-import * as path from 'node:path';
-import Test262Stream from 'test262-stream';
-import downloadTest262 from './download-test262.mjs';
-import { shouldSkip, TEST262_DIRECTORY, whitelist } from './shared.mjs';
+import * as path from "node:path";
+import Test262Stream from "test262-stream";
+import downloadTest262 from "./download-test262.mjs";
+import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.mjs";
 
 const whitelistSet = new Set(whitelist);
 
@@ -14,7 +14,7 @@ async function* getTest262Fixtures(paths) {
     omitRuntime: true,
   });
 
-  stream.on('error', (error) => {
+  stream.on("error", (error) => {
     console.error(error);
     throw error;
   });
@@ -33,7 +33,9 @@ async function* getTest262Fixtures(paths) {
     }
 
     const expectedError =
-      test.attrs.negative && (test.attrs.negative.phase === 'parse' || test.attrs.negative.phase === 'early');
+      test.attrs.negative &&
+      (test.attrs.negative.phase === "parse" ||
+        test.attrs.negative.phase === "early");
     if (expectedError) {
       continue;
     }
@@ -42,11 +44,11 @@ async function* getTest262Fixtures(paths) {
 
     file = file.slice(5); // Strip leading 'test/'
 
-    if (path.sep === '\\') {
-      file = file.replaceAll(path.sep, '/');
+    if (path.sep === "\\") {
+      file = file.replaceAll(path.sep, "/");
     }
 
-    const description = file + ' (' + test.scenario + ')';
+    const description = file + " (" + test.scenario + ")";
 
     if (whitelistSet.has(description)) {
       continue;
@@ -55,7 +57,7 @@ async function* getTest262Fixtures(paths) {
     yield {
       ...test,
       file,
-      sourceType: test.attrs.flags.module ? 'module' : 'script',
+      sourceType: test.attrs.flags.module ? "module" : "script",
     };
   }
 }

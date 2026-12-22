@@ -1,9 +1,9 @@
-import { Chars } from '../chars.ts';
-import { Errors } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
-import { isIdentifierPart } from './charClassifier.ts';
-import { advanceChar } from './common.ts';
+import { Chars } from "../chars.ts";
+import { Errors } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
+import { isIdentifierPart } from "./charClassifier.ts";
+import { advanceChar } from "./common.ts";
 
 enum RegexState {
   Empty = 0,
@@ -83,44 +83,54 @@ export function scanRegularExpression(parser: Parser): Token {
   while (isIdentifierPart(char)) {
     switch (char) {
       case Chars.LowerG:
-        if (mask & RegexFlags.Global) parser.report(Errors.DuplicateRegExpFlag, 'g');
+        if (mask & RegexFlags.Global)
+          parser.report(Errors.DuplicateRegExpFlag, "g");
         mask |= RegexFlags.Global;
         break;
 
       case Chars.LowerI:
-        if (mask & RegexFlags.IgnoreCase) parser.report(Errors.DuplicateRegExpFlag, 'i');
+        if (mask & RegexFlags.IgnoreCase)
+          parser.report(Errors.DuplicateRegExpFlag, "i");
         mask |= RegexFlags.IgnoreCase;
         break;
 
       case Chars.LowerM:
-        if (mask & RegexFlags.Multiline) parser.report(Errors.DuplicateRegExpFlag, 'm');
+        if (mask & RegexFlags.Multiline)
+          parser.report(Errors.DuplicateRegExpFlag, "m");
         mask |= RegexFlags.Multiline;
         break;
 
       case Chars.LowerU:
-        if (mask & RegexFlags.Unicode) parser.report(Errors.DuplicateRegExpFlag, 'u');
-        if (mask & RegexFlags.UnicodeSets) parser.report(Errors.DuplicateRegExpFlag, 'vu');
+        if (mask & RegexFlags.Unicode)
+          parser.report(Errors.DuplicateRegExpFlag, "u");
+        if (mask & RegexFlags.UnicodeSets)
+          parser.report(Errors.DuplicateRegExpFlag, "vu");
         mask |= RegexFlags.Unicode;
         break;
 
       case Chars.LowerV:
-        if (mask & RegexFlags.Unicode) parser.report(Errors.DuplicateRegExpFlag, 'uv');
-        if (mask & RegexFlags.UnicodeSets) parser.report(Errors.DuplicateRegExpFlag, 'v');
+        if (mask & RegexFlags.Unicode)
+          parser.report(Errors.DuplicateRegExpFlag, "uv");
+        if (mask & RegexFlags.UnicodeSets)
+          parser.report(Errors.DuplicateRegExpFlag, "v");
         mask |= RegexFlags.UnicodeSets;
         break;
 
       case Chars.LowerY:
-        if (mask & RegexFlags.Sticky) parser.report(Errors.DuplicateRegExpFlag, 'y');
+        if (mask & RegexFlags.Sticky)
+          parser.report(Errors.DuplicateRegExpFlag, "y");
         mask |= RegexFlags.Sticky;
         break;
 
       case Chars.LowerS:
-        if (mask & RegexFlags.DotAll) parser.report(Errors.DuplicateRegExpFlag, 's');
+        if (mask & RegexFlags.DotAll)
+          parser.report(Errors.DuplicateRegExpFlag, "s");
         mask |= RegexFlags.DotAll;
         break;
 
       case Chars.LowerD:
-        if (mask & RegexFlags.Indices) parser.report(Errors.DuplicateRegExpFlag, 'd');
+        if (mask & RegexFlags.Indices)
+          parser.report(Errors.DuplicateRegExpFlag, "d");
         mask |= RegexFlags.Indices;
         break;
 
@@ -137,7 +147,8 @@ export function scanRegularExpression(parser: Parser): Token {
 
   parser.tokenRegExp = { pattern, flags };
 
-  if (parser.options.raw) parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
+  if (parser.options.raw)
+    parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
 
   parser.tokenValue = validate(parser, pattern, flags);
 
@@ -153,7 +164,11 @@ export function scanRegularExpression(parser: Parser): Token {
  * @param pattern Regexp body
  * @param flags Regexp flags
  */
-function validate(parser: Parser, pattern: string, flags: string): RegExp | null | Token {
+function validate(
+  parser: Parser,
+  pattern: string,
+  flags: string,
+): RegExp | null | Token {
   try {
     return new RegExp(pattern, flags);
   } catch {

@@ -1,66 +1,124 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements  Switch > Statements  Switch (fail) > switch (a) { case b: let [x] } 1`] = `
-"SyntaxError [1:29-1:30]: Missing initializer in destructuring declaration
-> 1 | switch (a) { case b: let [x] }
-    |                              ^ Missing initializer in destructuring declaration"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(0) { case 0: !function(){ break; }; } 1`] = `
-"SyntaxError [1:38-1:39]: Illegal break statement
-> 1 | switch(0) { case 0: !function(){ break; }; }
-    |                                       ^ Illegal break statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(0) { case 0: function f(){ break; } } 1`] = `
-"SyntaxError [1:39-1:40]: Illegal break statement
-> 1 | switch(0) { case 0: function f(){ break; } }
-    |                                        ^ Illegal break statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(0) { default: !function(){ break; }; } 1`] = `
-"SyntaxError [1:39-1:40]: Illegal break statement
-> 1 | switch(0) { default: !function(){ break; }; }
-    |                                        ^ Illegal break statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(0) { default: function f(){ break; } } 1`] = `
-"SyntaxError [1:40-1:41]: Illegal break statement
-> 1 | switch(0) { default: function f(){ break; } }
-    |                                         ^ Illegal break statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(x) { case y: break; case z: break; default: default: } 1`] = `
-"SyntaxError [1:58-1:59]: More than one default clause in switch statement
-> 1 | switch(x) { case y: break; case z: break; default: default: }
-    |                                                           ^ More than one default clause in switch statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(x) { default: break; case y: break; case z: break; default: break; } 1`] = `
-"SyntaxError [1:65-1:66]: More than one default clause in switch statement
-> 1 | switch(x) { default: break; case y: break; case z: break; default: break; }
-    |                                                                  ^ More than one default clause in switch statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(x) { default: break; default: break; } 1`] = `
-"SyntaxError [1:35-1:36]: More than one default clause in switch statement
-> 1 | switch(x) { default: break; default: break; }
-    |                                    ^ More than one default clause in switch statement"
-`;
-
-exports[`Statements  Switch > Statements  Switch (fail) > switch(x) { default: default: } 1`] = `
+exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: default: } 1`] = `
 "SyntaxError [1:28-1:29]: More than one default clause in switch statement
 > 1 | switch(x) { default: default: }
     |                             ^ More than one default clause in switch statement"
 `;
 
-exports[`Statements  Switch > Statements  Switch (fail) > switch(x) { default: default: case y: break; case z: break; } 1`] = `
+exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: break; default: break; } 1`] = `
+"SyntaxError [1:35-1:36]: More than one default clause in switch statement
+> 1 | switch(x) { default: break; default: break; }
+    |                                    ^ More than one default clause in switch statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(x) { case y: break; case z: break; default: default: } 1`] = `
+"SyntaxError [1:58-1:59]: More than one default clause in switch statement
+> 1 | switch(x) { case y: break; case z: break; default: default: }
+    |                                                           ^ More than one default clause in switch statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: default: case y: break; case z: break; } 1`] = `
 "SyntaxError [1:28-1:29]: More than one default clause in switch statement
 > 1 | switch(x) { default: default: case y: break; case z: break; }
     |                             ^ More than one default clause in switch statement"
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > for (let i = 0; i < 1; ++i) {
+exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: !function(){ break; }; } 1`] = `
+"SyntaxError [1:38-1:39]: Illegal break statement
+> 1 | switch(0) { case 0: !function(){ break; }; }
+    |                                       ^ Illegal break statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch (a) { case b: let [x] } 1`] = `
+"SyntaxError [1:29-1:30]: Missing initializer in destructuring declaration
+> 1 | switch (a) { case b: let [x] }
+    |                              ^ Missing initializer in destructuring declaration"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: function f(){ break; } } 1`] = `
+"SyntaxError [1:39-1:40]: Illegal break statement
+> 1 | switch(0) { case 0: function f(){ break; } }
+    |                                        ^ Illegal break statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(0) { default: !function(){ break; }; } 1`] = `
+"SyntaxError [1:39-1:40]: Illegal break statement
+> 1 | switch(0) { default: !function(){ break; }; }
+    |                                        ^ Illegal break statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(0) { default: function f(){ break; } } 1`] = `
+"SyntaxError [1:40-1:41]: Illegal break statement
+> 1 | switch(0) { default: function f(){ break; } }
+    |                                         ^ Illegal break statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: break; case y: break; case z: break; default: break; } 1`] = `
+"SyntaxError [1:65-1:66]: More than one default clause in switch statement
+> 1 | switch(x) { default: break; case y: break; case z: break; default: break; }
+    |                                                                  ^ More than one default clause in switch statement"
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (X) {
+  case k:
+    foo: bar: function f(){}
+} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "body": {
+                "body": {
+                  "async": false,
+                  "body": {
+                    "body": [],
+                    "type": "BlockStatement",
+                  },
+                  "generator": false,
+                  "id": {
+                    "name": "f",
+                    "type": "Identifier",
+                  },
+                  "params": [],
+                  "type": "FunctionDeclaration",
+                },
+                "label": {
+                  "name": "bar",
+                  "type": "Identifier",
+                },
+                "type": "LabeledStatement",
+              },
+              "label": {
+                "name": "foo",
+                "type": "Identifier",
+              },
+              "type": "LabeledStatement",
+            },
+          ],
+          "test": {
+            "name": "k",
+            "type": "Identifier",
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "X",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) for (let i = 0; i < 1; ++i) {
     switch (a) {
       case 2:
           foo:a = 3;
@@ -303,7 +361,616 @@ exports[`Statements  Switch > Statements  Switch (pass) > for (let i = 0; i < 1;
 }
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > switch (0) { case 1: var f; default: var f } 1`] = `
+exports[`Statements  Switch Statements  Switch (pass) switch(foo) {} 1`] = `
+{
+  "body": [
+    {
+      "cases": [],
+      "discriminant": {
+        "end": 10,
+        "name": "foo",
+        "range": [
+          7,
+          10,
+        ],
+        "start": 7,
+        "type": "Identifier",
+      },
+      "end": 14,
+      "range": [
+        0,
+        14,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 14,
+  "range": [
+    0,
+    14,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {default: D; case B: C; } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "end": 23,
+              "expression": {
+                "end": 22,
+                "name": "D",
+                "range": [
+                  21,
+                  22,
+                ],
+                "start": 21,
+                "type": "Identifier",
+              },
+              "range": [
+                21,
+                23,
+              ],
+              "start": 21,
+              "type": "ExpressionStatement",
+            },
+          ],
+          "end": 23,
+          "range": [
+            12,
+            23,
+          ],
+          "start": 12,
+          "test": null,
+          "type": "SwitchCase",
+        },
+        {
+          "consequent": [
+            {
+              "end": 34,
+              "expression": {
+                "end": 33,
+                "name": "C",
+                "range": [
+                  32,
+                  33,
+                ],
+                "start": 32,
+                "type": "Identifier",
+              },
+              "range": [
+                32,
+                34,
+              ],
+              "start": 32,
+              "type": "ExpressionStatement",
+            },
+          ],
+          "end": 34,
+          "range": [
+            24,
+            34,
+          ],
+          "start": 24,
+          "test": {
+            "end": 30,
+            "name": "B",
+            "range": [
+              29,
+              30,
+            ],
+            "start": 29,
+            "type": "Identifier",
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "end": 9,
+        "name": "A",
+        "range": [
+          8,
+          9,
+        ],
+        "start": 8,
+        "type": "Identifier",
+      },
+      "end": 36,
+      "range": [
+        0,
+        36,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 36,
+  "range": [
+    0,
+    36,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch(a){case 1:default:} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [],
+          "test": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "SwitchCase",
+        },
+        {
+          "consequent": [],
+          "test": null,
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch(a){default:case 2:} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [],
+          "test": null,
+          "type": "SwitchCase",
+        },
+        {
+          "consequent": [],
+          "test": {
+            "type": "Literal",
+            "value": 2,
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (answer) { case 0: hi(); break; default: break } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "end": 31,
+              "expression": {
+                "arguments": [],
+                "callee": {
+                  "end": 28,
+                  "name": "hi",
+                  "range": [
+                    26,
+                    28,
+                  ],
+                  "start": 26,
+                  "type": "Identifier",
+                },
+                "end": 30,
+                "optional": false,
+                "range": [
+                  26,
+                  30,
+                ],
+                "start": 26,
+                "type": "CallExpression",
+              },
+              "range": [
+                26,
+                31,
+              ],
+              "start": 26,
+              "type": "ExpressionStatement",
+            },
+            {
+              "end": 38,
+              "label": null,
+              "range": [
+                32,
+                38,
+              ],
+              "start": 32,
+              "type": "BreakStatement",
+            },
+          ],
+          "end": 38,
+          "range": [
+            18,
+            38,
+          ],
+          "start": 18,
+          "test": {
+            "end": 24,
+            "range": [
+              23,
+              24,
+            ],
+            "start": 23,
+            "type": "Literal",
+            "value": 0,
+          },
+          "type": "SwitchCase",
+        },
+        {
+          "consequent": [
+            {
+              "end": 53,
+              "label": null,
+              "range": [
+                48,
+                53,
+              ],
+              "start": 48,
+              "type": "BreakStatement",
+            },
+          ],
+          "end": 53,
+          "range": [
+            39,
+            53,
+          ],
+          "start": 39,
+          "test": null,
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "end": 14,
+        "name": "answer",
+        "range": [
+          8,
+          14,
+        ],
+        "start": 8,
+        "type": "Identifier",
+      },
+      "end": 55,
+      "range": [
+        0,
+        55,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 55,
+  "range": [
+    0,
+    55,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch(a){case 1:} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [],
+          "end": 17,
+          "range": [
+            10,
+            17,
+          ],
+          "start": 10,
+          "test": {
+            "end": 16,
+            "range": [
+              15,
+              16,
+            ],
+            "start": 15,
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "end": 8,
+        "name": "a",
+        "range": [
+          7,
+          8,
+        ],
+        "start": 7,
+        "type": "Identifier",
+      },
+      "end": 18,
+      "range": [
+        0,
+        18,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 18,
+  "range": [
+    0,
+    18,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (a) { case b: let [x] = y } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "declarations": [
+                {
+                  "end": 32,
+                  "id": {
+                    "elements": [
+                      {
+                        "end": 27,
+                        "name": "x",
+                        "range": [
+                          26,
+                          27,
+                        ],
+                        "start": 26,
+                        "type": "Identifier",
+                      },
+                    ],
+                    "end": 28,
+                    "range": [
+                      25,
+                      28,
+                    ],
+                    "start": 25,
+                    "type": "ArrayPattern",
+                  },
+                  "init": {
+                    "end": 32,
+                    "name": "y",
+                    "range": [
+                      31,
+                      32,
+                    ],
+                    "start": 31,
+                    "type": "Identifier",
+                  },
+                  "range": [
+                    25,
+                    32,
+                  ],
+                  "start": 25,
+                  "type": "VariableDeclarator",
+                },
+              ],
+              "end": 32,
+              "kind": "let",
+              "range": [
+                21,
+                32,
+              ],
+              "start": 21,
+              "type": "VariableDeclaration",
+            },
+          ],
+          "end": 32,
+          "range": [
+            13,
+            32,
+          ],
+          "start": 13,
+          "test": {
+            "end": 19,
+            "name": "b",
+            "range": [
+              18,
+              19,
+            ],
+            "start": 18,
+            "type": "Identifier",
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "end": 9,
+        "name": "a",
+        "range": [
+          8,
+          9,
+        ],
+        "start": 8,
+        "type": "Identifier",
+      },
+      "end": 34,
+      "range": [
+        0,
+        34,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 34,
+  "range": [
+    0,
+    34,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (answer) { case 0: let a; } 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "declarations": [
+                {
+                  "end": 31,
+                  "id": {
+                    "end": 31,
+                    "name": "a",
+                    "range": [
+                      30,
+                      31,
+                    ],
+                    "start": 30,
+                    "type": "Identifier",
+                  },
+                  "init": null,
+                  "range": [
+                    30,
+                    31,
+                  ],
+                  "start": 30,
+                  "type": "VariableDeclarator",
+                },
+              ],
+              "end": 32,
+              "kind": "let",
+              "range": [
+                26,
+                32,
+              ],
+              "start": 26,
+              "type": "VariableDeclaration",
+            },
+          ],
+          "end": 32,
+          "range": [
+            18,
+            32,
+          ],
+          "start": 18,
+          "test": {
+            "end": 24,
+            "range": [
+              23,
+              24,
+            ],
+            "raw": "0",
+            "start": 23,
+            "type": "Literal",
+            "value": 0,
+          },
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "end": 14,
+        "name": "answer",
+        "range": [
+          8,
+          14,
+        ],
+        "start": 8,
+        "type": "Identifier",
+      },
+      "end": 34,
+      "range": [
+        0,
+        34,
+      ],
+      "start": 0,
+      "type": "SwitchStatement",
+    },
+  ],
+  "end": 34,
+  "range": [
+    0,
+    34,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {default: B;} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "expression": {
+                "name": "B",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "test": null,
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (0) { case 1: var f; default: var f } 1`] = `
 {
   "body": [
     {
@@ -438,7 +1105,42 @@ exports[`Statements  Switch > Statements  Switch (pass) > switch (0) { case 1: v
 }
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {case B: C; break; case D: E; break;} 1`] = `
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {default: B; break;} 1`] = `
+{
+  "body": [
+    {
+      "cases": [
+        {
+          "consequent": [
+            {
+              "expression": {
+                "name": "B",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+            {
+              "label": null,
+              "type": "BreakStatement",
+            },
+          ],
+          "test": null,
+          "type": "SwitchCase",
+        },
+      ],
+      "discriminant": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "type": "SwitchStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {case B: C; break; case D: E; break;} 1`] = `
 {
   "body": [
     {
@@ -496,258 +1198,7 @@ exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {case B: C;
 }
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {case B: C; default: D;} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "expression": {
-                "name": "C",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "test": {
-            "name": "B",
-            "type": "Identifier",
-          },
-          "type": "SwitchCase",
-        },
-        {
-          "consequent": [
-            {
-              "expression": {
-                "name": "D",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "test": null,
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "A",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: B; break;} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "expression": {
-                "name": "B",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-            {
-              "label": null,
-              "type": "BreakStatement",
-            },
-          ],
-          "test": null,
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "A",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: B;} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "expression": {
-                "name": "B",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "test": null,
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "A",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: B;} 2`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "expression": {
-                "name": "B",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "test": null,
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "A",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: D; case B: C; } 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "end": 23,
-              "expression": {
-                "end": 22,
-                "name": "D",
-                "range": [
-                  21,
-                  22,
-                ],
-                "start": 21,
-                "type": "Identifier",
-              },
-              "range": [
-                21,
-                23,
-              ],
-              "start": 21,
-              "type": "ExpressionStatement",
-            },
-          ],
-          "end": 23,
-          "range": [
-            12,
-            23,
-          ],
-          "start": 12,
-          "test": null,
-          "type": "SwitchCase",
-        },
-        {
-          "consequent": [
-            {
-              "end": 34,
-              "expression": {
-                "end": 33,
-                "name": "C",
-                "range": [
-                  32,
-                  33,
-                ],
-                "start": 32,
-                "type": "Identifier",
-              },
-              "range": [
-                32,
-                34,
-              ],
-              "start": 32,
-              "type": "ExpressionStatement",
-            },
-          ],
-          "end": 34,
-          "range": [
-            24,
-            34,
-          ],
-          "start": 24,
-          "test": {
-            "end": 30,
-            "name": "B",
-            "range": [
-              29,
-              30,
-            ],
-            "start": 29,
-            "type": "Identifier",
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "end": 9,
-        "name": "A",
-        "range": [
-          8,
-          9,
-        ],
-        "start": 8,
-        "type": "Identifier",
-      },
-      "end": 36,
-      "range": [
-        0,
-        36,
-      ],
-      "start": 0,
-      "type": "SwitchStatement",
-    },
-  ],
-  "end": 36,
-  "range": [
-    0,
-    36,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: D; case B: C; } 2`] = `
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {default: D; case B: C; } 2`] = `
 {
   "body": [
     {
@@ -794,10 +1245,7 @@ exports[`Statements  Switch > Statements  Switch (pass) > switch (A) {default: D
 }
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > switch (X) {
-  case k:
-    foo: bar: function f(){}
-} 1`] = `
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {case B: C; default: D;} 1`] = `
 {
   "body": [
     {
@@ -805,282 +1253,46 @@ exports[`Statements  Switch > Statements  Switch (pass) > switch (X) {
         {
           "consequent": [
             {
-              "body": {
-                "body": {
-                  "async": false,
-                  "body": {
-                    "body": [],
-                    "type": "BlockStatement",
-                  },
-                  "generator": false,
-                  "id": {
-                    "name": "f",
-                    "type": "Identifier",
-                  },
-                  "params": [],
-                  "type": "FunctionDeclaration",
-                },
-                "label": {
-                  "name": "bar",
-                  "type": "Identifier",
-                },
-                "type": "LabeledStatement",
-              },
-              "label": {
-                "name": "foo",
+              "expression": {
+                "name": "C",
                 "type": "Identifier",
               },
-              "type": "LabeledStatement",
-            },
-          ],
-          "test": {
-            "name": "k",
-            "type": "Identifier",
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "X",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (a) { case b: let [x] = y } 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "declarations": [
-                {
-                  "end": 32,
-                  "id": {
-                    "elements": [
-                      {
-                        "end": 27,
-                        "name": "x",
-                        "range": [
-                          26,
-                          27,
-                        ],
-                        "start": 26,
-                        "type": "Identifier",
-                      },
-                    ],
-                    "end": 28,
-                    "range": [
-                      25,
-                      28,
-                    ],
-                    "start": 25,
-                    "type": "ArrayPattern",
-                  },
-                  "init": {
-                    "end": 32,
-                    "name": "y",
-                    "range": [
-                      31,
-                      32,
-                    ],
-                    "start": 31,
-                    "type": "Identifier",
-                  },
-                  "range": [
-                    25,
-                    32,
-                  ],
-                  "start": 25,
-                  "type": "VariableDeclarator",
-                },
-              ],
-              "end": 32,
-              "kind": "let",
-              "range": [
-                21,
-                32,
-              ],
-              "start": 21,
-              "type": "VariableDeclaration",
-            },
-          ],
-          "end": 32,
-          "range": [
-            13,
-            32,
-          ],
-          "start": 13,
-          "test": {
-            "end": 19,
-            "name": "b",
-            "range": [
-              18,
-              19,
-            ],
-            "start": 18,
-            "type": "Identifier",
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "end": 9,
-        "name": "a",
-        "range": [
-          8,
-          9,
-        ],
-        "start": 8,
-        "type": "Identifier",
-      },
-      "end": 34,
-      "range": [
-        0,
-        34,
-      ],
-      "start": 0,
-      "type": "SwitchStatement",
-    },
-  ],
-  "end": 34,
-  "range": [
-    0,
-    34,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch (answer) { case 0: hi(); break; default: break } 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [
-            {
-              "end": 31,
-              "expression": {
-                "arguments": [],
-                "callee": {
-                  "end": 28,
-                  "name": "hi",
-                  "range": [
-                    26,
-                    28,
-                  ],
-                  "start": 26,
-                  "type": "Identifier",
-                },
-                "end": 30,
-                "optional": false,
-                "range": [
-                  26,
-                  30,
-                ],
-                "start": 26,
-                "type": "CallExpression",
-              },
-              "range": [
-                26,
-                31,
-              ],
-              "start": 26,
               "type": "ExpressionStatement",
             },
-            {
-              "end": 38,
-              "label": null,
-              "range": [
-                32,
-                38,
-              ],
-              "start": 32,
-              "type": "BreakStatement",
-            },
           ],
-          "end": 38,
-          "range": [
-            18,
-            38,
-          ],
-          "start": 18,
           "test": {
-            "end": 24,
-            "range": [
-              23,
-              24,
-            ],
-            "start": 23,
-            "type": "Literal",
-            "value": 0,
+            "name": "B",
+            "type": "Identifier",
           },
           "type": "SwitchCase",
         },
         {
           "consequent": [
             {
-              "end": 53,
-              "label": null,
-              "range": [
-                48,
-                53,
-              ],
-              "start": 48,
-              "type": "BreakStatement",
+              "expression": {
+                "name": "D",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
             },
           ],
-          "end": 53,
-          "range": [
-            39,
-            53,
-          ],
-          "start": 39,
           "test": null,
           "type": "SwitchCase",
         },
       ],
       "discriminant": {
-        "end": 14,
-        "name": "answer",
-        "range": [
-          8,
-          14,
-        ],
-        "start": 8,
+        "name": "A",
         "type": "Identifier",
       },
-      "end": 55,
-      "range": [
-        0,
-        55,
-      ],
-      "start": 0,
       "type": "SwitchStatement",
     },
   ],
-  "end": 55,
-  "range": [
-    0,
-    55,
-  ],
   "sourceType": "script",
-  "start": 0,
   "type": "Program",
 }
 `;
 
-exports[`Statements  Switch > Statements  Switch (pass) > switch (answer) { case 0: let a; } 1`] = `
+exports[`Statements  Switch Statements  Switch (pass) switch (A) {default: B;} 2`] = `
 {
   "body": [
     {
@@ -1088,237 +1300,25 @@ exports[`Statements  Switch > Statements  Switch (pass) > switch (answer) { case
         {
           "consequent": [
             {
-              "declarations": [
-                {
-                  "end": 31,
-                  "id": {
-                    "end": 31,
-                    "name": "a",
-                    "range": [
-                      30,
-                      31,
-                    ],
-                    "start": 30,
-                    "type": "Identifier",
-                  },
-                  "init": null,
-                  "range": [
-                    30,
-                    31,
-                  ],
-                  "start": 30,
-                  "type": "VariableDeclarator",
-                },
-              ],
-              "end": 32,
-              "kind": "let",
-              "range": [
-                26,
-                32,
-              ],
-              "start": 26,
-              "type": "VariableDeclaration",
+              "expression": {
+                "name": "B",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
             },
           ],
-          "end": 32,
-          "range": [
-            18,
-            32,
-          ],
-          "start": 18,
-          "test": {
-            "end": 24,
-            "range": [
-              23,
-              24,
-            ],
-            "raw": "0",
-            "start": 23,
-            "type": "Literal",
-            "value": 0,
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "end": 14,
-        "name": "answer",
-        "range": [
-          8,
-          14,
-        ],
-        "start": 8,
-        "type": "Identifier",
-      },
-      "end": 34,
-      "range": [
-        0,
-        34,
-      ],
-      "start": 0,
-      "type": "SwitchStatement",
-    },
-  ],
-  "end": 34,
-  "range": [
-    0,
-    34,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch(a){case 1:} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [],
-          "end": 17,
-          "range": [
-            10,
-            17,
-          ],
-          "start": 10,
-          "test": {
-            "end": 16,
-            "range": [
-              15,
-              16,
-            ],
-            "start": 15,
-            "type": "Literal",
-            "value": 1,
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "end": 8,
-        "name": "a",
-        "range": [
-          7,
-          8,
-        ],
-        "start": 7,
-        "type": "Identifier",
-      },
-      "end": 18,
-      "range": [
-        0,
-        18,
-      ],
-      "start": 0,
-      "type": "SwitchStatement",
-    },
-  ],
-  "end": 18,
-  "range": [
-    0,
-    18,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch(a){case 1:default:} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [],
-          "test": {
-            "type": "Literal",
-            "value": 1,
-          },
-          "type": "SwitchCase",
-        },
-        {
-          "consequent": [],
           "test": null,
           "type": "SwitchCase",
         },
       ],
       "discriminant": {
-        "name": "a",
+        "name": "A",
         "type": "Identifier",
       },
       "type": "SwitchStatement",
     },
   ],
   "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch(a){default:case 2:} 1`] = `
-{
-  "body": [
-    {
-      "cases": [
-        {
-          "consequent": [],
-          "test": null,
-          "type": "SwitchCase",
-        },
-        {
-          "consequent": [],
-          "test": {
-            "type": "Literal",
-            "value": 2,
-          },
-          "type": "SwitchCase",
-        },
-      ],
-      "discriminant": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "SwitchStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements  Switch > Statements  Switch (pass) > switch(foo) {} 1`] = `
-{
-  "body": [
-    {
-      "cases": [],
-      "discriminant": {
-        "end": 10,
-        "name": "foo",
-        "range": [
-          7,
-          10,
-        ],
-        "start": 7,
-        "type": "Identifier",
-      },
-      "end": 14,
-      "range": [
-        0,
-        14,
-      ],
-      "start": 0,
-      "type": "SwitchStatement",
-    },
-  ],
-  "end": 14,
-  "range": [
-    0,
-    14,
-  ],
-  "sourceType": "script",
-  "start": 0,
   "type": "Program",
 }
 `;

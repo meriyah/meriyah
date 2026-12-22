@@ -1,11 +1,17 @@
-import { Chars } from '../chars.ts';
-import { type Context, Flags } from '../common.ts';
-import { Errors } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
-import { CharFlags, CharTypes } from './charClassifier.ts';
-import { decodeHTMLStrict } from './decodeHTML.ts';
-import { advanceChar, consumeLineFeed, LexerState, scanNewLine, scanSingleToken } from './index.ts';
+import { Chars } from "../chars.ts";
+import { type Context, Flags } from "../common.ts";
+import { Errors } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
+import { CharFlags, CharTypes } from "./charClassifier.ts";
+import { decodeHTMLStrict } from "./decodeHTML.ts";
+import {
+  advanceChar,
+  consumeLineFeed,
+  LexerState,
+  scanNewLine,
+  scanSingleToken,
+} from "./index.ts";
 
 /**
  * Scans JSX attribute value
@@ -44,10 +50,15 @@ function scanJSXString(parser: Parser): Token {
     // `<LS>` and `<PS>` are matched by code point like `scanString` does.
     if (char === Chars.CarriageReturn) {
       // `<CR><LF>` is one line terminator sequence, not two
-      if (parser.source.charCodeAt(parser.index + 1) === Chars.LineFeed) advanceChar(parser);
+      if (parser.source.charCodeAt(parser.index + 1) === Chars.LineFeed)
+        advanceChar(parser);
       parser.column = -1;
       parser.line++;
-    } else if (char === Chars.LineFeed || char === Chars.LineSeparator || char === Chars.ParagraphSeparator) {
+    } else if (
+      char === Chars.LineFeed ||
+      char === Chars.LineSeparator ||
+      char === Chars.ParagraphSeparator
+    ) {
       parser.column = -1;
       parser.line++;
     }
@@ -58,9 +69,12 @@ function scanJSXString(parser: Parser): Token {
   // check for unterminated string
   if (char !== quote) parser.report(Errors.UnterminatedString);
   // Decode HTML entities, same as `nextJSXToken` does for JSX text
-  parser.tokenValue = decodeHTMLStrict(parser.source.slice(start, parser.index));
+  parser.tokenValue = decodeHTMLStrict(
+    parser.source.slice(start, parser.index),
+  );
   advanceChar(parser); // skip the quote
-  if (parser.options.raw) parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
+  if (parser.options.raw)
+    parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
   return Token.StringLiteral;
 }
 
@@ -116,7 +130,10 @@ export function nextJSXToken(parser: Parser) {
       scanNewLine(parser);
     } else if (char === Chars.LineFeed) {
       consumeLineFeed(parser);
-    } else if (char === Chars.LineSeparator || char === Chars.ParagraphSeparator) {
+    } else if (
+      char === Chars.LineSeparator ||
+      char === Chars.ParagraphSeparator
+    ) {
       parser.flags |= Flags.NewLine;
       parser.currentChar = parser.source.charCodeAt(++parser.index);
       parser.column = 0;
@@ -136,7 +153,9 @@ export function nextJSXToken(parser: Parser) {
   // keep it. `scanTemplate` already does the equivalent normalization for
   // template raw text.
   const sourceSlice = parser.source.slice(parser.tokenIndex, parser.index);
-  const raw = hasCarriageReturn ? sourceSlice.replaceAll('\r\n', '\n') : sourceSlice;
+  const raw = hasCarriageReturn
+    ? sourceSlice.replaceAll("\r\n", "\n")
+    : sourceSlice;
   if (parser.options.raw) parser.tokenRaw = raw;
   parser.tokenValue = decodeHTMLStrict(raw);
   parser.setToken(Token.JSXText);

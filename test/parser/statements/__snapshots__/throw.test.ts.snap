@@ -1,6 +1,14 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Throw > Statements - Throw (pass) > throw ((((((d = null)))) ? (((--r))) : ((/|[--]*||[^⭺+-?]+|(?!)/giy)))); 1`] = `
+exports[`Statements - Throw Statements - Throw throw
+x; 1`] = `
+"SyntaxError [2:0-2:1]: Illegal newline after throw
+  1 | throw
+> 2 | x;
+    | ^ Illegal newline after throw"
+`;
+
+exports[`Statements - Throw Statements - Throw (pass) throw ((((((d = null)))) ? (((--r))) : ((/|[--]*||[^⭺+-?]+|(?!)/giy)))); 1`] = `
 {
   "body": [
     {
@@ -11,7 +19,7 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw ((((((d = null))
             "pattern": "|[--]*||[^⭺+-?]+|(?!)",
           },
           "type": "Literal",
-          "value": /\\|\\[--\\]\\*\\|\\|\\[\\^⭺\\+-\\?\\]\\+\\|\\(\\?!\\)/giy,
+          "value": /|[--]*||[^⭺+-?]+|(?!)/giy,
         },
         "consequent": {
           "argument": {
@@ -44,7 +52,7 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw ((((((d = null))
 }
 `;
 
-exports[`Statements - Throw > Statements - Throw (pass) > throw /(?=[^O-õ(-)])/imy 1`] = `
+exports[`Statements - Throw Statements - Throw (pass) throw /(?=[^O-õ(-)])/imy 1`] = `
 {
   "body": [
     {
@@ -54,7 +62,7 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw /(?=[^O-õ(-)])/
           "pattern": "(?=[^O-õ(-)])",
         },
         "type": "Literal",
-        "value": /\\(\\?=\\[\\^O-õ\\(-\\)\\]\\)/imy,
+        "value": /(?=[^O-õ(-)])/imy,
       },
       "type": "ThrowStatement",
     },
@@ -64,39 +72,7 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw /(?=[^O-õ(-)])/
 }
 `;
 
-exports[`Statements - Throw > Statements - Throw (pass) > throw 12 1`] = `
-{
-  "body": [
-    {
-      "argument": {
-        "type": "Literal",
-        "value": 12,
-      },
-      "type": "ThrowStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Throw > Statements - Throw (pass) > throw foo 1`] = `
-{
-  "body": [
-    {
-      "argument": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "ThrowStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Throw > Statements - Throw (pass) > throw foo; 1`] = `
+exports[`Statements - Throw Statements - Throw (pass) throw foo; 1`] = `
 {
   "body": [
     {
@@ -130,7 +106,7 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw foo; 1`] = `
 }
 `;
 
-exports[`Statements - Throw > Statements - Throw (pass) > throw foo; 2`] = `
+exports[`Statements - Throw Statements - Throw (pass) throw foo 1`] = `
 {
   "body": [
     {
@@ -146,7 +122,23 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw foo; 2`] = `
 }
 `;
 
-exports[`Statements - Throw > Statements - Throw (pass) > throw x * y 1`] = `
+exports[`Statements - Throw Statements - Throw (pass) throw 12 1`] = `
+{
+  "body": [
+    {
+      "argument": {
+        "type": "Literal",
+        "value": 12,
+      },
+      "type": "ThrowStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Throw Statements - Throw (pass) throw x * y 1`] = `
 {
   "body": [
     {
@@ -170,10 +162,18 @@ exports[`Statements - Throw > Statements - Throw (pass) > throw x * y 1`] = `
 }
 `;
 
-exports[`Statements - Throw > Statements - Throw > throw
-x; 1`] = `
-"SyntaxError [2:0-2:1]: Illegal newline after throw
-  1 | throw
-> 2 | x;
-    | ^ Illegal newline after throw"
+exports[`Statements - Throw Statements - Throw (pass) throw foo; 2`] = `
+{
+  "body": [
+    {
+      "argument": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "ThrowStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
 `;

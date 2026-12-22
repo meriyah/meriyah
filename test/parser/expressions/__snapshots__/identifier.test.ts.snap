@@ -1,6 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Identifier > a\\u0065 1`] = `
+exports[`Identifier a\\u0065 1`] = `
 {
   "body": [
     {

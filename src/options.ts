@@ -1,18 +1,23 @@
-import type * as ESTree from './estree.ts';
-import { Features, nextFeatures } from './features.ts';
-import { type Token } from './token.ts';
+import type * as ESTree from "./estree.ts";
+import { Features, nextFeatures } from "./features.ts";
+import { type Token } from "./token.ts";
 
 /**
  * Function calls when semicolon inserted.
  */
 type OnInsertedSemicolon = (pos: number) => any;
 
-type SourceType = 'script' | 'module' | 'commonjs';
+type SourceType = "script" | "module" | "commonjs";
 
 /**
  * Token process function.
  */
-export type OnToken = (token: string, start: number, end: number, loc: ESTree.SourceLocation) => any;
+export type OnToken = (
+  token: string,
+  start: number,
+  end: number,
+  loc: ESTree.SourceLocation,
+) => any;
 
 /**
  * Comment process function.
@@ -80,7 +85,13 @@ export type InternalOptions = Options & { features?: number };
 
 export type NormalizedOptions = Omit<
   Options,
-  'validateRegex' | 'onComment' | 'onToken' | 'ranges' | 'next' | 'module' | 'globalReturn'
+  | "validateRegex"
+  | "onComment"
+  | "onToken"
+  | "ranges"
+  | "next"
+  | "module"
+  | "globalReturn"
 > & {
   validateRegex: boolean;
   ranges?: NormalizedRanges;
@@ -89,7 +100,9 @@ export type NormalizedOptions = Omit<
   features: number;
 };
 
-function normalizeRanges(ranges: Options['ranges']): NormalizedRanges | undefined {
+function normalizeRanges(
+  ranges: Options["ranges"],
+): NormalizedRanges | undefined {
   if (!ranges) return undefined;
   if (ranges === true) return { start: true, end: true, range: true };
   return {
@@ -99,8 +112,18 @@ function normalizeRanges(ranges: Options['ranges']): NormalizedRanges | undefine
   };
 }
 
-export function normalizeOptions(rawOptions: InternalOptions): NormalizedOptions {
-  let { features, next, ranges, module, sourceType, globalReturn, ...restOptions } = {
+export function normalizeOptions(
+  rawOptions: InternalOptions,
+): NormalizedOptions {
+  let {
+    features,
+    next,
+    ranges,
+    module,
+    sourceType,
+    globalReturn,
+    ...restOptions
+  } = {
     validateRegex: true,
     features: Features.None,
     ...rawOptions,
@@ -113,11 +136,11 @@ export function normalizeOptions(rawOptions: InternalOptions): NormalizedOptions
   ranges = normalizeRanges(ranges);
 
   if (module && !sourceType) {
-    sourceType = 'module';
+    sourceType = "module";
   }
 
-  if (globalReturn && (!sourceType || sourceType === 'script')) {
-    sourceType = 'commonjs';
+  if (globalReturn && (!sourceType || sourceType === "script")) {
+    sourceType = "commonjs";
   }
 
   const options = {

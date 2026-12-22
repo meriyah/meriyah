@@ -8,6 +8,8 @@ const testFeature = (test) => {
 };
 
 export const regexFeatures = {
-  modifiers: testFeature(() => new RegExp('(?i:a)').test('A')),
-  duplicateNamedCapturingGroups: testFeature(() => new RegExp('(?<group>a)|(?<group>b)').test('b')),
+  modifiers: testFeature(() => new RegExp("(?i:a)").test("A")),
+  duplicateNamedCapturingGroups: testFeature(() =>
+    new RegExp("(?<group>a)|(?<group>b)").test("b"),
+  ),
 };

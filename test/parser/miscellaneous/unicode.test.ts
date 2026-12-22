@@ -1,8 +1,8 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
 
-describe('Miscellaneous - Unicode', () => {
+describe("Miscellaneous - Unicode", () => {
   for (const text of [
     String.raw`var foob\u123r = 0;`,
     String.raw`var \u123roo = 0;`,

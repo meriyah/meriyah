@@ -1,15 +1,18 @@
-import { codeFrameColumns } from '@babel/code-frame';
-import { describe, expect, it } from 'vitest';
-import { Context } from '../src/common.ts';
-import { ParseError } from '../src/errors.ts';
-import { type InternalOptions } from '../src/options.ts';
-import { parseSource } from '../src/parser.ts';
+import { codeFrameColumns } from "@babel/code-frame";
+import { describe, expect, it } from "bun:test";
+import { Context } from "../src/common.ts";
+import { ParseError } from "../src/errors.ts";
+import { type InternalOptions } from "../src/options.ts";
+import { parseSource } from "../src/parser.ts";
 
 const IS_CI = Boolean(process.env.CI);
-// https://github.com/vitest-dev/vitest/issues/8151
-const toTestTile = (code: string) => code.replaceAll('\r', '␍␊');
 
-type NormalizedTestCase = { code: string; options?: Omit<InternalOptions, 'next'>; context?: Context; only?: true };
+type NormalizedTestCase = {
+  code: string;
+  options?: Omit<InternalOptions, "next">;
+  context?: Context;
+  only?: true;
+};
 type TestCase = string | NormalizedTestCase;
 
 const serializeParserError = (code: string, error: unknown) => {
@@ -19,14 +22,20 @@ const serializeParserError = (code: string, error: unknown) => {
 
   const { message, loc, description } = error;
 
-  const codeFrame = codeFrameColumns(code, loc, { highlightCode: false, message: description });
+  const codeFrame = codeFrameColumns(code, loc, {
+    highlightCode: false,
+    message: description,
+  });
 
   return `${error.name} ${message}\n${codeFrame}`;
 };
 
-function runTests(testCases: TestCase[], callback: (testCase: NormalizedTestCase) => void) {
+function runTests(
+  testCases: TestCase[],
+  callback: (testCase: NormalizedTestCase) => void,
+) {
   for (let testCase of testCases) {
-    if (typeof testCase === 'string') {
+    if (typeof testCase === "string") {
       testCase = { code: testCase };
     }
 
@@ -36,8 +45,7 @@ function runTests(testCases: TestCase[], callback: (testCase: NormalizedTestCase
       throw new Error("Please remove 'only'.");
     }
 
-    // https://github.com/vitest-dev/vitest/issues/8151
-    (only ? it.only : it)(toTestTile(code), () => {
+    (only ? it.only : it)(code, () => {
       callback(testCase);
     });
   }
@@ -63,7 +71,7 @@ export const fail = (name: string, testCases: TestCase[]) => {
       }
 
       if (!error) {
-        throw new Error('Expect a ParserError thrown');
+        throw new Error("Expect a ParserError thrown");
       }
 
       expect(serializeParserError(code, error)).toMatchSnapshot();
@@ -79,7 +87,7 @@ export function visitNode(node: any, fn: any) {
     return node;
   }
 
-  if (typeof node?.type !== 'string') {
+  if (typeof node?.type !== "string") {
     return node;
   }
 

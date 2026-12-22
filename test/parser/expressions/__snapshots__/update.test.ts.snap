@@ -1,96 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Expressions - Update > Expressions - Update (fail) > (++[]) 1`] = `
-"SyntaxError [1:5-1:6]: Invalid increment/decrement operand
-> 1 | (++[])
-    |      ^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ({...[a]++}) 1`] = `
-"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
-> 1 | ({...[a]++})
-    |         ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ({a: [b]++}) 1`] = `
-"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
-> 1 | ({a: [b]++})
-    |         ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ({a: {b}--}) 1`] = `
-"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
-> 1 | ({a: {b}--})
-    |         ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ({x}--) 1`] = `
-"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
-> 1 | ({x}--)
-    |     ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ++([]) 1`] = `
-"SyntaxError [1:5-1:6]: Invalid increment/decrement operand
-> 1 | ++([])
-    |      ^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ++[] 1`] = `
-"SyntaxError [1:3-1:4]: Invalid increment/decrement operand
-> 1 | ++[]
-    |    ^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > ++[a] 1`] = `
-"SyntaxError [1:4-1:5]: Invalid increment/decrement operand
-> 1 | ++[a]
-    |     ^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > [...[a]++] 1`] = `
-"SyntaxError [1:7-1:9]: Invalid increment/decrement operand
-> 1 | [...[a]++]
-    |        ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > [[a]++] 1`] = `
-"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
-> 1 | [[a]++]
-    |     ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > []++ 1`] = `
-"SyntaxError [1:2-1:4]: Invalid increment/decrement operand
-> 1 | []++
-    |   ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > [{a}--] 1`] = `
-"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
-> 1 | [{a}--]
-    |     ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > [a]++ 1`] = `
-"SyntaxError [1:3-1:5]: Invalid increment/decrement operand
-> 1 | [a]++
-    |    ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > --{x} 1`] = `
-"SyntaxError [1:4-1:5]: Invalid increment/decrement operand
-> 1 | --{x}
-    |     ^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > f(...[a]++) 1`] = `
-"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
-> 1 | f(...[a]++)
-    |         ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > foo
+exports[`Expressions - Update Expressions - Update (fail) foo
 ++ 1`] = `
 "SyntaxError [2:0-2:2]: Unexpected token: 'end of source'
   1 | foo
@@ -98,7 +8,7 @@ exports[`Expressions - Update > Expressions - Update (fail) > foo
     | ^^ Unexpected token: 'end of source'"
 `;
 
-exports[`Expressions - Update > Expressions - Update (fail) > if (foo
+exports[`Expressions - Update Expressions - Update (fail) if (foo
 ++); 1`] = `
 "SyntaxError [2:0-2:2]: Expected ')'
   1 | if (foo
@@ -106,25 +16,218 @@ exports[`Expressions - Update > Expressions - Update (fail) > if (foo
     | ^^ Expected ')'"
 `;
 
-exports[`Expressions - Update > Expressions - Update (fail) > x = ++{} 1`] = `
+exports[`Expressions - Update Expressions - Update (fail) ++[] 1`] = `
+"SyntaxError [1:3-1:4]: Invalid increment/decrement operand
+> 1 | ++[]
+    |    ^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) ++([]) 1`] = `
+"SyntaxError [1:5-1:6]: Invalid increment/decrement operand
+> 1 | ++([])
+    |      ^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) (++[]) 1`] = `
+"SyntaxError [1:5-1:6]: Invalid increment/decrement operand
+> 1 | (++[])
+    |      ^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) ++[a] 1`] = `
+"SyntaxError [1:4-1:5]: Invalid increment/decrement operand
+> 1 | ++[a]
+    |     ^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) [a]++ 1`] = `
+"SyntaxError [1:3-1:5]: Invalid increment/decrement operand
+> 1 | [a]++
+    |    ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) []++ 1`] = `
+"SyntaxError [1:2-1:4]: Invalid increment/decrement operand
+> 1 | []++
+    |   ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) --{x} 1`] = `
+"SyntaxError [1:4-1:5]: Invalid increment/decrement operand
+> 1 | --{x}
+    |     ^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) x = ++{} 1`] = `
 "SyntaxError [1:7-1:8]: Invalid increment/decrement operand
 > 1 | x = ++{}
     |        ^ Invalid increment/decrement operand"
 `;
 
-exports[`Expressions - Update > Expressions - Update (fail) > x = [[a]--] 1`] = `
-"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
-> 1 | x = [[a]--]
-    |         ^^ Invalid increment/decrement operand"
-`;
-
-exports[`Expressions - Update > Expressions - Update (fail) > x = [a]-- 1`] = `
+exports[`Expressions - Update Expressions - Update (fail) x = [a]-- 1`] = `
 "SyntaxError [1:7-1:9]: Invalid increment/decrement operand
 > 1 | x = [a]--
     |        ^^ Invalid increment/decrement operand"
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > "foo"
+exports[`Expressions - Update Expressions - Update (fail) ({x}--) 1`] = `
+"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
+> 1 | ({x}--)
+    |     ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) [[a]++] 1`] = `
+"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
+> 1 | [[a]++]
+    |     ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) [{a}--] 1`] = `
+"SyntaxError [1:4-1:6]: Invalid increment/decrement operand
+> 1 | [{a}--]
+    |     ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) [...[a]++] 1`] = `
+"SyntaxError [1:7-1:9]: Invalid increment/decrement operand
+> 1 | [...[a]++]
+    |        ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) ({a: [b]++}) 1`] = `
+"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
+> 1 | ({a: [b]++})
+    |         ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) ({a: {b}--}) 1`] = `
+"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
+> 1 | ({a: {b}--})
+    |         ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) ({...[a]++}) 1`] = `
+"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
+> 1 | ({...[a]++})
+    |         ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) x = [[a]--] 1`] = `
+"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
+> 1 | x = [[a]--]
+    |         ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) f(...[a]++) 1`] = `
+"SyntaxError [1:8-1:10]: Invalid increment/decrement operand
+> 1 | f(...[a]++)
+    |         ^^ Invalid increment/decrement operand"
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) foo
+++
+bar 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "argument": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) ++
+foo; 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) foo
+++bar 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "argument": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) ++
+foo; 2`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) "foo"
 ++bar 1`] = `
 {
   "body": [
@@ -154,102 +257,7 @@ exports[`Expressions - Update > Expressions - Update (pass) > "foo"
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > ++
-foo; 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > ++
-foo; 2`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > ++a.a 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "computed": false,
-          "object": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "optional": false,
-          "property": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "type": "MemberExpression",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > ++foo 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > +a++ / 1 1`] = `
+exports[`Expressions - Update Expressions - Update (pass) +a++ / 1 1`] = `
 {
   "body": [
     {
@@ -283,86 +291,34 @@ exports[`Expressions - Update > Expressions - Update (pass) > +a++ / 1 1`] = `
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > --a.a 1`] = `
+exports[`Expressions - Update Expressions - Update (pass) a=b
+++c 1`] = `
 {
   "body": [
     {
       "expression": {
-        "argument": {
-          "computed": false,
-          "object": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "optional": false,
-          "property": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "type": "MemberExpression",
-        },
-        "operator": "--",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > a
-++
-b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "argument": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > a++
-b 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
+        "left": {
           "name": "a",
           "type": "Identifier",
         },
-        "operator": "++",
-        "prefix": false,
-        "type": "UpdateExpression",
+        "operator": "=",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "AssignmentExpression",
       },
       "type": "ExpressionStatement",
     },
     {
       "expression": {
-        "name": "b",
-        "type": "Identifier",
+        "argument": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
       },
       "type": "ExpressionStatement",
     },
@@ -372,7 +328,7 @@ b 1`] = `
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > a,b
+exports[`Expressions - Update Expressions - Update (pass) a,b
 ++c 1`] = `
 {
   "body": [
@@ -410,7 +366,66 @@ exports[`Expressions - Update > Expressions - Update (pass) > a,b
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > a.a-- 1`] = `
+exports[`Expressions - Update Expressions - Update (pass) a++
+b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": false,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) a
+++
+b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "argument": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) a.a-- 1`] = `
 {
   "body": [
     {
@@ -440,30 +455,23 @@ exports[`Expressions - Update > Expressions - Update (pass) > a.a-- 1`] = `
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > a=b
-++c 1`] = `
+exports[`Expressions - Update Expressions - Update (pass) ++a.a 1`] = `
 {
   "body": [
     {
       "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "=",
-        "right": {
-          "name": "b",
-          "type": "Identifier",
-        },
-        "type": "AssignmentExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
         "argument": {
-          "name": "c",
-          "type": "Identifier",
+          "computed": false,
+          "object": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "property": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
         },
         "operator": "++",
         "prefix": true,
@@ -477,87 +485,7 @@ exports[`Expressions - Update > Expressions - Update (pass) > a=b
 }
 `;
 
-exports[`Expressions - Update > Expressions - Update (pass) > bar++ 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "argument": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": false,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > foo
-++
-bar 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "argument": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > foo
-++bar 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "ExpressionStatement",
-    },
-    {
-      "expression": {
-        "argument": {
-          "name": "bar",
-          "type": "Identifier",
-        },
-        "operator": "++",
-        "prefix": true,
-        "type": "UpdateExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Expressions - Update > Expressions - Update (pass) > foo
+exports[`Expressions - Update Expressions - Update (pass) foo
 ++bar 2`] = `
 {
   "body": [
@@ -576,6 +504,78 @@ exports[`Expressions - Update > Expressions - Update (pass) > foo
         },
         "operator": "++",
         "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) --a.a 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "computed": false,
+          "object": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "optional": false,
+          "property": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "type": "MemberExpression",
+        },
+        "operator": "--",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) ++foo 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": true,
+        "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) bar++ 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "name": "bar",
+          "type": "Identifier",
+        },
+        "operator": "++",
+        "prefix": false,
         "type": "UpdateExpression",
       },
       "type": "ExpressionStatement",

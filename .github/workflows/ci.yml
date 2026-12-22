@@ -1,7 +1,7 @@
 # This workflow will do a clean install of node dependencies, cache/restore them, build the source code and run tests across different versions of node
 # For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
 
-name: Node.js CI
+name: Bun CI
 
 on:
   push:
@@ -18,29 +18,18 @@ concurrency:
 
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        node:
-          - '26'
-          - '24'
-          - '22'
-    name: Node.js ${{ matrix.node }}
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node }}
-          cache: 'yarn'
-          cache-dependency-path: ./package.json
+      - uses: oven-sh/setup-bun@v2
       - uses: actions/cache@v6
         with:
           path: test262/test262
           key: ${{ hashFiles('test262/test262-commit-hash') }}
-      - run: yarn
-      - run: npm run build
-      - run: npm run test
+      - run: bun i
+      - run: bun run build
+      - run: bun run coverage
       - name: Upload Coverage
         uses: codecov/codecov-action@v7
         if: github.repository == 'meriyah/meriyah'
@@ -55,16 +44,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-      - run: yarn
-      - run: npm run lint
+      - uses: oven-sh/setup-bun@v2
+      - run: bun i
+      - run: bun run check
       - name: Lint workflow files
         run: |
           bash <(curl https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
           ./actionlint -color
         shell: bash
       - name: Validate renovate config
-        run: npx --package renovate@latest renovate-config-validator
+        run: bunx --package renovate@latest renovate-config-validator
 
   preview:
     if: github.repository == 'meriyah/meriyah'
@@ -72,10 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          cache: 'yarn'
-          cache-dependency-path: ./package.json
-      - run: yarn
-      - run: npm run build
-      - run: npx pkg-pr-new publish --compact
+      - uses: oven-sh/setup-bun@v2
+      - run: bun i
+      - run: bun run build
+      - run: bunx pkg-pr-new publish --compact
