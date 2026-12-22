@@ -1,12 +1,12 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { parse } from '../../../src/meriyah.ts';
-import { pass } from '../../test-utils.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { parse } from "../../../src/meriyah.ts";
+import { pass } from "../../test-utils.ts";
 
-describe('Miscellaneous - loc', () => {
-  pass('Miscellaneous - loc (pass)', [
-    { code: '[,,x]', options: { ranges: true, loc: true } },
-    { code: '[50..foo] = x', options: { ranges: true, loc: true } },
+describe("Miscellaneous - loc", () => {
+  pass("Miscellaneous - loc (pass)", [
+    { code: "[,,x]", options: { ranges: true, loc: true } },
+    { code: "[50..foo] = x", options: { ranges: true, loc: true } },
     { code: 'a={"b":c=d}', options: { ranges: true, loc: true } },
     /*  [
             `1 -2 / 4`,
@@ -124,21 +124,21 @@ describe('Miscellaneous - loc', () => {
               ],
               "sourceType": "script"
             }], */
-    { code: 'x = {y}', options: { ranges: true, loc: true } },
-    { code: '0, [ x = y ] = [];', options: { ranges: true, loc: true } },
-    { code: 'of = 42', options: { ranges: true, loc: true } },
-    { code: 'a *= b', options: { ranges: true, loc: true } },
-    { code: '(2[x,x],x)>x', options: { ranges: true, loc: true } },
-    { code: 'a&&(b=c)&&(d=e)', options: { ranges: true, loc: true } },
-    { code: 'x = {...y, b}', options: { ranges: true, loc: true } },
-    { code: 'x = {...[a, b]}', options: { ranges: true, loc: true } },
-    { code: '[,]', options: { ranges: true, loc: true } },
+    { code: "x = {y}", options: { ranges: true, loc: true } },
+    { code: "0, [ x = y ] = [];", options: { ranges: true, loc: true } },
+    { code: "of = 42", options: { ranges: true, loc: true } },
+    { code: "a *= b", options: { ranges: true, loc: true } },
+    { code: "(2[x,x],x)>x", options: { ranges: true, loc: true } },
+    { code: "a&&(b=c)&&(d=e)", options: { ranges: true, loc: true } },
+    { code: "x = {...y, b}", options: { ranges: true, loc: true } },
+    { code: "x = {...[a, b]}", options: { ranges: true, loc: true } },
+    { code: "[,]", options: { ranges: true, loc: true } },
   ]);
 
-  it('Miscellaneous - loc (different line endings)', () => {
+  it("Miscellaneous - loc (different line endings)", () => {
     const sourceLF =
-      '// Single line comment\n// Single line comment\n// Single line comment\n// Single line comment\nfunction handleAutocomplete() {\n   var prp = this.props; // some error here\n\n   for(let xa=0; xa<100; xa++) {;}\n   }';
-    const sourceCRLF = sourceLF.replaceAll('\n', '\r\n');
+      "// Single line comment\n// Single line comment\n// Single line comment\n// Single line comment\nfunction handleAutocomplete() {\n   var prp = this.props; // some error here\n\n   for(let xa=0; xa<100; xa++) {;}\n   }";
+    const sourceCRLF = sourceLF.replaceAll("\n", "\r\n");
     t.deepEqual(
       parse(sourceLF, {
         loc: true,
@@ -151,32 +151,35 @@ describe('Miscellaneous - loc', () => {
   // A carriage return that is not directly followed by a line feed is a line
   // terminator on its own, so the line feed after it starts another line.
   for (const [source, options, line, column] of [
-    ['1\r \nb', {}, 3, 0],
-    ['1\r\t\nb', {}, 3, 0],
-    ['\r\u00a0\nb', {}, 3, 0],
-    ['1\r/*\n*/b', {}, 3, 2],
-    ['1\r\n \nb', {}, 3, 0],
-    ['1\r\r\nb', {}, 3, 0],
-    ['<a>\r \n<b/></a>', { jsx: true }, 3, 0],
-    ['<a>x\r y\n<b/></a>', { jsx: true }, 3, 0],
+    ["1\r \nb", {}, 3, 0],
+    ["1\r\t\nb", {}, 3, 0],
+    ["\r\u00a0\nb", {}, 3, 0],
+    ["1\r/*\n*/b", {}, 3, 2],
+    ["1\r\n \nb", {}, 3, 0],
+    ["1\r\r\nb", {}, 3, 0],
+    ["<a>\r \n<b/></a>", { jsx: true }, 3, 0],
+    ["<a>x\r y\n<b/></a>", { jsx: true }, 3, 0],
   ] as const) {
     it(`Miscellaneous - loc (line feed after a carriage return) ${JSON.stringify(source)}`, () => {
       const statement = parse(source, { ...options, loc: true }).body.at(-1)!;
       const node =
-        statement.type === 'ExpressionStatement' && statement.expression.type === 'JSXElement'
+        statement.type === "ExpressionStatement" &&
+        statement.expression.type === "JSXElement"
           ? statement.expression.children.at(-1)!
           : statement;
       t.deepEqual(node.loc!.start, { line, column });
     });
   }
 
-  it('Miscellaneous - loc (comment after a carriage return)', () => {
+  it("Miscellaneous - loc (comment after a carriage return)", () => {
     const comments: { loc: unknown }[] = [];
-    parse('a\r/*\n*/', {
+    parse("a\r/*\n*/", {
       onComment(_type, _value, _start, _end, loc) {
         comments.push({ loc });
       },
     });
-    t.deepEqual(comments, [{ loc: { start: { line: 2, column: 0 }, end: { line: 3, column: 2 } } }]);
+    t.deepEqual(comments, [
+      { loc: { start: { line: 2, column: 0 }, end: { line: 3, column: 2 } } },
+    ]);
   });
 });

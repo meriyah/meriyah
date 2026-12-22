@@ -1,6 +1,6 @@
-import { type Location, PropertyKind } from '../common.ts';
-import { Errors, ParseError } from '../errors.ts';
-import { type Parser } from './parser.ts';
+import { type Location, PropertyKind } from "../common.ts";
+import { Errors, ParseError } from "../errors.ts";
+import { type Parser } from "./parser.ts";
 
 // Note PrivateScope doesn't retain a scopeError
 // like Scope, because it doesn't need to.
@@ -49,7 +49,8 @@ export class PrivateScope {
     // and setter are either both static or both non-static.
     if (
       this.hasPrivateIdentifier(name) &&
-      ((value! & PropertyKind.Static) !== (focusKind & PropertyKind.Static) || value! & focusKind & PropertyKind.GetSet)
+      ((value! & PropertyKind.Static) !== (focusKind & PropertyKind.Static) ||
+        value! & focusKind & PropertyKind.GetSet)
     ) {
       // Mix of static and non-static,
       // or duplicated setter, or duplicated getter
@@ -57,7 +58,10 @@ export class PrivateScope {
     }
 
     // Merge possible Getter and Setter
-    privateIdentifiers.set(name, this.hasPrivateIdentifier(name) ? value! | focusKind : focusKind);
+    privateIdentifiers.set(
+      name,
+      this.hasPrivateIdentifier(name) ? value! | focusKind : focusKind,
+    );
   }
 
   /**

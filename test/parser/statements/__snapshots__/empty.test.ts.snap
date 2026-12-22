@@ -1,6 +1,6 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Empty > Statements - Empty (pass) > ;;;;;;;; 1`] = `
+exports[`Statements - Empty Statements - Empty (pass) ;;;;;;;; 1`] = `
 {
   "body": [
     {

@@ -1,10 +1,15 @@
-import { Chars } from '../chars.ts';
-import { Context, Flags } from '../common.ts';
-import { Errors } from '../errors.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
-import { isIDStart } from '../unicode.ts';
-import { CommentType, skipMultiLineComment, skipSingleHTMLComment, skipSingleLineComment } from './comments.ts';
+import { Chars } from "../chars.ts";
+import { Context, Flags } from "../common.ts";
+import { Errors } from "../errors.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
+import { isIDStart } from "../unicode.ts";
+import {
+  CommentType,
+  skipMultiLineComment,
+  skipSingleHTMLComment,
+  skipSingleLineComment,
+} from "./comments.ts";
 import {
   advanceChar,
   consumeLineFeed,
@@ -13,12 +18,17 @@ import {
   LexerState,
   NumberKind,
   scanNewLine,
-} from './common.ts';
-import { scanIdentifier, scanIdentifierSlowCase, scanPrivateIdentifier, scanUnicodeIdentifier } from './identifier.ts';
-import { scanNumber } from './numeric.ts';
-import { scanRegularExpression } from './regexp.ts';
-import { scanString } from './string.ts';
-import { scanTemplate } from './template.ts';
+} from "./common.ts";
+import {
+  scanIdentifier,
+  scanIdentifierSlowCase,
+  scanPrivateIdentifier,
+  scanUnicodeIdentifier,
+} from "./identifier.ts";
+import { scanNumber } from "./numeric.ts";
+import { scanRegularExpression } from "./regexp.ts";
+import { scanString } from "./string.ts";
+import { scanTemplate } from "./template.ts";
 
 /*
  * OneChar:          40,  41,  44,  58,  59,  63,  91,  93,  123, 125, 126:
@@ -179,7 +189,11 @@ export function nextToken(parser: Parser, context: Context): void {
   parser.setToken(scanSingleToken(parser, context, LexerState.None));
 }
 
-export function scanSingleToken(parser: Parser, context: Context, state: LexerState): Token {
+export function scanSingleToken(
+  parser: Parser,
+  context: Context,
+  state: LexerState,
+): Token {
   const isStartOfLine = parser.index === 0;
 
   const { source } = parser;
@@ -220,7 +234,11 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
 
         // Look for a decimal number.
         case Token.NumericLiteral:
-          return scanNumber(parser, context, NumberKind.Decimal | NumberKind.ValidBigIntKind);
+          return scanNumber(
+            parser,
+            context,
+            NumberKind.Decimal | NumberKind.ValidBigIntKind,
+          );
 
         // Look for a string literal
         case Token.StringLiteral:
@@ -239,7 +257,10 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
           return scanPrivateIdentifier(parser);
 
         case Token.WhiteSpace:
-          while (advanceChar(parser) === Chars.Space && parser.index + 1 < parser.end);
+          while (
+            advanceChar(parser) === Chars.Space &&
+            parser.index + 1 < parser.end
+          );
           break;
 
         case Token.CarriageReturn:
@@ -257,7 +278,10 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
           const ch = advanceChar(parser);
           if (parser.index < parser.end) {
             if (ch === Chars.LessThan) {
-              if (parser.index < parser.end && advanceChar(parser) === Chars.EqualSign) {
+              if (
+                parser.index < parser.end &&
+                advanceChar(parser) === Chars.EqualSign
+              ) {
                 advanceChar(parser);
                 return Token.ShiftLeftAssign;
               }
@@ -278,7 +302,14 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
               ) {
                 parser.column += 3;
                 parser.currentChar = source.charCodeAt((parser.index += 3));
-                state = skipSingleHTMLComment(parser, source, state, context, CommentType.HTMLOpen, parser.tokenStart);
+                state = skipSingleHTMLComment(
+                  parser,
+                  source,
+                  state,
+                  context,
+                  CommentType.HTMLOpen,
+                  parser.tokenStart,
+                );
                 continue;
               }
               return Token.LessThan;
@@ -340,7 +371,8 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
 
           if (ch !== Chars.Asterisk) return Token.Multiply;
 
-          if (advanceChar(parser) !== Chars.EqualSign) return Token.Exponentiation;
+          if (advanceChar(parser) !== Chars.EqualSign)
+            return Token.Exponentiation;
 
           advanceChar(parser);
 
@@ -387,9 +419,17 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
                 // First token after a hashbang line
                 (parser.getToken() === Token.EOF && parser.line > 1))
             ) {
-              if (!parser.options.webcompat) parser.report(Errors.HtmlCommentInWebCompat);
+              if (!parser.options.webcompat)
+                parser.report(Errors.HtmlCommentInWebCompat);
               advanceChar(parser);
-              state = skipSingleHTMLComment(parser, source, state, context, CommentType.HTMLClose, parser.tokenStart);
+              state = skipSingleHTMLComment(
+                parser,
+                source,
+                state,
+                context,
+                CommentType.HTMLClose,
+                parser.tokenStart,
+              );
               continue;
             }
 
@@ -411,7 +451,13 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
             const ch = parser.currentChar;
             if (ch === Chars.Slash) {
               advanceChar(parser);
-              state = skipSingleLineComment(parser, source, state, CommentType.Single, parser.tokenStart);
+              state = skipSingleLineComment(
+                parser,
+                source,
+                state,
+                CommentType.Single,
+                parser.tokenStart,
+              );
               continue;
             }
             if (ch === Chars.Asterisk) {
@@ -435,10 +481,17 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
         case Token.Period: {
           const next = advanceChar(parser);
           if (next >= Chars.Zero && next <= Chars.Nine)
-            return scanNumber(parser, context, NumberKind.Float | NumberKind.Decimal);
+            return scanNumber(
+              parser,
+              context,
+              NumberKind.Float | NumberKind.Decimal,
+            );
           if (next === Chars.Period) {
             const index = parser.index + 1;
-            if (index < parser.end && source.charCodeAt(index) === Chars.Period) {
+            if (
+              index < parser.end &&
+              source.charCodeAt(index) === Chars.Period
+            ) {
               parser.column += 2;
               parser.currentChar = source.charCodeAt((parser.index += 2));
               return Token.Ellipsis;
@@ -577,8 +630,13 @@ export function scanSingleToken(parser: Parser, context: Context, state: LexerSt
       if (merged > 0) char = merged;
 
       if (isIDStart(char)) {
-        parser.tokenValue = '';
-        return scanIdentifierSlowCase(parser, context, /* hasEscape */ 0, /* canBeKeyword */ 0);
+        parser.tokenValue = "";
+        return scanIdentifierSlowCase(
+          parser,
+          context,
+          /* hasEscape */ 0,
+          /* canBeKeyword */ 0,
+        );
       }
 
       if (isExoticECMAScriptWhitespace(char)) {

@@ -1,60 +1,340 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Statements - Continue > Declarations - Continue > () =>     continue 1`] = `
-"SyntaxError [1:10-1:18]: Unexpected token: 'continue'
-> 1 | () =>     continue
-    |           ^^^^^^^^ Unexpected token: 'continue'"
+exports[`Statements - Continue Declarations - Continue continue; 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue;
+    | ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > () => {    continue    } 1`] = `
-"SyntaxError [1:11-1:19]: Illegal continue statement
-> 1 | () => {    continue    }
-    |            ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > () => {    continue y   } 1`] = `
-"SyntaxError [1:11-1:19]: Illegal continue statement
-> 1 | () => {    continue y   }
-    |            ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > () => {    if (x) continue y   } 1`] = `
-"SyntaxError [1:18-1:26]: Illegal continue statement
-> 1 | () => {    if (x) continue y   }
-    |                   ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > () => {   { continue }   } 1`] = `
-"SyntaxError [1:12-1:20]: Illegal continue statement
-> 1 | () => {   { continue }   }
-    |             ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > { continue } 1`] = `
+exports[`Statements - Continue Declarations - Continue { continue } 1`] = `
 "SyntaxError [1:2-1:10]: Illegal continue statement
 > 1 | { continue }
     |   ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > L: with (a) M: while (1) continue L; 1`] = `
-"SyntaxError [1:34-1:35]: Label 'L' does not denote an iteration statement
-> 1 | L: with (a) M: while (1) continue L;
-    |                                   ^ Label 'L' does not denote an iteration statement"
+exports[`Statements - Continue Declarations - Continue if (x) continue; 1`] = `
+"SyntaxError [1:7-1:15]: Illegal continue statement
+> 1 | if (x) continue;
+    |        ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > L: with (a) while (1) { continue L; } 1`] = `
-"SyntaxError [1:33-1:34]: Label 'L' does not denote an iteration statement
-> 1 | L: with (a) while (1) { continue L; }
-    |                                  ^ Label 'L' does not denote an iteration statement"
+exports[`Statements - Continue Declarations - Continue continue y 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue y
+    | ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > L: with (a) while (1) continue L; 1`] = `
+exports[`Statements - Continue Declarations - Continue if (x) continue y 1`] = `
+"SyntaxError [1:7-1:15]: Illegal continue statement
+> 1 | if (x) continue y
+    |        ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    continue    } 1`] = `
+"SyntaxError [1:17-1:25]: Illegal continue statement
+> 1 | function f(){    continue    }
+    |                  ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){   { continue }   } 1`] = `
+"SyntaxError [1:18-1:26]: Illegal continue statement
+> 1 | function f(){   { continue }   }
+    |                   ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    if (x) continue   } 1`] = `
+"SyntaxError [1:24-1:32]: Illegal continue statement
+> 1 | function f(){    if (x) continue   }
+    |                         ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    continue y   } 1`] = `
+"SyntaxError [1:17-1:25]: Illegal continue statement
+> 1 | function f(){    continue y   }
+    |                  ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    if (x) continue y   } 1`] = `
+"SyntaxError [1:24-1:32]: Illegal continue statement
+> 1 | function f(){    if (x) continue y   }
+    |                         ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue () =>     continue 1`] = `
+"SyntaxError [1:10-1:18]: Unexpected token: 'continue'
+> 1 | () =>     continue
+    |           ^^^^^^^^ Unexpected token: 'continue'"
+`;
+
+exports[`Statements - Continue Declarations - Continue () => {    continue    } 1`] = `
+"SyntaxError [1:11-1:19]: Illegal continue statement
+> 1 | () => {    continue    }
+    |            ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue () => {   { continue }   } 1`] = `
+"SyntaxError [1:12-1:20]: Illegal continue statement
+> 1 | () => {   { continue }   }
+    |             ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue () => {    continue y   } 1`] = `
+"SyntaxError [1:11-1:19]: Illegal continue statement
+> 1 | () => {    continue y   }
+    |            ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue () => {    if (x) continue y   } 1`] = `
+"SyntaxError [1:18-1:26]: Illegal continue statement
+> 1 | () => {    if (x) continue y   }
+    |                   ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue while (true) { () => { continue; } } 1`] = `
+"SyntaxError [1:23-1:31]: Illegal continue statement
+> 1 | while (true) { () => { continue; } }
+    |                        ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue do { x => { continue; } } while (false) 1`] = `
+"SyntaxError [1:12-1:20]: Illegal continue statement
+> 1 | do { x => { continue; } } while (false)
+    |             ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue for (x of y) { async () => { continue; } } 1`] = `
+"SyntaxError [1:29-1:37]: Illegal continue statement
+> 1 | for (x of y) { async () => { continue; } }
+    |                              ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue for (;;) { ({ m() { continue; } }) } 1`] = `
+"SyntaxError [1:20-1:28]: Illegal continue statement
+> 1 | for (;;) { ({ m() { continue; } }) }
+    |                     ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue for (;;) { (class { m() { continue; } }) } 1`] = `
+"SyntaxError [1:26-1:34]: Illegal continue statement
+> 1 | for (;;) { (class { m() { continue; } }) }
+    |                           ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue
+    | ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue while (true) continue x; 1`] = `
+"SyntaxError [1:22-1:23]: Undefined label 'x'
+> 1 | while (true) continue x;
+    |                       ^ Undefined label 'x'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ do        if (x) continue y   ; while(true);} 1`] = `
+"SyntaxError [1:40-1:41]: Undefined label 'y'
+> 1 | function f(){ do        if (x) continue y   ; while(true);}
+    |                                         ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue do     continue y   ; while(true); 1`] = `
+"SyntaxError [1:16-1:17]: Undefined label 'y'
+> 1 | do     continue y   ; while(true);
+    |                 ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue L: with (a) while (1) continue L; 1`] = `
 "SyntaxError [1:31-1:32]: Label 'L' does not denote an iteration statement
 > 1 | L: with (a) while (1) continue L;
     |                                ^ Label 'L' does not denote an iteration statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > LABEL1 : do {
+exports[`Statements - Continue Declarations - Continue L: with (a) M: while (1) continue L; 1`] = `
+"SyntaxError [1:34-1:35]: Label 'L' does not denote an iteration statement
+> 1 | L: with (a) M: while (1) continue L;
+    |                                   ^ Label 'L' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue L: with (a) while (1) { continue L; } 1`] = `
+"SyntaxError [1:33-1:34]: Label 'L' does not denote an iteration statement
+> 1 | L: with (a) while (1) { continue L; }
+    |                                  ^ Label 'L' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue do     if (x) continue y   ; while(true); 1`] = `
+"SyntaxError [1:23-1:24]: Undefined label 'y'
+> 1 | do     if (x) continue y   ; while(true);
+    |                        ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ while (true)       if (x) continue y   } 1`] = `
+"SyntaxError [1:49-1:50]: Undefined label 'y'
+> 1 | function f(){ while (true)       if (x) continue y   }
+    |                                                  ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ for (;;)       if (x) continue y   } 1`] = `
+"SyntaxError [1:45-1:46]: Undefined label 'y'
+> 1 | function f(){ for (;;)       if (x) continue y   }
+    |                                              ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue for (;;)    continue y  1`] = `
+"SyntaxError [1:21-1:22]: Undefined label 'y'
+> 1 | for (;;)    continue y 
+    |                      ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    if (x) continue   } 2`] = `
+"SyntaxError [1:24-1:32]: Illegal continue statement
+> 1 | function f(){    if (x) continue   }
+    |                         ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    continue y   } 2`] = `
+"SyntaxError [1:17-1:25]: Illegal continue statement
+> 1 | function f(){    continue y   }
+    |                  ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){    if (x) continue y   } 2`] = `
+"SyntaxError [1:24-1:32]: Illegal continue statement
+> 1 | function f(){    if (x) continue y   }
+    |                         ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue switch (x) { case x: continue foo; } 1`] = `
+"SyntaxError [1:21-1:29]: Illegal continue statement
+> 1 | switch (x) { case x: continue foo; }
+    |                      ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue switch (x) { default: continue foo; } 1`] = `
+"SyntaxError [1:22-1:30]: Illegal continue statement
+> 1 | switch (x) { default: continue foo; }
+    |                       ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue switch (x) { case x: if (foo) {continue foo;} } 1`] = `
+"SyntaxError [1:31-1:39]: Illegal continue statement
+> 1 | switch (x) { case x: if (foo) {continue foo;} }
+    |                                ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ for (;;)       if (x) continue y   }} 1`] = `
+"SyntaxError [1:45-1:46]: Undefined label 'y'
+> 1 | function f(){ for (;;)       if (x) continue y   }}
+    |                                              ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue while (true)    if (x) continue y   } 1`] = `
+"SyntaxError [1:32-1:33]: Undefined label 'y'
+> 1 | while (true)    if (x) continue y   }
+    |                                 ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ while (true)       if (x) continue y   }} 1`] = `
+"SyntaxError [1:49-1:50]: Undefined label 'y'
+> 1 | function f(){ while (true)       if (x) continue y   }}
+    |                                                  ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue do     if (x) continue y   ; while(true); 2`] = `
+"SyntaxError [1:23-1:24]: Undefined label 'y'
+> 1 | do     if (x) continue y   ; while(true);
+    |                        ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue function f(){ do        if (x) continue y   ; while(true);} 2`] = `
+"SyntaxError [1:40-1:41]: Undefined label 'y'
+> 1 | function f(){ do        if (x) continue y   ; while(true);}
+    |                                         ^ Undefined label 'y'"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue foo 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue foo
+    | ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue; continue; 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue; continue;
+    | ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue
+continue; 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue
+    | ^^^^^^^^ Illegal continue statement
+  2 | continue;"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue foo;continue; 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue foo;continue;
+    | ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue continue foo
+continue; 1`] = `
+"SyntaxError [1:0-1:8]: Illegal continue statement
+> 1 | continue foo
+    | ^^^^^^^^ Illegal continue statement
+  2 | continue;"
+`;
+
+exports[`Statements - Continue Declarations - Continue do {  test262: {  continue test262; } } while (a) 1`] = `
+"SyntaxError [1:27-1:34]: Label 'test262' does not denote an iteration statement
+> 1 | do {  test262: {  continue test262; } } while (a)
+    |                            ^^^^^^^ Label 'test262' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue ce: while(true) { continue fapper; } 1`] = `
+"SyntaxError [1:27-1:33]: Undefined label 'fapper'
+> 1 | ce: while(true) { continue fapper; }
+    |                            ^^^^^^ Undefined label 'fapper'"
+`;
+
+exports[`Statements - Continue Declarations - Continue oop1: while (true) { loop2: function a() { continue loop2; } } 1`] = `
+"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
+    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue loop1: while (true) { loop2: function a() { continue loop1; } } 1`] = `
+"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | loop1: while (true) { loop2: function a() { continue loop1; } }
+    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue loop1: while (true) { loop1: function a() { continue loop1; } } 1`] = `
+"SyntaxError [1:27-1:28]: Label 'loop1' has already been declared
+> 1 | loop1: while (true) { loop1: function a() { continue loop1; } }
+    |                            ^ Label 'loop1' has already been declared"
+`;
+
+exports[`Statements - Continue Declarations - Continue oop1: while (true) { loop2: function a() { continue loop2; } } 2`] = `
+"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
+    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue oop1: while (true) { loop2: function a() { continue loop2; } } 3`] = `
+"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
+    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue oop1: while (true) { loop2: function a() { continue loop2; } } 4`] = `
+"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
+> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
+    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue LABEL1 : do {
 x++;
 (function(){continue LABEL1;})();
 y++;
@@ -68,349 +348,7 @@ y++;
   5 | } while(0);"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > a: { b: for (;;) { continue a; } } 1`] = `
-"SyntaxError [1:28-1:29]: Label 'a' does not denote an iteration statement
-> 1 | a: { b: for (;;) { continue a; } }
-    |                             ^ Label 'a' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > a: { for (;;) { continue a; } } 1`] = `
-"SyntaxError [1:25-1:26]: Label 'a' does not denote an iteration statement
-> 1 | a: { for (;;) { continue a; } }
-    |                          ^ Label 'a' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > a: for (;;) { b: { for (;;) continue b; } } 1`] = `
-"SyntaxError [1:37-1:38]: Label 'b' does not denote an iteration statement
-> 1 | a: for (;;) { b: { for (;;) continue b; } }
-    |                                      ^ Label 'b' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > a: if (x) for (;;) { continue a; } 1`] = `
-"SyntaxError [1:30-1:31]: Label 'a' does not denote an iteration statement
-> 1 | a: if (x) for (;;) { continue a; }
-    |                               ^ Label 'a' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > a: switch (x) { default: for (;;) continue a; } 1`] = `
-"SyntaxError [1:43-1:44]: Label 'a' does not denote an iteration statement
-> 1 | a: switch (x) { default: for (;;) continue a; }
-    |                                            ^ Label 'a' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > a: try { for (;;) continue a; } finally {} 1`] = `
-"SyntaxError [1:27-1:28]: Label 'a' does not denote an iteration statement
-> 1 | a: try { for (;;) continue a; } finally {}
-    |                            ^ Label 'a' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > ce: while(true) { continue fapper; } 1`] = `
-"SyntaxError [1:27-1:33]: Undefined label 'fapper'
-> 1 | ce: while(true) { continue fapper; }
-    |                            ^^^^^^ Undefined label 'fapper'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue
-continue; 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue
-    | ^^^^^^^^ Illegal continue statement
-  2 | continue;"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue foo
-continue; 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue foo
-    | ^^^^^^^^ Illegal continue statement
-  2 | continue;"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue foo 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue foo
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue foo;continue; 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue foo;continue;
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue y 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue y
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue; 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue;
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > continue; continue; 1`] = `
-"SyntaxError [1:0-1:8]: Illegal continue statement
-> 1 | continue; continue;
-    | ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > do     continue y   ; while(true); 1`] = `
-"SyntaxError [1:16-1:17]: Undefined label 'y'
-> 1 | do     continue y   ; while(true);
-    |                 ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > do     if (x) continue y   ; while(true); 1`] = `
-"SyntaxError [1:23-1:24]: Undefined label 'y'
-> 1 | do     if (x) continue y   ; while(true);
-    |                        ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > do     if (x) continue y   ; while(true); 2`] = `
-"SyntaxError [1:23-1:24]: Undefined label 'y'
-> 1 | do     if (x) continue y   ; while(true);
-    |                        ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > do {  test262: {  continue test262; } } while (a) 1`] = `
-"SyntaxError [1:27-1:34]: Label 'test262' does not denote an iteration statement
-> 1 | do {  test262: {  continue test262; } } while (a)
-    |                            ^^^^^^^ Label 'test262' does not denote an iteration statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > do { x => { continue; } } while (false) 1`] = `
-"SyntaxError [1:12-1:20]: Illegal continue statement
-> 1 | do { x => { continue; } } while (false)
-    |             ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > for (;;)    continue y  1`] = `
-"SyntaxError [1:21-1:22]: Undefined label 'y'
-> 1 | for (;;)    continue y 
-    |                      ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > for (;;) { ({ m() { continue; } }) } 1`] = `
-"SyntaxError [1:20-1:28]: Illegal continue statement
-> 1 | for (;;) { ({ m() { continue; } }) }
-    |                     ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > for (;;) { (class { m() { continue; } }) } 1`] = `
-"SyntaxError [1:26-1:34]: Illegal continue statement
-> 1 | for (;;) { (class { m() { continue; } }) }
-    |                           ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > for (x of y) { async () => { continue; } } 1`] = `
-"SyntaxError [1:29-1:37]: Illegal continue statement
-> 1 | for (x of y) { async () => { continue; } }
-    |                              ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    continue    } 1`] = `
-"SyntaxError [1:17-1:25]: Illegal continue statement
-> 1 | function f(){    continue    }
-    |                  ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    continue y   } 1`] = `
-"SyntaxError [1:17-1:25]: Illegal continue statement
-> 1 | function f(){    continue y   }
-    |                  ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    continue y   } 2`] = `
-"SyntaxError [1:17-1:25]: Illegal continue statement
-> 1 | function f(){    continue y   }
-    |                  ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    if (x) continue   } 1`] = `
-"SyntaxError [1:24-1:32]: Illegal continue statement
-> 1 | function f(){    if (x) continue   }
-    |                         ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    if (x) continue   } 2`] = `
-"SyntaxError [1:24-1:32]: Illegal continue statement
-> 1 | function f(){    if (x) continue   }
-    |                         ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    if (x) continue y   } 1`] = `
-"SyntaxError [1:24-1:32]: Illegal continue statement
-> 1 | function f(){    if (x) continue y   }
-    |                         ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){    if (x) continue y   } 2`] = `
-"SyntaxError [1:24-1:32]: Illegal continue statement
-> 1 | function f(){    if (x) continue y   }
-    |                         ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){   { continue }   } 1`] = `
-"SyntaxError [1:18-1:26]: Illegal continue statement
-> 1 | function f(){   { continue }   }
-    |                   ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ do        if (x) continue y   ; while(true);} 1`] = `
-"SyntaxError [1:40-1:41]: Undefined label 'y'
-> 1 | function f(){ do        if (x) continue y   ; while(true);}
-    |                                         ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ do        if (x) continue y   ; while(true);} 2`] = `
-"SyntaxError [1:40-1:41]: Undefined label 'y'
-> 1 | function f(){ do        if (x) continue y   ; while(true);}
-    |                                         ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ for (;;)       if (x) continue y   } 1`] = `
-"SyntaxError [1:45-1:46]: Undefined label 'y'
-> 1 | function f(){ for (;;)       if (x) continue y   }
-    |                                              ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ for (;;)       if (x) continue y   }} 1`] = `
-"SyntaxError [1:45-1:46]: Undefined label 'y'
-> 1 | function f(){ for (;;)       if (x) continue y   }}
-    |                                              ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ while (true)       if (x) continue y   } 1`] = `
-"SyntaxError [1:49-1:50]: Undefined label 'y'
-> 1 | function f(){ while (true)       if (x) continue y   }
-    |                                                  ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > function f(){ while (true)       if (x) continue y   }} 1`] = `
-"SyntaxError [1:49-1:50]: Undefined label 'y'
-> 1 | function f(){ while (true)       if (x) continue y   }}
-    |                                                  ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > if (x) continue y 1`] = `
-"SyntaxError [1:7-1:15]: Illegal continue statement
-> 1 | if (x) continue y
-    |        ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > if (x) continue; 1`] = `
-"SyntaxError [1:7-1:15]: Illegal continue statement
-> 1 | if (x) continue;
-    |        ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > label: {
-  for ( ;; ) {
-    continue label;
-  }
-} 1`] = `
-"SyntaxError [3:13-3:18]: Label 'label' does not denote an iteration statement
-  1 | label: {
-  2 |   for ( ;; ) {
-> 3 |     continue label;
-    |              ^^^^^ Label 'label' does not denote an iteration statement
-  4 |   }
-  5 | }"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > loop1: while (true) { loop1: function a() { continue loop1; } } 1`] = `
-"SyntaxError [1:27-1:28]: Label 'loop1' has already been declared
-> 1 | loop1: while (true) { loop1: function a() { continue loop1; } }
-    |                            ^ Label 'loop1' has already been declared"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > loop1: while (true) { loop2: function a() { continue loop1; } } 1`] = `
-"SyntaxError [1:29-1:37]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | loop1: while (true) { loop2: function a() { continue loop1; } }
-    |                              ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > oop1: while (true) { loop2: function a() { continue loop2; } } 1`] = `
-"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
-    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > oop1: while (true) { loop2: function a() { continue loop2; } } 2`] = `
-"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
-    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > oop1: while (true) { loop2: function a() { continue loop2; } } 3`] = `
-"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
-    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > oop1: while (true) { loop2: function a() { continue loop2; } } 4`] = `
-"SyntaxError [1:28-1:36]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
-> 1 | oop1: while (true) { loop2: function a() { continue loop2; } }
-    |                             ^^^^^^^^ Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x) { case x: continue foo; } 1`] = `
-"SyntaxError [1:21-1:29]: Illegal continue statement
-> 1 | switch (x) { case x: continue foo; }
-    |                      ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x) { case x: if (foo) {continue foo;} } 1`] = `
-"SyntaxError [1:31-1:39]: Illegal continue statement
-> 1 | switch (x) { case x: if (foo) {continue foo;} }
-    |                                ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x) { default: continue foo; } 1`] = `
-"SyntaxError [1:22-1:30]: Illegal continue statement
-> 1 | switch (x) { default: continue foo; }
-    |                       ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x){ case z:    { continue }  } 1`] = `
-"SyntaxError [1:25-1:33]: Illegal continue statement
-> 1 | switch (x){ case z:    { continue }  }
-    |                          ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x){ case z:    continue   } 1`] = `
-"SyntaxError [1:23-1:31]: Illegal continue statement
-> 1 | switch (x){ case z:    continue   }
-    |                        ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x){ case z:    continue y   } 1`] = `
-"SyntaxError [1:23-1:31]: Illegal continue statement
-> 1 | switch (x){ case z:    continue y   }
-    |                        ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x){ case z:    if (x) continue   } 1`] = `
-"SyntaxError [1:30-1:38]: Illegal continue statement
-> 1 | switch (x){ case z:    if (x) continue   }
-    |                               ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > switch (x){ case z:    if (x) continue y   } 1`] = `
-"SyntaxError [1:30-1:38]: Illegal continue statement
-> 1 | switch (x){ case z:    if (x) continue y   }
-    |                               ^^^^^^^^ Illegal continue statement"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > try{
+exports[`Statements - Continue Declarations - Continue try{
 LABEL1 : do {
   x++;
   throw "gonna leave it";
@@ -434,7 +372,7 @@ LABEL2 : do {
   12 |   y++;"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > try{
+exports[`Statements - Continue Declarations - Continue try{
 LABEL1 : do {
   x++;
   throw "gonna leave it";
@@ -458,25 +396,414 @@ LABEL2 : do {
   12 |   y++;"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > while (true)    if (x) continue y   } 1`] = `
-"SyntaxError [1:32-1:33]: Undefined label 'y'
-> 1 | while (true)    if (x) continue y   }
-    |                                 ^ Undefined label 'y'"
-`;
-
-exports[`Statements - Continue > Declarations - Continue > while (true) { () => { continue; } } 1`] = `
+exports[`Statements - Continue Declarations - Continue switch (x){ case z:    continue   } 1`] = `
 "SyntaxError [1:23-1:31]: Illegal continue statement
-> 1 | while (true) { () => { continue; } }
+> 1 | switch (x){ case z:    continue   }
     |                        ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Declarations - Continue > while (true) continue x; 1`] = `
-"SyntaxError [1:22-1:23]: Undefined label 'x'
-> 1 | while (true) continue x;
-    |                       ^ Undefined label 'x'"
+exports[`Statements - Continue Declarations - Continue switch (x){ case z:    { continue }  } 1`] = `
+"SyntaxError [1:25-1:33]: Illegal continue statement
+> 1 | switch (x){ case z:    { continue }  }
+    |                          ^^^^^^^^ Illegal continue statement"
 `;
 
-exports[`Statements - Continue > Statements - Continue > () => { do        if (x) continue   ; while(true);} 1`] = `
+exports[`Statements - Continue Declarations - Continue switch (x){ case z:    if (x) continue   } 1`] = `
+"SyntaxError [1:30-1:38]: Illegal continue statement
+> 1 | switch (x){ case z:    if (x) continue   }
+    |                               ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue switch (x){ case z:    continue y   } 1`] = `
+"SyntaxError [1:23-1:31]: Illegal continue statement
+> 1 | switch (x){ case z:    continue y   }
+    |                        ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue switch (x){ case z:    if (x) continue y   } 1`] = `
+"SyntaxError [1:30-1:38]: Illegal continue statement
+> 1 | switch (x){ case z:    if (x) continue y   }
+    |                               ^^^^^^^^ Illegal continue statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: { for (;;) { continue a; } } 1`] = `
+"SyntaxError [1:25-1:26]: Label 'a' does not denote an iteration statement
+> 1 | a: { for (;;) { continue a; } }
+    |                          ^ Label 'a' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: { b: for (;;) { continue a; } } 1`] = `
+"SyntaxError [1:28-1:29]: Label 'a' does not denote an iteration statement
+> 1 | a: { b: for (;;) { continue a; } }
+    |                             ^ Label 'a' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: if (x) for (;;) { continue a; } 1`] = `
+"SyntaxError [1:30-1:31]: Label 'a' does not denote an iteration statement
+> 1 | a: if (x) for (;;) { continue a; }
+    |                               ^ Label 'a' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: switch (x) { default: for (;;) continue a; } 1`] = `
+"SyntaxError [1:43-1:44]: Label 'a' does not denote an iteration statement
+> 1 | a: switch (x) { default: for (;;) continue a; }
+    |                                            ^ Label 'a' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: try { for (;;) continue a; } finally {} 1`] = `
+"SyntaxError [1:27-1:28]: Label 'a' does not denote an iteration statement
+> 1 | a: try { for (;;) continue a; } finally {}
+    |                            ^ Label 'a' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue a: for (;;) { b: { for (;;) continue b; } } 1`] = `
+"SyntaxError [1:37-1:38]: Label 'b' does not denote an iteration statement
+> 1 | a: for (;;) { b: { for (;;) continue b; } }
+    |                                      ^ Label 'b' does not denote an iteration statement"
+`;
+
+exports[`Statements - Continue Declarations - Continue label: {
+  for ( ;; ) {
+    continue label;
+  }
+} 1`] = `
+"SyntaxError [3:13-3:18]: Label 'label' does not denote an iteration statement
+  1 | label: {
+  2 |   for ( ;; ) {
+> 3 |     continue label;
+    |              ^^^^^ Label 'label' does not denote an iteration statement
+  4 |   }
+  5 | }"
+`;
+
+exports[`Statements - Continue Statements - Continue while (x) continue 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "label": null,
+        "type": "ContinueStatement",
+      },
+      "test": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "type": "WhileStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue L: with (a) while (1) break L; 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": {
+            "label": {
+              "name": "L",
+              "type": "Identifier",
+            },
+            "type": "BreakStatement",
+          },
+          "test": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "type": "WhileStatement",
+        },
+        "object": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "type": "WithStatement",
+      },
+      "label": {
+        "name": "L",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue M: while (1) with (a) continue M; 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": {
+            "label": {
+              "name": "M",
+              "type": "Identifier",
+            },
+            "type": "ContinueStatement",
+          },
+          "object": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "type": "WithStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "M",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue do continue; while(foo); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "label": null,
+        "type": "ContinueStatement",
+      },
+      "test": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "DoWhileStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue foo: do continue foo; while(foo); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "label": {
+            "name": "foo",
+            "type": "Identifier",
+          },
+          "type": "ContinueStatement",
+        },
+        "test": {
+          "name": "foo",
+          "type": "Identifier",
+        },
+        "type": "DoWhileStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue __proto__: while (true) { continue __proto__; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "label": {
+                "name": "__proto__",
+                "type": "Identifier",
+              },
+              "type": "ContinueStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "__proto__",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue a: do continue a; while(1); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "label": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "type": "ContinueStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "type": "DoWhileStatement",
+      },
+      "label": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue a: while (0) { continue \r b; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "label": null,
+              "type": "ContinueStatement",
+            },
+            {
+              "expression": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": 0,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue a: while (0) { continue /*
+*/ b; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "label": null,
+              "type": "ContinueStatement",
+            },
+            {
+              "expression": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": 0,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue a: while (0) { continue /*\u2029*/ b; } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "body": [
+            {
+              "label": null,
+              "type": "ContinueStatement",
+            },
+            {
+              "expression": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": 0,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue () => { do        if (x) continue   ; while(true);} 1`] = `
 {
   "body": [
     {
@@ -519,7 +846,157 @@ exports[`Statements - Continue > Statements - Continue > () => { do        if (x
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > __proto__: while (true) { continue __proto__; } 1`] = `
+exports[`Statements - Continue Statements - Continue for (;;)  {  continue   } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "label": null,
+            "type": "ContinueStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "init": null,
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue for (;;)  { if (x) continue   } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "alternate": null,
+            "consequent": {
+              "label": null,
+              "type": "ContinueStatement",
+            },
+            "test": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "type": "IfStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "init": null,
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue function f(){ for (;;)  {     continue    }} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "body": {
+              "body": [
+                {
+                  "label": null,
+                  "type": "ContinueStatement",
+                },
+              ],
+              "type": "BlockStatement",
+            },
+            "init": null,
+            "test": null,
+            "type": "ForStatement",
+            "update": null,
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue while (true) {  continue   } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "label": null,
+            "type": "ContinueStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "test": {
+        "type": "Literal",
+        "value": true,
+      },
+      "type": "WhileStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue foo: while(true)continue foo; 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": {
+          "label": {
+            "name": "foo",
+            "type": "Identifier",
+          },
+          "type": "ContinueStatement",
+        },
+        "test": {
+          "type": "Literal",
+          "value": true,
+        },
+        "type": "WhileStatement",
+      },
+      "label": {
+        "name": "foo",
+        "type": "Identifier",
+      },
+      "type": "LabeledStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - Continue Statements - Continue foo: while (true) { if (x) continue foo; } 1`] = `
 {
   "body": [
     {
@@ -527,11 +1004,19 @@ exports[`Statements - Continue > Statements - Continue > __proto__: while (true)
         "body": {
           "body": [
             {
-              "label": {
-                "name": "__proto__",
+              "alternate": null,
+              "consequent": {
+                "label": {
+                  "name": "foo",
+                  "type": "Identifier",
+                },
+                "type": "ContinueStatement",
+              },
+              "test": {
+                "name": "x",
                 "type": "Identifier",
               },
-              "type": "ContinueStatement",
+              "type": "IfStatement",
             },
           ],
           "type": "BlockStatement",
@@ -543,7 +1028,7 @@ exports[`Statements - Continue > Statements - Continue > __proto__: while (true)
         "type": "WhileStatement",
       },
       "label": {
-        "name": "__proto__",
+        "name": "foo",
         "type": "Identifier",
       },
       "type": "LabeledStatement",
@@ -554,81 +1039,7 @@ exports[`Statements - Continue > Statements - Continue > __proto__: while (true)
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > L: with (a) while (1) break L; 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": {
-            "label": {
-              "name": "L",
-              "type": "Identifier",
-            },
-            "type": "BreakStatement",
-          },
-          "test": {
-            "type": "Literal",
-            "value": 1,
-          },
-          "type": "WhileStatement",
-        },
-        "object": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "type": "WithStatement",
-      },
-      "label": {
-        "name": "L",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > M: while (1) with (a) continue M; 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": {
-            "label": {
-              "name": "M",
-              "type": "Identifier",
-            },
-            "type": "ContinueStatement",
-          },
-          "object": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "type": "WithStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": 1,
-        },
-        "type": "WhileStatement",
-      },
-      "label": {
-        "name": "M",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > a: b: for (;;) { continue a; } 1`] = `
+exports[`Statements - Continue Statements - Continue a: b: for (;;) { continue a; } 1`] = `
 {
   "body": [
     {
@@ -669,37 +1080,7 @@ exports[`Statements - Continue > Statements - Continue > a: b: for (;;) { contin
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > a: do continue a; while(1); 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "label": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "type": "ContinueStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": 1,
-        },
-        "type": "DoWhileStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > a: for (;;) { for (;;) continue a; } 1`] = `
+exports[`Statements - Continue Statements - Continue a: for (;;) { for (;;) continue a; } 1`] = `
 {
   "body": [
     {
@@ -739,59 +1120,7 @@ exports[`Statements - Continue > Statements - Continue > a: for (;;) { for (;;) 
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > a: for (;;) { switch (x) { case 1: continue a; } } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "cases": [
-                {
-                  "consequent": [
-                    {
-                      "label": {
-                        "name": "a",
-                        "type": "Identifier",
-                      },
-                      "type": "ContinueStatement",
-                    },
-                  ],
-                  "test": {
-                    "type": "Literal",
-                    "value": 1,
-                  },
-                  "type": "SwitchCase",
-                },
-              ],
-              "discriminant": {
-                "name": "x",
-                "type": "Identifier",
-              },
-              "type": "SwitchStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "init": null,
-        "test": null,
-        "type": "ForStatement",
-        "update": null,
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > a: for (;;) b: for (;;) continue b; 1`] = `
+exports[`Statements - Continue Statements - Continue a: for (;;) b: for (;;) continue b; 1`] = `
 {
   "body": [
     {
@@ -833,39 +1162,39 @@ exports[`Statements - Continue > Statements - Continue > a: for (;;) b: for (;;)
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > a: while (0) { continue /*
-*/ b; } 1`] = `
+exports[`Statements - Continue Statements - Continue for (;;) { a: for (;;) continue a; } 1`] = `
 {
   "body": [
     {
       "body": {
-        "body": {
-          "body": [
-            {
-              "label": null,
-              "type": "ContinueStatement",
-            },
-            {
-              "expression": {
-                "name": "b",
-                "type": "Identifier",
+        "body": [
+          {
+            "body": {
+              "body": {
+                "label": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "type": "ContinueStatement",
               },
-              "type": "ExpressionStatement",
+              "init": null,
+              "test": null,
+              "type": "ForStatement",
+              "update": null,
             },
-          ],
-          "type": "BlockStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": 0,
-        },
-        "type": "WhileStatement",
+            "label": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "type": "LabeledStatement",
+          },
+        ],
+        "type": "BlockStatement",
       },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
+      "init": null,
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
     },
   ],
   "sourceType": "script",
@@ -873,85 +1202,7 @@ exports[`Statements - Continue > Statements - Continue > a: while (0) { continue
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > a: while (0) { continue /* */ b; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "label": null,
-              "type": "ContinueStatement",
-            },
-            {
-              "expression": {
-                "name": "b",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": 0,
-        },
-        "type": "WhileStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > a: while (0) { continue ␍␊ b; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "body": [
-            {
-              "label": null,
-              "type": "ContinueStatement",
-            },
-            {
-              "expression": {
-                "name": "b",
-                "type": "Identifier",
-              },
-              "type": "ExpressionStatement",
-            },
-          ],
-          "type": "BlockStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": 0,
-        },
-        "type": "WhileStatement",
-      },
-      "label": {
-        "name": "a",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > a: while (x) { b: { continue a; } } 1`] = `
+exports[`Statements - Continue Statements - Continue a: while (x) { b: { continue a; } } 1`] = `
 {
   "body": [
     {
@@ -998,57 +1249,7 @@ exports[`Statements - Continue > Statements - Continue > a: while (x) { b: { con
 }
 `;
 
-exports[`Statements - Continue > Statements - Continue > do continue; while(foo); 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "label": null,
-        "type": "ContinueStatement",
-      },
-      "test": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "DoWhileStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > foo: do continue foo; while(foo); 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "label": {
-            "name": "foo",
-            "type": "Identifier",
-          },
-          "type": "ContinueStatement",
-        },
-        "test": {
-          "name": "foo",
-          "type": "Identifier",
-        },
-        "type": "DoWhileStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > foo: while (true) { if (x) continue foo; } 1`] = `
+exports[`Statements - Continue Statements - Continue a: for (;;) { switch (x) { case 1: continue a; } } 1`] = `
 {
   "body": [
     {
@@ -1056,244 +1257,43 @@ exports[`Statements - Continue > Statements - Continue > foo: while (true) { if 
         "body": {
           "body": [
             {
-              "alternate": null,
-              "consequent": {
-                "label": {
-                  "name": "foo",
-                  "type": "Identifier",
+              "cases": [
+                {
+                  "consequent": [
+                    {
+                      "label": {
+                        "name": "a",
+                        "type": "Identifier",
+                      },
+                      "type": "ContinueStatement",
+                    },
+                  ],
+                  "test": {
+                    "type": "Literal",
+                    "value": 1,
+                  },
+                  "type": "SwitchCase",
                 },
-                "type": "ContinueStatement",
-              },
-              "test": {
+              ],
+              "discriminant": {
                 "name": "x",
                 "type": "Identifier",
               },
-              "type": "IfStatement",
+              "type": "SwitchStatement",
             },
           ],
           "type": "BlockStatement",
         },
-        "test": {
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "WhileStatement",
+        "init": null,
+        "test": null,
+        "type": "ForStatement",
+        "update": null,
       },
       "label": {
-        "name": "foo",
+        "name": "a",
         "type": "Identifier",
       },
       "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > foo: while(true)continue foo; 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": {
-          "label": {
-            "name": "foo",
-            "type": "Identifier",
-          },
-          "type": "ContinueStatement",
-        },
-        "test": {
-          "type": "Literal",
-          "value": true,
-        },
-        "type": "WhileStatement",
-      },
-      "label": {
-        "name": "foo",
-        "type": "Identifier",
-      },
-      "type": "LabeledStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > for (;;)  {  continue   } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "label": null,
-            "type": "ContinueStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "init": null,
-      "test": null,
-      "type": "ForStatement",
-      "update": null,
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > for (;;)  { if (x) continue   } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "alternate": null,
-            "consequent": {
-              "label": null,
-              "type": "ContinueStatement",
-            },
-            "test": {
-              "name": "x",
-              "type": "Identifier",
-            },
-            "type": "IfStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "init": null,
-      "test": null,
-      "type": "ForStatement",
-      "update": null,
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > for (;;) { a: for (;;) continue a; } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "body": {
-              "body": {
-                "label": {
-                  "name": "a",
-                  "type": "Identifier",
-                },
-                "type": "ContinueStatement",
-              },
-              "init": null,
-              "test": null,
-              "type": "ForStatement",
-              "update": null,
-            },
-            "label": {
-              "name": "a",
-              "type": "Identifier",
-            },
-            "type": "LabeledStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "init": null,
-      "test": null,
-      "type": "ForStatement",
-      "update": null,
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > function f(){ for (;;)  {     continue    }} 1`] = `
-{
-  "body": [
-    {
-      "async": false,
-      "body": {
-        "body": [
-          {
-            "body": {
-              "body": [
-                {
-                  "label": null,
-                  "type": "ContinueStatement",
-                },
-              ],
-              "type": "BlockStatement",
-            },
-            "init": null,
-            "test": null,
-            "type": "ForStatement",
-            "update": null,
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "generator": false,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > while (true) {  continue   } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "label": null,
-            "type": "ContinueStatement",
-          },
-        ],
-        "type": "BlockStatement",
-      },
-      "test": {
-        "type": "Literal",
-        "value": true,
-      },
-      "type": "WhileStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Statements - Continue > Statements - Continue > while (x) continue 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "label": null,
-        "type": "ContinueStatement",
-      },
-      "test": {
-        "name": "x",
-        "type": "Identifier",
-      },
-      "type": "WhileStatement",
     },
   ],
   "sourceType": "script",

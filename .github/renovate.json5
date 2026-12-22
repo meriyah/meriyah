@@ -1,45 +1,22 @@
 {
-  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
   dependencyDashboardApproval: true,
-  rangeStrategy: 'bump',
+  rangeStrategy: "bump",
   packageRules: [
     {
-      groupName: 'non-major dev-dependencies',
-      matchDepTypes: ['devDependencies'],
-      matchUpdateTypes: ['minor', 'patch'],
-      matchPackageNames: ['!acorn', '!prettier', '!@unicode/unicode-*'],
+      groupName: "non-major dev-dependencies",
+      matchDepTypes: ["devDependencies"],
+      matchUpdateTypes: ["minor", "patch"],
+      matchPackageNames: ["!acorn", "!@unicode/unicode-*"],
     },
     {
-      groupName: 'GitHub Actions',
-      matchManagers: ['github-actions'],
+      groupName: "GitHub Actions",
+      matchManagers: ["github-actions"],
     },
     {
-      groupName: 'Vitest',
-      matchPackageNames: ['vitest', '@vitest/*', 'vite'],
-    },
-    {
-      groupName: 'Acorn',
-      matchPackageNames: ['acorn', 'acorn-jsx'],
-    },
-    {
-      groupName: 'Rollup',
-      matchPackageNames: ['rollup', '@rollup/*'],
-    },
-    {
-      groupName: 'ESLint related dependencies',
-      matchPackageNames: [
-        'eslint',
-        '@eslint/*',
-        '@stylistic/eslint-plugin',
-        'globals',
-        'eslint-import-resolver-typescript',
-        'eslint-plugin-import-x',
-        'eslint-plugin-n',
-        'eslint-plugin-simple-import-sort',
-        'eslint-plugin-unicorn',
-        'typescript-eslint',
-      ],
+      groupName: "Acorn",
+      matchPackageNames: ["acorn", "acorn-jsx"],
     },
   ],
-  ignoreDeps: ['node'],
+  ignoreDeps: ["node"],
 }

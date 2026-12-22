@@ -1,144 +1,120 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > ({a:let??foo} = 0); 1`] = `
-"SyntaxError [1:4-1:12]: Invalid left-hand side in assignment
-> 1 | ({a:let??foo} = 0);
-    |     ^^^^^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > [a ?? b, c] = f(() => {  });  1`] = `
-"SyntaxError [1:1-1:7]: Invalid left-hand side in assignment
-> 1 | [a ?? b, c] = f(() => {  }); 
-    |  ^^^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; });  1`] = `
-"SyntaxError [1:4-1:10]: Invalid left-hand side in assignment
-> 1 | [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; }); 
-    |     ^^^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 && 1 ?? 2 1`] = `
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) c && d ?? e 1`] = `
 "SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 0 && 1 ?? 2
+> 1 | c && d ?? e
     |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
 `;
 
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 && 1 ?? 2 2`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 0 && 1 ?? 2
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 ?? 1 && 2 1`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 0 ?? 1 && 2
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 ?? 1 && 2 2`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 0 ?? 1 && 2
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 0 ?? 1 || 2 1`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 0 ?? 1 || 2
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > 3 ?? 2 ** 1 % 0 / 9 * 8 - 7 + 6 >>> 5 >> 4 << 3 >= 2 <= 1 > 0 < 9 !== 8 === 7 != 6 == 5 & 4 ^ 3 | 2 && 1 || 0 1`] = `
-"SyntaxError [1:100-1:102]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | 3 ?? 2 ** 1 % 0 / 9 * 8 - 7 + 6 >>> 5 >> 4 << 3 >= 2 <= 1 > 0 < 9 !== 8 === 7 != 6 == 5 & 4 ^ 3 | 2 && 1 || 0
-    |                                                                                                     ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a ?? b || c 1`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | a ?? b || c
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a || b ?? c 1`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | a || b ?? c
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a.??(nil).b.c.d.??(null) 1`] = `
-"SyntaxError [1:2-1:4]: Dot property must be an identifier
-> 1 | a.??(nil).b.c.d.??(null)
-    |   ^^ Dot property must be an identifier"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a??x = (true?.(123)) 1`] = `
-"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
-> 1 | a??x = (true?.(123))
-    | ^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > a??x = true?.(123) 1`] = `
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) a??x = true?.(123) 1`] = `
 "SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
 > 1 | a??x = true?.(123)
     | ^^^^ Invalid left-hand side in assignment"
 `;
 
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > c && d ?? e 1`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | c && d ?? e
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) a??x = (true?.(123)) 1`] = `
+"SyntaxError [1:0-1:4]: Invalid left-hand side in assignment
+> 1 | a??x = (true?.(123))
+    | ^^^^ Invalid left-hand side in assignment"
 `;
 
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > c && d ?? e 2`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | c && d ?? e
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) ({a:let??foo} = 0); 1`] = `
+"SyntaxError [1:4-1:12]: Invalid left-hand side in assignment
+> 1 | ({a:let??foo} = 0);
+    |     ^^^^^^^^ Invalid left-hand side in assignment"
 `;
 
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > c && d ?? e 3`] = `
-"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | c && d ?? e
-    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > e ?? f ?? g || h; 1`] = `
-"SyntaxError [1:12-1:14]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
-> 1 | e ?? f ?? g || h;
-    |             ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
-`;
-
-exports[`Nullish Coalescing > Expressions - Nullish Coalescing (fail) > obj.??(defObj) 1`] = `
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) obj.??(defObj) 1`] = `
 "SyntaxError [1:4-1:6]: Dot property must be an identifier
 > 1 | obj.??(defObj)
     |     ^^ Dot property must be an identifier"
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > 'hi' ?? 3 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "type": "Literal",
-          "value": "hi",
-        },
-        "operator": "??",
-        "right": {
-          "type": "Literal",
-          "value": 3,
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) [a ?? b, c] = f(() => {  });  1`] = `
+"SyntaxError [1:1-1:7]: Invalid left-hand side in assignment
+> 1 | [a ?? b, c] = f(() => {  }); 
+    |  ^^^^^^ Invalid left-hand side in assignment"
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > ({ x: 'hi' } ?? 3).x 1`] = `
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; });  1`] = `
+"SyntaxError [1:4-1:10]: Invalid left-hand side in assignment
+> 1 | [a, x ?? z] = f(() => { [a, b.c] = [d.e, (f.g) = h]; }); 
+    |     ^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) a.??(nil).b.c.d.??(null) 1`] = `
+"SyntaxError [1:2-1:4]: Dot property must be an identifier
+> 1 | a.??(nil).b.c.d.??(null)
+    |   ^^ Dot property must be an identifier"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) c && d ?? e 2`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | c && d ?? e
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 0 && 1 ?? 2 1`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 0 && 1 ?? 2
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 0 && 1 ?? 2 2`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 0 && 1 ?? 2
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 0 ?? 1 || 2 1`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 0 ?? 1 || 2
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 0 ?? 1 && 2 1`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 0 ?? 1 && 2
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) a ?? b || c 1`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | a ?? b || c
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) a || b ?? c 1`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | a || b ?? c
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 0 ?? 1 && 2 2`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 0 ?? 1 && 2
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) 3 ?? 2 ** 1 % 0 / 9 * 8 - 7 + 6 >>> 5 >> 4 << 3 >= 2 <= 1 > 0 < 9 !== 8 === 7 != 6 == 5 & 4 ^ 3 | 2 && 1 || 0 1`] = `
+"SyntaxError [1:100-1:102]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | 3 ?? 2 ** 1 % 0 / 9 * 8 - 7 + 6 >>> 5 >> 4 << 3 >= 2 <= 1 > 0 < 9 !== 8 === 7 != 6 == 5 & 4 ^ 3 | 2 && 1 || 0
+    |                                                                                                     ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) e ?? f ?? g || h; 1`] = `
+"SyntaxError [1:12-1:14]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | e ?? f ?? g || h;
+    |             ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Expressions - Nullish Coalescing (fail) c && d ?? e 3`] = `
+"SyntaxError [1:7-1:9]: Coalescing and logical operators used together in the same expression must be disambiguated with parentheses
+> 1 | c && d ?? e
+    |        ^^ Coalescing and logical operators used together in the same expression must be disambiguated with parentheses"
+`;
+
+exports[`Nullish Coalescing Null Coalescing (pass) ({ x: 'hi' } ?? 3).x 1`] = `
 {
   "body": [
     {
@@ -187,86 +163,14 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > ({ x: 'hi' } ?? 3).x 1`] 
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > (a && b) ?? c 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) 'hi' ?? 3 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "&&",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "operator": "??",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Nullish Coalescing > Null Coalescing (pass) > (a || b) ?? c; 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "name": "a",
-            "type": "Identifier",
-          },
-          "operator": "||",
-          "right": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "operator": "??",
-        "right": {
-          "name": "c",
-          "type": "Identifier",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Nullish Coalescing > Null Coalescing (pass) > 1 / null ?? 3 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "left": {
-            "type": "Literal",
-            "value": 1,
-          },
-          "operator": "/",
-          "right": {
-            "type": "Literal",
-            "value": null,
-          },
-          "type": "BinaryExpression",
+          "type": "Literal",
+          "value": "hi",
         },
         "operator": "??",
         "right": {
@@ -283,7 +187,31 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > 1 / null ?? 3 1`] = `
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > 1 << null ?? 3 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) undefined ?? 3 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "undefined",
+          "type": "Identifier",
+        },
+        "operator": "??",
+        "right": {
+          "type": "Literal",
+          "value": 3,
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Nullish Coalescing Null Coalescing (pass) 1 << null ?? 3 1`] = `
 {
   "body": [
     {
@@ -315,7 +243,71 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > 1 << null ?? 3 1`] = `
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > a
+exports[`Nullish Coalescing Null Coalescing (pass) 1 / null ?? 3 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "operator": "/",
+          "right": {
+            "type": "Literal",
+            "value": null,
+          },
+          "type": "BinaryExpression",
+        },
+        "operator": "??",
+        "right": {
+          "type": "Literal",
+          "value": 3,
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Nullish Coalescing Null Coalescing (pass) a ?? (b && c); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "??",
+        "right": {
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "&&",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Nullish Coalescing Null Coalescing (pass) a
   ?? b
   ?? c; 1`] = `
 {
@@ -349,27 +341,19 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > a
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > a ?? (b && c); 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) foo ?? 1; 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "name": "a",
+          "name": "foo",
           "type": "Identifier",
         },
         "operator": "??",
         "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "&&",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
+          "type": "Literal",
+          "value": 1,
         },
         "type": "LogicalExpression",
       },
@@ -381,39 +365,7 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > a ?? (b && c); 1`] = `
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > a ?? (b || c); 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "left": {
-          "name": "a",
-          "type": "Identifier",
-        },
-        "operator": "??",
-        "right": {
-          "left": {
-            "name": "b",
-            "type": "Identifier",
-          },
-          "operator": "||",
-          "right": {
-            "name": "c",
-            "type": "Identifier",
-          },
-          "type": "LogicalExpression",
-        },
-        "type": "LogicalExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Nullish Coalescing > Null Coalescing (pass) > a ?? b ?? c; 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) a ?? b ?? c; 1`] = `
 {
   "body": [
     {
@@ -445,19 +397,27 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > a ?? b ?? c; 1`] = `
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > foo ?? 1; 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) a ?? (b || c); 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "name": "foo",
+          "name": "a",
           "type": "Identifier",
         },
         "operator": "??",
         "right": {
-          "type": "Literal",
-          "value": 1,
+          "left": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "operator": "||",
+          "right": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
         },
         "type": "LogicalExpression",
       },
@@ -469,19 +429,59 @@ exports[`Nullish Coalescing > Null Coalescing (pass) > foo ?? 1; 1`] = `
 }
 `;
 
-exports[`Nullish Coalescing > Null Coalescing (pass) > undefined ?? 3 1`] = `
+exports[`Nullish Coalescing Null Coalescing (pass) (a || b) ?? c; 1`] = `
 {
   "body": [
     {
       "expression": {
         "left": {
-          "name": "undefined",
-          "type": "Identifier",
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "||",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
         },
         "operator": "??",
         "right": {
-          "type": "Literal",
-          "value": 3,
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "LogicalExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Nullish Coalescing Null Coalescing (pass) (a && b) ?? c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "&&",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "LogicalExpression",
+        },
+        "operator": "??",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
         },
         "type": "LogicalExpression",
       },

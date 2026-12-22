@@ -1,3 +1,5 @@
-import { pass } from '../../test-utils.ts';
+import { pass } from "../../test-utils.ts";
 
-pass('Parenthesized expressions', [{ code: '((a))', options: { preserveParens: true, loc: true } }]);
+pass("Parenthesized expressions", [
+  { code: "((a))", options: { preserveParens: true, loc: true } },
+]);

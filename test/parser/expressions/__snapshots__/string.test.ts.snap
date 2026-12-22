@@ -1,6 +1,134 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`StringLiteral > ("\\ "); 1`] = `
+exports[`StringLiteral ("\u2028"); 1`] = `
+{
+  "body": [
+    {
+      "end": 6,
+      "expression": {
+        "end": 4,
+        "loc": {
+          "end": {
+            "column": 1,
+            "line": 2,
+          },
+          "start": {
+            "column": 1,
+            "line": 1,
+          },
+        },
+        "range": [
+          1,
+          4,
+        ],
+        "start": 1,
+        "type": "Literal",
+        "value": "\u2028",
+      },
+      "loc": {
+        "end": {
+          "column": 3,
+          "line": 2,
+        },
+        "start": {
+          "column": 0,
+          "line": 1,
+        },
+      },
+      "range": [
+        0,
+        6,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 6,
+  "loc": {
+    "end": {
+      "column": 3,
+      "line": 2,
+    },
+    "start": {
+      "column": 0,
+      "line": 1,
+    },
+  },
+  "range": [
+    0,
+    6,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`StringLiteral ("\u2029"); 1`] = `
+{
+  "body": [
+    {
+      "end": 6,
+      "expression": {
+        "end": 4,
+        "loc": {
+          "end": {
+            "column": 1,
+            "line": 2,
+          },
+          "start": {
+            "column": 1,
+            "line": 1,
+          },
+        },
+        "range": [
+          1,
+          4,
+        ],
+        "start": 1,
+        "type": "Literal",
+        "value": "\u2029",
+      },
+      "loc": {
+        "end": {
+          "column": 3,
+          "line": 2,
+        },
+        "start": {
+          "column": 0,
+          "line": 1,
+        },
+      },
+      "range": [
+        0,
+        6,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 6,
+  "loc": {
+    "end": {
+      "column": 3,
+      "line": 2,
+    },
+    "start": {
+      "column": 0,
+      "line": 1,
+    },
+  },
+  "range": [
+    0,
+    6,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`StringLiteral ("\\\u2028"); 1`] = `
 {
   "body": [
     {
@@ -64,7 +192,7 @@ exports[`StringLiteral > ("\\ "); 1`] = `
 }
 `;
 
-exports[`StringLiteral > ("\\ "); 1`] = `
+exports[`StringLiteral ("\\\u2029"); 1`] = `
 {
   "body": [
     {
@@ -121,134 +249,6 @@ exports[`StringLiteral > ("\\ "); 1`] = `
   "range": [
     0,
     7,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`StringLiteral > (" "); 1`] = `
-{
-  "body": [
-    {
-      "end": 6,
-      "expression": {
-        "end": 4,
-        "loc": {
-          "end": {
-            "column": 1,
-            "line": 2,
-          },
-          "start": {
-            "column": 1,
-            "line": 1,
-          },
-        },
-        "range": [
-          1,
-          4,
-        ],
-        "start": 1,
-        "type": "Literal",
-        "value": " ",
-      },
-      "loc": {
-        "end": {
-          "column": 3,
-          "line": 2,
-        },
-        "start": {
-          "column": 0,
-          "line": 1,
-        },
-      },
-      "range": [
-        0,
-        6,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 6,
-  "loc": {
-    "end": {
-      "column": 3,
-      "line": 2,
-    },
-    "start": {
-      "column": 0,
-      "line": 1,
-    },
-  },
-  "range": [
-    0,
-    6,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`StringLiteral > (" "); 1`] = `
-{
-  "body": [
-    {
-      "end": 6,
-      "expression": {
-        "end": 4,
-        "loc": {
-          "end": {
-            "column": 1,
-            "line": 2,
-          },
-          "start": {
-            "column": 1,
-            "line": 1,
-          },
-        },
-        "range": [
-          1,
-          4,
-        ],
-        "start": 1,
-        "type": "Literal",
-        "value": " ",
-      },
-      "loc": {
-        "end": {
-          "column": 3,
-          "line": 2,
-        },
-        "start": {
-          "column": 0,
-          "line": 1,
-        },
-      },
-      "range": [
-        0,
-        6,
-      ],
-      "start": 0,
-      "type": "ExpressionStatement",
-    },
-  ],
-  "end": 6,
-  "loc": {
-    "end": {
-      "column": 3,
-      "line": 2,
-    },
-    "start": {
-      "column": 0,
-      "line": 1,
-    },
-  },
-  "range": [
-    0,
-    6,
   ],
   "sourceType": "script",
   "start": 0,

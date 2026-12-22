@@ -1,7 +1,7 @@
-import { Chars } from '../chars.ts';
-import { Flags } from '../common.ts';
-import { type Parser } from '../parser/parser.ts';
-import { Token } from '../token.ts';
+import { Chars } from "../chars.ts";
+import { Flags } from "../common.ts";
+import { type Parser } from "../parser/parser.ts";
+import { Token } from "../token.ts";
 
 export const enum LexerState {
   None = 0,
@@ -52,7 +52,8 @@ export function consumePossibleSurrogatePair(parser: Parser): number {
  */
 export function consumeLineFeed(parser: Parser): void {
   // `<CR><LF>` is one line terminator, and the `<CR>` has been counted already
-  const isAfterCR = parser.source.charCodeAt(parser.index - 1) === Chars.CarriageReturn;
+  const isAfterCR =
+    parser.source.charCodeAt(parser.index - 1) === Chars.CarriageReturn;
   parser.currentChar = parser.source.charCodeAt(++parser.index);
   parser.flags |= Flags.NewLine;
   if (!isAfterCR) {
@@ -91,7 +92,9 @@ export function isExoticECMAScriptWhitespace(ch: number): boolean {
  * @param code CodePoint
  */
 export function toHex(code: number): number {
-  return code < Chars.UpperA ? code - Chars.Zero : (code - Chars.UpperA + 10) & 0xf;
+  return code < Chars.UpperA
+    ? code - Chars.Zero
+    : (code - Chars.UpperA + 10) & 0xf;
 }
 
 /**
@@ -102,24 +105,24 @@ export function toHex(code: number): number {
 export function convertTokenType(t: Token): string {
   switch (t) {
     case Token.NumericLiteral:
-      return 'NumericLiteral';
+      return "NumericLiteral";
     case Token.StringLiteral:
-      return 'StringLiteral';
+      return "StringLiteral";
     case Token.FalseKeyword:
     case Token.TrueKeyword:
-      return 'BooleanLiteral';
+      return "BooleanLiteral";
     case Token.NullKeyword:
-      return 'NullLiteral';
+      return "NullLiteral";
     case Token.RegularExpression:
-      return 'RegularExpression';
+      return "RegularExpression";
     case Token.TemplateContinuation:
     case Token.TemplateSpan:
     case Token.Template:
-      return 'TemplateLiteral';
+      return "TemplateLiteral";
     default:
-      if ((t & Token.IsIdentifier) === Token.IsIdentifier) return 'Identifier';
-      if ((t & Token.Keyword) === Token.Keyword) return 'Keyword';
+      if ((t & Token.IsIdentifier) === Token.IsIdentifier) return "Identifier";
+      if ((t & Token.Keyword) === Token.Keyword) return "Keyword";
 
-      return 'Punctuator';
+      return "Punctuator";
   }
 }

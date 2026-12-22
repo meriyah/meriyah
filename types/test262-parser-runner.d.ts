@@ -1,5 +1,8 @@
-declare module 'test262-parser-runner' {
-  type Parse = (src: string, { sourceType }: { sourceType: 'module' | 'script' }) => any;
+declare module "test262-parser-runner" {
+  type Parse = (
+    src: string,
+    { sourceType }: { sourceType: "module" | "script" },
+  ) => any;
   type Options = {
     testsDirectory?: string;
     skip(test: any): boolean;

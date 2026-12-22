@@ -1,6 +1,6 @@
-import { BindingKind, Context, type Location, Origin } from '../common.ts';
-import { Errors, ParseError } from '../errors.ts';
-import { type Parser } from './parser.ts';
+import { BindingKind, Context, type Location, Origin } from "../common.ts";
+import { Errors, ParseError } from "../errors.ts";
+import { type Parser } from "./parser.ts";
 
 /**
  * Scope kinds
@@ -81,7 +81,13 @@ export class Scope {
    * @param tokenStart Token start location
    * @param tokenEnd Token end location
    */
-  addVarName(context: Context, name: string, kind: BindingKind, tokenStart: Location, tokenEnd: Location): void {
+  addVarName(
+    context: Context,
+    name: string,
+    kind: BindingKind,
+    tokenStart: Location,
+    tokenEnd: Location,
+  ): void {
     const { parser } = this;
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     let currentScope: Scope | undefined = this;
@@ -94,24 +100,46 @@ export class Scope {
         if (
           parser.options.webcompat &&
           (context & Context.Strict) === 0 &&
-          ((kind & BindingKind.FunctionStatement && value & BindingKind.LexicalOrFunction) ||
-            (value & BindingKind.FunctionStatement && kind & BindingKind.LexicalOrFunction))
+          ((kind & BindingKind.FunctionStatement &&
+            value & BindingKind.LexicalOrFunction) ||
+            (value & BindingKind.FunctionStatement &&
+              kind & BindingKind.LexicalOrFunction))
         ) {
           // No op
         } else {
-          throw new ParseError(tokenStart, tokenEnd, Errors.DuplicateBinding, name);
+          throw new ParseError(
+            tokenStart,
+            tokenEnd,
+            Errors.DuplicateBinding,
+            name,
+          );
         }
       }
       if (currentScope === this) {
-        if (value && value & BindingKind.ArgumentList && kind & BindingKind.ArgumentList) {
-          currentScope.recordScopeError(Errors.DuplicateBinding, tokenStart, tokenEnd, name);
+        if (
+          value &&
+          value & BindingKind.ArgumentList &&
+          kind & BindingKind.ArgumentList
+        ) {
+          currentScope.recordScopeError(
+            Errors.DuplicateBinding,
+            tokenStart,
+            tokenEnd,
+            name,
+          );
         }
       }
       if (
         value &&
-        (value & BindingKind.CatchPattern || (value & BindingKind.CatchIdentifier && !parser.options.webcompat))
+        (value & BindingKind.CatchPattern ||
+          (value & BindingKind.CatchIdentifier && !parser.options.webcompat))
       ) {
-        throw new ParseError(tokenStart, tokenEnd, Errors.DuplicateBinding, name);
+        throw new ParseError(
+          tokenStart,
+          tokenEnd,
+          Errors.DuplicateBinding,
+          name,
+        );
       }
 
       currentScope.variableBindings.set(name, kind);
@@ -147,7 +175,12 @@ export class Scope {
 
     if (value && (value & BindingKind.Empty) === 0) {
       if (kind & BindingKind.ArgumentList) {
-        this.recordScopeError(Errors.DuplicateBinding, tokenStart, tokenEnd, name);
+        this.recordScopeError(
+          Errors.DuplicateBinding,
+          tokenStart,
+          tokenEnd,
+          name,
+        );
       } else if (
         parser.options.webcompat &&
         (context & Context.Strict) === 0 &&
@@ -157,7 +190,12 @@ export class Scope {
       ) {
         // No op
       } else {
-        throw new ParseError(tokenStart, tokenEnd, Errors.DuplicateBinding, name);
+        throw new ParseError(
+          tokenStart,
+          tokenEnd,
+          Errors.DuplicateBinding,
+          name,
+        );
       }
     }
 
@@ -169,15 +207,32 @@ export class Scope {
       throw new ParseError(tokenStart, tokenEnd, Errors.DuplicateBinding, name);
     }
 
-    if (this.type & ScopeKind.ArrowParams && value && (value & BindingKind.Empty) === 0) {
+    if (
+      this.type & ScopeKind.ArrowParams &&
+      value &&
+      (value & BindingKind.Empty) === 0
+    ) {
       if (kind & BindingKind.ArgumentList) {
-        this.recordScopeError(Errors.DuplicateBinding, tokenStart, tokenEnd, name);
+        this.recordScopeError(
+          Errors.DuplicateBinding,
+          tokenStart,
+          tokenEnd,
+          name,
+        );
       }
     }
 
     if (this.type & ScopeKind.CatchBlock) {
-      if (this.parent!.variableBindings.get(name)! & BindingKind.CatchIdentifierOrPattern)
-        throw new ParseError(tokenStart, tokenEnd, Errors.ShadowedCatchClause, name);
+      if (
+        this.parent!.variableBindings.get(name)! &
+        BindingKind.CatchIdentifierOrPattern
+      )
+        throw new ParseError(
+          tokenStart,
+          tokenEnd,
+          Errors.ShadowedCatchClause,
+          name,
+        );
     }
 
     this.variableBindings.set(name, kind);
@@ -189,7 +244,12 @@ export class Scope {
    * @param parser Parser state
    * @param type Errors type
    */
-  recordScopeError(type: Errors, tokenStart: Location, tokenEnd: Location, ...params: string[]) {
+  recordScopeError(
+    type: Errors,
+    tokenStart: Location,
+    tokenEnd: Location,
+    ...params: string[]
+  ) {
     // Only record the first error, subsequent errors will be ignored
     this.scopeError ??= {
       type,
@@ -205,7 +265,12 @@ export class Scope {
       return;
     }
 
-    throw new ParseError(scopeError.start, scopeError.end, scopeError.type, ...scopeError.params);
+    throw new ParseError(
+      scopeError.start,
+      scopeError.end,
+      scopeError.type,
+      ...scopeError.params,
+    );
   }
 }
 
@@ -227,6 +292,12 @@ export function createArrowHeadParsingScope(
   tokenEnd: Location,
 ): Scope {
   const scope = parser.createScope().createChildScope(ScopeKind.ArrowParams);
-  scope.addBlockName(context, value, BindingKind.ArgumentList, tokenStart, tokenEnd);
+  scope.addBlockName(
+    context,
+    value,
+    BindingKind.ArgumentList,
+    tokenStart,
+    tokenEnd,
+  );
   return scope;
 }

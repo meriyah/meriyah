@@ -31,7 +31,8 @@ export interface Labels {
   names?: Set<string>;
 }
 
-export type IdentifierOrExpression = Identifier | Expression | ArrowFunctionExpression;
+export type IdentifierOrExpression =
+  Identifier | Expression | ArrowFunctionExpression;
 
 export type ArgumentExpression =
   | ArrayExpression
@@ -43,7 +44,8 @@ export type ArgumentExpression =
   | LogicalExpression
   | SequenceExpression;
 
-export type CommentType = 'SingleLine' | 'MultiLine' | 'HTMLOpen' | 'HTMLClose' | 'HashbangComment';
+export type CommentType =
+  "SingleLine" | "MultiLine" | "HTMLOpen" | "HTMLClose" | "HashbangComment";
 
 export interface Comment extends _Node {
   type: CommentType;
@@ -151,7 +153,11 @@ export type DeclarationStatement =
   | ExportNamedDeclaration
   | FunctionDeclaration;
 export type EntityName = Identifier;
-export type ExportDeclaration = ClassDeclaration | ClassExpression | FunctionDeclaration | VariableDeclaration;
+export type ExportDeclaration =
+  | ClassDeclaration
+  | ClassExpression
+  | FunctionDeclaration
+  | VariableDeclaration;
 export type Expression =
   | ArrowFunctionExpression
   | AssignmentExpression
@@ -168,11 +174,19 @@ export type Expression =
   | UpdateExpression
   | YieldExpression;
 export type ForInitializer = Expression | VariableDeclaration;
-export type ImportClause = ImportDefaultSpecifier | ImportNamespaceSpecifier | ImportSpecifier;
-export type IterationStatement = DoWhileStatement | ForInStatement | ForOfStatement | ForStatement | WhileStatement;
+export type ImportClause =
+  ImportDefaultSpecifier | ImportNamespaceSpecifier | ImportSpecifier;
+export type IterationStatement =
+  | DoWhileStatement
+  | ForInStatement
+  | ForOfStatement
+  | ForStatement
+  | WhileStatement;
 export type JSXChild = JSXElement | JSXExpression | JSXFragment | JSXText;
-export type JSXExpression = JSXEmptyExpression | JSXSpreadChild | JSXExpressionContainer;
-export type JSXTagNameExpression = JSXIdentifier | JSXMemberExpression | JSXNamespacedName;
+export type JSXExpression =
+  JSXEmptyExpression | JSXSpreadChild | JSXExpressionContainer;
+export type JSXTagNameExpression =
+  JSXIdentifier | JSXMemberExpression | JSXNamespacedName;
 export type LeftHandSideExpression =
   | CallExpression
   | ChainExpression
@@ -185,9 +199,14 @@ export type LeftHandSideExpression =
   | TaggedTemplateExpression;
 export type LiteralExpression = Literal | TemplateLiteral;
 export type ModuleDeclaration =
-  ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ImportDeclaration;
-export type ObjectLiteralElementLike = MethodDefinition | Property | RestElement | SpreadElement;
-export type Parameter = AssignmentPattern | RestElement | ArrayPattern | ObjectPattern | Identifier;
+  | ExportAllDeclaration
+  | ExportDefaultDeclaration
+  | ExportNamedDeclaration
+  | ImportDeclaration;
+export type ObjectLiteralElementLike =
+  MethodDefinition | Property | RestElement | SpreadElement;
+export type Parameter =
+  AssignmentPattern | RestElement | ArrayPattern | ObjectPattern | Identifier;
 export type PrimaryExpression =
   | ArrayExpression
   | ClassExpression
@@ -265,17 +284,17 @@ export interface BlockStatementBase extends _Node {
 }
 
 export interface ArrayExpression extends _Node {
-  type: 'ArrayExpression';
+  type: "ArrayExpression";
   elements: (Expression | SpreadElement | null)[];
 }
 
 export interface ArrayPattern extends _Node {
-  type: 'ArrayPattern';
+  type: "ArrayPattern";
   elements: (Pattern | null)[];
 }
 
 export interface ArrowFunctionExpression extends _Node {
-  type: 'ArrowFunctionExpression';
+  type: "ArrowFunctionExpression";
   params: Parameter[];
   body: Expression | BlockStatement;
   async: boolean;
@@ -284,102 +303,117 @@ export interface ArrowFunctionExpression extends _Node {
 }
 
 export type AssignmentOperator =
-  '=' | '+=' | '-=' | '*=' | '/=' | '%=' | '**=' | '<<=' | '>>=' | '>>>=' | '|=' | '^=' | '&=' | '||=' | '&&=' | '??=';
+  | "="
+  | "+="
+  | "-="
+  | "*="
+  | "/="
+  | "%="
+  | "**="
+  | "<<="
+  | ">>="
+  | ">>>="
+  | "|="
+  | "^="
+  | "&="
+  | "||="
+  | "&&="
+  | "??=";
 
 export interface AssignmentExpression extends _Node {
-  type: 'AssignmentExpression';
+  type: "AssignmentExpression";
   operator: AssignmentOperator;
   left: Pattern | MemberExpression | CallExpression;
   right: Expression;
 }
 
 export interface AssignmentPattern extends _Node {
-  type: 'AssignmentPattern';
+  type: "AssignmentPattern";
   left: BindingPattern | Identifier;
   right?: Expression;
 }
 
 export interface AwaitExpression extends _Node {
-  type: 'AwaitExpression';
+  type: "AwaitExpression";
   argument: Expression;
 }
 
 export type BinaryOperator =
-  | '=='
-  | '!='
-  | '==='
-  | '!=='
-  | '<'
-  | '<='
-  | '>'
-  | '>='
-  | '<<'
-  | '>>'
-  | '>>>'
-  | '+'
-  | '-'
-  | '*'
-  | '/'
-  | '%'
-  | '**'
-  | '|'
-  | '^'
-  | '&'
-  | 'in'
-  | 'instanceof';
+  | "=="
+  | "!="
+  | "==="
+  | "!=="
+  | "<"
+  | "<="
+  | ">"
+  | ">="
+  | "<<"
+  | ">>"
+  | ">>>"
+  | "+"
+  | "-"
+  | "*"
+  | "/"
+  | "%"
+  | "**"
+  | "|"
+  | "^"
+  | "&"
+  | "in"
+  | "instanceof";
 
 export interface BinaryExpression extends _Node {
-  type: 'BinaryExpression';
+  type: "BinaryExpression";
   operator: BinaryOperator;
   left: Expression | PrivateIdentifier;
   right: Expression;
 }
 
 export interface BlockStatement extends BlockStatementBase {
-  type: 'BlockStatement';
+  type: "BlockStatement";
 }
 
 export interface BreakStatement extends _Node {
-  type: 'BreakStatement';
+  type: "BreakStatement";
   label: Identifier | null;
 }
 
 export interface ImportExpression extends _Node {
-  type: 'ImportExpression';
+  type: "ImportExpression";
   source: Expression;
   options?: Expression | null;
-  phase?: 'defer' | 'source' | null;
+  phase?: "defer" | "source" | null;
 }
 
 export interface ChainExpression extends _Node {
-  type: 'ChainExpression';
+  type: "ChainExpression";
   expression: CallExpression | MemberExpression;
 }
 
 export interface CallExpression extends _Node {
-  type: 'CallExpression';
+  type: "CallExpression";
   callee: Expression | Super;
   arguments: (Expression | SpreadElement)[];
   optional: boolean;
 }
 
 export interface CatchClause extends _Node {
-  type: 'CatchClause';
+  type: "CatchClause";
   param: BindingPattern | Identifier | null;
   body: BlockStatement;
 }
 
 export interface StaticBlock extends BlockStatementBase {
-  type: 'StaticBlock';
+  type: "StaticBlock";
 }
 
 export interface ClassBody extends _Node {
-  type: 'ClassBody';
+  type: "ClassBody";
   body: (ClassElement | PropertyDefinition | AccessorProperty | StaticBlock)[];
 }
 
 export interface AccessorProperty extends _Node {
-  type: 'AccessorProperty';
+  type: "AccessorProperty";
   key: PrivateIdentifier | Expression;
   value: Expression | null;
   decorators?: Decorator[];
@@ -388,7 +422,7 @@ export interface AccessorProperty extends _Node {
 }
 
 export interface PropertyDefinition extends _Node {
-  type: 'PropertyDefinition';
+  type: "PropertyDefinition";
   key: PrivateIdentifier | Expression;
   value: Expression | null;
   decorators?: Decorator[];
@@ -397,63 +431,63 @@ export interface PropertyDefinition extends _Node {
 }
 
 export interface PrivateIdentifier extends _Node {
-  type: 'PrivateIdentifier';
+  type: "PrivateIdentifier";
   name: string;
 }
 
 export interface ClassDeclaration extends ClassDeclarationBase {
-  type: 'ClassDeclaration';
+  type: "ClassDeclaration";
 }
 
 export interface ClassExpression extends ClassDeclarationBase {
-  type: 'ClassExpression';
+  type: "ClassExpression";
 }
 
 export interface ConditionalExpression extends _Node {
-  type: 'ConditionalExpression';
+  type: "ConditionalExpression";
   test: Expression;
   consequent: Expression;
   alternate: Expression;
 }
 
 export interface ContinueStatement extends _Node {
-  type: 'ContinueStatement';
+  type: "ContinueStatement";
   label: Identifier | null;
 }
 
 export interface DebuggerStatement extends _Node {
-  type: 'DebuggerStatement';
+  type: "DebuggerStatement";
 }
 
 export interface Decorator extends _Node {
-  type: 'Decorator';
+  type: "Decorator";
   expression: LeftHandSideExpression;
 }
 
 export interface DoWhileStatement extends _Node {
-  type: 'DoWhileStatement';
+  type: "DoWhileStatement";
   test: Expression;
   body: Statement;
 }
 
 export interface EmptyStatement extends _Node {
-  type: 'EmptyStatement';
+  type: "EmptyStatement";
 }
 
 export interface ExportAllDeclaration extends _Node {
-  type: 'ExportAllDeclaration';
+  type: "ExportAllDeclaration";
   source: StringLiteral;
   exported: Identifier | StringLiteral | null;
   attributes: ImportAttribute[];
 }
 
 export interface ExportDefaultDeclaration extends _Node {
-  type: 'ExportDefaultDeclaration';
+  type: "ExportDefaultDeclaration";
   declaration: ExportDeclaration | Expression;
 }
 
 export interface ExportNamedDeclaration extends _Node {
-  type: 'ExportNamedDeclaration';
+  type: "ExportNamedDeclaration";
   declaration: ExportDeclaration | null;
   specifiers: ExportSpecifier[];
   source: StringLiteral | null;
@@ -461,26 +495,26 @@ export interface ExportNamedDeclaration extends _Node {
 }
 
 export interface ExportSpecifier extends _Node {
-  type: 'ExportSpecifier';
+  type: "ExportSpecifier";
   local: Identifier | StringLiteral;
   exported: Identifier | StringLiteral;
 }
 
 export interface ExpressionStatement extends _Node {
-  type: 'ExpressionStatement';
+  type: "ExpressionStatement";
   expression: Expression;
   directive?: string;
 }
 
 export interface ForInStatement extends _Node {
-  type: 'ForInStatement';
+  type: "ForInStatement";
   left: VariableDeclaration | Pattern | CallExpression;
   right: Expression;
   body: Statement;
 }
 
 export interface ForOfStatement extends _Node {
-  type: 'ForOfStatement';
+  type: "ForOfStatement";
   left: VariableDeclaration | Pattern | CallExpression;
   right: Expression;
   body: Statement;
@@ -488,7 +522,7 @@ export interface ForOfStatement extends _Node {
 }
 
 export interface ForStatement extends _Node {
-  type: 'ForStatement';
+  type: "ForStatement";
   init: Expression | ForInitializer | null;
   test: Expression | null;
   update: Expression | null;
@@ -496,149 +530,161 @@ export interface ForStatement extends _Node {
 }
 
 export interface FunctionDeclaration extends FunctionDeclarationBase {
-  type: 'FunctionDeclaration';
+  type: "FunctionDeclaration";
 }
 
 export interface FunctionExpression extends FunctionDeclarationBase {
-  type: 'FunctionExpression';
+  type: "FunctionExpression";
 }
 
 export interface Identifier extends _Node {
-  type: 'Identifier';
+  type: "Identifier";
   name: string;
 }
 
 export interface IfStatement extends _Node {
-  type: 'IfStatement';
+  type: "IfStatement";
   test: Expression;
   consequent: Statement;
   alternate: Statement | null;
 }
 
 export interface ImportDeclaration extends _Node {
-  type: 'ImportDeclaration';
+  type: "ImportDeclaration";
   source: StringLiteral;
   specifiers: ImportClause[];
   attributes: ImportAttribute[];
-  phase?: 'defer' | 'source' | null;
+  phase?: "defer" | "source" | null;
 }
 
 export interface ImportAttribute extends _Node {
-  type: 'ImportAttribute';
+  type: "ImportAttribute";
   key: Identifier | StringLiteral;
   value: StringLiteral;
 }
 
 export interface ImportDefaultSpecifier extends _Node {
-  type: 'ImportDefaultSpecifier';
+  type: "ImportDefaultSpecifier";
   local: Identifier;
 }
 
 export interface ImportNamespaceSpecifier extends _Node {
-  type: 'ImportNamespaceSpecifier';
+  type: "ImportNamespaceSpecifier";
   local: Identifier;
 }
 
 export interface ImportSpecifier extends _Node {
-  type: 'ImportSpecifier';
+  type: "ImportSpecifier";
   local: Identifier;
   imported: Identifier | StringLiteral;
 }
 
 export interface JSXNamespacedName extends _Node {
-  type: 'JSXNamespacedName';
+  type: "JSXNamespacedName";
   namespace: JSXIdentifier;
   name: JSXIdentifier;
 }
 
-export type JSXAttributeValue = JSXIdentifier | Literal | JSXElement | JSXFragment | JSXExpressionContainer | null;
+export type JSXAttributeValue =
+  | JSXIdentifier
+  | Literal
+  | JSXElement
+  | JSXFragment
+  | JSXExpressionContainer
+  | null;
 
 export interface JSXAttribute extends _Node {
-  type: 'JSXAttribute';
+  type: "JSXAttribute";
   name: JSXNamespacedName | JSXIdentifier;
   value: JSXAttributeValue;
 }
 
 export interface JSXClosingElement extends _Node {
-  type: 'JSXClosingElement';
+  type: "JSXClosingElement";
   name: JSXTagNameExpression;
 }
 
 export interface JSXClosingFragment extends _Node {
-  type: 'JSXClosingFragment';
+  type: "JSXClosingFragment";
 }
 
 export interface JSXElement extends _Node {
-  type: 'JSXElement';
+  type: "JSXElement";
   openingElement: JSXOpeningElement;
   closingElement: JSXClosingElement | null;
   children: JSXChild[];
 }
 
 export interface JSXEmptyExpression extends _Node {
-  type: 'JSXEmptyExpression';
+  type: "JSXEmptyExpression";
 }
 
 export interface JSXExpressionContainer extends _Node {
-  type: 'JSXExpressionContainer';
+  type: "JSXExpressionContainer";
   expression: Expression | JSXEmptyExpression;
 }
 
 export interface JSXFragment extends _Node {
-  type: 'JSXFragment';
+  type: "JSXFragment";
   openingFragment: JSXOpeningFragment;
   closingFragment: JSXClosingFragment;
   children: JSXChild[];
 }
 
 export interface JSXIdentifier extends _Node {
-  type: 'JSXIdentifier';
+  type: "JSXIdentifier";
   name: string;
 }
 
 export interface JSXMemberExpression extends _Node {
-  type: 'JSXMemberExpression';
+  type: "JSXMemberExpression";
   object: JSXIdentifier | JSXMemberExpression;
   property: JSXIdentifier;
 }
 
 export interface JSXOpeningElement extends _Node {
-  type: 'JSXOpeningElement';
+  type: "JSXOpeningElement";
   selfClosing: boolean;
   name: JSXTagNameExpression;
   attributes: (JSXAttribute | JSXSpreadAttribute)[];
 }
 
 export interface JSXOpeningFragment extends _Node {
-  type: 'JSXOpeningFragment';
+  type: "JSXOpeningFragment";
 }
 
 export interface JSXSpreadAttribute extends _Node {
-  type: 'JSXSpreadAttribute';
+  type: "JSXSpreadAttribute";
   argument: Expression;
 }
 
 export interface JSXSpreadChild extends _Node {
-  type: 'JSXSpreadChild';
+  type: "JSXSpreadChild";
   expression: Expression | JSXEmptyExpression;
 }
 
 export interface JSXText extends _Node {
-  type: 'JSXText';
+  type: "JSXText";
   value: string;
   raw?: string;
 }
 
 export interface LabeledStatement extends _Node {
-  type: 'LabeledStatement';
+  type: "LabeledStatement";
   label: Identifier;
   body: Statement;
 }
 
-export type Literal = StringLiteral | NumericLiteral | BooleanLiteral | NullLiteral | BigIntLiteral | RegExpLiteral;
+export type Literal =
+  | StringLiteral
+  | NumericLiteral
+  | BooleanLiteral
+  | NullLiteral
+  | BigIntLiteral
+  | RegExpLiteral;
 
 export interface _LiteralBase extends _Node {
-  type: 'Literal';
+  type: "Literal";
   raw?: string;
 }
 
@@ -670,129 +716,135 @@ export interface RegExpLiteral extends _LiteralBase {
   };
 }
 
-export type LogicalOperator = '||' | '&&' | '??';
+export type LogicalOperator = "||" | "&&" | "??";
 
 export interface LogicalExpression extends _Node {
-  type: 'LogicalExpression';
+  type: "LogicalExpression";
   operator: LogicalOperator;
   left: Expression;
   right: Expression;
 }
 
 export interface MemberExpression extends _Node {
-  type: 'MemberExpression';
+  type: "MemberExpression";
   object: Expression | Super;
   property: Expression | PrivateIdentifier;
   computed: boolean;
   optional: boolean;
 }
 
-export type Pattern = Identifier | ObjectPattern | ArrayPattern | RestElement | AssignmentPattern | MemberExpression;
+export type Pattern =
+  | Identifier
+  | ObjectPattern
+  | ArrayPattern
+  | RestElement
+  | AssignmentPattern
+  | MemberExpression;
 
 export interface MetaProperty extends _Node {
-  type: 'MetaProperty';
+  type: "MetaProperty";
   meta: Identifier;
   property: Identifier;
 }
 
 export interface MethodDefinition extends _Node {
-  type: 'MethodDefinition';
+  type: "MethodDefinition";
   key: Expression | PrivateIdentifier | null;
   value: FunctionExpression;
   computed: boolean;
   static: boolean;
-  kind: 'method' | 'get' | 'set' | 'constructor';
+  kind: "method" | "get" | "set" | "constructor";
   decorators?: Decorator[];
 }
 
 export interface NewExpression extends _Node {
-  type: 'NewExpression';
+  type: "NewExpression";
   callee: LeftHandSideExpression;
   arguments: (Expression | SpreadElement)[];
 }
 
 export interface ObjectExpression extends _Node {
-  type: 'ObjectExpression';
+  type: "ObjectExpression";
   properties: ObjectLiteralElementLike[];
 }
 
 export interface ObjectPattern extends _Node {
-  type: 'ObjectPattern';
+  type: "ObjectPattern";
   properties: (AssignmentProperty | RestElement)[];
 }
 
 export interface Program extends _Node {
-  type: 'Program';
+  type: "Program";
   body: (Statement | ModuleDeclaration)[];
-  sourceType: 'module' | 'script';
+  sourceType: "module" | "script";
 }
 
 export interface ParenthesizedExpression extends _Node {
-  type: 'ParenthesizedExpression';
+  type: "ParenthesizedExpression";
   expression: Expression;
 }
 
 export interface Property extends _Node {
-  type: 'Property';
+  type: "Property";
   key: Expression;
   value: Expression | Pattern;
   computed: boolean;
   method: boolean;
   shorthand: boolean;
-  kind: 'init' | 'get' | 'set';
+  kind: "init" | "get" | "set";
 }
 
 export interface AssignmentProperty extends Property {
   value: Pattern;
-  kind: 'init';
+  kind: "init";
   method: boolean;
 }
 
 export interface RestElement extends _Node {
-  type: 'RestElement';
+  type: "RestElement";
   argument: Pattern | CallExpression;
   value?: AssignmentPattern;
 }
 
 export interface ReturnStatement extends _Node {
-  type: 'ReturnStatement';
+  type: "ReturnStatement";
   argument: Expression | null;
 }
 
 export interface SequenceExpression extends _Node {
-  type: 'SequenceExpression';
+  type: "SequenceExpression";
   expressions: Expression[];
 }
 
 export interface SpreadElement extends _Node {
-  type: 'SpreadElement';
+  type: "SpreadElement";
   argument: Expression;
 }
 
 export interface Super extends _Node {
-  type: 'Super';
+  type: "Super";
 }
 
 export interface SwitchCase extends _Node {
-  type: 'SwitchCase';
+  type: "SwitchCase";
   test: Expression | null;
   consequent: Statement[];
 }
 
 export interface SwitchStatement extends _Node {
-  type: 'SwitchStatement';
+  type: "SwitchStatement";
   discriminant: Expression;
   cases: SwitchCase[];
 }
 
 export interface TaggedTemplateExpression extends _Node {
-  type: 'TaggedTemplateExpression';
+  type: "TaggedTemplateExpression";
   tag: Expression;
   quasi: TemplateLiteral;
 }
 
 export interface TemplateElement extends _Node {
-  type: 'TemplateElement';
+  type: "TemplateElement";
   value: {
     raw: string;
     cooked: string | null;
@@ -801,71 +853,72 @@ export interface TemplateElement extends _Node {
 }
 
 export interface TemplateLiteral extends _Node {
-  type: 'TemplateLiteral';
+  type: "TemplateLiteral";
   quasis: TemplateElement[];
   expressions: Expression[];
 }
 
 export interface ThisExpression extends _Node {
-  type: 'ThisExpression';
+  type: "ThisExpression";
 }
 
 export interface ThrowStatement extends _Node {
-  type: 'ThrowStatement';
+  type: "ThrowStatement";
   argument: Expression;
 }
 
 export interface TryStatement extends _Node {
-  type: 'TryStatement';
+  type: "TryStatement";
   block: BlockStatement;
   handler: CatchClause | null;
   finalizer: BlockStatement | null;
 }
 
-export type UnaryOperator = '-' | '+' | '!' | '~' | 'typeof' | 'void' | 'delete';
-export type UpdateOperator = '++' | '--';
+export type UnaryOperator =
+  "-" | "+" | "!" | "~" | "typeof" | "void" | "delete";
+export type UpdateOperator = "++" | "--";
 
 export interface UpdateExpression extends _Node {
-  type: 'UpdateExpression';
+  type: "UpdateExpression";
   operator: UpdateOperator;
   argument: Expression;
   prefix: boolean;
 }
 
 export interface UnaryExpression extends _Node {
-  type: 'UnaryExpression';
+  type: "UnaryExpression";
   operator: UnaryOperator;
   prefix: true;
   argument: Expression;
 }
 
 export interface VariableDeclaration extends _Node {
-  type: 'VariableDeclaration';
+  type: "VariableDeclaration";
   declarations: VariableDeclarator[];
-  kind: 'let' | 'const' | 'var' | 'using' | 'await using';
+  kind: "let" | "const" | "var" | "using" | "await using";
 }
 
 export interface VariableDeclarator extends _Node {
-  type: 'VariableDeclarator';
+  type: "VariableDeclarator";
   id: BindingPattern;
   init: Expression | null;
   definite?: boolean;
 }
 
 export interface WhileStatement extends _Node {
-  type: 'WhileStatement';
+  type: "WhileStatement";
   test: Expression;
   body: Statement;
 }
 
 export interface WithStatement extends _Node {
-  type: 'WithStatement';
+  type: "WithStatement";
   object: Expression;
   body: Statement;
 }
 
 export interface YieldExpression extends _Node {
-  type: 'YieldExpression';
+  type: "YieldExpression";
   delegate: boolean;
   argument?: Expression | null;
 }

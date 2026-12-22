@@ -1,25 +1,26 @@
-#!/usr/bin/env node
-import assert from 'node:assert/strict';
-import fs from 'node:fs/promises';
-import packageJson from '../package.json' with { type: 'json' };
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import packageJson from "../package.json" with { type: "json" };
 
 const UnicodeCodeCount = 0x110000; /* codes */
 const VectorSize = Uint32Array.BYTES_PER_ELEMENT * 8;
 const VectorMask = VectorSize - 1;
 const VectorBitCount = 32 - Math.clz32(VectorMask);
 const VectorByteSize = UnicodeCodeCount / VectorSize;
-const FILE = new URL('../src/unicode.ts', import.meta.url);
-const isCheck = process.argv.includes('--check');
+const FILE = new URL("../src/unicode.ts", import.meta.url);
+const isCheck = process.argv.includes("--check");
 
-const UNICODE_PACKAGE_PREFIX = '@unicode/unicode-';
-const unicodePackageName = Object.keys(packageJson.devDependencies).find((name) =>
-  name.startsWith(UNICODE_PACKAGE_PREFIX),
+const UNICODE_PACKAGE_PREFIX = "@unicode/unicode-";
+const unicodePackageName = Object.keys(packageJson.devDependencies).find(
+  (name) => name.startsWith(UNICODE_PACKAGE_PREFIX),
 );
 
 const UNICODE_VERSION = unicodePackageName.slice(UNICODE_PACKAGE_PREFIX.length);
 
 const loadUnicodeCodePoints = async (name) => {
-  const { default: list } = await import(`${unicodePackageName}/${name}/code-points.mjs`);
+  const { default: list } = await import(
+    `${unicodePackageName}/${name}/code-points.mjs`
+  );
   return list;
 };
 
@@ -134,7 +135,9 @@ async function generate(exports) {
   const specifiers = Object.entries(exports);
   const compress = compressorCreate();
   for (const [, unicodeNames] of specifiers) {
-    const items = await Promise.all(unicodeNames.map((name) => loadUnicodeCodePoints(name)));
+    const items = await Promise.all(
+      unicodeNames.map((name) => loadUnicodeCodePoints(name)),
+    );
     const codes = new Uint32Array(VectorByteSize);
     for (const list of items) {
       for (const item of list) {
@@ -159,11 +162,11 @@ ${specifiers
     ([specifier], index) =>
       `export const ${specifier} = (code: number) => (unicodeLookup[(code >>> ${VectorBitCount}) + ${index * VectorByteSize}] >>> code & ${VectorMask} & 1) !== 0;`,
   )
-  .join('\n')}
+  .join("\n")}
 `.trimStart();
 
   if (isCheck) {
-    const expected = await fs.readFile(FILE, 'utf8');
+    const expected = await fs.readFile(FILE, "utf8");
     assert.equal(expected, content);
     return;
   }
@@ -172,6 +175,6 @@ ${specifiers
 }
 
 await generate({
-  isIDContinue: ['Binary_Property/ID_Continue'],
-  isIDStart: ['Binary_Property/ID_Start'],
+  isIDContinue: ["Binary_Property/ID_Continue"],
+  isIDStart: ["Binary_Property/ID_Start"],
 });

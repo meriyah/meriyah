@@ -13,8 +13,21 @@
     "vite",
     "Vitest",
     "webcompat",
-    "ZWNJ"
+    "ZWNJ",
+    "preversion",
+    "postversion",
+    "npmjs",
+    "Fisker",
+    "Cheung",
+    "Alperen",
+    "Bedr",
+    "bunx"
   ],
   "ignoreRegExpList": [],
-  "ignorePaths": ["CHANGELOG.md", "test/**/*", "test262/whitelist.txt"]
+  "ignorePaths": [
+    "CHANGELOG.md",
+    "test/**/*",
+    "test262/whitelist.txt",
+    "dist/**/*"
+  ]
 }

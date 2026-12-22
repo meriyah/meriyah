@@ -1,9 +1,13 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { parseSource } from '../../../src/parser.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { parseSource } from "../../../src/parser.ts";
 
-describe('Miscellaneous - Strict mode', () => {
-  for (const text of ['; with (x) y;', '"use strict"; with (x) y;', 'class X { foo() { with (x) y; } }']) {
+describe("Miscellaneous - Strict mode", () => {
+  for (const text of [
+    "; with (x) y;",
+    '"use strict"; with (x) y;',
+    "class X { foo() { with (x) y; } }",
+  ]) {
     it(text, () => {
       t.throws(() => {
         parseSource(text, { webcompat: true, impliedStrict: true });
@@ -23,7 +27,7 @@ describe('Miscellaneous - Strict mode', () => {
     '"use strict"\n;with (x) y;',
     '"use strict"\nwith (x) y;',
     '"use strict"; "use strict"; with (x) y;',
-    '"use strict"; \'use strict\'; with (x) y;',
+    "\"use strict\"; 'use strict'; with (x) y;",
     '"not a directive"; "use strict"; with (x) y;',
     '"haha\\\nstill\\\nfine"; "use strict"; with (x) y;',
     '// one comment\n/* two \n comment */ "use strict"; with (x) y;',
@@ -52,7 +56,7 @@ describe('Miscellaneous - Strict mode', () => {
     'function f(a, [x]){"use strict";}',
     'function f([x], a){"use strict";}',
     '({x:function([x], a){"use strict";}})',
-    '([eval]) = [x]',
+    "([eval]) = [x]",
     'function f(x=package=10){ "use strict"; }',
     'function f(x=yield=10){ "use strict"; }',
     'function f(package){ "use strict"; }',
@@ -85,20 +89,20 @@ describe('Miscellaneous - Strict mode', () => {
   }
 
   for (const text of [
-    'eval = x',
-    'eval++',
-    '--eval',
-    'eval += x',
-    'async function eval() {}',
-    'function* eval() {}',
-    'function f(eval) {}',
-    'var eval = x;',
-    'let eval = x;',
-    '(eval) = x;',
-    '(eval)\n = x;',
-    'x, [eval] = [x]',
-    'try {} catch (eval) {}',
-    'function eval() {}',
+    "eval = x",
+    "eval++",
+    "--eval",
+    "eval += x",
+    "async function eval() {}",
+    "function* eval() {}",
+    "function f(eval) {}",
+    "var eval = x;",
+    "let eval = x;",
+    "(eval) = x;",
+    "(eval)\n = x;",
+    "x, [eval] = [x]",
+    "try {} catch (eval) {}",
+    "function eval() {}",
     'function f(){"use strict";}',
     '+function f(){"use strict";}',
     '({x:function(){"use strict";}})',
@@ -109,7 +113,7 @@ describe('Miscellaneous - Strict mode', () => {
     '+function f(x, y){"use strict";}',
     '({x:function(x, y){"use strict";}})',
     'var x; "use strict"; with (x) y;',
-    'function f(){ `use strict`; with (x) y; }',
+    "function f(){ `use strict`; with (x) y; }",
     'function f(){ "use strict"; foo; } with (x) y;',
     'function f(){ "use strict"; foo; } function g() { with (x) y; }',
     'function g() { function f(){ "use strict"; foo; } with (x) y; }',

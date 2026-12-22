@@ -1,19 +1,19 @@
-import * as t from 'node:assert/strict';
-import { describe, it } from 'vitest';
-import { parse, parseModule, parseScript } from '../../../src/meriyah.ts';
+import * as t from "node:assert/strict";
+import { describe, it } from "bun:test";
+import { parse, parseModule, parseScript } from "../../../src/meriyah.ts";
 
-describe('Expressions - API', () => {
+describe("Expressions - API", () => {
   it('should parse script code with "parse"', () => {
     t.deepEqual(
-      parse('foo', {
+      parse("foo", {
         loc: true,
         ranges: true,
         webcompat: true,
-        sourceType: 'module',
+        sourceType: "module",
         preserveParens: true,
         jsx: true,
         lexical: true,
-        source: 'bullshit',
+        source: "bullshit",
       }),
       {
         body: [
@@ -27,30 +27,30 @@ describe('Expressions - API', () => {
                   column: 3,
                   line: 1,
                 },
-                source: 'bullshit',
+                source: "bullshit",
                 start: {
                   column: 0,
                   line: 1,
                 },
               },
-              name: 'foo',
+              name: "foo",
               start: 0,
               end: 3,
               range: [0, 3],
-              type: 'Identifier',
+              type: "Identifier",
             },
             loc: {
               end: {
                 column: 3,
                 line: 1,
               },
-              source: 'bullshit',
+              source: "bullshit",
               start: {
                 column: 0,
                 line: 1,
               },
             },
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
         loc: {
@@ -58,137 +58,137 @@ describe('Expressions - API', () => {
             column: 3,
             line: 1,
           },
-          source: 'bullshit',
+          source: "bullshit",
           start: {
             column: 0,
             line: 1,
           },
         },
-        sourceType: 'module',
+        sourceType: "module",
         start: 0,
         end: 3,
         range: [0, 3],
-        type: 'Program',
+        type: "Program",
       },
     );
   });
 
-  it('should parse script code', () => {
-    t.deepEqual(parseScript('foo'), {
+  it("should parse script code", () => {
+    t.deepEqual(parseScript("foo"), {
       body: [
         {
           expression: {
-            name: 'foo',
-            type: 'Identifier',
+            name: "foo",
+            type: "Identifier",
           },
-          type: 'ExpressionStatement',
+          type: "ExpressionStatement",
         },
       ],
-      sourceType: 'script',
-      type: 'Program',
+      sourceType: "script",
+      type: "Program",
     });
   });
-  it('should parse module code with directive node', () => {
-    t.deepEqual(parseModule('1'), {
+  it("should parse module code with directive node", () => {
+    t.deepEqual(parseModule("1"), {
       body: [
         {
           expression: {
-            type: 'Literal',
+            type: "Literal",
             value: 1,
           },
-          type: 'ExpressionStatement',
+          type: "ExpressionStatement",
         },
       ],
-      sourceType: 'module',
-      type: 'Program',
+      sourceType: "module",
+      type: "Program",
     });
   });
 
-  it('should parse module code with directive node and strict directive', () => {
+  it("should parse module code with directive node and strict directive", () => {
     t.deepEqual(parseModule('"use strict"; 1', { raw: true }), {
-      type: 'Program',
-      sourceType: 'module',
+      type: "Program",
+      sourceType: "module",
       body: [
         {
-          type: 'ExpressionStatement',
-          directive: 'use strict',
+          type: "ExpressionStatement",
+          directive: "use strict",
           expression: {
-            type: 'Literal',
-            value: 'use strict',
+            type: "Literal",
+            value: "use strict",
             raw: '"use strict"',
           },
         },
         {
-          type: 'ExpressionStatement',
+          type: "ExpressionStatement",
           expression: {
-            type: 'Literal',
+            type: "Literal",
             value: 1,
-            raw: '1',
+            raw: "1",
           },
         },
       ],
     });
   });
 
-  it('should parse module code', () => {
-    t.deepEqual(parseModule('foo'), {
+  it("should parse module code", () => {
+    t.deepEqual(parseModule("foo"), {
       body: [
         {
           expression: {
-            name: 'foo',
-            type: 'Identifier',
+            name: "foo",
+            type: "Identifier",
           },
-          type: 'ExpressionStatement',
+          type: "ExpressionStatement",
         },
       ],
-      sourceType: 'module',
-      type: 'Program',
+      sourceType: "module",
+      type: "Program",
     });
   });
 
-  it('should parse with impliedStrict and shebang option', () => {
+  it("should parse with impliedStrict and shebang option", () => {
     t.deepEqual(
-      parseScript('foo', {
+      parseScript("foo", {
         impliedStrict: true,
       }),
       {
         body: [
           {
             expression: {
-              name: 'foo',
-              type: 'Identifier',
+              name: "foo",
+              type: "Identifier",
             },
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'script',
-        type: 'Program',
+        sourceType: "script",
+        type: "Program",
       },
     );
   });
 
-  it('should parse with raw option', () => {
+  it("should parse with raw option", () => {
     t.deepEqual(
-      parseModule('foo', {
+      parseModule("foo", {
         raw: true,
       }),
       {
         body: [
           {
             expression: {
-              name: 'foo',
-              type: 'Identifier',
+              name: "foo",
+              type: "Identifier",
             },
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'module',
-        type: 'Program',
+        sourceType: "module",
+        type: "Program",
       },
     );
   });
 
-  it('should parse with raw option - string', () => {
+  it("should parse with raw option - string", () => {
     t.deepEqual(
       parseModule('"a"', {
         raw: true,
@@ -197,21 +197,21 @@ describe('Expressions - API', () => {
         body: [
           {
             expression: {
-              type: 'Literal',
+              type: "Literal",
               raw: '"a"',
-              value: 'a',
+              value: "a",
             },
-            directive: 'a',
-            type: 'ExpressionStatement',
+            directive: "a",
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'module',
-        type: 'Program',
+        sourceType: "module",
+        type: "Program",
       },
     );
   });
 
-  it('should parse with directive option', () => {
+  it("should parse with directive option", () => {
     t.deepEqual(
       parseModule('"abc"', {
         raw: true,
@@ -219,38 +219,38 @@ describe('Expressions - API', () => {
       {
         body: [
           {
-            directive: 'abc',
+            directive: "abc",
             expression: {
-              type: 'Literal',
+              type: "Literal",
               raw: '"abc"',
-              value: 'abc',
+              value: "abc",
             },
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'module',
-        type: 'Program',
+        sourceType: "module",
+        type: "Program",
       },
     );
   });
 
-  it('should parse binary expr correctly', () => {
+  it("should parse binary expr correctly", () => {
     t.deepEqual(
-      parseModule('a ?? (x || dd && aa) / y - foo', {
+      parseModule("a ?? (x || dd && aa) / y - foo", {
         ranges: true,
         loc: true,
       }),
       {
-        type: 'Program',
-        sourceType: 'module',
+        type: "Program",
+        sourceType: "module",
         body: [
           {
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
             expression: {
-              type: 'LogicalExpression',
+              type: "LogicalExpression",
               left: {
-                type: 'Identifier',
-                name: 'a',
+                type: "Identifier",
+                name: "a",
                 start: 0,
                 end: 1,
                 range: [0, 1],
@@ -266,14 +266,14 @@ describe('Expressions - API', () => {
                 },
               },
               right: {
-                type: 'BinaryExpression',
+                type: "BinaryExpression",
                 left: {
-                  type: 'BinaryExpression',
+                  type: "BinaryExpression",
                   left: {
-                    type: 'LogicalExpression',
+                    type: "LogicalExpression",
                     left: {
-                      type: 'Identifier',
-                      name: 'x',
+                      type: "Identifier",
+                      name: "x",
                       start: 6,
                       end: 7,
                       range: [6, 7],
@@ -289,10 +289,10 @@ describe('Expressions - API', () => {
                       },
                     },
                     right: {
-                      type: 'LogicalExpression',
+                      type: "LogicalExpression",
                       left: {
-                        type: 'Identifier',
-                        name: 'dd',
+                        type: "Identifier",
+                        name: "dd",
                         start: 11,
                         end: 13,
                         range: [11, 13],
@@ -308,8 +308,8 @@ describe('Expressions - API', () => {
                         },
                       },
                       right: {
-                        type: 'Identifier',
-                        name: 'aa',
+                        type: "Identifier",
+                        name: "aa",
                         start: 17,
                         end: 19,
                         range: [17, 19],
@@ -324,7 +324,7 @@ describe('Expressions - API', () => {
                           },
                         },
                       },
-                      operator: '&&',
+                      operator: "&&",
                       start: 11,
                       end: 19,
                       range: [11, 19],
@@ -339,7 +339,7 @@ describe('Expressions - API', () => {
                         },
                       },
                     },
-                    operator: '||',
+                    operator: "||",
                     start: 6,
                     end: 19,
                     range: [6, 19],
@@ -355,8 +355,8 @@ describe('Expressions - API', () => {
                     },
                   },
                   right: {
-                    type: 'Identifier',
-                    name: 'y',
+                    type: "Identifier",
+                    name: "y",
                     start: 23,
                     end: 24,
                     range: [23, 24],
@@ -371,7 +371,7 @@ describe('Expressions - API', () => {
                       },
                     },
                   },
-                  operator: '/',
+                  operator: "/",
                   start: 5,
                   end: 24,
                   range: [5, 24],
@@ -387,8 +387,8 @@ describe('Expressions - API', () => {
                   },
                 },
                 right: {
-                  type: 'Identifier',
-                  name: 'foo',
+                  type: "Identifier",
+                  name: "foo",
                   start: 27,
                   end: 30,
                   range: [27, 30],
@@ -403,7 +403,7 @@ describe('Expressions - API', () => {
                     },
                   },
                 },
-                operator: '-',
+                operator: "-",
                 start: 5,
                 end: 30,
                 range: [5, 30],
@@ -418,7 +418,7 @@ describe('Expressions - API', () => {
                   },
                 },
               },
-              operator: '??',
+              operator: "??",
               start: 0,
               end: 30,
               range: [0, 30],
@@ -465,73 +465,73 @@ describe('Expressions - API', () => {
     );
   });
 
-  it('should parse precedence values correctly', () => {
+  it("should parse precedence values correctly", () => {
     t.deepEqual(
-      parseModule('x || y || z && a ** x ? b ? c : d : e', {
+      parseModule("x || y || z && a ** x ? b ? c : d : e", {
         jsx: true,
       }),
       {
-        type: 'Program',
-        sourceType: 'module',
+        type: "Program",
+        sourceType: "module",
         body: [
           {
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
             expression: {
-              type: 'ConditionalExpression',
+              type: "ConditionalExpression",
               test: {
-                type: 'LogicalExpression',
+                type: "LogicalExpression",
                 left: {
-                  type: 'LogicalExpression',
+                  type: "LogicalExpression",
                   left: {
-                    type: 'Identifier',
-                    name: 'x',
+                    type: "Identifier",
+                    name: "x",
                   },
                   right: {
-                    type: 'Identifier',
-                    name: 'y',
+                    type: "Identifier",
+                    name: "y",
                   },
-                  operator: '||',
+                  operator: "||",
                 },
                 right: {
-                  type: 'LogicalExpression',
+                  type: "LogicalExpression",
                   left: {
-                    type: 'Identifier',
-                    name: 'z',
+                    type: "Identifier",
+                    name: "z",
                   },
                   right: {
-                    type: 'BinaryExpression',
+                    type: "BinaryExpression",
                     left: {
-                      type: 'Identifier',
-                      name: 'a',
+                      type: "Identifier",
+                      name: "a",
                     },
                     right: {
-                      type: 'Identifier',
-                      name: 'x',
+                      type: "Identifier",
+                      name: "x",
                     },
-                    operator: '**',
+                    operator: "**",
                   },
-                  operator: '&&',
+                  operator: "&&",
                 },
-                operator: '||',
+                operator: "||",
               },
               consequent: {
-                type: 'ConditionalExpression',
+                type: "ConditionalExpression",
                 test: {
-                  type: 'Identifier',
-                  name: 'b',
+                  type: "Identifier",
+                  name: "b",
                 },
                 consequent: {
-                  type: 'Identifier',
-                  name: 'c',
+                  type: "Identifier",
+                  name: "c",
                 },
                 alternate: {
-                  type: 'Identifier',
-                  name: 'd',
+                  type: "Identifier",
+                  name: "d",
                 },
               },
               alternate: {
-                type: 'Identifier',
-                name: 'e',
+                type: "Identifier",
+                name: "e",
               },
             },
           },
@@ -540,9 +540,9 @@ describe('Expressions - API', () => {
     );
   });
 
-  it('should parse JSX', () => {
+  it("should parse JSX", () => {
     t.deepEqual(
-      parseModule('<ul></ul>', {
+      parseModule("<ul></ul>", {
         jsx: true,
       }),
       {
@@ -552,27 +552,27 @@ describe('Expressions - API', () => {
               children: [],
               closingElement: {
                 name: {
-                  name: 'ul',
-                  type: 'JSXIdentifier',
+                  name: "ul",
+                  type: "JSXIdentifier",
                 },
-                type: 'JSXClosingElement',
+                type: "JSXClosingElement",
               },
               openingElement: {
                 attributes: [],
                 name: {
-                  name: 'ul',
-                  type: 'JSXIdentifier',
+                  name: "ul",
+                  type: "JSXIdentifier",
                 },
                 selfClosing: false,
-                type: 'JSXOpeningElement',
+                type: "JSXOpeningElement",
               },
-              type: 'JSXElement',
+              type: "JSXElement",
             },
-            type: 'ExpressionStatement',
+            type: "ExpressionStatement",
           },
         ],
-        sourceType: 'module',
-        type: 'Program',
+        sourceType: "module",
+        type: "Program",
       },
     );
   });

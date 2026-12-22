@@ -1,12 +1,12 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`Declarations - Async Generator > Declarations - const (fail) > ({ yield }) 1`] = `
+exports[`Declarations - Async Generator Declarations - const (fail) ({ yield }) 1`] = `
 "SyntaxError [1:9-1:10]: Unexpected strict mode reserved word
 > 1 | ({ yield })
     |          ^ Unexpected strict mode reserved word"
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (fail) > ({async
+exports[`Declarations - Async Generator Declarations - const (fail) ({async
     foo() { }}) 1`] = `
 "SyntaxError [2:4-2:7]: Async methods are a restricted production and cannot have a newline following it
   1 | ({async
@@ -14,154 +14,109 @@ exports[`Declarations - Async Generator > Declarations - const (fail) > ({async
     |     ^^^ Async methods are a restricted production and cannot have a newline following it"
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (fail) > async function* f([...[x], y]) {} 1`] = `
-"SyntaxError [1:29-1:30]: The binding declaration is not destructible
-> 1 | async function* f([...[x], y]) {}
-    |                              ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > async function* f([...{ x }, y]) {} 1`] = `
-"SyntaxError [1:31-1:32]: The binding declaration is not destructible
-> 1 | async function* f([...{ x }, y]) {}
-    |                                ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > async function* f([...x = []]) {  } 1`] = `
-"SyntaxError [1:29-1:30]: The binding declaration is not destructible
-> 1 | async function* f([...x = []]) {  }
-    |                              ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > async function* f([...x, y]) {} 1`] = `
-"SyntaxError [1:27-1:28]: The binding declaration is not destructible
-> 1 | async function* f([...x, y]) {}
-    |                            ^ The binding declaration is not destructible"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > class A { *async f() {} } 1`] = `
-"SyntaxError [1:17-1:18]: Unexpected token
-> 1 | class A { *async f() {} }
-    |                  ^ Unexpected token"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > class A { async* f() { () => await a; } } 1`] = `
-"SyntaxError [1:35-1:36]: Unexpected token: 'identifier'
-> 1 | class A { async* f() { () => await a; } }
-    |                                    ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > class A { async* f() { () => yield a; } } 1`] = `
-"SyntaxError [1:29-1:34]: 'yield' may not be used as an identifier in this context
-> 1 | class A { async* f() { () => yield a; } }
-    |                              ^^^^^ 'yield' may not be used as an identifier in this context"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > f = async function*() { () => await a; } 1`] = `
-"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
-> 1 | f = async function*() { () => await a; }
-    |                                     ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > f = async function*() { () => await a; } 2`] = `
-"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
-> 1 | f = async function*() { () => await a; }
-    |                                     ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > f = async function*() { () => yield a; } 1`] = `
-"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
-> 1 | f = async function*() { () => yield a; }
-    |                                     ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > for ( ; false; ) async function* g() {} 1`] = `
-"SyntaxError [1:23-1:31]: Async functions can only be declared at the top level or inside a block
-> 1 | for ( ; false; ) async function* g() {}
-    |                        ^^^^^^^^ Async functions can only be declared at the top level or inside a block"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > obj = { *async f() {} 1`] = `
-"SyntaxError [1:15-1:16]: Found \`* async x(){}\` but this should be \`async * x(){}\`
-> 1 | obj = { *async f() {}
-    |                ^ Found \`* async x(){}\` but this should be \`async * x(){}\`"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > obj = { *async* f() {} 1`] = `
-"SyntaxError [1:14-1:15]: Found \`* async x(){}\` but this should be \`async * x(){}\`
-> 1 | obj = { *async* f() {}
-    |               ^ Found \`* async x(){}\` but this should be \`async * x(){}\`"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > obj = { async* f() { () => await a; } } 1`] = `
-"SyntaxError [1:33-1:34]: Unexpected token: 'identifier'
-> 1 | obj = { async* f() { () => await a; } }
-    |                                  ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > obj = { async* f() { () => yield a; } } 1`] = `
-"SyntaxError [1:33-1:34]: Unexpected token: 'identifier'
-> 1 | obj = { async* f() { () => yield a; } }
-    |                                  ^ Unexpected token: 'identifier'"
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (fail) > void \\u0061sync function* f(){}; 1`] = `
+exports[`Declarations - Async Generator Declarations - const (fail) void \\u0061sync function* f(){}; 1`] = `
 "SyntaxError [1:16-1:24]: Unexpected token: 'function'
 > 1 | void \\u0061sync function* f(){};
     |                 ^^^^^^^^ Unexpected token: 'function'"
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > (async function*() {}) 1`] = `
-{
-  "body": [
-    {
-      "expression": {
-        "async": true,
-        "body": {
-          "body": [],
-          "type": "BlockStatement",
-        },
-        "generator": true,
-        "id": null,
-        "params": [],
-        "type": "FunctionExpression",
-      },
-      "type": "ExpressionStatement",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
+exports[`Declarations - Async Generator Declarations - const (fail) for ( ; false; ) async function* g() {} 1`] = `
+"SyntaxError [1:23-1:31]: Async functions can only be declared at the top level or inside a block
+> 1 | for ( ; false; ) async function* g() {}
+    |                        ^^^^^^^^ Async functions can only be declared at the top level or inside a block"
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f() { await a; yield b; } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (fail) class A { async* f() { () => await a; } } 1`] = `
+"SyntaxError [1:35-1:36]: Unexpected token: 'identifier'
+> 1 | class A { async* f() { () => await a; } }
+    |                                    ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) class A { async* f() { () => yield a; } } 1`] = `
+"SyntaxError [1:29-1:34]: 'yield' may not be used as an identifier in this context
+> 1 | class A { async* f() { () => yield a; } }
+    |                              ^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) class A { *async f() {} } 1`] = `
+"SyntaxError [1:17-1:18]: Unexpected token
+> 1 | class A { *async f() {} }
+    |                  ^ Unexpected token"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) obj = { *async f() {} 1`] = `
+"SyntaxError [1:15-1:16]: Found \`* async x(){}\` but this should be \`async * x(){}\`
+> 1 | obj = { *async f() {}
+    |                ^ Found \`* async x(){}\` but this should be \`async * x(){}\`"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) obj = { *async* f() {} 1`] = `
+"SyntaxError [1:14-1:15]: Found \`* async x(){}\` but this should be \`async * x(){}\`
+> 1 | obj = { *async* f() {}
+    |               ^ Found \`* async x(){}\` but this should be \`async * x(){}\`"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) obj = { async* f() { () => await a; } } 1`] = `
+"SyntaxError [1:33-1:34]: Unexpected token: 'identifier'
+> 1 | obj = { async* f() { () => await a; } }
+    |                                  ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) obj = { async* f() { () => yield a; } } 1`] = `
+"SyntaxError [1:33-1:34]: Unexpected token: 'identifier'
+> 1 | obj = { async* f() { () => yield a; } }
+    |                                  ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) f = async function*() { () => yield a; } 1`] = `
+"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
+> 1 | f = async function*() { () => yield a; }
+    |                                     ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) f = async function*() { () => await a; } 1`] = `
+"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
+> 1 | f = async function*() { () => await a; }
+    |                                     ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) async function* f([...x = []]) {  } 1`] = `
+"SyntaxError [1:29-1:30]: The binding declaration is not destructible
+> 1 | async function* f([...x = []]) {  }
+    |                              ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) async function* f([...x, y]) {} 1`] = `
+"SyntaxError [1:27-1:28]: The binding declaration is not destructible
+> 1 | async function* f([...x, y]) {}
+    |                            ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) async function* f([...{ x }, y]) {} 1`] = `
+"SyntaxError [1:31-1:32]: The binding declaration is not destructible
+> 1 | async function* f([...{ x }, y]) {}
+    |                                ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) async function* f([...[x], y]) {} 1`] = `
+"SyntaxError [1:29-1:30]: The binding declaration is not destructible
+> 1 | async function* f([...[x], y]) {}
+    |                              ^ The binding declaration is not destructible"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (fail) f = async function*() { () => await a; } 2`] = `
+"SyntaxError [1:36-1:37]: Unexpected token: 'identifier'
+> 1 | f = async function*() { () => await a; }
+    |                                     ^ Unexpected token: 'identifier'"
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([[] = function() {}()]) { } 1`] = `
 {
   "body": [
     {
       "async": true,
       "body": {
-        "body": [
-          {
-            "expression": {
-              "argument": {
-                "name": "a",
-                "type": "Identifier",
-              },
-              "type": "AwaitExpression",
-            },
-            "type": "ExpressionStatement",
-          },
-          {
-            "expression": {
-              "argument": {
-                "name": "b",
-                "type": "Identifier",
-              },
-              "delegate": false,
-              "type": "YieldExpression",
-            },
-            "type": "ExpressionStatement",
-          },
-        ],
+        "body": [],
         "type": "BlockStatement",
       },
       "generator": true,
@@ -169,7 +124,36 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
         "name": "f",
         "type": "Identifier",
       },
-      "params": [],
+      "params": [
+        {
+          "elements": [
+            {
+              "left": {
+                "elements": [],
+                "type": "ArrayPattern",
+              },
+              "right": {
+                "arguments": [],
+                "callee": {
+                  "async": false,
+                  "body": {
+                    "body": [],
+                    "type": "BlockStatement",
+                  },
+                  "generator": false,
+                  "id": null,
+                  "params": [],
+                  "type": "FunctionExpression",
+                },
+                "optional": false,
+                "type": "CallExpression",
+              },
+              "type": "AssignmentPattern",
+            },
+          ],
+          "type": "ArrayPattern",
+        },
+      ],
       "type": "FunctionDeclaration",
     },
   ],
@@ -178,7 +162,818 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([ , , ...x]) {  } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([[x]]) {  } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrayPattern",
+            },
+          ],
+          "type": "ArrayPattern",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) var gen = async function *() { yield { ...yield, y: 1, ...yield yield, }; }; 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "end": 75,
+          "id": {
+            "end": 7,
+            "name": "gen",
+            "range": [
+              4,
+              7,
+            ],
+            "start": 4,
+            "type": "Identifier",
+          },
+          "init": {
+            "async": true,
+            "body": {
+              "body": [
+                {
+                  "end": 73,
+                  "expression": {
+                    "argument": {
+                      "end": 72,
+                      "properties": [
+                        {
+                          "argument": {
+                            "argument": null,
+                            "delegate": false,
+                            "end": 47,
+                            "range": [
+                              42,
+                              47,
+                            ],
+                            "start": 42,
+                            "type": "YieldExpression",
+                          },
+                          "end": 47,
+                          "range": [
+                            39,
+                            47,
+                          ],
+                          "start": 39,
+                          "type": "SpreadElement",
+                        },
+                        {
+                          "computed": false,
+                          "end": 53,
+                          "key": {
+                            "end": 50,
+                            "name": "y",
+                            "range": [
+                              49,
+                              50,
+                            ],
+                            "start": 49,
+                            "type": "Identifier",
+                          },
+                          "kind": "init",
+                          "method": false,
+                          "range": [
+                            49,
+                            53,
+                          ],
+                          "shorthand": false,
+                          "start": 49,
+                          "type": "Property",
+                          "value": {
+                            "end": 53,
+                            "range": [
+                              52,
+                              53,
+                            ],
+                            "start": 52,
+                            "type": "Literal",
+                            "value": 1,
+                          },
+                        },
+                        {
+                          "argument": {
+                            "argument": {
+                              "argument": null,
+                              "delegate": false,
+                              "end": 69,
+                              "range": [
+                                64,
+                                69,
+                              ],
+                              "start": 64,
+                              "type": "YieldExpression",
+                            },
+                            "delegate": false,
+                            "end": 69,
+                            "range": [
+                              58,
+                              69,
+                            ],
+                            "start": 58,
+                            "type": "YieldExpression",
+                          },
+                          "end": 69,
+                          "range": [
+                            55,
+                            69,
+                          ],
+                          "start": 55,
+                          "type": "SpreadElement",
+                        },
+                      ],
+                      "range": [
+                        37,
+                        72,
+                      ],
+                      "start": 37,
+                      "type": "ObjectExpression",
+                    },
+                    "delegate": false,
+                    "end": 72,
+                    "range": [
+                      31,
+                      72,
+                    ],
+                    "start": 31,
+                    "type": "YieldExpression",
+                  },
+                  "range": [
+                    31,
+                    73,
+                  ],
+                  "start": 31,
+                  "type": "ExpressionStatement",
+                },
+              ],
+              "end": 75,
+              "range": [
+                29,
+                75,
+              ],
+              "start": 29,
+              "type": "BlockStatement",
+            },
+            "end": 75,
+            "generator": true,
+            "id": null,
+            "params": [],
+            "range": [
+              10,
+              75,
+            ],
+            "start": 10,
+            "type": "FunctionExpression",
+          },
+          "range": [
+            4,
+            75,
+          ],
+          "start": 4,
+          "type": "VariableDeclarator",
+        },
+      ],
+      "end": 76,
+      "kind": "var",
+      "range": [
+        0,
+        76,
+      ],
+      "start": 0,
+      "type": "VariableDeclaration",
+    },
+  ],
+  "end": 76,
+  "range": [
+    0,
+    76,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([arrow = () => {}]) {  } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "elements": [
+            {
+              "left": {
+                "name": "arrow",
+                "type": "Identifier",
+              },
+              "right": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "expression": false,
+                "generator": false,
+                "params": [],
+                "type": "ArrowFunctionExpression",
+              },
+              "type": "AssignmentPattern",
+            },
+          ],
+          "type": "ArrayPattern",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([fn = function () {}, xFn = function x() {}]) {  } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "end": 68,
+        "range": [
+          64,
+          68,
+        ],
+        "start": 64,
+        "type": "BlockStatement",
+      },
+      "end": 68,
+      "generator": true,
+      "id": {
+        "end": 17,
+        "name": "f",
+        "range": [
+          16,
+          17,
+        ],
+        "start": 16,
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "elements": [
+            {
+              "end": 38,
+              "left": {
+                "end": 21,
+                "name": "fn",
+                "range": [
+                  19,
+                  21,
+                ],
+                "start": 19,
+                "type": "Identifier",
+              },
+              "range": [
+                19,
+                38,
+              ],
+              "right": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "end": 38,
+                  "range": [
+                    36,
+                    38,
+                  ],
+                  "start": 36,
+                  "type": "BlockStatement",
+                },
+                "end": 38,
+                "generator": false,
+                "id": null,
+                "params": [],
+                "range": [
+                  24,
+                  38,
+                ],
+                "start": 24,
+                "type": "FunctionExpression",
+              },
+              "start": 19,
+              "type": "AssignmentPattern",
+            },
+            {
+              "end": 61,
+              "left": {
+                "end": 43,
+                "name": "xFn",
+                "range": [
+                  40,
+                  43,
+                ],
+                "start": 40,
+                "type": "Identifier",
+              },
+              "range": [
+                40,
+                61,
+              ],
+              "right": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "end": 61,
+                  "range": [
+                    59,
+                    61,
+                  ],
+                  "start": 59,
+                  "type": "BlockStatement",
+                },
+                "end": 61,
+                "generator": false,
+                "id": {
+                  "end": 56,
+                  "name": "x",
+                  "range": [
+                    55,
+                    56,
+                  ],
+                  "start": 55,
+                  "type": "Identifier",
+                },
+                "params": [],
+                "range": [
+                  46,
+                  61,
+                ],
+                "start": 46,
+                "type": "FunctionExpression",
+              },
+              "start": 40,
+              "type": "AssignmentPattern",
+            },
+          ],
+          "end": 62,
+          "range": [
+            18,
+            62,
+          ],
+          "start": 18,
+          "type": "ArrayPattern",
+        },
+      ],
+      "range": [
+        0,
+        68,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 68,
+  "range": [
+    0,
+    68,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([{ x, y, z } = { x: 44, y: 55, z: 66 }]) {  } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "end": 63,
+        "range": [
+          59,
+          63,
+        ],
+        "start": 59,
+        "type": "BlockStatement",
+      },
+      "end": 63,
+      "generator": true,
+      "id": {
+        "end": 17,
+        "name": "f",
+        "range": [
+          16,
+          17,
+        ],
+        "start": 16,
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "elements": [
+            {
+              "end": 56,
+              "left": {
+                "end": 30,
+                "properties": [
+                  {
+                    "computed": false,
+                    "end": 22,
+                    "key": {
+                      "end": 22,
+                      "name": "x",
+                      "range": [
+                        21,
+                        22,
+                      ],
+                      "start": 21,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      21,
+                      22,
+                    ],
+                    "shorthand": true,
+                    "start": 21,
+                    "type": "Property",
+                    "value": {
+                      "end": 22,
+                      "name": "x",
+                      "range": [
+                        21,
+                        22,
+                      ],
+                      "start": 21,
+                      "type": "Identifier",
+                    },
+                  },
+                  {
+                    "computed": false,
+                    "end": 25,
+                    "key": {
+                      "end": 25,
+                      "name": "y",
+                      "range": [
+                        24,
+                        25,
+                      ],
+                      "start": 24,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      24,
+                      25,
+                    ],
+                    "shorthand": true,
+                    "start": 24,
+                    "type": "Property",
+                    "value": {
+                      "end": 25,
+                      "name": "y",
+                      "range": [
+                        24,
+                        25,
+                      ],
+                      "start": 24,
+                      "type": "Identifier",
+                    },
+                  },
+                  {
+                    "computed": false,
+                    "end": 28,
+                    "key": {
+                      "end": 28,
+                      "name": "z",
+                      "range": [
+                        27,
+                        28,
+                      ],
+                      "start": 27,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      27,
+                      28,
+                    ],
+                    "shorthand": true,
+                    "start": 27,
+                    "type": "Property",
+                    "value": {
+                      "end": 28,
+                      "name": "z",
+                      "range": [
+                        27,
+                        28,
+                      ],
+                      "start": 27,
+                      "type": "Identifier",
+                    },
+                  },
+                ],
+                "range": [
+                  19,
+                  30,
+                ],
+                "start": 19,
+                "type": "ObjectPattern",
+              },
+              "range": [
+                19,
+                56,
+              ],
+              "right": {
+                "end": 56,
+                "properties": [
+                  {
+                    "computed": false,
+                    "end": 40,
+                    "key": {
+                      "end": 36,
+                      "name": "x",
+                      "range": [
+                        35,
+                        36,
+                      ],
+                      "start": 35,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      35,
+                      40,
+                    ],
+                    "shorthand": false,
+                    "start": 35,
+                    "type": "Property",
+                    "value": {
+                      "end": 40,
+                      "range": [
+                        38,
+                        40,
+                      ],
+                      "start": 38,
+                      "type": "Literal",
+                      "value": 44,
+                    },
+                  },
+                  {
+                    "computed": false,
+                    "end": 47,
+                    "key": {
+                      "end": 43,
+                      "name": "y",
+                      "range": [
+                        42,
+                        43,
+                      ],
+                      "start": 42,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      42,
+                      47,
+                    ],
+                    "shorthand": false,
+                    "start": 42,
+                    "type": "Property",
+                    "value": {
+                      "end": 47,
+                      "range": [
+                        45,
+                        47,
+                      ],
+                      "start": 45,
+                      "type": "Literal",
+                      "value": 55,
+                    },
+                  },
+                  {
+                    "computed": false,
+                    "end": 54,
+                    "key": {
+                      "end": 50,
+                      "name": "z",
+                      "range": [
+                        49,
+                        50,
+                      ],
+                      "start": 49,
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "range": [
+                      49,
+                      54,
+                    ],
+                    "shorthand": false,
+                    "start": 49,
+                    "type": "Property",
+                    "value": {
+                      "end": 54,
+                      "range": [
+                        52,
+                        54,
+                      ],
+                      "start": 52,
+                      "type": "Literal",
+                      "value": 66,
+                    },
+                  },
+                ],
+                "range": [
+                  33,
+                  56,
+                ],
+                "start": 33,
+                "type": "ObjectExpression",
+              },
+              "start": 19,
+              "type": "AssignmentPattern",
+            },
+          ],
+          "end": 57,
+          "range": [
+            18,
+            57,
+          ],
+          "start": 18,
+          "type": "ArrayPattern",
+        },
+      ],
+      "range": [
+        0,
+        63,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 63,
+  "range": [
+    0,
+    63,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([{ x }]) {  } 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "end": 31,
+        "range": [
+          27,
+          31,
+        ],
+        "start": 27,
+        "type": "BlockStatement",
+      },
+      "end": 31,
+      "generator": true,
+      "id": {
+        "end": 17,
+        "name": "f",
+        "range": [
+          16,
+          17,
+        ],
+        "start": 16,
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "elements": [
+            {
+              "end": 24,
+              "properties": [
+                {
+                  "computed": false,
+                  "end": 22,
+                  "key": {
+                    "end": 22,
+                    "name": "x",
+                    "range": [
+                      21,
+                      22,
+                    ],
+                    "start": 21,
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "range": [
+                    21,
+                    22,
+                  ],
+                  "shorthand": true,
+                  "start": 21,
+                  "type": "Property",
+                  "value": {
+                    "end": 22,
+                    "name": "x",
+                    "range": [
+                      21,
+                      22,
+                    ],
+                    "start": 21,
+                    "type": "Identifier",
+                  },
+                },
+              ],
+              "range": [
+                19,
+                24,
+              ],
+              "start": 19,
+              "type": "ObjectPattern",
+            },
+          ],
+          "end": 25,
+          "range": [
+            18,
+            25,
+          ],
+          "start": 18,
+          "type": "ArrayPattern",
+        },
+      ],
+      "range": [
+        0,
+        31,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 31,
+  "range": [
+    0,
+    31,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([ , , ...x]) {  } 1`] = `
 {
   "body": [
     {
@@ -258,7 +1053,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([[] = function() {}()]) { } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([arrow = () => {}] = []) {} 1`] = `
 {
   "body": [
     {
@@ -274,32 +1069,34 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
       },
       "params": [
         {
-          "elements": [
-            {
-              "left": {
-                "elements": [],
-                "type": "ArrayPattern",
-              },
-              "right": {
-                "arguments": [],
-                "callee": {
+          "left": {
+            "elements": [
+              {
+                "left": {
+                  "name": "arrow",
+                  "type": "Identifier",
+                },
+                "right": {
                   "async": false,
                   "body": {
                     "body": [],
                     "type": "BlockStatement",
                   },
+                  "expression": false,
                   "generator": false,
-                  "id": null,
                   "params": [],
-                  "type": "FunctionExpression",
+                  "type": "ArrowFunctionExpression",
                 },
-                "optional": false,
-                "type": "CallExpression",
+                "type": "AssignmentPattern",
               },
-              "type": "AssignmentPattern",
-            },
-          ],
-          "type": "ArrayPattern",
+            ],
+            "type": "ArrayPattern",
+          },
+          "right": {
+            "elements": [],
+            "type": "ArrayExpression",
+          },
+          "type": "AssignmentPattern",
         },
       ],
       "type": "FunctionDeclaration",
@@ -310,7 +1107,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([[x]] = [null]) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([[x]] = [null]) {} 1`] = `
 {
   "body": [
     {
@@ -420,148 +1217,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([[x]]) {  } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "elements": [
-            {
-              "elements": [
-                {
-                  "name": "x",
-                  "type": "Identifier",
-                },
-              ],
-              "type": "ArrayPattern",
-            },
-          ],
-          "type": "ArrayPattern",
-        },
-      ],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([{ x }]) {  } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "end": 31,
-        "range": [
-          27,
-          31,
-        ],
-        "start": 27,
-        "type": "BlockStatement",
-      },
-      "end": 31,
-      "generator": true,
-      "id": {
-        "end": 17,
-        "name": "f",
-        "range": [
-          16,
-          17,
-        ],
-        "start": 16,
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "elements": [
-            {
-              "end": 24,
-              "properties": [
-                {
-                  "computed": false,
-                  "end": 22,
-                  "key": {
-                    "end": 22,
-                    "name": "x",
-                    "range": [
-                      21,
-                      22,
-                    ],
-                    "start": 21,
-                    "type": "Identifier",
-                  },
-                  "kind": "init",
-                  "method": false,
-                  "range": [
-                    21,
-                    22,
-                  ],
-                  "shorthand": true,
-                  "start": 21,
-                  "type": "Property",
-                  "value": {
-                    "end": 22,
-                    "name": "x",
-                    "range": [
-                      21,
-                      22,
-                    ],
-                    "start": 21,
-                    "type": "Identifier",
-                  },
-                },
-              ],
-              "range": [
-                19,
-                24,
-              ],
-              "start": 19,
-              "type": "ObjectPattern",
-            },
-          ],
-          "end": 25,
-          "range": [
-            18,
-            25,
-          ],
-          "start": 18,
-          "type": "ArrayPattern",
-        },
-      ],
-      "range": [
-        0,
-        31,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 31,
-  "range": [
-    0,
-    31,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([{ x, y, z } = { x: 44, y: 55, z: 66 }] = [{ x: 11, y: 22, z: 33 }]) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f([{ x, y, z } = { x: 44, y: 55, z: 66 }] = [{ x: 11, y: 22, z: 33 }]) {} 1`] = `
 {
   "body": [
     {
@@ -985,548 +1641,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([{ x, y, z } = { x: 44, y: 55, z: 66 }]) {  } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "end": 63,
-        "range": [
-          59,
-          63,
-        ],
-        "start": 59,
-        "type": "BlockStatement",
-      },
-      "end": 63,
-      "generator": true,
-      "id": {
-        "end": 17,
-        "name": "f",
-        "range": [
-          16,
-          17,
-        ],
-        "start": 16,
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "elements": [
-            {
-              "end": 56,
-              "left": {
-                "end": 30,
-                "properties": [
-                  {
-                    "computed": false,
-                    "end": 22,
-                    "key": {
-                      "end": 22,
-                      "name": "x",
-                      "range": [
-                        21,
-                        22,
-                      ],
-                      "start": 21,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      21,
-                      22,
-                    ],
-                    "shorthand": true,
-                    "start": 21,
-                    "type": "Property",
-                    "value": {
-                      "end": 22,
-                      "name": "x",
-                      "range": [
-                        21,
-                        22,
-                      ],
-                      "start": 21,
-                      "type": "Identifier",
-                    },
-                  },
-                  {
-                    "computed": false,
-                    "end": 25,
-                    "key": {
-                      "end": 25,
-                      "name": "y",
-                      "range": [
-                        24,
-                        25,
-                      ],
-                      "start": 24,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      24,
-                      25,
-                    ],
-                    "shorthand": true,
-                    "start": 24,
-                    "type": "Property",
-                    "value": {
-                      "end": 25,
-                      "name": "y",
-                      "range": [
-                        24,
-                        25,
-                      ],
-                      "start": 24,
-                      "type": "Identifier",
-                    },
-                  },
-                  {
-                    "computed": false,
-                    "end": 28,
-                    "key": {
-                      "end": 28,
-                      "name": "z",
-                      "range": [
-                        27,
-                        28,
-                      ],
-                      "start": 27,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      27,
-                      28,
-                    ],
-                    "shorthand": true,
-                    "start": 27,
-                    "type": "Property",
-                    "value": {
-                      "end": 28,
-                      "name": "z",
-                      "range": [
-                        27,
-                        28,
-                      ],
-                      "start": 27,
-                      "type": "Identifier",
-                    },
-                  },
-                ],
-                "range": [
-                  19,
-                  30,
-                ],
-                "start": 19,
-                "type": "ObjectPattern",
-              },
-              "range": [
-                19,
-                56,
-              ],
-              "right": {
-                "end": 56,
-                "properties": [
-                  {
-                    "computed": false,
-                    "end": 40,
-                    "key": {
-                      "end": 36,
-                      "name": "x",
-                      "range": [
-                        35,
-                        36,
-                      ],
-                      "start": 35,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      35,
-                      40,
-                    ],
-                    "shorthand": false,
-                    "start": 35,
-                    "type": "Property",
-                    "value": {
-                      "end": 40,
-                      "range": [
-                        38,
-                        40,
-                      ],
-                      "start": 38,
-                      "type": "Literal",
-                      "value": 44,
-                    },
-                  },
-                  {
-                    "computed": false,
-                    "end": 47,
-                    "key": {
-                      "end": 43,
-                      "name": "y",
-                      "range": [
-                        42,
-                        43,
-                      ],
-                      "start": 42,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      42,
-                      47,
-                    ],
-                    "shorthand": false,
-                    "start": 42,
-                    "type": "Property",
-                    "value": {
-                      "end": 47,
-                      "range": [
-                        45,
-                        47,
-                      ],
-                      "start": 45,
-                      "type": "Literal",
-                      "value": 55,
-                    },
-                  },
-                  {
-                    "computed": false,
-                    "end": 54,
-                    "key": {
-                      "end": 50,
-                      "name": "z",
-                      "range": [
-                        49,
-                        50,
-                      ],
-                      "start": 49,
-                      "type": "Identifier",
-                    },
-                    "kind": "init",
-                    "method": false,
-                    "range": [
-                      49,
-                      54,
-                    ],
-                    "shorthand": false,
-                    "start": 49,
-                    "type": "Property",
-                    "value": {
-                      "end": 54,
-                      "range": [
-                        52,
-                        54,
-                      ],
-                      "start": 52,
-                      "type": "Literal",
-                      "value": 66,
-                    },
-                  },
-                ],
-                "range": [
-                  33,
-                  56,
-                ],
-                "start": 33,
-                "type": "ObjectExpression",
-              },
-              "start": 19,
-              "type": "AssignmentPattern",
-            },
-          ],
-          "end": 57,
-          "range": [
-            18,
-            57,
-          ],
-          "start": 18,
-          "type": "ArrayPattern",
-        },
-      ],
-      "range": [
-        0,
-        63,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 63,
-  "range": [
-    0,
-    63,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([arrow = () => {}] = []) {} 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "left": {
-            "elements": [
-              {
-                "left": {
-                  "name": "arrow",
-                  "type": "Identifier",
-                },
-                "right": {
-                  "async": false,
-                  "body": {
-                    "body": [],
-                    "type": "BlockStatement",
-                  },
-                  "expression": false,
-                  "generator": false,
-                  "params": [],
-                  "type": "ArrowFunctionExpression",
-                },
-                "type": "AssignmentPattern",
-              },
-            ],
-            "type": "ArrayPattern",
-          },
-          "right": {
-            "elements": [],
-            "type": "ArrayExpression",
-          },
-          "type": "AssignmentPattern",
-        },
-      ],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([arrow = () => {}]) {  } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "elements": [
-            {
-              "left": {
-                "name": "arrow",
-                "type": "Identifier",
-              },
-              "right": {
-                "async": false,
-                "body": {
-                  "body": [],
-                  "type": "BlockStatement",
-                },
-                "expression": false,
-                "generator": false,
-                "params": [],
-                "type": "ArrowFunctionExpression",
-              },
-              "type": "AssignmentPattern",
-            },
-          ],
-          "type": "ArrayPattern",
-        },
-      ],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f([fn = function () {}, xFn = function x() {}]) {  } 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "end": 68,
-        "range": [
-          64,
-          68,
-        ],
-        "start": 64,
-        "type": "BlockStatement",
-      },
-      "end": 68,
-      "generator": true,
-      "id": {
-        "end": 17,
-        "name": "f",
-        "range": [
-          16,
-          17,
-        ],
-        "start": 16,
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "elements": [
-            {
-              "end": 38,
-              "left": {
-                "end": 21,
-                "name": "fn",
-                "range": [
-                  19,
-                  21,
-                ],
-                "start": 19,
-                "type": "Identifier",
-              },
-              "range": [
-                19,
-                38,
-              ],
-              "right": {
-                "async": false,
-                "body": {
-                  "body": [],
-                  "end": 38,
-                  "range": [
-                    36,
-                    38,
-                  ],
-                  "start": 36,
-                  "type": "BlockStatement",
-                },
-                "end": 38,
-                "generator": false,
-                "id": null,
-                "params": [],
-                "range": [
-                  24,
-                  38,
-                ],
-                "start": 24,
-                "type": "FunctionExpression",
-              },
-              "start": 19,
-              "type": "AssignmentPattern",
-            },
-            {
-              "end": 61,
-              "left": {
-                "end": 43,
-                "name": "xFn",
-                "range": [
-                  40,
-                  43,
-                ],
-                "start": 40,
-                "type": "Identifier",
-              },
-              "range": [
-                40,
-                61,
-              ],
-              "right": {
-                "async": false,
-                "body": {
-                  "body": [],
-                  "end": 61,
-                  "range": [
-                    59,
-                    61,
-                  ],
-                  "start": 59,
-                  "type": "BlockStatement",
-                },
-                "end": 61,
-                "generator": false,
-                "id": {
-                  "end": 56,
-                  "name": "x",
-                  "range": [
-                    55,
-                    56,
-                  ],
-                  "start": 55,
-                  "type": "Identifier",
-                },
-                "params": [],
-                "range": [
-                  46,
-                  61,
-                ],
-                "start": 46,
-                "type": "FunctionExpression",
-              },
-              "start": 40,
-              "type": "AssignmentPattern",
-            },
-          ],
-          "end": 62,
-          "range": [
-            18,
-            62,
-          ],
-          "start": 18,
-          "type": "ArrayPattern",
-        },
-      ],
-      "range": [
-        0,
-        68,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 68,
-  "range": [
-    0,
-    68,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({ fn = function () {}, xFn = function x() {} } = {}) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({ fn = function () {}, xFn = function x() {} } = {}) {} 1`] = `
 {
   "body": [
     {
@@ -1743,7 +1858,181 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({ w: { x, y, z } = { x: 4, y: 5, z: 6 } }) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({ x: y = 33 } = { }) {} 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "end": 41,
+        "range": [
+          39,
+          41,
+        ],
+        "start": 39,
+        "type": "BlockStatement",
+      },
+      "end": 41,
+      "generator": true,
+      "id": {
+        "end": 17,
+        "name": "f",
+        "range": [
+          16,
+          17,
+        ],
+        "start": 16,
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "end": 37,
+          "left": {
+            "end": 31,
+            "properties": [
+              {
+                "computed": false,
+                "end": 29,
+                "key": {
+                  "end": 21,
+                  "name": "x",
+                  "range": [
+                    20,
+                    21,
+                  ],
+                  "start": 20,
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "range": [
+                  20,
+                  29,
+                ],
+                "shorthand": false,
+                "start": 20,
+                "type": "Property",
+                "value": {
+                  "end": 29,
+                  "left": {
+                    "end": 24,
+                    "name": "y",
+                    "range": [
+                      23,
+                      24,
+                    ],
+                    "start": 23,
+                    "type": "Identifier",
+                  },
+                  "range": [
+                    23,
+                    29,
+                  ],
+                  "right": {
+                    "end": 29,
+                    "range": [
+                      27,
+                      29,
+                    ],
+                    "start": 27,
+                    "type": "Literal",
+                    "value": 33,
+                  },
+                  "start": 23,
+                  "type": "AssignmentPattern",
+                },
+              },
+            ],
+            "range": [
+              18,
+              31,
+            ],
+            "start": 18,
+            "type": "ObjectPattern",
+          },
+          "range": [
+            18,
+            37,
+          ],
+          "right": {
+            "end": 37,
+            "properties": [],
+            "range": [
+              34,
+              37,
+            ],
+            "start": 34,
+            "type": "ObjectExpression",
+          },
+          "start": 18,
+          "type": "AssignmentPattern",
+        },
+      ],
+      "range": [
+        0,
+        41,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 41,
+  "range": [
+    0,
+    41,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({ x: y }) {} 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "properties": [
+            {
+              "computed": false,
+              "key": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "name": "y",
+                "type": "Identifier",
+              },
+            },
+          ],
+          "type": "ObjectPattern",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({ w: { x, y, z } = { x: 4, y: 5, z: 6 } }) {} 1`] = `
 {
   "body": [
     {
@@ -2057,181 +2346,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({ x: y = 33 } = { }) {} 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "end": 41,
-        "range": [
-          39,
-          41,
-        ],
-        "start": 39,
-        "type": "BlockStatement",
-      },
-      "end": 41,
-      "generator": true,
-      "id": {
-        "end": 17,
-        "name": "f",
-        "range": [
-          16,
-          17,
-        ],
-        "start": 16,
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "end": 37,
-          "left": {
-            "end": 31,
-            "properties": [
-              {
-                "computed": false,
-                "end": 29,
-                "key": {
-                  "end": 21,
-                  "name": "x",
-                  "range": [
-                    20,
-                    21,
-                  ],
-                  "start": 20,
-                  "type": "Identifier",
-                },
-                "kind": "init",
-                "method": false,
-                "range": [
-                  20,
-                  29,
-                ],
-                "shorthand": false,
-                "start": 20,
-                "type": "Property",
-                "value": {
-                  "end": 29,
-                  "left": {
-                    "end": 24,
-                    "name": "y",
-                    "range": [
-                      23,
-                      24,
-                    ],
-                    "start": 23,
-                    "type": "Identifier",
-                  },
-                  "range": [
-                    23,
-                    29,
-                  ],
-                  "right": {
-                    "end": 29,
-                    "range": [
-                      27,
-                      29,
-                    ],
-                    "start": 27,
-                    "type": "Literal",
-                    "value": 33,
-                  },
-                  "start": 23,
-                  "type": "AssignmentPattern",
-                },
-              },
-            ],
-            "range": [
-              18,
-              31,
-            ],
-            "start": 18,
-            "type": "ObjectPattern",
-          },
-          "range": [
-            18,
-            37,
-          ],
-          "right": {
-            "end": 37,
-            "properties": [],
-            "range": [
-              34,
-              37,
-            ],
-            "start": 34,
-            "type": "ObjectExpression",
-          },
-          "start": 18,
-          "type": "AssignmentPattern",
-        },
-      ],
-      "range": [
-        0,
-        41,
-      ],
-      "start": 0,
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "end": 41,
-  "range": [
-    0,
-    41,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({ x: y }) {} 1`] = `
-{
-  "body": [
-    {
-      "async": true,
-      "body": {
-        "body": [],
-        "type": "BlockStatement",
-      },
-      "generator": true,
-      "id": {
-        "name": "f",
-        "type": "Identifier",
-      },
-      "params": [
-        {
-          "properties": [
-            {
-              "computed": false,
-              "key": {
-                "name": "x",
-                "type": "Identifier",
-              },
-              "kind": "init",
-              "method": false,
-              "shorthand": false,
-              "type": "Property",
-              "value": {
-                "name": "y",
-                "type": "Identifier",
-              },
-            },
-          ],
-          "type": "ObjectPattern",
-        },
-      ],
-      "type": "FunctionDeclaration",
-    },
-  ],
-  "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({...x}) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({...x}) {} 1`] = `
 {
   "body": [
     {
@@ -2309,7 +2424,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* f({a, b, ...rest}) {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f({a, b, ...rest}) {} 1`] = `
 {
   "body": [
     {
@@ -2375,18 +2490,40 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > async function* x() {} 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) async function* f() { await a; yield b; } 1`] = `
 {
   "body": [
     {
       "async": true,
       "body": {
-        "body": [],
+        "body": [
+          {
+            "expression": {
+              "argument": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "type": "AwaitExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+          {
+            "expression": {
+              "argument": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "delegate": false,
+              "type": "YieldExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
         "type": "BlockStatement",
       },
       "generator": true,
       "id": {
-        "name": "x",
+        "name": "f",
         "type": "Identifier",
       },
       "params": [],
@@ -2398,305 +2535,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > async fu
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > class A { async* f() { await a; yield b; } } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "end": 42,
-            "key": {
-              "end": 18,
-              "name": "f",
-              "range": [
-                17,
-                18,
-              ],
-              "start": 17,
-              "type": "Identifier",
-            },
-            "kind": "method",
-            "range": [
-              10,
-              42,
-            ],
-            "start": 10,
-            "static": false,
-            "type": "MethodDefinition",
-            "value": {
-              "async": true,
-              "body": {
-                "body": [
-                  {
-                    "end": 31,
-                    "expression": {
-                      "argument": {
-                        "end": 30,
-                        "name": "a",
-                        "range": [
-                          29,
-                          30,
-                        ],
-                        "start": 29,
-                        "type": "Identifier",
-                      },
-                      "end": 30,
-                      "range": [
-                        23,
-                        30,
-                      ],
-                      "start": 23,
-                      "type": "AwaitExpression",
-                    },
-                    "range": [
-                      23,
-                      31,
-                    ],
-                    "start": 23,
-                    "type": "ExpressionStatement",
-                  },
-                  {
-                    "end": 40,
-                    "expression": {
-                      "argument": {
-                        "end": 39,
-                        "name": "b",
-                        "range": [
-                          38,
-                          39,
-                        ],
-                        "start": 38,
-                        "type": "Identifier",
-                      },
-                      "delegate": false,
-                      "end": 39,
-                      "range": [
-                        32,
-                        39,
-                      ],
-                      "start": 32,
-                      "type": "YieldExpression",
-                    },
-                    "range": [
-                      32,
-                      40,
-                    ],
-                    "start": 32,
-                    "type": "ExpressionStatement",
-                  },
-                ],
-                "end": 42,
-                "range": [
-                  21,
-                  42,
-                ],
-                "start": 21,
-                "type": "BlockStatement",
-              },
-              "end": 42,
-              "generator": true,
-              "id": null,
-              "params": [],
-              "range": [
-                18,
-                42,
-              ],
-              "start": 18,
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "end": 44,
-        "range": [
-          8,
-          44,
-        ],
-        "start": 8,
-        "type": "ClassBody",
-      },
-      "end": 44,
-      "id": {
-        "end": 7,
-        "name": "A",
-        "range": [
-          6,
-          7,
-        ],
-        "start": 6,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        44,
-      ],
-      "start": 0,
-      "superClass": null,
-      "type": "ClassDeclaration",
-    },
-  ],
-  "end": 44,
-  "range": [
-    0,
-    44,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > class A { static async* f() { await a; yield b; } } 1`] = `
-{
-  "body": [
-    {
-      "body": {
-        "body": [
-          {
-            "computed": false,
-            "end": 49,
-            "key": {
-              "end": 25,
-              "name": "f",
-              "range": [
-                24,
-                25,
-              ],
-              "start": 24,
-              "type": "Identifier",
-            },
-            "kind": "method",
-            "range": [
-              10,
-              49,
-            ],
-            "start": 10,
-            "static": true,
-            "type": "MethodDefinition",
-            "value": {
-              "async": true,
-              "body": {
-                "body": [
-                  {
-                    "end": 38,
-                    "expression": {
-                      "argument": {
-                        "end": 37,
-                        "name": "a",
-                        "range": [
-                          36,
-                          37,
-                        ],
-                        "start": 36,
-                        "type": "Identifier",
-                      },
-                      "end": 37,
-                      "range": [
-                        30,
-                        37,
-                      ],
-                      "start": 30,
-                      "type": "AwaitExpression",
-                    },
-                    "range": [
-                      30,
-                      38,
-                    ],
-                    "start": 30,
-                    "type": "ExpressionStatement",
-                  },
-                  {
-                    "end": 47,
-                    "expression": {
-                      "argument": {
-                        "end": 46,
-                        "name": "b",
-                        "range": [
-                          45,
-                          46,
-                        ],
-                        "start": 45,
-                        "type": "Identifier",
-                      },
-                      "delegate": false,
-                      "end": 46,
-                      "range": [
-                        39,
-                        46,
-                      ],
-                      "start": 39,
-                      "type": "YieldExpression",
-                    },
-                    "range": [
-                      39,
-                      47,
-                    ],
-                    "start": 39,
-                    "type": "ExpressionStatement",
-                  },
-                ],
-                "end": 49,
-                "range": [
-                  28,
-                  49,
-                ],
-                "start": 28,
-                "type": "BlockStatement",
-              },
-              "end": 49,
-              "generator": true,
-              "id": null,
-              "params": [],
-              "range": [
-                25,
-                49,
-              ],
-              "start": 25,
-              "type": "FunctionExpression",
-            },
-          },
-        ],
-        "end": 51,
-        "range": [
-          8,
-          51,
-        ],
-        "start": 8,
-        "type": "ClassBody",
-      },
-      "end": 51,
-      "id": {
-        "end": 7,
-        "name": "A",
-        "range": [
-          6,
-          7,
-        ],
-        "start": 6,
-        "type": "Identifier",
-      },
-      "range": [
-        0,
-        51,
-      ],
-      "start": 0,
-      "superClass": null,
-      "type": "ClassDeclaration",
-    },
-  ],
-  "end": 51,
-  "range": [
-    0,
-    51,
-  ],
-  "sourceType": "script",
-  "start": 0,
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > f = async function*() { await a; yield b; } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) f = async function*() { await a; yield b; } 1`] = `
 {
   "body": [
     {
@@ -2749,7 +2588,7 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > f = asyn
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > obj = { async* f() { await a; yield b; } } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) obj = { async* f() { await a; yield b; } } 1`] = `
 {
   "body": [
     {
@@ -2908,7 +2747,351 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > obj = { 
 }
 `;
 
-exports[`Declarations - Async Generator > Declarations - const (pass) > var gen = { async *method() {} } 1`] = `
+exports[`Declarations - Async Generator Declarations - const (pass) class A { async* f() { await a; yield b; } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "end": 42,
+            "key": {
+              "end": 18,
+              "name": "f",
+              "range": [
+                17,
+                18,
+              ],
+              "start": 17,
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "range": [
+              10,
+              42,
+            ],
+            "start": 10,
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": true,
+              "body": {
+                "body": [
+                  {
+                    "end": 31,
+                    "expression": {
+                      "argument": {
+                        "end": 30,
+                        "name": "a",
+                        "range": [
+                          29,
+                          30,
+                        ],
+                        "start": 29,
+                        "type": "Identifier",
+                      },
+                      "end": 30,
+                      "range": [
+                        23,
+                        30,
+                      ],
+                      "start": 23,
+                      "type": "AwaitExpression",
+                    },
+                    "range": [
+                      23,
+                      31,
+                    ],
+                    "start": 23,
+                    "type": "ExpressionStatement",
+                  },
+                  {
+                    "end": 40,
+                    "expression": {
+                      "argument": {
+                        "end": 39,
+                        "name": "b",
+                        "range": [
+                          38,
+                          39,
+                        ],
+                        "start": 38,
+                        "type": "Identifier",
+                      },
+                      "delegate": false,
+                      "end": 39,
+                      "range": [
+                        32,
+                        39,
+                      ],
+                      "start": 32,
+                      "type": "YieldExpression",
+                    },
+                    "range": [
+                      32,
+                      40,
+                    ],
+                    "start": 32,
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "end": 42,
+                "range": [
+                  21,
+                  42,
+                ],
+                "start": 21,
+                "type": "BlockStatement",
+              },
+              "end": 42,
+              "generator": true,
+              "id": null,
+              "params": [],
+              "range": [
+                18,
+                42,
+              ],
+              "start": 18,
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "end": 44,
+        "range": [
+          8,
+          44,
+        ],
+        "start": 8,
+        "type": "ClassBody",
+      },
+      "end": 44,
+      "id": {
+        "end": 7,
+        "name": "A",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        44,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 44,
+  "range": [
+    0,
+    44,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) class A { static async* f() { await a; yield b; } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "end": 49,
+            "key": {
+              "end": 25,
+              "name": "f",
+              "range": [
+                24,
+                25,
+              ],
+              "start": 24,
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "range": [
+              10,
+              49,
+            ],
+            "start": 10,
+            "static": true,
+            "type": "MethodDefinition",
+            "value": {
+              "async": true,
+              "body": {
+                "body": [
+                  {
+                    "end": 38,
+                    "expression": {
+                      "argument": {
+                        "end": 37,
+                        "name": "a",
+                        "range": [
+                          36,
+                          37,
+                        ],
+                        "start": 36,
+                        "type": "Identifier",
+                      },
+                      "end": 37,
+                      "range": [
+                        30,
+                        37,
+                      ],
+                      "start": 30,
+                      "type": "AwaitExpression",
+                    },
+                    "range": [
+                      30,
+                      38,
+                    ],
+                    "start": 30,
+                    "type": "ExpressionStatement",
+                  },
+                  {
+                    "end": 47,
+                    "expression": {
+                      "argument": {
+                        "end": 46,
+                        "name": "b",
+                        "range": [
+                          45,
+                          46,
+                        ],
+                        "start": 45,
+                        "type": "Identifier",
+                      },
+                      "delegate": false,
+                      "end": 46,
+                      "range": [
+                        39,
+                        46,
+                      ],
+                      "start": 39,
+                      "type": "YieldExpression",
+                    },
+                    "range": [
+                      39,
+                      47,
+                    ],
+                    "start": 39,
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "end": 49,
+                "range": [
+                  28,
+                  49,
+                ],
+                "start": 28,
+                "type": "BlockStatement",
+              },
+              "end": 49,
+              "generator": true,
+              "id": null,
+              "params": [],
+              "range": [
+                25,
+                49,
+              ],
+              "start": 25,
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "end": 51,
+        "range": [
+          8,
+          51,
+        ],
+        "start": 8,
+        "type": "ClassBody",
+      },
+      "end": 51,
+      "id": {
+        "end": 7,
+        "name": "A",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        51,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 51,
+  "range": [
+    0,
+    51,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) async function* x() {} 1`] = `
+{
+  "body": [
+    {
+      "async": true,
+      "body": {
+        "body": [],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "x",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) (async function*() {}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [],
+          "type": "BlockStatement",
+        },
+        "generator": true,
+        "id": null,
+        "params": [],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Async Generator Declarations - const (pass) var gen = { async *method() {} } 1`] = `
 {
   "body": [
     {
@@ -2953,189 +3136,6 @@ exports[`Declarations - Async Generator > Declarations - const (pass) > var gen 
     },
   ],
   "sourceType": "script",
-  "type": "Program",
-}
-`;
-
-exports[`Declarations - Async Generator > Declarations - const (pass) > var gen = async function *() { yield { ...yield, y: 1, ...yield yield, }; }; 1`] = `
-{
-  "body": [
-    {
-      "declarations": [
-        {
-          "end": 75,
-          "id": {
-            "end": 7,
-            "name": "gen",
-            "range": [
-              4,
-              7,
-            ],
-            "start": 4,
-            "type": "Identifier",
-          },
-          "init": {
-            "async": true,
-            "body": {
-              "body": [
-                {
-                  "end": 73,
-                  "expression": {
-                    "argument": {
-                      "end": 72,
-                      "properties": [
-                        {
-                          "argument": {
-                            "argument": null,
-                            "delegate": false,
-                            "end": 47,
-                            "range": [
-                              42,
-                              47,
-                            ],
-                            "start": 42,
-                            "type": "YieldExpression",
-                          },
-                          "end": 47,
-                          "range": [
-                            39,
-                            47,
-                          ],
-                          "start": 39,
-                          "type": "SpreadElement",
-                        },
-                        {
-                          "computed": false,
-                          "end": 53,
-                          "key": {
-                            "end": 50,
-                            "name": "y",
-                            "range": [
-                              49,
-                              50,
-                            ],
-                            "start": 49,
-                            "type": "Identifier",
-                          },
-                          "kind": "init",
-                          "method": false,
-                          "range": [
-                            49,
-                            53,
-                          ],
-                          "shorthand": false,
-                          "start": 49,
-                          "type": "Property",
-                          "value": {
-                            "end": 53,
-                            "range": [
-                              52,
-                              53,
-                            ],
-                            "start": 52,
-                            "type": "Literal",
-                            "value": 1,
-                          },
-                        },
-                        {
-                          "argument": {
-                            "argument": {
-                              "argument": null,
-                              "delegate": false,
-                              "end": 69,
-                              "range": [
-                                64,
-                                69,
-                              ],
-                              "start": 64,
-                              "type": "YieldExpression",
-                            },
-                            "delegate": false,
-                            "end": 69,
-                            "range": [
-                              58,
-                              69,
-                            ],
-                            "start": 58,
-                            "type": "YieldExpression",
-                          },
-                          "end": 69,
-                          "range": [
-                            55,
-                            69,
-                          ],
-                          "start": 55,
-                          "type": "SpreadElement",
-                        },
-                      ],
-                      "range": [
-                        37,
-                        72,
-                      ],
-                      "start": 37,
-                      "type": "ObjectExpression",
-                    },
-                    "delegate": false,
-                    "end": 72,
-                    "range": [
-                      31,
-                      72,
-                    ],
-                    "start": 31,
-                    "type": "YieldExpression",
-                  },
-                  "range": [
-                    31,
-                    73,
-                  ],
-                  "start": 31,
-                  "type": "ExpressionStatement",
-                },
-              ],
-              "end": 75,
-              "range": [
-                29,
-                75,
-              ],
-              "start": 29,
-              "type": "BlockStatement",
-            },
-            "end": 75,
-            "generator": true,
-            "id": null,
-            "params": [],
-            "range": [
-              10,
-              75,
-            ],
-            "start": 10,
-            "type": "FunctionExpression",
-          },
-          "range": [
-            4,
-            75,
-          ],
-          "start": 4,
-          "type": "VariableDeclarator",
-        },
-      ],
-      "end": 76,
-      "kind": "var",
-      "range": [
-        0,
-        76,
-      ],
-      "start": 0,
-      "type": "VariableDeclaration",
-    },
-  ],
-  "end": 76,
-  "range": [
-    0,
-    76,
-  ],
-  "sourceType": "script",
-  "start": 0,
   "type": "Program",
 }
 `;

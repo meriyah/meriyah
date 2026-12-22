@@ -1,11 +1,11 @@
-import * as t from 'node:assert/strict';
-import * as acorn from 'acorn';
-import acornJsx from 'acorn-jsx';
-import jsxTestSuite from 'jsx-test-suite';
-import { it } from 'vitest';
-import type * as ESTree from '../../src/estree.ts';
-import * as meriyah from '../../src/meriyah.ts';
-import { visitNode } from '../test-utils.ts';
+import * as t from "node:assert/strict";
+import * as acorn from "acorn";
+import acornJsx from "acorn-jsx";
+import jsxTestSuite from "jsx-test-suite";
+import { it } from "bun:test";
+import type * as ESTree from "../../src/estree.ts";
+import * as meriyah from "../../src/meriyah.ts";
+import { visitNode } from "../test-utils.ts";
 
 const { TEST_JSX_FILE } = process.env;
 
@@ -19,8 +19,10 @@ const EXPECTED_COMPARED_COUNT = 40;
 
 let comparedCount = 0;
 
+console.debug("Running AST alignment tests with Acorn (JSX)");
+
 it(
-  'AST alignment with Acorn (JSX)',
+  "AST alignment with Acorn (JSX)",
   () => {
     let testCases = jsxTestSuite;
     if (TEST_JSX_FILE) {
@@ -38,7 +40,7 @@ it(
         comparedCount,
         EXPECTED_COMPARED_COUNT,
         `Compared ${comparedCount} of ${testCases.length} 'jsx-test-suite' cases against Acorn, expected ${EXPECTED_COMPARED_COUNT}. ` +
-          'Cases Acorn cannot parse are skipped, so a drop means Acorn is no longer parsing JSX and this test is comparing nothing.',
+          "Cases Acorn cannot parse are skipped, so a drop means Acorn is no longer parsing JSX and this test is comparing nothing.",
       );
     }
   },
@@ -50,7 +52,7 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
   try {
     acornAst = parseAcorn(testCase.input);
   } catch (error) {
-    if (error instanceof SyntaxError && 'loc' in error) {
+    if (error instanceof SyntaxError && "loc" in error) {
       return;
     }
     throw error;
@@ -77,7 +79,7 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
   } catch (error) {
     if (!TEST_JSX_FILE)
       console.log(
-        `Test faild, use this commmand to debug\n$ TEST_JSX_FILE=${testCase.name} npx vitest test/test262-parser-tests/ast-alignment-test.ts`,
+        `Test faild, use this commmand to debug\n$ TEST_JSX_FILE=${testCase.name} bun test ./test/conformance/jsx-ast-alignment.test.ts`,
       );
     console.error(testCase);
     throw error;
@@ -110,7 +112,7 @@ function parseAcorn(text: string) {
 
   const comments: acorn.Comment[] = [];
   const ast = acornParser.parse(text, {
-    ecmaVersion: 'latest',
+    ecmaVersion: "latest",
     locations: true,
     ranges: true,
     onComment: comments,
@@ -122,26 +124,29 @@ function parseAcorn(text: string) {
   return fixAcornAst(ast, text);
 }
 
-const getSingleLineCommentType = (comment: acorn.Comment, text: string): ESTree.CommentType => {
+const getSingleLineCommentType = (
+  comment: acorn.Comment,
+  text: string,
+): ESTree.CommentType => {
   const firstFourCharacters = text.slice(comment.start, comment.start + 4);
 
-  if (firstFourCharacters === '<!--') {
-    return 'HTMLOpen';
+  if (firstFourCharacters === "<!--") {
+    return "HTMLOpen";
   }
 
   const firstThreeCharacters = firstFourCharacters.slice(0, -1);
 
-  if (firstThreeCharacters === '-->') {
-    return 'HTMLClose';
+  if (firstThreeCharacters === "-->") {
+    return "HTMLClose";
   }
 
   const firstTwoCharacters = firstThreeCharacters.slice(0, -1);
 
-  if (firstTwoCharacters === '#!') {
-    return 'HashbangComment';
+  if (firstTwoCharacters === "#!") {
+    return "HashbangComment";
   }
 
-  return 'SingleLine';
+  return "SingleLine";
 };
 
 function fixAcornAst(ast: acorn.Program, text: string): MeriyahAst {
@@ -153,41 +158,41 @@ function fixAcornAst(ast: acorn.Program, text: string): MeriyahAst {
     };
 
     switch (node.type) {
-      case 'Block':
-        return Object.assign(node, { type: 'MultiLine' });
-      case 'Line': {
+      case "Block":
+        return Object.assign(node, { type: "MultiLine" });
+      case "Line": {
         const type = getSingleLineCommentType(node as acorn.Comment, text);
         return Object.assign(node, { type });
       }
-      case 'FunctionExpression':
-      case 'FunctionDeclaration':
+      case "FunctionExpression":
+      case "FunctionDeclaration":
         // Depreacted property https://github.com/acornjs/acorn/pull/1361
         if (node.expression === false) {
           delete node.expression;
         }
         return node;
-      case 'ArrowFunctionExpression':
+      case "ArrowFunctionExpression":
         // Not in ESTree
         if (node.id === null) {
           delete node.id;
         }
         return node;
-      case 'ImportDeclaration':
-      case 'ImportExpression':
-        if (!('phase' in node)) {
+      case "ImportDeclaration":
+      case "ImportExpression":
+        if (!("phase" in node)) {
           node.phase = null;
         }
         return node;
-      case 'ClassExpression':
-      case 'ClassDeclaration':
-      case 'AccessorProperty':
-      case 'PropertyDefinition':
-      case 'MethodDefinition':
-        if (!('decorators' in node)) {
+      case "ClassExpression":
+      case "ClassDeclaration":
+      case "AccessorProperty":
+      case "PropertyDefinition":
+      case "MethodDefinition":
+        if (!("decorators" in node)) {
           node.decorators = [];
         }
         return node;
-      case 'JSXOpeningFragment':
+      case "JSXOpeningFragment":
         // Not in ESTree, `acorn-jsx` adds them, Babel doesn't
         // https://github.com/react/jsx/blob/main/AST.md#jsx-fragment
         delete node.attributes;
