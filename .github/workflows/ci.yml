@@ -56,7 +56,7 @@ jobs:
         run: bunx --package renovate@latest renovate-config-validator
 
   preview:
-    if: github.repository == 'meriyah/meriyah'
+    if: ${{ !github.event.repository.fork }}
     name: Preview release
     runs-on: ubuntu-latest
     steps:

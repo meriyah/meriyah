@@ -1,0 +1,19 @@
+name: autofix.ci
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  autofix:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun fmt || true
+      - uses: autofix-ci/action@v1
+        with:
+          commit-message: "Apply automated changes"
+          fail-fast: false
