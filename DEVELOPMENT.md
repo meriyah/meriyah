@@ -6,7 +6,7 @@ Meriyah project is under ISC license, which is very similar to MIT license but s
 
 Since v8.0.0, meriyah adopted full [Bun](https://bun.sh) toolchain, replaced typescript, rollup, eslint, prettier, and vitest.
 
-Althrough meriyah is tested and built with Bun, the shipped npm package can be consumed in any runtime: Nodejs, Deno, Bun or any
+Although meriyah is tested and built with Bun, the shipped npm package can be consumed in any runtime: Nodejs, Deno, Bun or any
 modern browser.
 
 Please follow Bun official website to install Bun in your environment.
@@ -59,7 +59,7 @@ bun test ./test/conformance/test262-parser.test.ts
 
 The above way also can be applied to any single `.test.ts` file in test/ folder.
 
-If a bug fix reduced the size of test/test262/whitelist.txt, run:
+If a bug fix reduced the size of test262/whitelist.txt, run:
 
 ```bash
 bun generate-test262-whitelist
@@ -73,7 +73,7 @@ To update the whitelist file.
 Normally contributors do not need to run this manually.
 
 ```bash
-bun build # or bun run build
+bun run build
 # "npm run build" also works.
 ```
 
