@@ -3,6 +3,7 @@
     "christian-kohler.path-intellisense",
     "EditorConfig.EditorConfig",
     "joelday.docthis",
+    "oven.bun-vscode",
     "steoates.autoimport",
     "streetsidesoftware.code-spell-checker"
   ]
