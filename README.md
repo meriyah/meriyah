@@ -192,7 +192,7 @@ declare function onInsertedSemicolon(position: number): void;
 Exposed for error instance checking.
 
 ```js
-import { parse, isParseError } from "./meriyah";
+import { parse, isParseError } from "meriyah";
 
 try {
   parse("invalid code");
@@ -208,7 +208,7 @@ try {
 ## Example usage
 
 ```js
-import { parse } from "./meriyah";
+import { parse } from "meriyah";
 
 parse("({x: [y] = 0} = 1)");
 ```
