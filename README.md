@@ -56,6 +56,8 @@ Use `validateRegex: false` if you want consistent behavior in different environm
 npm install meriyah --save-dev
 ```
 
+Note since v8.0.0, meriyah only ships ESM build. If users want to use UMD or CommonJS builds, please use v7.4.7.
+
 ## API
 
 Meriyah generates `AST` according to [ESTree AST format](https://github.com/estree/estree), and can be used to perform [syntactic analysis](https://en.wikipedia.org/wiki/Parsing) (parsing) of a JavaScript program, and with `ES2015` and later a JavaScript program can be either [a script or a module](https://tc39.github.io/ecma262/index.html#sec-ecmascript-language-scripts-and-modules).
