@@ -5,6 +5,21 @@ import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
 describe("Statements - For of", () => {
+  it("accepts a non-ASCII white space or line terminator after `of`", () => {
+    for (const space of ["\u00A0", "\u2003", "\u2028", "\u2029", "\uFEFF"]) {
+      for (const left of ["x", "var x", "let [x, y = 1]", "const { x }"]) {
+        t.equal(
+          parseSource(`for (${left} of${space}z) ;`).body[0].type,
+          "ForOfStatement",
+        );
+      }
+    }
+  });
+
+  it("rejects an escaped `of` before a non-ASCII white space", () => {
+    t.throws(() => parseSource("for (x o\\u0066\u00A0z) ;"));
+  });
+
   for (const text of [
     "for(var [] = 0 of {});",
     "for(var [,] = 0 of {});",

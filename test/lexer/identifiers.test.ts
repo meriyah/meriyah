@@ -3,10 +3,33 @@ import { describe, it } from "bun:test";
 import { Context } from "../../src/common.ts";
 import { scanSingleToken } from "../../src/lexer/scan.ts";
 import { Parser } from "../../src/parser/parser.ts";
-import { Token } from "../../src/token.ts";
+import { descKeywordTable, Token } from "../../src/token.ts";
 import { type Options } from "./../../src/options.ts";
 
 describe("Lexer - Identifiers", () => {
+  it("scans a keyword before a non-ASCII white space or line terminator", () => {
+    for (const [keyword, token] of descKeywordTable) {
+      for (const next of [
+        " ",
+        "\u00A0",
+        "\u2003",
+        "\u2028",
+        "\u2029",
+        "\uFEFF",
+      ]) {
+        const parser = new Parser(keyword + next, {});
+        t.deepEqual(
+          {
+            token: scanSingleToken(parser, Context.None, 0),
+            value: parser.tokenValue,
+            index: parser.index,
+          },
+          { token, value: keyword, index: keyword.length },
+        );
+      }
+    }
+  });
+
   const tokens: [Context, Token, string, string][] = [
     [Context.None, Token.Identifier, "a", "a"],
     [Context.None, Token.Identifier, "A", "A"],
