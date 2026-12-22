@@ -12,7 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun fmt || true
+      - run: bun ci
+      - run: bun run check:fix || true
       - uses: autofix-ci/action@v1
         with:
           commit-message: "Apply automated changes"

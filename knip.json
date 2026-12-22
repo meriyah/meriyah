@@ -6,6 +6,8 @@
   "ignoreFiles": ["test/estree-compat.ts"],
   "ignoreBinaries": ["lint"],
   "rules": {
-    "enumMembers": "off"
+    "enumMembers": "off",
+    "exports": "off",
+    "types": "off"
   }
 }
