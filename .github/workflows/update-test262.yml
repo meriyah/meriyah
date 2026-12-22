@@ -24,7 +24,7 @@ jobs:
         with:
           path: test262/test262
           key: ${{ hashFiles('test262/test262-commit-hash') }}
-      - run: bun  install --frozen-lockfile
+      - run: bun install --frozen-lockfile
       - run: bun run generate-test262-whitelist
       - run: echo "CURRENT_DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
       - uses: peter-evans/create-pull-request@v8

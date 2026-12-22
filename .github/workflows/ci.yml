@@ -27,7 +27,7 @@ jobs:
         with:
           path: test262/test262
           key: ${{ hashFiles('test262/test262-commit-hash') }}
-      - run: bun  install --frozen-lockfile
+      - run: bun install --frozen-lockfile
       - run: bun run build
       - run: bun run coverage
       - name: Upload Coverage
@@ -45,7 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun  install --frozen-lockfile
+      - run: bun install --frozen-lockfile
+      - run: bun run kinp --version
+      - run: git status
       - run: bun run check
       - name: Lint workflow files
         run: |
@@ -62,6 +64,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun  install --frozen-lockfile
+      - run: bun install --frozen-lockfile
       - run: bun run build
       - run: bunx pkg-pr-new publish --compact
