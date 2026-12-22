@@ -63,13 +63,13 @@
     "differential": "bun run build && bun scripts/differential.mjs"
   },
   "devDependencies": {
-    "@babel/code-frame": "^8.0.0",
+    "@babel/code-frame": "^8.1.8",
     "@types/bun": "^1.5.0",
-    "@types/estree": "^1.0.9",
+    "@types/estree": "^1.0.11",
     "@types/estree-jsx": "^1.0.5",
     "@types/node": "^26.6.12",
-    "@unicode/unicode-18.0.0": "^2.1.0",
-    "acorn": "^8.19.0",
+    "@unicode/unicode-18.0.0": "^2.1.1",
+    "acorn": "^8.19.2",
     "acorn-jsx": "^5.3.2",
     "bun": "^1.5.0",
     "cspell": "^10.7.0",
