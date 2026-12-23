@@ -5,7 +5,7 @@ import type * as ESTree from "../../src/estree.ts";
 import * as meriyah from "../../src/index.ts";
 import getTest262Fixtures, {
   type TestCase,
-} from "../../test262/get-test262-fixtures.js";
+} from "../../test262/get-test262-fixtures.ts";
 import { visitNode } from "../test-utils.ts";
 
 const { TEST262_FILE } = process.env;
