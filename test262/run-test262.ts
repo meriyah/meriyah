@@ -1,5 +1,3 @@
-/// <reference path="../types/test262-parser-runner.d.ts" />
-
 import * as path from "node:path";
 import run from "test262-parser-runner";
 import downloadTest262 from "./download-test262.js";
