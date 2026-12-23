@@ -1,7 +1,7 @@
 {
   "name": "meriyah",
   "version": "7.4.7",
-  "description": "A 100% compliant, self-hosted javascript parser with high focus on both performance and stability",
+  "description": "A 100% compliant, self-hosted JavaScript parser with high focus on both performance and stability.",
   "types": "./dist/meriyah.d.mts",
   "exports": {
     "types": "./dist/meriyah.d.mts",
