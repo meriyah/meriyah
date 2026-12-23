@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { isParseError, parse, type ParseError } from "../src/meriyah.ts";
+import { isParseError, parse, type ParseError } from "../src/index.ts";
 
 describe("ParseError", () => {
   let parseError: ParseError;

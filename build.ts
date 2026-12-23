@@ -8,19 +8,19 @@ async function buildEntry(file: string) {
   /*
   Creating this entry file for following reasons:
 
-  1. Reexport `version` from `package.json` in `src/meriyah.ts` may cause the
+  1. Reexport `version` from `package.json` in `src/index.ts` may cause the
      bundled JS file contains full content of `package.json` without a workaround
      see https://github.com/meriyah/meriyah/pull/796#issuecomment-7940915109
   1. Reexport `version` from `package.json` requires `package.json`
      to be published to `jsr.io`, which is unnecessary.
-  1. Bun cannot bundle types file, build directly from `src/meriyah.ts`
+  1. Bun cannot bundle types file, build directly from `src/index.ts`
      emits may `.d.mts` files next to the entry files.
      see https://github.com/meriyah/meriyah/pull/800
   */
   await Bun.file(file).write(
     `
       export const version: string = ${JSON.stringify(packageJson.version)};
-      export * from "./src/meriyah.ts";
+      export * from "./src/index.ts";
     `
       .trim()
       .split("\n")
