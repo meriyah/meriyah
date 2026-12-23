@@ -133,6 +133,15 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`"use strict"; ({ get \u0069mplements() {}, *\u0073tatic() {} });`,
     String.raw`function f() { ({ get \u0072eturn() {} }); }`,
     String.raw`function* g() { ({ get \u0079ield() {} }); }`,
+    // An escaped reserved word is a valid property name, also in a pattern
+    String.raw`"use strict"; ({ l\u0065t: a } = b)`,
+    String.raw`"use strict"; ({ st\u0061tic: [a] = 1 } = b)`,
+    String.raw`"use strict"; [{ yi\u0065ld: a.b }] = c`,
+    String.raw`"use strict"; const { p\u0061ckage: a } = b`,
+    String.raw`"use strict"; ({ int\u0065rface: a }) => a`,
+    String.raw`"use strict"; async ({ l\u0065t: a }, b) => a`,
+    String.raw`"use strict"; function f({ l\u0065t: a }) {}`,
+    String.raw`"use strict"; for (const { l\u0065t: a } of b);`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -459,5 +468,9 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`() => { ({ a: b \u0069n c }) }`,
     String.raw`() => { ([a \u0069nstanceof b]) }`,
     String.raw`function* g() { (y\u0069eld) }`,
+    // Not as a shorthand property or the name of a method in a pattern
+    String.raw`"use strict"; ({ l\u0065t } = b)`,
+    String.raw`"use strict"; ({ l\u0065t = 1 } = b)`,
+    String.raw`"use strict"; ({ l\u0065t() {} } = b)`,
   ]);
 });
