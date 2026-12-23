@@ -20,7 +20,7 @@ jobs:
       - run: bun lint
       - run: bun test
       - run: bun run build
-      - run: bun pm pkg delete scripts devDependencies
+      - run: bun pm pkg delete scripts devDependencies overrides
       - run: bun publish
 
   jsr-publish:

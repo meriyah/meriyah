@@ -24,6 +24,9 @@
       },
     },
   },
+  "overrides": {
+    "test262": "file:./test262/test262-package-placeholder",
+  },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@8.1.8", "", { "dependencies": { "@babel/helper-validator-identifier": "^8.1.8", "js-tokens": "^10.0.0" } }, "sha512-hGrKOLATDcAKhbZEZOvVCXmdPaDKNoD415hYBRtZ8uzfDmibQ9kYYOnemmQ/jQMrcocBrZc2cXuSyEjQB3+6nw=="],
 
@@ -447,8 +450,6 @@
 
     "supports-color": ["supports-color@5.5.0", "", { "dependencies": { "has-flag": "^3.0.0" } }, "sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow=="],
 
-    "test262": ["test262@github:tc39/test262#3bdf15a", {}, "tc39-test262-3bdf15a", "sha512-z7+3umaOKqeEZEBi6WUXvdFgnJUiIOxp5oWLLlpdLU1J4o76FE1o5jCPZ0QoA8AvXFcfNFS0SpAU267jIDR4IQ=="],
-
     "test262-parser-runner": ["test262-parser-runner@0.5.0", "", { "dependencies": { "chalk": "^2.3.1", "test262": "git+https://github.com/tc39/test262.git", "test262-stream": "^1.2.0" } }, "sha512-2PhJh69+SW4t/mRcTa/r0BkaZKmqW9H3kwURN85KmSGfTBcx+G+a1j1ekt4LnkJu926yFG+FtgikJW/eG1tPsg=="],
 
     "test262-stream": ["test262-stream@1.4.0", "", { "dependencies": { "js-yaml": "^3.2.1", "klaw": "^2.1.0" } }, "sha512-s364askxqgyWAtIwvYCG5nYT3P32g9ByEt1ML49ubFlPE52GA6fG5ZZGmf4y/YJgKtppRAZZ7YVd9NOsk1oUxA=="],
@@ -480,5 +481,7 @@
     "chalk-template/chalk": ["chalk@5.6.2", "", {}, "sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA=="],
 
     "test262-parser-runner/chalk": ["chalk@2.4.2", "", { "dependencies": { "ansi-styles": "^3.2.1", "escape-string-regexp": "^1.0.5", "supports-color": "^5.3.0" } }, "sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ=="],
+
+    "test262-parser-runner/test262": ["test262@file:test262/test262-package-placeholder", {}],
   }
 }
