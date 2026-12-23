@@ -1,13 +1,16 @@
+/// <reference path="../types/test262-parser-runner.d.ts" />
+
 import * as path from "node:path";
 import run from "test262-parser-runner";
-import downloadTest262 from "./download-test262.mjs";
-import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.mjs";
+import downloadTest262 from "./download-test262.js";
+import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.js";
+import type * as Meriyah from "../src/index.ts";
 
-async function runTest(meriyah) {
+async function runTest(meriyah: typeof Meriyah) {
   await downloadTest262();
 
   await run(
-    (content, { sourceType }) => {
+    (content: string, { sourceType }: Meriyah.Options) => {
       meriyah.parse(content, {
         webcompat: true,
         lexical: true,
@@ -21,7 +24,7 @@ async function runTest(meriyah) {
       whitelist:
         path.sep === "/"
           ? whitelist
-          : whitelist.map((file) => file.replaceAll("/", path.sep)),
+          : whitelist.map((file: string) => file.replaceAll("/", path.sep)),
     },
   );
 

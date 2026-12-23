@@ -6,7 +6,7 @@ const WHITELIST_FILE = new URL("./whitelist.txt", import.meta.url);
 
 await fs.writeFile(WHITELIST_FILE, "");
 
-const stdout = childProcess.execSync("node ./run-test262-cli.mjs", {
+const stdout = childProcess.execSync("bun ./run-test262-cli.ts", {
   encoding: "utf8",
   cwd: new URL("./", import.meta.url),
 });

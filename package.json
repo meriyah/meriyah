@@ -56,7 +56,7 @@
     "version": "standard-changelog && git add CHANGELOG.md",
     "postversion": "git push && git push --tags",
     "generate-unicode": "node scripts/generate-unicode.ts",
-    "generate-test262-whitelist": "bun run build && node test262/generate-test262-whitelist.mjs",
+    "generate-test262-whitelist": "node test262/generate-test262-whitelist.ts",
     "differential": "bun scripts/differential.ts"
   },
   "devDependencies": {
