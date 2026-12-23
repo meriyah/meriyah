@@ -80,5 +80,8 @@
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "overrides": {
+    "test262": "file:./test262/test262-package-placeholder"
   }
 }

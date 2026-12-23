@@ -1,0 +1,5 @@
+{
+  "//": "a dummy package to prevent test262 been installed by test262-parser-runner",
+  "name": "test262",
+  "version": "0.0.0-0"
+}
