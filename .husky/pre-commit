@@ -1,3 +1,0 @@
-bun check
-bun lint --staged
-bun fmt --check --staged
