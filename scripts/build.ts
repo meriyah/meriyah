@@ -1,4 +1,4 @@
-import packageJson from "./package.json" with { type: "json" };
+import packageJson from "../package.json" with { type: "json" };
 
 const entryFile = "meriyah.ts";
 const metaFiles = ["README.md", "CHANGELOG.md", "LICENSE.md"];
