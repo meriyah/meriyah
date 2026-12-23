@@ -1,6 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
-import { regexFeatures } from "../../scripts/shared.mjs";
+import { regexFeatures } from "../../scripts/shared.ts";
 import { Context } from "../../src/common.ts";
 import { scanSingleToken } from "../../src/lexer/scan.ts";
 import { Parser } from "../../src/parser/parser.ts";

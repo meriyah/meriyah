@@ -1,5 +1,5 @@
 /** @returns {boolean} */
-const testFeature = (test) => {
+const testFeature = (test: () => boolean) => {
   try {
     return test() === true;
   } catch {

@@ -13,11 +13,11 @@ const isCheck = process.argv.includes("--check");
 const UNICODE_PACKAGE_PREFIX = "@unicode/unicode-";
 const unicodePackageName = Object.keys(packageJson.devDependencies).find(
   (name) => name.startsWith(UNICODE_PACKAGE_PREFIX),
-);
+)!;
 
 const UNICODE_VERSION = unicodePackageName.slice(UNICODE_PACKAGE_PREFIX.length);
 
-const loadUnicodeCodePoints = async (name) => {
+const loadUnicodeCodePoints = async (name: string) => {
   const { default: list } = await import(
     `${unicodePackageName}/${name}/code-points.mjs`
   );
@@ -30,7 +30,18 @@ const DataInst = {
   Link: 0x2,
 };
 
-function compressorCreate() {
+type State = {
+  result: number[];
+  lookupLocs: Record<number, number>;
+  lookupIn: Record<number, number>;
+  lookup: number[];
+  count: number;
+  prev: number;
+  mask: (typeof DataInst)[keyof typeof DataInst];
+  size: number;
+};
+
+function compressorCreate(): State {
   return {
     result: [],
     lookupLocs: Object.create(null),
@@ -43,7 +54,7 @@ function compressorCreate() {
   };
 }
 
-function compressorSend(state, code) {
+function compressorSend(state: State, code: number) {
   state.size++;
 
   if (state.count === 0) {
@@ -91,7 +102,7 @@ function compressorSend(state, code) {
   }
 }
 
-function compressorEnd(state) {
+function compressorEnd(state: State) {
   if (state.prev === 0) {
     state.result.push(-state.count);
   } else {
@@ -107,7 +118,7 @@ function compressorEnd(state) {
   }
 }
 
-const makeDecompress = (compressed) => `((compressed, lookup) => {
+const makeDecompress = (compressed: State) => `((compressed, lookup) => {
     const result = new Uint32Array(${compressed.size})
     let index = 0;
     let subIndex = 0
@@ -131,7 +142,10 @@ const makeDecompress = (compressed) => `((compressed, lookup) => {
     [${compressed.lookup}]
 )`;
 
-async function generate(exports) {
+async function generate(exports: {
+  isIDContinue: string[];
+  isIDStart: string[];
+}) {
   const specifiers = Object.entries(exports);
   const compress = compressorCreate();
   for (const [, unicodeNames] of specifiers) {

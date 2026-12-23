@@ -1,12 +1,19 @@
 import * as path from "node:path";
+// @ts-expect-error -- missing types
 import Test262Stream from "test262-stream";
-import downloadTest262 from "./download-test262.mjs";
-import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.mjs";
+import downloadTest262 from "./download-test262.ts";
+import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.ts";
+
+export type TestCase = {
+  file: string;
+  contents: string;
+  sourceType: "module" | "script";
+};
 
 const whitelistSet = new Set(whitelist);
 
 // Based on https://github.com/adrianheine/test262-parser-runner
-async function* getTest262Fixtures(paths) {
+async function* getTest262Fixtures(paths?: string[]) {
   await downloadTest262();
 
   const stream = new Test262Stream(TEST262_DIRECTORY, {
@@ -14,7 +21,7 @@ async function* getTest262Fixtures(paths) {
     omitRuntime: true,
   });
 
-  stream.on("error", (error) => {
+  stream.on("error", (error: Error) => {
     console.error(error);
     throw error;
   });

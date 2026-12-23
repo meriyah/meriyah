@@ -1,9 +1,12 @@
-import childProcess from "node:child_process";
+import childProcess, {
+  type ExecSyncOptions,
+  type ExecSyncOptionsWithStringEncoding,
+} from "node:child_process";
 import fs from "node:fs";
 
 const REPOSITORY_DIRECTORY = new URL("./test262/", import.meta.url);
 const COMMIT_HASH_FILE = new URL("./test262-commit-hash", import.meta.url);
-const runCommand = (command, options) => {
+const runCommand = (command: string, options?: ExecSyncOptions) => {
   console.debug(`Running '${command}'`);
 
   return childProcess.execSync(command, {
@@ -11,7 +14,7 @@ const runCommand = (command, options) => {
     stdio: "inherit",
     encoding: "utf8",
     ...options,
-  });
+  } as ExecSyncOptionsWithStringEncoding);
 };
 
 async function downloadTest262Internal() {
