@@ -5,7 +5,7 @@ import { ParseError } from "../src/errors.ts";
 import { type InternalOptions } from "../src/options.ts";
 import { parseSource } from "../src/parser.ts";
 
-const IS_CI = Boolean(process.env.CI);
+const IS_CI = Boolean(Bun.env.CI);
 
 type NormalizedTestCase = {
   code: string;

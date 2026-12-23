@@ -8,7 +8,7 @@ import getTest262Fixtures, {
 } from "../../test262/get-test262-fixtures.mjs";
 import { visitNode } from "../test-utils.ts";
 
-const { TEST262_FILE } = process.env;
+const { TEST262_FILE } = Bun.env;
 
 const notAlignedTests = new Set<string>();
 

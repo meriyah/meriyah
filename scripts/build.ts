@@ -6,7 +6,7 @@ const distDirectory = path.join(projectRoot, "dist");
 const entryFileName = "meriyah.ts";
 const entryFile = path.join(projectRoot, entryFileName);
 const metaFiles = ["README.md", "CHANGELOG.md", "LICENSE.md"];
-const IS_CI = Boolean(process.env.CI);
+const IS_CI = Boolean(Bun.env.CI);
 
 async function buildEntry() {
   /*
