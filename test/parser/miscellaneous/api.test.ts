@@ -1,6 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
-import { parse, parseModule, parseScript } from "../../../src/meriyah.ts";
+import { parse, parseModule, parseScript } from "../../../src/index.ts";
 
 describe("Expressions - API", () => {
   it('should parse script code with "parse"', () => {

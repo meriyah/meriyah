@@ -16,9 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun i
+      - run: bun ci
+      - run: bun lint
+      - run: bun test
       - run: bun run build
-      - run: bun pm pkg delete scripts devDependencies lint-staged
+      - run: bun pm pkg delete scripts devDependencies
       - run: bun publish
 
   jsr-publish:
@@ -27,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun i
+      - run: bun ci
+      - run: bun lint
+      - run: bun test
       - run: bun run build
       - run: bunx jsr publish

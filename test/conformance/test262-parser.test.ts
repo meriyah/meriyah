@@ -1,6 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
-import * as meriyah from "../../src/meriyah.ts";
+import * as meriyah from "../../src/index.ts";
 import runTest from "../../test262/run-test262.mjs";
 
 console.debug("Running Test262 tests with Meriyah");

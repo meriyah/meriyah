@@ -1,6 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
-import { parse } from "../../../src/meriyah.ts";
+import { parse } from "../../../src/index.ts";
 import { pass } from "../../test-utils.ts";
 
 describe("Miscellaneous - loc", () => {

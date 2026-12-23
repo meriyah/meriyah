@@ -15,20 +15,18 @@ Bun is also added in package.json's devDependencies and used in scripts. This ma
 
 ## Linter and code formatter
 
-Lint and format check is done by Bun's linter `bun lint` and Bun's formatter `bun fmt`. They are invoked in "check" script in package.json scripts section.
+Lint and format check is done by Bun's linter `bun lint` and Bun's formatter `bun fmt`. They are invoked in "lint" script in package.json scripts section.
 
 ```bash
-bun check # or bun run check
-# "npm run check" also works
+bun lint # or bun run lint
+# "npm run lint" also works
 ```
-
-Note the script name is "check", not the usual name "lint", this is to avoid "bun lint" to get expanded every time when users really want to call internal Bun linter directly.
 
 Automatic linting and formatting fix is done by:
 
 ```bash
-bun check:fix # or bun run check:fix
-# "npm run check:fix" also works
+bun lint:fix # or bun run lint:fix
+# "npm run lint:fix" also works
 ```
 
 ## Unit tests
