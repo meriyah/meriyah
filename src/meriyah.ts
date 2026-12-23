@@ -31,8 +31,6 @@ export function parseModule(
   return parseSource(source, { ...options, sourceType: "module" });
 }
 
-const foo = 1;
-
 /**
  * Parse a module or a script, optionally with various options.
  */
