@@ -1488,6 +1488,19 @@ describe("Expressions - Object", () => {
     { code: "({[k]: {}() = 1} = c)", options: { webcompat: true } },
     { code: "let {a: async()} = c;", options: { webcompat: true } },
     { code: "for ({a: async()} in c);", options: { webcompat: true } },
+    // Only `async`, `get` and `set` can be in front of the name of a method
+    '({ a "b"() {} })',
+    "({ a 1() {} })",
+    "({ a [b]() {} })",
+    "({ if [b]() {} })",
+    "({ static [b]() {} })",
+    String.raw`({ g\u0065t [b]() {} })`,
+    String.raw`({ n\u0065w [b]() {} })`,
+    // No line break after `async`
+    '({ async\n"b"() {} })',
+    "({ async\n1() {} })",
+    "({ async\n[b]() {} })",
+    "({ async\n*b() {} })",
   ]);
 
   pass("Expressions - Object (pass)", [

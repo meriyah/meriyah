@@ -2928,6 +2928,80 @@ exports[`Expressions - Object Expressions - Object (fail) for ({a: async()} in c
     |          ^^^^^^^ Invalid left-hand side in for-in"
 `;
 
+exports[`Expressions - Object Expressions - Object (fail) ({ a "b"() {} }) 1`] = `
+"SyntaxError [1:5-1:8]: Unexpected token
+> 1 | ({ a "b"() {} })
+    |      ^^^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ a 1() {} }) 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token
+> 1 | ({ a 1() {} })
+    |      ^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ a [b]() {} }) 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token
+> 1 | ({ a [b]() {} })
+    |      ^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ if [b]() {} }) 1`] = `
+"SyntaxError [1:6-1:7]: Unexpected token
+> 1 | ({ if [b]() {} })
+    |       ^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ static [b]() {} }) 1`] = `
+"SyntaxError [1:10-1:11]: Unexpected token
+> 1 | ({ static [b]() {} })
+    |           ^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ g\\u0065t [b]() {} }) 1`] = `
+"SyntaxError [1:12-1:13]: Unexpected token
+> 1 | ({ g\\u0065t [b]() {} })
+    |             ^ Unexpected token"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ n\\u0065w [b]() {} }) 1`] = `
+"SyntaxError [1:12-1:13]: Unexpected token: 'escaped keyword'
+> 1 | ({ n\\u0065w [b]() {} })
+    |             ^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ async
+"b"() {} }) 1`] = `
+"SyntaxError [2:0-2:3]: Async methods are a restricted production and cannot have a newline following it
+  1 | ({ async
+> 2 | "b"() {} })
+    | ^^^ Async methods are a restricted production and cannot have a newline following it"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ async
+1() {} }) 1`] = `
+"SyntaxError [2:0-2:1]: Async methods are a restricted production and cannot have a newline following it
+  1 | ({ async
+> 2 | 1() {} })
+    | ^ Async methods are a restricted production and cannot have a newline following it"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ async
+[b]() {} }) 1`] = `
+"SyntaxError [2:0-2:1]: Async methods are a restricted production and cannot have a newline following it
+  1 | ({ async
+> 2 | [b]() {} })
+    | ^ Async methods are a restricted production and cannot have a newline following it"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({ async
+*b() {} }) 1`] = `
+"SyntaxError [2:0-2:1]: Async methods are a restricted production and cannot have a newline following it
+  1 | ({ async
+> 2 | *b() {} })
+    | ^ Async methods are a restricted production and cannot have a newline following it"
+`;
+
 exports[`Expressions - Object Expressions - Object (pass) x= { prototype(){} } 1`] = `
 {
   "body": [

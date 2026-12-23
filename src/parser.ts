@@ -8576,6 +8576,30 @@ function parseObjectLiteral(
 }
 
 /**
+ * Returns the kind of a method in an object literal that has a modifier in front of its name,
+ * and reports an error if the modifier isn't `async`, `get` or `set`.
+ *
+ * @param parser  Parser object
+ * @param modifier The token before the current one
+ */
+function getModifiedMethodKind(parser: Parser, modifier: Token): PropertyKind {
+  switch (modifier) {
+    case Token.AsyncKeyword:
+      if (parser.flags & Flags.NewLine)
+        parser.report(Errors.AsyncRestrictedProd);
+      return PropertyKind.Async | PropertyKind.Method;
+    case Token.GetKeyword:
+      return PropertyKind.Getter;
+    case Token.SetKeyword:
+      return PropertyKind.Setter;
+    case Token.EscapedReserved:
+      return parser.report(Errors.InvalidEscapedKeyword);
+    default:
+      return parser.report(Errors.Unexpected);
+  }
+}
+
+/**
  * Parse object literal or object pattern
  *
  * @param parser  Parser object
@@ -9093,14 +9117,7 @@ function parseObjectLiteralOrPattern(
           }
         } else if (parser.getToken() === Token.LeftBracket) {
           destructible |= DestructuringKind.CannotDestruct;
-          if (token === Token.AsyncKeyword) state |= PropertyKind.Async;
-
-          state |=
-            (token === Token.GetKeyword
-              ? PropertyKind.Getter
-              : token === Token.SetKeyword
-                ? PropertyKind.Setter
-                : PropertyKind.Method) | PropertyKind.Computed;
+          state |= getModifiedMethodKind(parser, token) | PropertyKind.Computed;
 
           key = parseComputedPropertyName(
             parser,
@@ -9125,19 +9142,7 @@ function parseObjectLiteralOrPattern(
           parser.getToken() === Token.EscapedFutureReserved
         ) {
           destructible |= DestructuringKind.CannotDestruct;
-          if (token === Token.EscapedReserved)
-            parser.report(Errors.InvalidEscapedKeyword);
-          if (token === Token.AsyncKeyword) {
-            if (parser.flags & Flags.NewLine)
-              parser.report(Errors.AsyncRestrictedProd);
-            state |= PropertyKind.Async | PropertyKind.Method;
-          } else if (token === Token.GetKeyword) {
-            state |= PropertyKind.Getter;
-          } else if (token === Token.SetKeyword) {
-            state |= PropertyKind.Setter;
-          } else {
-            parser.report(Errors.Unexpected);
-          }
+          state |= getModifiedMethodKind(parser, token);
           key = parseIdentifier(parser, context);
 
           value = parseMethodDefinition(
@@ -9171,6 +9176,8 @@ function parseObjectLiteralOrPattern(
               Errors.UnexpectedToken,
               KeywordDescTable[Token.Multiply & Token.Type],
             );
+          } else if (parser.flags & Flags.NewLine) {
+            parser.report(Errors.AsyncRestrictedProd);
           }
 
           nextToken(parser, context);
@@ -9218,17 +9225,8 @@ function parseObjectLiteralOrPattern(
           (parser.getToken() & Token.IsStringOrNumber) ===
           Token.IsStringOrNumber
         ) {
-          if (token === Token.AsyncKeyword) state |= PropertyKind.Async;
-
-          state |=
-            token === Token.GetKeyword
-              ? PropertyKind.Getter
-              : token === Token.SetKeyword
-                ? PropertyKind.Setter
-                : PropertyKind.Method;
-
           destructible |= DestructuringKind.CannotDestruct;
-
+          state |= getModifiedMethodKind(parser, token);
           key = parseLiteral(parser, context);
 
           value = parseMethodDefinition(
