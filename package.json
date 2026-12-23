@@ -45,7 +45,7 @@
     "lint": "bun check && bun lint --no-script && bun fmt --check && bun run lint:cspell && bun run lint:knip && bun run lint:unicode && bun run lint:snapshots",
     "lint:cspell": "cspell . --gitignore",
     "lint:knip": "knip",
-    "lint:unicode": "node scripts/generate-unicode.mjs --check",
+    "lint:unicode": "node scripts/generate-unicode.ts --check",
     "lint:snapshots": "node scripts/lint-snapshots.ts",
     "lint:fix": "bun lint --no-script --fix && bun fmt",
     "test": "bun test",
@@ -55,7 +55,7 @@
     "preversion": "bun run test",
     "version": "standard-changelog && git add CHANGELOG.md",
     "postversion": "git push && git push --tags",
-    "generate-unicode": "node scripts/generate-unicode.mjs",
+    "generate-unicode": "node scripts/generate-unicode.ts",
     "generate-test262-whitelist": "bun run build && node test262/generate-test262-whitelist.mjs",
     "differential": "bun run build && bun scripts/differential.mjs"
   },
