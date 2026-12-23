@@ -1,28 +1,89 @@
-const virtualFiles = {
-  entrypoints: ["./meriyah.ts"],
-  files: {
-    // Bundle from the virtual file entry so the `.d.ts` files can be bundled
-    // into a separate directory instead of next to the JS files.
-    "./meriyah.ts": 'export * from "./src/meriyah.ts";',
-  },
-};
+import packageJson from "./package.json" with { type: "json" };
 
-await Bun.build({
-  ...virtualFiles,
-  format: "esm",
-  outdir: "./dist",
-  naming: "meriyah.mjs",
-  dts: true,
-});
+const entryFile = "meriyah.ts";
+const metaFiles = ["README.md", "CHANGELOG.md", "LICENSE.md"];
+const IS_CI = Boolean(process.env.CI);
 
-await Bun.build({
-  ...virtualFiles,
-  format: "esm",
-  outdir: "./dist",
-  naming: "meriyah.min.mjs",
-  minify: true,
-});
+async function buildEntry(file: string) {
+  /*
+  Creating this entry file for following reasons:
 
-await Bun.file("./dist/meriyah.aot.mts").delete();
+  1. Reexport `version` from `package.json` in `src/meriyah.ts` may cause the
+     bundled JS file contains full content of `package.json` without a workaround
+     see https://github.com/meriyah/meriyah/pull/796#issuecomment-7940915109
+  1. Reexport `version` from `package.json` requires `package.json`
+     to be published to `jsr.io`, which is unnecessary.
+  1. Bun cannot bundle types file, build directly from `src/meriyah.ts`
+     emits may `.d.mts` files next to the entry files.
+     see https://github.com/meriyah/meriyah/pull/800
+  */
+  await Bun.file(file).write(
+    `
+      export const version: string = ${JSON.stringify(packageJson.version)};
+      export * from "./src/meriyah.ts";
+    `
+      .trim()
+      .split("\n")
+      .map((line) => line.trim())
+      .join("\n"),
+  );
+}
+
+async function buildNpmPackage() {
+  await Promise.all([
+    Bun.build({
+      entrypoints: [entryFile],
+      format: "esm",
+      outdir: "./dist",
+      naming: "meriyah.mjs",
+      dts: true,
+    }),
+    Bun.build({
+      entrypoints: [entryFile],
+      format: "esm",
+      outdir: "./dist",
+      naming: "meriyah.min.mjs",
+      minify: true,
+    }),
+  ]);
+
+  await Bun.file("./dist/meriyah.aot.mts").delete();
+}
+
+async function buildJsrPackage() {
+  const { name, version } = IS_CI
+    ? {
+        name: "@meriyah/meriyah",
+        version: packageJson.version,
+      }
+    : /*
+      Debug publish script locally
+
+      ```sh
+      bun run build && deno publish --allow-dirty --dry-run
+      # OR
+      bun run build && bunx jsr publish --allow-dirty --dry-run
+      ```
+      */
+      {
+        name: "@fisker/test-meriyah-publishing",
+        version: `0.0.0-${Math.floor(Date.now() / 1000)}`,
+      };
+
+  await Bun.file("jsr.json").write(
+    JSON.stringify({
+      name,
+      version,
+      license: packageJson.license,
+      exports: `./${entryFile}`,
+      publish: {
+        include: [entryFile, "jsr.json", "src/", ...metaFiles],
+      },
+    }),
+  );
+}
+
+await buildEntry(entryFile);
+await Promise.all([buildNpmPackage(), buildJsrPackage()]);
 
 export {};
