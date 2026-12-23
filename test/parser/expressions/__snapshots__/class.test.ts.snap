@@ -1724,6 +1724,30 @@ exports[`Expressions - Class Expressions - Class new class { constructor() {} st
     |                                                                   ^ Duplicate constructor method in class"
 `;
 
+exports[`Expressions - Class Expressions - Class class a extends b { constructor() {} constructor() {} } 1`] = `
+"SyntaxError [1:48-1:49]: Duplicate constructor method in class
+> 1 | class a extends b { constructor() {} constructor() {} }
+    |                                                 ^ Duplicate constructor method in class"
+`;
+
+exports[`Expressions - Class Expressions - Class class a extends b { constructor() { super() } m() {} 'constructor'() {} } 1`] = `
+"SyntaxError [1:66-1:67]: Duplicate constructor method in class
+> 1 | class a extends b { constructor() { super() } m() {} 'constructor'() {} }
+    |                                                                   ^ Duplicate constructor method in class"
+`;
+
+exports[`Expressions - Class Expressions - Class (class extends null { constructor() {} static constructor() {} constructor() {} }) 1`] = `
+"SyntaxError [1:74-1:75]: Duplicate constructor method in class
+> 1 | (class extends null { constructor() {} static constructor() {} constructor() {} })
+    |                                                                           ^ Duplicate constructor method in class"
+`;
+
+exports[`Expressions - Class Expressions - Class class a extends b { constructor() { class c { constructor() {} } } constructor() {} } 1`] = `
+"SyntaxError [1:78-1:79]: Duplicate constructor method in class
+> 1 | class a extends b { constructor() { class c { constructor() {} } } constructor() {} }
+    |                                                                               ^ Duplicate constructor method in class"
+`;
+
 exports[`Expressions - Class Expressions - Class (pass) class A { x = a => b++
 [c](){} } 1`] = `
 {
@@ -15418,6 +15442,178 @@ exports[`Expressions - Class Expressions - Class (pass) class MyClass {
         "type": "Identifier",
       },
       "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class Expressions - Class (pass) class a extends b { constructor() {} static constructor() {} ['constructor']() {} } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": true,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+          {
+            "computed": true,
+            "key": {
+              "type": "Literal",
+              "value": "constructor",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "b",
+        "type": "Identifier",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class Expressions - Class (pass) class a extends b { constructor() { class c extends d { constructor() {} } } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "body": {
+                      "body": [
+                        {
+                          "computed": false,
+                          "key": {
+                            "name": "constructor",
+                            "type": "Identifier",
+                          },
+                          "kind": "constructor",
+                          "static": false,
+                          "type": "MethodDefinition",
+                          "value": {
+                            "async": false,
+                            "body": {
+                              "body": [],
+                              "type": "BlockStatement",
+                            },
+                            "generator": false,
+                            "id": null,
+                            "params": [],
+                            "type": "FunctionExpression",
+                          },
+                        },
+                      ],
+                      "type": "ClassBody",
+                    },
+                    "id": {
+                      "name": "c",
+                      "type": "Identifier",
+                    },
+                    "superClass": {
+                      "name": "d",
+                      "type": "Identifier",
+                    },
+                    "type": "ClassDeclaration",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "a",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "b",
+        "type": "Identifier",
+      },
       "type": "ClassDeclaration",
     },
   ],

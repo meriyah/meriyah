@@ -12800,11 +12800,10 @@ function parseClassElementList(
             PropertyKind.Generator)
         ) {
           parser.report(Errors.InvalidConstructor, "accessor");
-        } else if ((context & Context.SuperCall) === 0) {
-          if (parser.flags & Flags.HasConstructor)
-            parser.report(Errors.DuplicateConstructor);
-          else parser.flags |= Flags.HasConstructor;
         }
+        if (parser.flags & Flags.HasConstructor)
+          parser.report(Errors.DuplicateConstructor);
+        parser.flags |= Flags.HasConstructor;
         // Only a non-static `constructor` is the class constructor. A static method with
         // that name is an ordinary method, so it can't call `super()`.
         kind |= PropertyKind.Constructor;

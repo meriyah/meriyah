@@ -836,6 +836,11 @@ describe("Expressions - Class", () => {
     "async function f(foo = class y extends (await f) {}){}",
     "new class { constructor() {} start() { new class { constructor() {}}} constructor() {}}",
     "new class { constructor() {} start() { new class { } } constructor() {}}",
+    // A class with a heritage can't have two constructors either
+    "class a extends b { constructor() {} constructor() {} }",
+    "class a extends b { constructor() { super() } m() {} 'constructor'() {} }",
+    "(class extends null { constructor() {} static constructor() {} constructor() {} })",
+    "class a extends b { constructor() { class c { constructor() {} } } constructor() {} }",
   ]);
 
   for (const text of [
@@ -1515,5 +1520,7 @@ describe("Expressions - Class", () => {
         [b] = 2
       }
     `,
+    "class a extends b { constructor() {} static constructor() {} ['constructor']() {} }",
+    "class a extends b { constructor() { class c extends d { constructor() {} } } }",
   ]);
 });
