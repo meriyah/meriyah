@@ -25,6 +25,7 @@ import {
   scanPrivateIdentifier,
   scanUnicodeIdentifier,
 } from "./identifier.ts";
+import { scanJSXString } from "./jsx.ts";
 import { scanNumber } from "./numeric.ts";
 import { scanRegularExpression } from "./regexp.ts";
 import { scanString } from "./string.ts";
@@ -242,7 +243,9 @@ export function scanSingleToken(
 
         // Look for a string literal
         case Token.StringLiteral:
-          return scanString(parser, context, char);
+          return state & LexerState.JSXAttributeValue
+            ? scanJSXString(parser)
+            : scanString(parser, context, char);
 
         // Look for a template string
         case Token.Template:

@@ -6,6 +6,8 @@ import { Token } from "../token.ts";
 export const enum LexerState {
   None = 0,
   NewLine = 1 << 0,
+  // A string is the value of a JSX attribute
+  JSXAttributeValue = 1 << 1,
 }
 
 export const enum NumberKind {
