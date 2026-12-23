@@ -149,15 +149,15 @@ export function nextJSXToken(parser: Parser) {
   if (parser.tokenIndex === parser.index) parser.report(Errors.Unexpected);
 
   // Normalize `<CR><LF>` to `<LF>` in the decoded value, matching Babel and
-  // acorn-jsx. A lone `<CR>` is intentionally kept, the same way those parsers
+  // acorn-jsx. `raw` stays the exact source text, like it does for attribute
+  // values. A lone `<CR>` is intentionally kept, the same way those parsers
   // keep it. `scanTemplate` already does the equivalent normalization for
   // template raw text.
-  const sourceSlice = parser.source.slice(parser.tokenIndex, parser.index);
-  const raw = hasCarriageReturn
-    ? sourceSlice.replaceAll("\r\n", "\n")
-    : sourceSlice;
+  const raw = parser.source.slice(parser.tokenIndex, parser.index);
   if (parser.options.raw) parser.tokenRaw = raw;
-  parser.tokenValue = decodeHTMLStrict(raw);
+  parser.tokenValue = decodeHTMLStrict(
+    hasCarriageReturn ? raw.replaceAll("\r\n", "\n") : raw,
+  );
   parser.setToken(Token.JSXText);
 }
 
