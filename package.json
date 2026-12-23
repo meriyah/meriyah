@@ -41,7 +41,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "rm -rf dist && bun run build.ts",
+    "build": "rm -rf dist && bun run scripts/build.ts",
     "lint": "bun check && bun lint --no-script && bun fmt --check && bun run lint:cspell && bun run lint:knip && bun run lint:unicode && bun run lint:snapshots",
     "lint:cspell": "cspell . --gitignore",
     "lint:knip": "knip",
@@ -51,7 +51,6 @@
     "test": "bun test",
     "test:update-snapshots": "bun test --update-snapshots",
     "test:watch": "bun test --watch",
-    "prepare-nightly": "node scripts/bump-dev-version.mjs",
     "coverage": "bun test --coverage",
     "preversion": "bun run test",
     "version": "standard-changelog && git add CHANGELOG.md",
@@ -83,5 +82,7 @@
   },
   "overrides": {
     "test262": "file:./test262/test262-package-placeholder"
-  }
+  },
+  "sideEffects": false,
+  "type": "module"
 }
