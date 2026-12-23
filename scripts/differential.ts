@@ -963,7 +963,7 @@ const parsers = {
 const tryParse = (
   parser: (typeof parsers)[keyof typeof parsers],
   source: string,
-): string | undefined => {
+): string | void => {
   try {
     parser(source);
   } catch (error) {
