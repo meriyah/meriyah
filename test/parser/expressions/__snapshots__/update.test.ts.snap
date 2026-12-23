@@ -124,6 +124,82 @@ exports[`Expressions - Update Expressions - Update (fail) f(...[a]++) 1`] = `
     |         ^^ Invalid increment/decrement operand"
 `;
 
+exports[`Expressions - Update Expressions - Update (fail) a++.b 1`] = `
+"SyntaxError [1:3-1:4]: Unexpected token: '.'
+> 1 | a++.b
+    |    ^ Unexpected token: '.'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) a++() 1`] = `
+"SyntaxError [1:3-1:4]: Unexpected token: '('
+> 1 | a++()
+    |    ^ Unexpected token: '('"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) +a++.b 1`] = `
+"SyntaxError [1:4-1:5]: Unexpected token: '.'
+> 1 | +a++.b
+    |     ^ Unexpected token: '.'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) +a++?.b 1`] = `
+"SyntaxError [1:4-1:6]: Unexpected token: '?.'
+> 1 | +a++?.b
+    |     ^^ Unexpected token: '?.'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) +a++[b] 1`] = `
+"SyntaxError [1:4-1:5]: Unexpected token: '['
+> 1 | +a++[b]
+    |     ^ Unexpected token: '['"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) !a--() 1`] = `
+"SyntaxError [1:4-1:5]: Unexpected token: '('
+> 1 | !a--()
+    |     ^ Unexpected token: '('"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) typeof a++\`b\` 1`] = `
+"SyntaxError [1:10-1:13]: Unexpected token: 'template tail'
+> 1 | typeof a++\`b\`
+    |           ^^^ Unexpected token: 'template tail'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) - -a++.b 1`] = `
+"SyntaxError [1:6-1:7]: Unexpected token: '.'
+> 1 | - -a++.b
+    |       ^ Unexpected token: '.'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) a + +b++(c) 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: '('
+> 1 | a + +b++(c)
+    |         ^ Unexpected token: '('"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) +a++
+?.b 1`] = `
+"SyntaxError [2:0-2:2]: Unexpected token: '?.'
+  1 | +a++
+> 2 | ?.b
+    | ^^ Unexpected token: '?.'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) [-a++
+(b)] 1`] = `
+"SyntaxError [2:0-2:1]: Expected ']'
+  1 | [-a++
+> 2 | (b)]
+    | ^ Expected ']'"
+`;
+
+exports[`Expressions - Update Expressions - Update (fail) async () => { await a++.b } 1`] = `
+"SyntaxError [1:23-1:24]: Unexpected token: '.'
+> 1 | async () => { await a++.b }
+    |                        ^ Unexpected token: '.'"
+`;
+
 exports[`Expressions - Update Expressions - Update (pass) foo
 ++
 bar 1`] = `
@@ -577,6 +653,446 @@ exports[`Expressions - Update Expressions - Update (pass) bar++ 1`] = `
         "operator": "++",
         "prefix": false,
         "type": "UpdateExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) -a++
+(b) 1`] = `
+{
+  "body": [
+    {
+      "end": 4,
+      "expression": {
+        "argument": {
+          "argument": {
+            "end": 2,
+            "name": "a",
+            "range": [
+              1,
+              2,
+            ],
+            "start": 1,
+            "type": "Identifier",
+          },
+          "end": 4,
+          "operator": "++",
+          "prefix": false,
+          "range": [
+            1,
+            4,
+          ],
+          "start": 1,
+          "type": "UpdateExpression",
+        },
+        "end": 4,
+        "operator": "-",
+        "prefix": true,
+        "range": [
+          0,
+          4,
+        ],
+        "start": 0,
+        "type": "UnaryExpression",
+      },
+      "range": [
+        0,
+        4,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+    {
+      "end": 8,
+      "expression": {
+        "end": 7,
+        "name": "b",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        5,
+        8,
+      ],
+      "start": 5,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 8,
+  "range": [
+    0,
+    8,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) !a--
+[b].c 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "argument": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "--",
+          "prefix": false,
+          "type": "UpdateExpression",
+        },
+        "operator": "!",
+        "prefix": true,
+        "type": "UnaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "computed": false,
+        "object": {
+          "elements": [
+            {
+              "name": "b",
+              "type": "Identifier",
+            },
+          ],
+          "type": "ArrayExpression",
+        },
+        "optional": false,
+        "property": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "MemberExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) typeof a++
+\`b\` 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "argument": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "++",
+          "prefix": false,
+          "type": "UpdateExpression",
+        },
+        "operator": "typeof",
+        "prefix": true,
+        "type": "UnaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "expressions": [],
+        "quasis": [
+          {
+            "tail": true,
+            "type": "TemplateElement",
+            "value": {
+              "cooked": "b",
+              "raw": "b",
+            },
+          },
+        ],
+        "type": "TemplateLiteral",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) delete a.b++
+(c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "argument": {
+            "computed": false,
+            "object": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "optional": false,
+            "property": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "type": "MemberExpression",
+          },
+          "operator": "++",
+          "prefix": false,
+          "type": "UpdateExpression",
+        },
+        "operator": "delete",
+        "prefix": true,
+        "type": "UnaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) a + +b++
+(c) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "name": "a",
+          "type": "Identifier",
+        },
+        "operator": "+",
+        "right": {
+          "argument": {
+            "argument": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "operator": "+",
+          "prefix": true,
+          "type": "UnaryExpression",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "expression": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) async () => { await a++
+(b) } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [
+            {
+              "expression": {
+                "argument": {
+                  "argument": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "operator": "++",
+                  "prefix": false,
+                  "type": "UpdateExpression",
+                },
+                "type": "AwaitExpression",
+              },
+              "type": "ExpressionStatement",
+            },
+            {
+              "expression": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) (+a++)(b) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "name": "b",
+            "type": "Identifier",
+          },
+        ],
+        "callee": {
+          "argument": {
+            "argument": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "operator": "+",
+          "prefix": true,
+          "type": "UnaryExpression",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) (+a++).b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "computed": false,
+        "object": {
+          "argument": {
+            "argument": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "operator": "+",
+          "prefix": true,
+          "type": "UnaryExpression",
+        },
+        "optional": false,
+        "property": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "MemberExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) -a++
++ b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "argument": {
+            "argument": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "operator": "-",
+          "prefix": true,
+          "type": "UnaryExpression",
+        },
+        "operator": "+",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Update Expressions - Update (pass) !a++ instanceof b 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "argument": {
+            "argument": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "operator": "++",
+            "prefix": false,
+            "type": "UpdateExpression",
+          },
+          "operator": "!",
+          "prefix": true,
+          "type": "UnaryExpression",
+        },
+        "operator": "instanceof",
+        "right": {
+          "name": "b",
+          "type": "Identifier",
+        },
+        "type": "BinaryExpression",
       },
       "type": "ExpressionStatement",
     },
