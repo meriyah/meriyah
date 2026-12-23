@@ -5,7 +5,6 @@ const config: KnipConfig = {
   ignore: ["{scripts,test262}/**/*.d.mts"],
   ignoreDependencies: ["@unicode/unicode-*", "@types/*"],
   ignoreFiles: ["test/estree-compat.ts"],
-  ignoreBinaries: ["lint"],
   rules: {
     enumMembers: "off",
   },
