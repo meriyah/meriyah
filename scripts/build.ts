@@ -36,6 +36,7 @@ async function buildEntry() {
 async function buildNpmPackage() {
   await Promise.all([
     Bun.build({
+      root: projectRoot,
       entrypoints: [entryFile],
       format: "esm",
       outdir: distDirectory,
@@ -43,6 +44,7 @@ async function buildNpmPackage() {
       dts: true,
     }),
     Bun.build({
+      root: projectRoot,
       entrypoints: [entryFile],
       format: "esm",
       outdir: distDirectory,
