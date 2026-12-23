@@ -85,5 +85,3 @@ async function buildJsrPackage() {
 
 await buildEntry(entryFile);
 await Promise.all([buildNpmPackage(), buildJsrPackage()]);
-
-export {};
