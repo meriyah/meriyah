@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun lint --fix || true
+      - run: bun lint --no-script --fix || true
       - run: bun fmt || true
       - uses: autofix-ci/action@v1
         with:
