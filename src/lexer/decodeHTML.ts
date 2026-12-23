@@ -6,7 +6,7 @@ List of 252 character entity references defined in HTML4 standard
 https://react.github.io/jsx/#sec-HTMLCharacterReference
 */
 // prettier-ignore
-const entities = new Map<string, string>(Object.entries({
+const entities = /* @__PURE__ */ new Map<string, string>(/* @__PURE__ */ Object.entries({
   quot: '\u0022',
   amp: '&',
   apos: '\u0027',

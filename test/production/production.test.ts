@@ -1,7 +1,7 @@
 import * as t from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, it } from "bun:test";
 
 const IS_CI = Boolean(process.env.CI);
@@ -48,6 +48,24 @@ if (IS_CI) {
         "meriyah.min.mjs",
         "meriyah.mjs",
       ]);
+    });
+
+    it("Package can be tree-shaken when only version is imported", async () => {
+      const entry = fileURLToPath(new URL(".pure-entry.mjs", DIST_DIRECTORY));
+      await fs.writeFile(entry, `export { version } from "./meriyah.mjs";\n`);
+      try {
+        const result = await Bun.build({
+          entrypoints: [entry],
+          format: "esm",
+          minify: true,
+        });
+        t.ok(result.success);
+        const code = await result.outputs[0].text();
+        t.ok(code.length < 500, `bundle is ${code.length} bytes`);
+        t.ok(!code.includes("Map"));
+      } finally {
+        await fs.rm(entry, { force: true });
+      }
     });
 
     for (const file of ["meriyah.mjs", "meriyah.min.mjs"]) {

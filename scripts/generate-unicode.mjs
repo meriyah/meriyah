@@ -107,7 +107,9 @@ function compressorEnd(state) {
   }
 }
 
-const makeDecompress = (compressed) => `((compressed, lookup) => {
+const makeDecompress = (
+  compressed,
+) => `/* @__PURE__ */ ((compressed, lookup) => {
     const result = new Uint32Array(${compressed.size})
     let index = 0;
     let subIndex = 0
