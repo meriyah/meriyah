@@ -148,7 +148,7 @@ The available options:
 }
 ```
 
-#### `onComment` and `onToken` options
+#### `onComment` and `onToken`
 
 If an array is supplied, comments/tokens will be pushed to the array, the item in the array contains `start/end/range` information when ranges flag is true, it will also contain `loc` information when loc flag is true.
 
@@ -202,7 +202,7 @@ If a function callback is supplied, the signature must be
 declare function onInsertedSemicolon(position: number): void;
 ```
 
-## `isParseError`
+### `isParseError`
 
 Exposed for error instance checking.
 
