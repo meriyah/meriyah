@@ -194,7 +194,7 @@ console.log(ast.body[0].declarations[0].init.comments);
 
 The comments are matched to nodes by their positions, so `ranges` or `loc` must be enabled. Without them the comments carry no position and nothing is attached.
 
-### `onInsertedSemicolon`
+#### `onInsertedSemicolon`
 
 If a function callback is supplied, the signature must be
 
