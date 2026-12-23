@@ -46,7 +46,7 @@
     "lint:cspell": "cspell . --gitignore",
     "lint:knip": "knip",
     "lint:unicode": "node scripts/generate-unicode.mjs --check",
-    "lint:snapshots": "node scripts/lint-snapshots.mjs",
+    "lint:snapshots": "node scripts/lint-snapshots.ts",
     "lint:fix": "bun lint --no-script --fix && bun fmt",
     "test": "bun test",
     "test:update-snapshots": "bun test --update-snapshots",
