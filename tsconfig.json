@@ -24,5 +24,5 @@
     "rewriteRelativeImportExtensions": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "test", "scripts","test262"]
+  "include": ["src", "test", "scripts", "test262"]
 }
