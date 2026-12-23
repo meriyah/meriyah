@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, it } from "bun:test";
 
-const IS_CI = Boolean(process.env.CI);
+const IS_CI = Boolean(Bun.env.CI);
 
 if (IS_CI) {
   const DIST_DIRECTORY = new URL("../../dist/", import.meta.url);

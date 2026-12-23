@@ -7,7 +7,7 @@ import type * as ESTree from "../../src/estree.ts";
 import * as meriyah from "../../src/index.ts";
 import { visitNode } from "../test-utils.ts";
 
-const { TEST_JSX_FILE } = process.env;
+const { TEST_JSX_FILE } = Bun.env;
 
 const notAlignedTests: Set<string> = new Set([]);
 

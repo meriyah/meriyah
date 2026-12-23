@@ -1,10 +1,14 @@
+import path from "node:path";
 import packageJson from "../package.json" with { type: "json" };
 
-const entryFile = "meriyah.ts";
+const projectRoot = path.join(import.meta.dirname, "..");
+const distDirectory = path.join(projectRoot, "dist");
+const entryFileName = "meriyah.ts";
+const entryFile = path.join(projectRoot, entryFileName);
 const metaFiles = ["README.md", "CHANGELOG.md", "LICENSE.md"];
-const IS_CI = Boolean(process.env.CI);
+const IS_CI = Boolean(Bun.env.CI);
 
-async function buildEntry(file: string) {
+async function buildEntry() {
   /*
   Creating this entry file for following reasons:
 
@@ -17,7 +21,7 @@ async function buildEntry(file: string) {
      emits may `.d.mts` files next to the entry files.
      see https://github.com/meriyah/meriyah/pull/800
   */
-  await Bun.file(file).write(
+  await Bun.file(entryFile).write(
     `
       export const version: string = ${JSON.stringify(packageJson.version)};
       export * from "./src/index.ts";
@@ -32,22 +36,24 @@ async function buildEntry(file: string) {
 async function buildNpmPackage() {
   await Promise.all([
     Bun.build({
+      root: projectRoot,
       entrypoints: [entryFile],
       format: "esm",
-      outdir: "./dist",
+      outdir: distDirectory,
       naming: "meriyah.mjs",
       dts: true,
     }),
     Bun.build({
+      root: projectRoot,
       entrypoints: [entryFile],
       format: "esm",
-      outdir: "./dist",
+      outdir: distDirectory,
       naming: "meriyah.min.mjs",
       minify: true,
     }),
   ]);
 
-  await Bun.file("./dist/meriyah.aot.mts").delete();
+  await Bun.file(path.join(distDirectory, "meriyah.aot.mts")).delete();
 }
 
 async function buildJsrPackage() {
@@ -70,18 +76,18 @@ async function buildJsrPackage() {
         version: `0.0.0-${Math.floor(Date.now() / 1000)}`,
       };
 
-  await Bun.file("jsr.json").write(
+  await Bun.file(path.join(projectRoot, "jsr.json")).write(
     JSON.stringify({
       name,
       version,
       license: packageJson.license,
-      exports: `./${entryFile}`,
+      exports: `./${entryFileName}`,
       publish: {
-        include: [entryFile, "jsr.json", "src/", ...metaFiles],
+        include: [entryFileName, "jsr.json", "src/", ...metaFiles],
       },
     }),
   );
 }
 
-await buildEntry(entryFile);
+await buildEntry();
 await Promise.all([buildNpmPackage(), buildJsrPackage()]);
