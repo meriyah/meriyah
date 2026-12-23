@@ -4,12 +4,11 @@ import Test262Stream from "test262-stream";
 import downloadTest262 from "./download-test262.ts";
 import { shouldSkip, TEST262_DIRECTORY, whitelist } from "./shared.ts";
 
- export type TestCase = {
+export type TestCase = {
   file: string;
   contents: string;
   sourceType: "module" | "script";
 };
-
 
 const whitelistSet = new Set(whitelist);
 
