@@ -57,7 +57,7 @@
     "postversion": "git push && git push --tags",
     "generate-unicode": "node scripts/generate-unicode.ts",
     "generate-test262-whitelist": "bun run build && node test262/generate-test262-whitelist.mjs",
-    "differential": "bun run build && bun scripts/differential.mjs"
+    "differential": "bun scripts/differential.ts"
   },
   "devDependencies": {
     "@babel/code-frame": "^8.1.8",

@@ -16,7 +16,7 @@
 import { parseArgs } from "node:util";
 import vm from "node:vm";
 import * as acorn from "acorn";
-import { parse } from "../dist/meriyah.mjs";
+import { parse, ParseError } from "../src/index.ts";
 
 const { values: options } = parseArgs({
   options: {
@@ -33,11 +33,16 @@ let seed = Number(options.seed) >>> 0;
 const random = () =>
   (seed = (Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0) /
   2 ** 32;
-const pick = (choices) => {
+const pick = <T extends (() => string) | string>(choices: T[]): string => {
   const choice = choices[Math.floor(random() * choices.length)];
   return typeof choice === "function" ? choice() : choice;
 };
-const rep = (generate, min, max, separator = "") =>
+const rep = (
+  generate: () => string,
+  min: number,
+  max: number,
+  separator = "",
+): string =>
   Array.from(
     { length: min + Math.floor(random() * (max - min + 1)) },
     generate,
@@ -80,7 +85,7 @@ const id = () =>
   ]);
 const sep = () =>
   pick([";", "\n", " ", ";\n", "\n\n", " /*c*/ ", "/*\n*/", ",", ""]);
-const ex = (d = 0) =>
+const ex = (d = 0): string =>
   pick([
     "a",
     "1",
@@ -383,7 +388,7 @@ const templates = {
     ]);
   },
   statement() {
-    const st = (d = 0) =>
+    const st = (d = 0): string =>
       pick([
         () => ex() + sep(),
         () => "var " + id() + pick(["", " = 1", ", " + id()]),
@@ -947,23 +952,27 @@ const templates = {
 };
 
 const parsers = {
-  meriyah: (source) =>
+  meriyah: (source: string) =>
     parse(source, { webcompat: true, lexical: true, validateRegex: true }),
-  v8: (source) => new vm.Script(source),
-  acorn: (source) =>
+  v8: (source: string) => new vm.Script(source),
+  acorn: (source: string) =>
     acorn.parse(source, { ecmaVersion: "latest", sourceType: "script" }),
 };
 
-/** @returns {string | undefined} The error message, or `undefined` if it parses */
-const tryParse = (parser, source) => {
+/* returns The error message, or `undefined` if it parses */
+const tryParse = (
+  parser: (typeof parsers)[keyof typeof parsers],
+  source: string,
+): string | undefined => {
   try {
     parser(source);
   } catch (error) {
-    return error.description ?? error.message;
+    return (error as ParseError).description ?? (error as Error).message;
   }
 };
 
-const names = options.template ?? Object.keys(templates);
+const names = (options.template ??
+  Object.keys(templates)) as (keyof typeof templates)[];
 const count = Number(options.count);
 
 for (const name of names) {
@@ -975,7 +984,7 @@ for (const name of names) {
 
   const seen = new Set();
   // Inputs grouped by the error message, meriyah's if it rejects, V8's if it accepts
-  const groups = new Map();
+  const groups = new Map<string, string[]>();
 
   for (let i = 0; i < count; i++) {
     const source = generate();
@@ -996,7 +1005,7 @@ for (const name of names) {
         ? `accepts, V8: ${v8Error}`
         : `rejects: ${meriyahError}`;
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(source);
+    groups.get(key)!.push(source);
   }
 
   console.log(
