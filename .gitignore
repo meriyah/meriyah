@@ -14,3 +14,7 @@ yarn-error.log*
 .DS_Store
 /test.ts
 /test262/test262
+
+# JSR & NPM, generated files for publishing
+/jsr.json
+/meriyah.ts

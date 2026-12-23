@@ -97,6 +97,16 @@ describe("Miscellaneous - JSX", () => {
     t.equal(text.value, "foo\nbar\rbaz");
   });
 
+  it("keeps <CR><LF> in the `raw` of JSX text", () => {
+    const ast = parseSource("<a>foo\r\n&amp;</a>", { jsx: true, raw: true });
+    const element = (ast.body[0] as ESTree.ExpressionStatement)
+      .expression as ESTree.JSXElement;
+    const text = element.children[0] as ESTree.JSXText;
+
+    t.equal(text.value, "foo\n&");
+    t.equal(text.raw, "foo\r\n&amp;");
+  });
+
   // `nextJSXToken` decodes HTML entities in JSX text, `scanJSXString` has to do
   // the same for attribute values. https://github.com/meriyah/meriyah/issues/133
   for (const [attributeValue, value] of [
