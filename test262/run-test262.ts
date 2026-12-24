@@ -8,12 +8,12 @@ async function runTest(meriyah: typeof Meriyah) {
   await downloadTest262();
 
   await run(
-    (content: string, { sourceType }: Meriyah.Options) => {
+    (content: string, { sourceType }: { sourceType: "module" | "script" }) => {
       meriyah.parse(content, {
         webcompat: true,
         lexical: true,
         next: true,
-        module: sourceType === "module",
+        sourceType,
       });
     },
     {
