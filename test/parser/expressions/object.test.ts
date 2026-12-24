@@ -967,6 +967,17 @@ describe("Expressions - Object", () => {
     });
   }
 
+  fail("Expressions - Object - method parameter without a name", [
+    "({ f(= 1) {} })",
+    "({ f(a, = 1) {} })",
+    "({ f(= 1, a) {} })",
+    "({ async f(= 1) {} })",
+    "({ *f(= 1) {} })",
+    "({ set f(= 1) {} })",
+    "class A { constructor(= 1) {} }",
+    "class A { static #f(= 1) {} }",
+  ]);
+
   fail("Expressions - Object (fail)", [
     "({a: 1, b: [c].d} = e)",
     '({a() {}, "b": {}.c} = d)',

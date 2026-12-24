@@ -31516,3 +31516,51 @@ exports[`Expressions - Object Expressions - Object (pass) ({a: f().x, [k]: async
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ f(= 1) {} }) 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token: '='
+> 1 | ({ f(= 1) {} })
+    |      ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ f(a, = 1) {} }) 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: '='
+> 1 | ({ f(a, = 1) {} })
+    |         ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ f(= 1, a) {} }) 1`] = `
+"SyntaxError [1:5-1:6]: Unexpected token: '='
+> 1 | ({ f(= 1, a) {} })
+    |      ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ async f(= 1) {} }) 1`] = `
+"SyntaxError [1:11-1:12]: Unexpected token: '='
+> 1 | ({ async f(= 1) {} })
+    |            ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ *f(= 1) {} }) 1`] = `
+"SyntaxError [1:6-1:7]: Unexpected token: '='
+> 1 | ({ *f(= 1) {} })
+    |       ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name ({ set f(= 1) {} }) 1`] = `
+"SyntaxError [1:9-1:10]: Unexpected token: '='
+> 1 | ({ set f(= 1) {} })
+    |          ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name class A { constructor(= 1) {} } 1`] = `
+"SyntaxError [1:22-1:23]: Unexpected token: '='
+> 1 | class A { constructor(= 1) {} }
+    |                       ^ Unexpected token: '='"
+`;
+
+exports[`Expressions - Object Expressions - Object - method parameter without a name class A { static #f(= 1) {} } 1`] = `
+"SyntaxError [1:20-1:21]: Unexpected token: '='
+> 1 | class A { static #f(= 1) {} }
+    |                     ^ Unexpected token: '='"
+`;
