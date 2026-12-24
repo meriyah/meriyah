@@ -361,7 +361,7 @@ export class Parser {
     );
   }
 
-  unexpectedToken(): never {
+  reportUnexpectedToken(): never {
     const token = this.getToken();
     const description = KeywordDescTable[token & Token.Type];
 
