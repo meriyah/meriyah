@@ -126,6 +126,9 @@ describe("Statements - For of", () => {
     "for ([{a = 1 }, {b = 2}].x of y);",
     "for ({a = 1}[[{b = 2}] = c] of y);",
     { code: "for ({a=1}() of y);", options: { webcompat: true } },
+    "for (async\nof x);",
+    "for (async /*\n*/ of x);",
+    "for (async // comment\nof => {};;);",
     "for (let of x) y",
     "for (let x of a,b) c",
     "for (x in y of) ;",
@@ -241,6 +244,10 @@ describe("Statements - For of", () => {
 
   for (const text of [
     "for({a=0} of b);",
+    "for (async\n.x of b);",
+    "for (async\nin b);",
+    "for ((async)\nof b);",
+    "for (\\u0061sync\nof b);",
     'for ({[a]: ""[b]} of c) {}',
     'for ({[a]: ""[b] = c} of d) {}',
     "for (let of of ([0])) { }",

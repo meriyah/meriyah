@@ -3180,6 +3180,16 @@ function parseForStatement(
       0,
       1,
     );
+
+    // `for ( [lookahead ≠ async of] LeftHandSideExpression of`: on one line, `async of` was parsed as the start of an
+    // arrow function above, but with a line break before `of`, `async` is an identifier
+    if (
+      token === Token.AsyncKeyword &&
+      init.type === "Identifier" &&
+      parser.getToken() === Token.OfKeyword
+    ) {
+      throw new ParseError(tokenStart, parser.startPosition, Errors.ForOfAsync);
+    }
   }
 
   if (
