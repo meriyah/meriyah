@@ -730,6 +730,19 @@ describe("Expressions - Array", () => {
     { code: "for ([async()] of c);", options: { webcompat: true } },
     { code: "let [async()] = c;", options: { webcompat: true } },
     { code: "try {} catch ([async()]) {}", options: { webcompat: true } },
+    // An array or object literal that is only an operand is not a pattern
+    "[[a] + b] = c",
+    "[{} - b] = c",
+    "[[a] && b] = c",
+    "[[a] ? b : c] = d",
+    "[{}.a < b] = c",
+    "[[a].b += 1] = c",
+    "[a, {} in b] = c",
+    "[[[] ** a]] = b",
+    "({ a: [[] === b] } = c)",
+    "for ([[] + a] of b);",
+    "for ([{} ?? a] in b);",
+    "for ([[] | a] = b;;);",
   ]);
 
   pass("Expressions - Array (pass)", [
@@ -998,5 +1011,8 @@ describe("Expressions - Array", () => {
     { code: "[async() = 1]", options: { webcompat: true } },
     { code: "[f().x, async().y = 1] = c", options: { webcompat: true } },
     { code: "for (f() of c);", options: { webcompat: true } },
+    "[[a] + b, {} - c, [] ? d : e]",
+    "[[a] + b].c = d",
+    "[[a].b = 1, {}.c = 2, [d] = 3, { e } = 4] = f",
   ]);
 });

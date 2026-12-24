@@ -1295,3 +1295,21 @@ exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (f
 > 1 | function* g() { (y\\u0069eld) }
     |                  ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) "use strict"; ({ l\\u0065t } = b) 1`] = `
+"SyntaxError [1:26-1:27]: Unexpected token: 'escaped keyword'
+> 1 | "use strict"; ({ l\\u0065t } = b)
+    |                           ^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) "use strict"; ({ l\\u0065t = 1 } = b) 1`] = `
+"SyntaxError [1:26-1:27]: Unexpected token: 'escaped keyword'
+> 1 | "use strict"; ({ l\\u0065t = 1 } = b)
+    |                           ^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) "use strict"; ({ l\\u0065t() {} } = b) 1`] = `
+"SyntaxError [1:17-1:30]: Invalid left-hand side in assignment
+> 1 | "use strict"; ({ l\\u0065t() {} } = b)
+    |                  ^^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;

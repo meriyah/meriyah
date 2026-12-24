@@ -121,6 +121,7 @@ export const enum Errors {
   StrictInvalidLetInExprPos,
   NotAssignableLetArgs,
   ForOfLet,
+  ForOfAsync,
   InvalidInvokedBlockBodyArrow,
   InvalidAccessedBlockBodyArrow,
   UnexpectedStrictReserved,
@@ -372,6 +373,7 @@ const errorMessages: {
     "Cannot assign to `eval` and `arguments` in strict mode",
   [Errors.ForOfLet]:
     "The left-hand side of a for-of loop may not start with 'let'",
+  [Errors.ForOfAsync]: "The left-hand side of a for-of loop may not be 'async'",
   [Errors.InvalidInvokedBlockBodyArrow]:
     "Block body arrows can not be immediately invoked without a group",
   [Errors.InvalidAccessedBlockBodyArrow]:

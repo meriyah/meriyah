@@ -709,9 +709,9 @@ describe("Declarations - Let", () => {
 
   fail("let cannot be used as identifier in strict mode", [
     { code: "let in x", context: Context.Strict },
-    { code: "let instanceof x", options: { module: true } },
+    { code: "let instanceof x", options: { sourceType: "module" } },
     { code: "if (1) let => 1", context: Context.Strict },
-    { code: "if (1) let = 1", options: { module: true } },
+    { code: "if (1) let = 1", options: { sourceType: "module" } },
   ]);
 
   fail("let arrow in a single-statement position", [
