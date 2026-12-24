@@ -337,6 +337,24 @@ describe("Miscellaneous - Directives", () => {
     });
   }
 
+  // Sloppy legacy octals next to a strict body are valid; the directive must not reach them.
+  for (const source of [
+    "'use asm'\n010",
+    "'use strict'\n+010",
+    "'use strict'\n0x10",
+    "'use strict'\n0",
+    "010\nfunction f() { 'use strict' }",
+    "function f() { 'use strict' }\n010",
+    "function f() { 010 }",
+    "function f() { 'use asm'\n010 }",
+  ]) {
+    it(source, () => {
+      t.doesNotThrow(() => {
+        parseSource(source);
+      });
+    });
+  }
+
   fail("Miscellaneous - Directives (fail)", [
     '"use strict"; var static;',
     String.raw`\u0061sync function f(){}`,
@@ -344,6 +362,13 @@ describe("Miscellaneous - Directives", () => {
     '"use strict" \n "Hello\\312World"',
     String.raw`function a() { "use strict" "Hello\312World" }`,
     'function a() { "use strict" \n "Hello\\312World" }',
+    // A legacy octal on the line after a "use strict" directive is strict code (`08` already is)
+    "'use strict'\n010",
+    "'use strict'\n00",
+    "'use strict'\n0777",
+    "'use strict'\n0108",
+    "function a() { 'use strict'\n010 }",
+    "() => { 'use strict'\n010 }",
     {
       code: String.raw`"use strict" + "Hello\312World"`,
       options: { ranges: true, raw: true, sourceType: "module" },
