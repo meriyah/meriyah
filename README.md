@@ -1,18 +1,14 @@
-<h1 align="center">Meriyah</h1>
+# Meriyah
 
-<p align="center"> 100% compliant, self-hosted JavaScript parser with high focus on both performance and stability. Stable and already used in production.</p>
+> A 100% compliant, self-hosted JavaScript parser with high focus on both performance and stability.
 
-<p align="center">
-    <a href="https://www.npmjs.com/package/meriyah"><img src="https://img.shields.io/npm/v/meriyah.svg?style=flat-square" alt="Meriyah NPM"/></a>
-    <a href="https://github.com/meriyah/meriyah/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/meriyah/meriyah/ci.yml?branch=main&label=CI&style=flat-square" alt="CI"/></a>
-    <a href="https://app.codecov.io/gh/meriyah/meriyah"><img src="https://img.shields.io/codecov/c/github/meriyah/meriyah?style=flat-square" alt="Coverage"/></a>
-    <a href="https://github.com/meriyah/meriyah/blob/main/LICENSE.md"><img src="https://img.shields.io/github/license/meriyah/meriyah.svg?style=flat-square" alt="License" /></a>
-</p>
+[![NPM Version](https://img.shields.io/npm/v/meriyah.svg?style=flat-square)](https://www.npmjs.com/package/meriyah)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/meriyah/meriyah/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/meriyah/meriyah/actions/workflows/ci.yml?query=branch%3Amain)
+[![Coverage](https://img.shields.io/codecov/c/github/meriyah/meriyah?style=flat-square)](https://app.codecov.io/gh/meriyah/meriyah)
+[![ISC License](https://img.shields.io/github/license/meriyah/meriyah.svg?style=flat-square)](https://github.com/meriyah/meriyah/blob/main/LICENSE.md)
 
-<br>
-
-[Interactive Playground](https://meriyah.github.io/meriyah)
-[Benchmark](https://meriyah.github.io/meriyah/performance)
+- [Interactive Playground](https://meriyah.github.io/meriyah)
+- [Benchmark](https://meriyah.github.io/meriyah/performance)
 
 ## Features
 
