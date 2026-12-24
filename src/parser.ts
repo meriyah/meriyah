@@ -4086,7 +4086,7 @@ function parseExportDeclaration(
       // export default  @decl ClassDeclaration[Default]
       case Token.Decorator:
         if (!(parser.features & Features.Decorators)) {
-          parser.report(Errors.UnexpectedToken, "@");
+          parser.reportUnexpectedToken();
         }
       // fall through to parseClassDeclaration which handles decorators
       case Token.ClassKeyword:
