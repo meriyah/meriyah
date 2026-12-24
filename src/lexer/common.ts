@@ -107,6 +107,8 @@ export function convertTokenType(t: Token): string {
   switch (t) {
     case Token.NumericLiteral:
       return "NumericLiteral";
+    case Token.BigIntLiteral:
+      return "BigIntLiteral";
     case Token.StringLiteral:
       return "StringLiteral";
     case Token.FalseKeyword:

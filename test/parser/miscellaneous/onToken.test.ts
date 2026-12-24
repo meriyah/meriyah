@@ -96,6 +96,23 @@ describe("Miscellaneous - onToken", () => {
     t.equal(onTokenCount, 1);
   });
 
+  it("tokenize BigInt literal", () => {
+    const tokens: string[] = [];
+    parseSource("1n; 0x1fn; 1;", {
+      onToken(token: string) {
+        tokens.push(token);
+      },
+    });
+    t.deepEqual(tokens, [
+      "BigIntLiteral",
+      "Punctuator",
+      "BigIntLiteral",
+      "Punctuator",
+      "NumericLiteral",
+      "Punctuator",
+    ]);
+  });
+
   it("tokenize template literal", () => {
     const tokens: any[] = [];
     const source = "var a = `${a}b${c}d`;";
