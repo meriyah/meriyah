@@ -107,6 +107,37 @@ describe("Lexer - Numberic literals", () => {
     [Context.None, Token.NumericLiteral, "0Xd", 13],
     [Context.None, Token.NumericLiteral, "0Xf", 15],
     [Context.None, Token.NumericLiteral, "0X010000000", 268435456],
+    // Above 2^53 the value is rounded once, to the nearest double
+    [
+      Context.None,
+      Token.NumericLiteral,
+      "0x0bedbbA29562b54ad",
+      13752790573808048000,
+    ],
+    [
+      Context.None,
+      Token.NumericLiteral,
+      "0x0bedbb_A29562b54ad",
+      13752790573808048000,
+    ],
+    [
+      Context.None,
+      Token.NumericLiteral,
+      "0o1142137602634044222730",
+      10992152187157686000,
+    ],
+    [
+      Context.None,
+      Token.NumericLiteral,
+      "0b100000000011000101100011000110110100001010100111101001000111",
+      577329579965446800,
+    ],
+    [
+      Context.None,
+      Token.NumericLiteral,
+      "01063630667055421632221",
+      10156491758612462000,
+    ],
     [Context.None, Token.NumericLiteral, "0X01", 1],
     [Context.None, Token.NumericLiteral, "0X010", 16],
     [Context.None, Token.NumericLiteral, "0Xa", 10],
