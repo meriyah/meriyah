@@ -31,6 +31,7 @@ const getSingleLineCommentType = (
 
 function transformAcornAstToMeriyah({
   program,
+  comments,
   text,
 }: {
   program: acorn.Program;
@@ -45,6 +46,9 @@ function transformAcornAstToMeriyah({
     };
 
     switch (node.type) {
+      case "Program":
+        return Object.assign(node, {comments});
+
       case "Block":
         return Object.assign(node, { type: "MultiLine" });
       case "Line": {
