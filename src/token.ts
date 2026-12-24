@@ -159,7 +159,7 @@ export const enum Token {
   YieldKeyword      = 107 | FutureReserved | IsExpressionStart | IsIdentifier,
 
   /* Contextual keywords */
-  AsKeyword          = 108 | Contextual | IsExpressionStart,
+  AsKeyword          = 108 | Contextual | IsExpressionStart | IsIdentifier,
   AsyncKeyword       = 109 | Contextual | IsExpressionStart | IsIdentifier,
   AwaitKeyword       = 110 | Contextual | IsExpressionStart | IsIdentifier, // await is only reserved word in async functions or modules
   ConstructorKeyword = 111 | Contextual | IsExpressionStart | IsIdentifier,

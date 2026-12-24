@@ -35,6 +35,12 @@ describe("Statements - using declarations", () => {
       kind: "await using",
     },
     { code: "{ using first = a, second = b; }", kind: "using" },
+    { code: "{ using as = acquire(); }", kind: "using" },
+    {
+      code: "await using as = acquire();",
+      kind: "await using",
+      options: moduleOptions,
+    },
     {
       code: "using resource = acquire();",
       kind: "using",
