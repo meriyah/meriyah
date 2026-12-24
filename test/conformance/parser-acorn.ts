@@ -38,7 +38,7 @@ function transformAcornAstToMeriyah({
   comments: acorn.Comment[];
   text: string;
 }): MeriyahAstWithComments {
-  return visitNode(program, (node: Record<string, any>) => {
+  return visitNode({ ...program, comments }, (node: Record<string, any>) => {
     // Convert to plain object
     node = {
       ...node,
@@ -46,9 +46,6 @@ function transformAcornAstToMeriyah({
     };
 
     switch (node.type) {
-      case "Program":
-        return Object.assign(node, { comments });
-
       case "Block":
         return Object.assign(node, { type: "MultiLine" });
       case "Line": {
