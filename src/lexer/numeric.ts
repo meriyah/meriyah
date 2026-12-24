@@ -258,14 +258,26 @@ export function scanNumber(
     return Token.BigIntLiteral;
   }
 
-  parser.tokenValue =
+  if (
     kind &
     (NumberKind.ImplicitOctal |
       NumberKind.Binary |
       NumberKind.Hex |
       NumberKind.Octal)
-      ? value
-      : +value;
+  ) {
+    // Past 2^53 every added digit rounds, so convert the whole literal once.
+    if (value > Number.MAX_SAFE_INTEGER) {
+      const digits = parser.source
+        .slice(parser.tokenIndex, parser.index)
+        .replaceAll("_", "");
+      value = Number(
+        BigInt(kind & NumberKind.ImplicitOctal ? `0o${digits}` : digits),
+      );
+    }
+    parser.tokenValue = value;
+  } else {
+    parser.tokenValue = +value;
+  }
 
   if (parser.options.raw)
     parser.tokenRaw = parser.source.slice(parser.tokenIndex, parser.index);
