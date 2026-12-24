@@ -171,6 +171,19 @@ describe("Miscellaneous - loc", () => {
     });
   }
 
+  for (const [source, line] of [
+    ["tag`\\x\r`;\nb", 3],
+    ["tag`\\x\\\r`;\nb", 3],
+    ["tag`\\x\r\r\n`;\nb", 4],
+    ["tag`\\x\r\n`;\nb", 3],
+    ["tag`\\x\n`;\nb", 3],
+  ] as const) {
+    it(`Miscellaneous - loc (line terminator after an invalid escape) ${JSON.stringify(source)}`, () => {
+      const node = parse(source, { loc: true }).body.at(-1)!;
+      t.deepEqual(node.loc!.start, { line, column: 0 });
+    });
+  }
+
   it("Miscellaneous - loc (comment after a carriage return)", () => {
     const comments: { loc: unknown }[] = [];
     parse("a\r/*\n*/", {
