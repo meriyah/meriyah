@@ -142,8 +142,6 @@ export const enum Chars {
 
     ZeroWidthNoBreakSpace = 0xFEFF,
 
-    ByteOrderMark = 0xFFEF,
-
     NonBMPMax = 0x10FFFF,
 
     LeadSurrogateMin = 0xD800,

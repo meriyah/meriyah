@@ -83,8 +83,7 @@ export function isExoticECMAScriptWhitespace(ch: number): boolean {
     ch === Chars.NarrowNoBreakSpace ||
     ch === Chars.MathematicalSpace ||
     ch === Chars.IdeographicSpace ||
-    ch === Chars.ThinSpace ||
-    ch === Chars.ByteOrderMark
+    ch === Chars.ThinSpace
   );
 }
 

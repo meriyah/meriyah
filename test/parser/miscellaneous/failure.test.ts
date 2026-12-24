@@ -100,6 +100,8 @@ describe("Miscellaneous - Failure", () => {
     "a\u0085",
     "\u200B a",
     "a =\u200B 1",
+    "var x\uFFEF",
+    "a =\uFFEF 1",
     "(async)(a) => {}",
     "let async function() { } = { };",
     "if ( true, ) {}",
