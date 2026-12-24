@@ -7822,6 +7822,9 @@ function parseArrayExpressionOrPattern(
             parser.getToken() !== Token.Comma &&
             parser.getToken() !== Token.RightBracket
           ) {
+            // `[[a] + b] = c`, `[{} ? a : b] = c`: only `=` keeps the element an assignment target
+            if (parser.getToken() !== Token.Assign)
+              destructible |= DestructuringKind.CannotDestruct;
             left = parseAssignmentExpression(
               parser,
               context,
