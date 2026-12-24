@@ -1,11 +1,10 @@
 import * as t from "node:assert/strict";
-import * as acorn from "acorn";
 import { it } from "bun:test";
 import getTest262Fixtures, {
   type TestCase,
 } from "../../test262/get-test262-fixtures.ts";
-import { parseAcorn } from "./acorn.ts";
-import { parseMeriyah } from "./meriyah.ts";
+import { parseAcorn } from "./parser-acorn.ts";
+import { parseMeriyah } from "./parser-meriyah.ts";
 
 const { TEST262_FILE } = Bun.env;
 

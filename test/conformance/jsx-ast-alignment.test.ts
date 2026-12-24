@@ -1,11 +1,8 @@
 import * as t from "node:assert/strict";
-import * as acorn from "acorn";
-import acornJsx from "acorn-jsx";
 import jsxTestSuite from "jsx-test-suite";
 import { it } from "bun:test";
-import type * as ESTree from "../../src/estree.ts";
-import * as meriyah from "../../src/index.ts";
-import { visitNode } from "../test-utils.ts";
+import { parseMeriyah } from "./parser-meriyah.ts";
+import { parseAcorn } from "./parser-acorn.ts";
 
 const { TEST_JSX_FILE } = Bun.env;
 
@@ -48,9 +45,9 @@ it(
 );
 
 function runTest(testCase: (typeof jsxTestSuite)[number]) {
-  let acornAst: MeriyahAst;
+  let acornAst;
   try {
-    acornAst = parseAcorn(testCase.input);
+    acornAst = parseAcorn(testCase.input, { jsx: true });
   } catch (error) {
     if (error instanceof SyntaxError && "loc" in error) {
       return;
@@ -60,7 +57,7 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
 
   comparedCount++;
 
-  const meriyahAst = parseMeriyah(testCase.input);
+  const meriyahAst = parseMeriyah(testCase.input, { jsx: true });
 
   if (notAlignedTests.has(testCase.name)) {
     try {
@@ -84,122 +81,4 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
     console.error(testCase);
     throw error;
   }
-}
-
-type MeriyahAst = ESTree.Program & { comments: ESTree.Comment[] };
-function parseMeriyah(text: string) {
-  const comments: ESTree.Comment[] = [];
-  const ast = meriyah.parse(text, {
-    webcompat: true,
-    lexical: true,
-    next: true,
-    ranges: true,
-    loc: true,
-    raw: true,
-    onComment: comments,
-    preserveParens: true,
-    jsx: true,
-  }) as MeriyahAst;
-
-  ast.comments = comments;
-  return ast;
-}
-
-type AcornAst = acorn.Program & { comments: acorn.Comment[] };
-let acornParser: typeof acorn.Parser | undefined;
-function parseAcorn(text: string) {
-  acornParser ??= acorn.Parser.extend(acornJsx());
-
-  const comments: acorn.Comment[] = [];
-  const ast = acornParser.parse(text, {
-    ecmaVersion: "latest",
-    locations: true,
-    ranges: true,
-    onComment: comments,
-    preserveParens: true,
-  }) as AcornAst;
-
-  ast.comments = comments;
-
-  return fixAcornAst(ast, text);
-}
-
-const getSingleLineCommentType = (
-  comment: acorn.Comment,
-  text: string,
-): ESTree.CommentType => {
-  const firstFourCharacters = text.slice(comment.start, comment.start + 4);
-
-  if (firstFourCharacters === "<!--") {
-    return "HTMLOpen";
-  }
-
-  const firstThreeCharacters = firstFourCharacters.slice(0, -1);
-
-  if (firstThreeCharacters === "-->") {
-    return "HTMLClose";
-  }
-
-  const firstTwoCharacters = firstThreeCharacters.slice(0, -1);
-
-  if (firstTwoCharacters === "#!") {
-    return "HashbangComment";
-  }
-
-  return "SingleLine";
-};
-
-function fixAcornAst(ast: acorn.Program, text: string): MeriyahAst {
-  return visitNode(ast, (node: Record<string, any>) => {
-    // Convert to plain object
-    node = {
-      ...node,
-      loc: { start: { ...node.loc!.start }, end: { ...node.loc!.end } },
-    };
-
-    switch (node.type) {
-      case "Block":
-        return Object.assign(node, { type: "MultiLine" });
-      case "Line": {
-        const type = getSingleLineCommentType(node as acorn.Comment, text);
-        return Object.assign(node, { type });
-      }
-      case "FunctionExpression":
-      case "FunctionDeclaration":
-        // Depreacted property https://github.com/acornjs/acorn/pull/1361
-        if (node.expression === false) {
-          delete node.expression;
-        }
-        return node;
-      case "ArrowFunctionExpression":
-        // Not in ESTree
-        if (node.id === null) {
-          delete node.id;
-        }
-        return node;
-      case "ImportDeclaration":
-      case "ImportExpression":
-        if (!("phase" in node)) {
-          node.phase = null;
-        }
-        return node;
-      case "ClassExpression":
-      case "ClassDeclaration":
-      case "AccessorProperty":
-      case "PropertyDefinition":
-      case "MethodDefinition":
-        if (!("decorators" in node)) {
-          node.decorators = [];
-        }
-        return node;
-      case "JSXOpeningFragment":
-        // Not in ESTree, `acorn-jsx` adds them, Babel doesn't
-        // https://github.com/react/jsx/blob/main/AST.md#jsx-fragment
-        delete node.attributes;
-        delete node.selfClosing;
-        return node;
-    }
-
-    return node;
-  });
 }

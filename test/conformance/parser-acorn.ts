@@ -2,7 +2,7 @@ import * as acorn from "acorn";
 import { visitNode } from "../test-utils.ts";
 import type * as ESTree from "../../src/estree.ts";
 import acornJsx from "acorn-jsx";
-import type { MeriyahAstWithComments } from "./meriyah.ts";
+import type { MeriyahAstWithComments } from "./parser-meriyah.ts";
 
 const getSingleLineCommentType = (
   comment: acorn.Comment,
@@ -79,18 +79,32 @@ function transformAcornAstToMeriyah({
           node.decorators = [];
         }
         return node;
+      case "JSXOpeningFragment":
+        // Not in ESTree, `acorn-jsx` adds them, Babel doesn't
+        // https://github.com/react/jsx/blob/main/AST.md#jsx-fragment
+        delete node.attributes;
+        delete node.selfClosing;
+        return node;
     }
 
     return node;
   });
 }
 
+let acornJsxParser;
 function parseAcorn(
   text: string,
-  options?: Partial<Omit<acorn.Options, "OnComment">>,
+  options?: Partial<Omit<acorn.Options, "OnComment">> & { jsx?: boolean },
 ) {
+  let parser = acorn;
+
+  if (options?.jsx) {
+    acornJsxParser ??= acorn.Parser.extend(acornJsx());
+    parser = acornJsxParser;
+  }
+
   const comments: acorn.Comment[] = [];
-  const program = acorn.parse(text, {
+  const program = parser.parse(text, {
     ecmaVersion: "latest",
     locations: true,
     ranges: true,
