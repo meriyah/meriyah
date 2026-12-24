@@ -57,7 +57,8 @@
     "postversion": "git push && git push --tags",
     "generate-unicode": "node scripts/generate-unicode.ts",
     "generate-test262-whitelist": "node test262/generate-test262-whitelist.ts",
-    "differential": "bun scripts/differential.ts"
+    "differential": "bun scripts/differential.ts",
+    "benchmark": "bun benchmark/parse.bench.ts"
   },
   "devDependencies": {
     "@babel/code-frame": "^8.1.8",
@@ -72,10 +73,13 @@
     "cspell": "^10.7.0",
     "jsx-test-suite": "^0.0.2",
     "knip": "^6.58.0",
+    "meriyah-baseline": "npm:meriyah@7.4.7",
     "outdent": "^0.8.0",
+    "pretty-bytes": "^7.2.0",
     "standard-changelog": "^8.1.0",
     "test262-parser-runner": "^0.5.0",
-    "test262-stream": "^1.4.0"
+    "test262-stream": "^1.4.0",
+    "tinybench": "^6.2.6"
   },
   "engines": {
     "node": ">=22.0.0"
