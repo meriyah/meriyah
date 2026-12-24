@@ -11147,10 +11147,7 @@ function parseFormalParametersOrFormalList(
           1,
         );
       } else {
-        parser.report(
-          Errors.UnexpectedToken,
-          KeywordDescTable[token & Token.Type],
-        );
+        parser.unexpectedToken();
       }
 
       isNonSimpleParameterList = 1;
