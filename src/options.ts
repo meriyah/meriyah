@@ -66,13 +66,6 @@ export interface Options {
   onToken?: Token[] | OnToken;
   // Throw errors for invalid regexps
   validateRegex?: boolean;
-
-  // Allow module code
-  /** @deprecated Use `sourceType` instead. */
-  module?: boolean;
-  // Allow return in the global scope
-  /** @deprecated Use `sourceType: 'commonjs'` instead. */
-  globalReturn?: boolean;
 }
 
 interface NormalizedRanges {
@@ -85,13 +78,7 @@ export type InternalOptions = Options & { features?: number };
 
 export type NormalizedOptions = Omit<
   Options,
-  | "validateRegex"
-  | "onComment"
-  | "onToken"
-  | "ranges"
-  | "next"
-  | "module"
-  | "globalReturn"
+  "validateRegex" | "onComment" | "onToken" | "ranges" | "next"
 > & {
   validateRegex: boolean;
   ranges?: NormalizedRanges;
@@ -115,15 +102,7 @@ function normalizeRanges(
 export function normalizeOptions(
   rawOptions: InternalOptions,
 ): NormalizedOptions {
-  let {
-    features,
-    next,
-    ranges,
-    module,
-    sourceType,
-    globalReturn,
-    ...restOptions
-  } = {
+  let { features, next, ranges, sourceType, ...restOptions } = {
     validateRegex: true,
     features: Features.None,
     ...rawOptions,
@@ -137,10 +116,6 @@ export function normalizeOptions(
 
   if (module && !sourceType) {
     sourceType = "module";
-  }
-
-  if (globalReturn && (!sourceType || sourceType === "script")) {
-    sourceType = "commonjs";
   }
 
   const options = {

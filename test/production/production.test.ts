@@ -60,8 +60,9 @@ if (IS_CI) {
         t.equal(typeof meriyah.version, "string");
         t.doesNotThrow(() => {
           meriyah.parse("foo()");
-          meriyah.parseModule('import foo from "foo"');
-          meriyah.parseScript("foo()");
+          meriyah.parse('import foo from "foo"', { sourceType: "module" });
+          meriyah.parse("foo()", { sourceType: "script" });
+          meriyah.parse("return", { sourceType: "commonjs" });
         });
       });
     }

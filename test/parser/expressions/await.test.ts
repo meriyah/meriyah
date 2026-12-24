@@ -34,7 +34,7 @@ describe("Expressions - Await", () => {
       "function f(a = await (x)) {}",
     ]) {
       t.throws(
-        () => parseSource(source, { module: true }),
+        () => parseSource(source, { sourceType: "module" }),
         /Await expression not allowed in formal parameter/,
       );
     }
