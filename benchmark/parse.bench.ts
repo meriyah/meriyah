@@ -53,7 +53,7 @@ function hash(string: string) {
 }
 
 async function downloadFixture(url: URL) {
-  const basename = `${hash(url.href)}-${url.pathname.split("/").pop()}`;
+  const basename = `${hash(url.href)}-${url.pathname.split("/").at(-1)}`;
   const cacheFile = new URL(basename, cacheDirectory);
 
   if (fs.existsSync(cacheFile)) {
