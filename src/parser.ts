@@ -12278,10 +12278,7 @@ function parseDecorator(
       (context & Context.Strict &&
         (token & Token.FutureReserved) === Token.FutureReserved)
     ) {
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[token & Token.Type],
-      );
+      parser.unexpectedToken();
     }
 
     if (
@@ -13744,10 +13741,7 @@ function parseJSXExpressionContainer(
   if (parser.getToken() === Token.Ellipsis) {
     // A spread is only a child, `<a>{...b}</a>`, never an attribute value, `<a b={...c} />`
     if (isAttr)
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[Token.Ellipsis & Token.Type],
-      );
+      parser.unexpectedToken();
     return parseJSXSpreadChild(parser, context, privateScope, start);
   }
 
