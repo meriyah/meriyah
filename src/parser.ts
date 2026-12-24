@@ -9150,10 +9150,7 @@ function parseObjectLiteralOrPattern(
           } else if (token === Token.SetKeyword) {
             parser.report(Errors.InvalidGeneratorSetter);
           } else if (token !== Token.AsyncKeyword) {
-            parser.report(
-              Errors.UnexpectedToken,
-              KeywordDescTable[Token.Multiply & Token.Type],
-            );
+            parser.unexpectedToken();
           } else if (parser.flags & Flags.NewLine) {
             parser.report(Errors.AsyncRestrictedProd);
           }
@@ -9891,10 +9888,7 @@ function parseObjectLiteralOrPattern(
           parser.report(Errors.InvalidObjLitKeyStar);
         }
       } else {
-        parser.report(
-          Errors.UnexpectedToken,
-          KeywordDescTable[token & Token.Type],
-        );
+        parser.unexpectedToken();
       }
 
       destructible |=
