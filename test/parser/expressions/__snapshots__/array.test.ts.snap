@@ -985,9 +985,9 @@ exports[`Expressions - Array Expressions - Array (fail) ([(({a.b.c[d]}), ({b = c
 `;
 
 exports[`Expressions - Array Expressions - Array (fail) ([(({a[d]}), ({b = c / 2}))]) 1`] = `
-"SyntaxError [1:9-1:10]: Expected '('
+"SyntaxError [1:6-1:7]: Unexpected token
 > 1 | ([(({a[d]}), ({b = c / 2}))])
-    |          ^ Expected '('"
+    |       ^ Unexpected token"
 `;
 
 exports[`Expressions - Array Expressions - Array (fail) ([(({a}), ({b = c / 2}))]) 1`] = `
