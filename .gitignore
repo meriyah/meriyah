@@ -1,4 +1,8 @@
+# JSR & NPM, generated files for publishing
+/jsr.json
+/meriyah.ts
 /dist
+
 node_modules
 /coverage
 /.nyc_output
@@ -14,7 +18,5 @@ yarn-error.log*
 .DS_Store
 /test.ts
 /test262/test262
+/.cache
 
-# JSR & NPM, generated files for publishing
-/jsr.json
-/meriyah.ts
