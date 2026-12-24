@@ -1,5 +1,17 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
+exports[`Declarations - Let Declarations - Let (fail) let { a: as } = x; let as = 1; 1`] = `
+"SyntaxError [1:23-1:25]: Duplicate binding 'as'
+> 1 | let { a: as } = x; let as = 1;
+    |                        ^^ Duplicate binding 'as'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) function f({ a: as, b: as }) {} 1`] = `
+"SyntaxError [1:23-1:25]: Duplicate binding 'as'
+> 1 | function f({ a: as, b: as }) {}
+    |                        ^^ Duplicate binding 'as'"
+`;
+
 exports[`Declarations - Let Declarations - Let (fail) let {"a": b = 1} = c; let b 1`] = `
 "SyntaxError [1:26-1:27]: Duplicate binding 'b'
 > 1 | let {"a": b = 1} = c; let b

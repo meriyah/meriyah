@@ -62,6 +62,15 @@ describe("Module - Export", () => {
     );
   });
 
+  it("exports a destructured binding named as", () => {
+    t.doesNotThrow(() =>
+      parseSource("let { a: as } = x; export { as };", {
+        sourceType: "module",
+        lexical: true,
+      }),
+    );
+  });
+
   // Async await module errors
   for (const text of [
     "export default (async function await() {})",

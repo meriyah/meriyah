@@ -382,6 +382,14 @@ describe("Declarations - Let", () => {
   }
 
   fail("Declarations - Let (fail)", [
+    {
+      code: "let { a: as } = x; let as = 1;",
+      options: { lexical: true },
+    },
+    {
+      code: "function f({ a: as, b: as }) {}",
+      options: { lexical: true },
+    },
     { code: 'let {"a": b = 1} = c; let b', options: { lexical: true } },
     { code: "let {1: b = 1} = c; let b", options: { lexical: true } },
     { code: "let {[a]: b = 1} = c; let b", options: { lexical: true } },
