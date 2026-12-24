@@ -307,7 +307,7 @@ export const descKeywordTable = /* @__PURE__ */ new Map<string, Token>([
   ['accessor', Token.AccessorKeyword],
 ]);
 
-const keys = /* @__PURE__ */Array.from(/* @__PURE__ */descKeywordTable.keys())
+const keys = /* @__PURE__ */ Array.from(/* @__PURE__ */ descKeywordTable.keys())
 const keywordLengths = /* @__PURE__ */ keys.map((keyword) => keyword.length);
 
 export const minKeywordLength = /* @__PURE__ */ Math.min.apply(null, keywordLengths);
