@@ -147,71 +147,95 @@ describe("Expressions - API", () => {
   });
 
   it("should parse with impliedStrict and shebang option", () => {
-    t.deepEqual(parse("foo", { sourceType: "script", impliedStrict: true }), {
-      body: [
-        {
-          expression: {
-            name: "foo",
-            type: "Identifier",
+    t.deepEqual(
+      parse("foo", {
+        sourceType: "script",
+        impliedStrict: true,
+      }),
+      {
+        body: [
+          {
+            expression: {
+              name: "foo",
+              type: "Identifier",
+            },
+            type: "ExpressionStatement",
           },
-          type: "ExpressionStatement",
-        },
-      ],
-      sourceType: "script",
-      type: "Program",
-    });
+        ],
+        sourceType: "script",
+        type: "Program",
+      },
+    );
   });
 
   it("should parse with raw option", () => {
-    t.deepEqual(parse("foo", { sourceType: "module", raw: true }), {
-      body: [
-        {
-          expression: {
-            name: "foo",
-            type: "Identifier",
+    t.deepEqual(
+      parse("foo", {
+        sourceType: "module",
+        raw: true,
+      }),
+      {
+        body: [
+          {
+            expression: {
+              name: "foo",
+              type: "Identifier",
+            },
+            type: "ExpressionStatement",
           },
-          type: "ExpressionStatement",
-        },
-      ],
-      sourceType: "module",
-      type: "Program",
-    });
+        ],
+        sourceType: "module",
+        type: "Program",
+      },
+    );
   });
 
   it("should parse with raw option - string", () => {
-    t.deepEqual(parse('"a"', { sourceType: "module", raw: true }), {
-      body: [
-        {
-          expression: {
-            type: "Literal",
-            raw: '"a"',
-            value: "a",
+    t.deepEqual(
+      parse('"a"', {
+        sourceType: "module",
+        raw: true,
+      }),
+      {
+        body: [
+          {
+            expression: {
+              type: "Literal",
+              raw: '"a"',
+              value: "a",
+            },
+            directive: "a",
+            type: "ExpressionStatement",
           },
-          directive: "a",
-          type: "ExpressionStatement",
-        },
-      ],
-      sourceType: "module",
-      type: "Program",
-    });
+        ],
+        sourceType: "module",
+        type: "Program",
+      },
+    );
   });
 
   it("should parse with directive option", () => {
-    t.deepEqual(parse('"abc"', { sourceType: "module", raw: true }), {
-      body: [
-        {
-          directive: "abc",
-          expression: {
-            type: "Literal",
-            raw: '"abc"',
-            value: "abc",
+    t.deepEqual(
+      parse('"abc"', {
+        sourceType: "module",
+        raw: true,
+      }),
+      {
+        body: [
+          {
+            directive: "abc",
+            expression: {
+              type: "Literal",
+              raw: '"abc"',
+              value: "abc",
+            },
+            type: "ExpressionStatement",
           },
-          type: "ExpressionStatement",
-        },
-      ],
-      sourceType: "module",
-      type: "Program",
-    });
+        ],
+        sourceType: "module",
+        type: "Program",
+      },
+    );
   });
 
   it("should parse binary expr correctly", () => {
@@ -523,34 +547,40 @@ describe("Expressions - API", () => {
   });
 
   it("should parse JSX", () => {
-    t.deepEqual(parse("<ul></ul>", { sourceType: "module", jsx: true }), {
-      body: [
-        {
-          expression: {
-            children: [],
-            closingElement: {
-              name: {
-                name: "ul",
-                type: "JSXIdentifier",
+    t.deepEqual(
+      parse("<ul></ul>", {
+        sourceType: "module",
+        jsx: true,
+      }),
+      {
+        body: [
+          {
+            expression: {
+              children: [],
+              closingElement: {
+                name: {
+                  name: "ul",
+                  type: "JSXIdentifier",
+                },
+                type: "JSXClosingElement",
               },
-              type: "JSXClosingElement",
-            },
-            openingElement: {
-              attributes: [],
-              name: {
-                name: "ul",
-                type: "JSXIdentifier",
+              openingElement: {
+                attributes: [],
+                name: {
+                  name: "ul",
+                  type: "JSXIdentifier",
+                },
+                selfClosing: false,
+                type: "JSXOpeningElement",
               },
-              selfClosing: false,
-              type: "JSXOpeningElement",
+              type: "JSXElement",
             },
-            type: "JSXElement",
+            type: "ExpressionStatement",
           },
-          type: "ExpressionStatement",
-        },
-      ],
-      sourceType: "module",
-      type: "Program",
-    });
+        ],
+        sourceType: "module",
+        type: "Program",
+      },
+    );
   });
 });
