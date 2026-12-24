@@ -3696,12 +3696,7 @@ function parseImportNamespaceSpecifier(
 
   // 'import * as class from "foo":'
   if ((parser.getToken() & Token.IsStringOrNumber) === Token.IsStringOrNumber) {
-    throw new ParseError(
-      tokenStart,
-      parser.currentLocation,
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.unexpectedToken();
   }
 
   return parser.finishNode<ESTree.ImportNamespaceSpecifier>(
