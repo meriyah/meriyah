@@ -6,7 +6,9 @@ import fs from "node:fs";
 import * as acorn from "acorn";
 
 await import("../scripts/build.ts");
-const bundled = (await import("../dist/meriyah.mjs")) as typeof current;
+const bundled = (await import(
+  new URL("../dist/meriyah.mjs", import.meta.url).href
+)) as typeof current;
 
 const cacheDirectory = new URL("../.cache/benchmark/", import.meta.url);
 
