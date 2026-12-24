@@ -70,8 +70,6 @@ export function scanString(
   parser.report(Errors.UnterminatedString);
 }
 
-// TODO! Use table lookup
-
 export function parseEscape(
   parser: Parser,
   context: Context,
