@@ -314,6 +314,13 @@ describe("Expressions - Async arrow", () => {
     "async (await) => 1",
     "async (...await) => 1",
     "async ({await}) => 1",
+    "async ({await = 1}) => 1",
+    "async ({a, await = 1}) => 1",
+    "async ({a: {await = 1}}) => 1",
+    "async (a, [{await = 1}]) => 1",
+    "async (a = ({await = 1} = {})) => 1",
+    "async (a = ({await = 1}) => 1) => 1",
+    "async ({aw\\u0061it = 1}) => 1",
     "async ({a: await}) => 1",
     "async ([await]) => 1",
     "async ([...await]) => 1",
@@ -982,6 +989,9 @@ describe("Expressions - Async arrow", () => {
     });
   }
   pass("Expressions - Async arrow", [
+    "({await = 1}) => 1",
+    "async ({await: a = 1}) => 1",
+    "async (a = function () { ({await = 1} = {}) }) => 1",
     "(async((a), ...{b} = xxx))",
     // A concise arrow ends before the next statement through ASI.
     "x = async a => b++\n(c)",

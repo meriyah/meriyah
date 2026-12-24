@@ -8791,6 +8791,10 @@ function parseObjectLiteralOrPattern(
             origin,
           );
 
+          // `{ await }` and `{ await = 1 }` can't be parameters of an async arrow function
+          if ((token & Token.Type) === (Token.AwaitKeyword & Token.Type))
+            destructible |= DestructuringKind.Await;
+
           if (consumeOpt(parser, context | Context.AllowRegExp, Token.Assign)) {
             destructible |= DestructuringKind.HasToDestruct;
 
@@ -8823,13 +8827,8 @@ function parseObjectLiteralOrPattern(
               tokenStart,
             );
           } else {
-            destructible |=
-              ((token & Token.Type) === (Token.AwaitKeyword & Token.Type)
-                ? DestructuringKind.Await
-                : 0) |
-              (token === Token.EscapedReserved
-                ? DestructuringKind.CannotDestruct
-                : 0);
+            if (token === Token.EscapedReserved)
+              destructible |= DestructuringKind.CannotDestruct;
             value = parser.cloneIdentifier(key);
           }
         } else if (
