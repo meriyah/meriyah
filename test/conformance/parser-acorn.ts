@@ -29,7 +29,7 @@ const getSingleLineCommentType = (
   return "SingleLine";
 };
 
-function transformAcornAstToMeriyah({
+function transformAcornAst({
   program,
   comments,
   text,
@@ -114,7 +114,7 @@ function parseAcorn(
     onComment: comments,
   });
 
-  return transformAcornAstToMeriyah({
+  return transformAcornAst({
     program,
     comments,
     text,
