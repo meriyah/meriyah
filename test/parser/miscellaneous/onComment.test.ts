@@ -45,6 +45,25 @@ describe("Hashbang and HTML close comment records", () => {
 });
 
 describe("Miscellaneous - onComment", () => {
+  it("tracks the end of a line comment before each line terminator", () => {
+    for (const newline of ["\n", "\r", "\r\n", "\u2028", "\u2029"]) {
+      const comments: any[] = [];
+      const tokens: any[] = [];
+      const prefix = "x; //😀";
+      parseSource(prefix + newline + "y", {
+        ranges: true,
+        loc: true,
+        onComment: comments,
+        onToken: tokens,
+      });
+      t.equal(comments[0].value, "😀");
+      t.equal(comments[0].end, prefix.length);
+      t.deepEqual(comments[0].loc.end, { line: 1, column: prefix.length });
+      t.equal(tokens[2].start, prefix.length + newline.length);
+      t.deepEqual(tokens[2].loc.start, { line: 2, column: 0 });
+    }
+  });
+
   it("should extract single line comment", () => {
     let onCommentCount = 0;
     t.deepEqual(

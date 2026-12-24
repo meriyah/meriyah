@@ -78,28 +78,33 @@ export function skipSingleLineComment(
   start: Location,
 ): LexerState {
   const { index } = parser;
-  parser.tokenIndex = parser.index;
-  parser.tokenLine = parser.line;
-  parser.tokenColumn = parser.column;
-  while (parser.index < parser.end) {
-    if (CharTypes[parser.currentChar] & CharFlags.LineTerminator) {
-      const isCR = parser.currentChar === Chars.CarriageReturn;
-      scanNewLine(parser);
-      if (
-        isCR &&
-        parser.index < parser.end &&
-        parser.currentChar === Chars.LineFeed
-      )
-        parser.currentChar = source.charCodeAt(++parser.index);
-      break;
-    } else if ((parser.currentChar ^ Chars.LineSeparator) <= 1) {
-      scanNewLine(parser);
+  // Each code unit in a line comment advances the column by one.
+  // Commit the position once, before consuming the line terminator.
+  let end = index;
+  while (end < parser.end) {
+    const ch = source.charCodeAt(end);
+    if (
+      ch === Chars.LineFeed ||
+      ch === Chars.CarriageReturn ||
+      ch === Chars.LineSeparator ||
+      ch === Chars.ParagraphSeparator
+    ) {
       break;
     }
-    advanceChar(parser);
-    parser.tokenIndex = parser.index;
-    parser.tokenLine = parser.line;
-    parser.tokenColumn = parser.column;
+    end++;
+  }
+
+  parser.index = end;
+  parser.column += end - index;
+  parser.currentChar = source.charCodeAt(end);
+  parser.tokenIndex = end;
+  parser.tokenLine = parser.line;
+  parser.tokenColumn = parser.column;
+  if (end < parser.end) {
+    const isCR = parser.currentChar === Chars.CarriageReturn;
+    scanNewLine(parser);
+    if (isCR && parser.currentChar === Chars.LineFeed)
+      parser.currentChar = source.charCodeAt(++parser.index);
   }
   if (parser.options.onComment) {
     const loc = {
