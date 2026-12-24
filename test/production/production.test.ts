@@ -1,7 +1,7 @@
 import * as t from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { describe, it } from "bun:test";
 
 const IS_CI = Boolean(Bun.env.CI);
@@ -65,6 +65,24 @@ if (IS_CI) {
           meriyah.parse("return", { sourceType: "commonjs" });
         });
       });
+
+      it(`dist file ${file} should be pure`, async () => {
+        const testFile = fileURLToPath(new URL('foo.mjs', DIST_DIRECTORY));
+        const result = await Bun.build({
+          entrypoints: [testFile],
+          files: {
+            [testFile]: `
+              export {version} from "./${file}";
+            `
+          }
+        })
+        t.equal(result.success, true)
+        t.deepEqual(result.logs, [])
+        t.equal(result.outputs.length, 1)
+
+        const code = await result.outputs[0].text()
+        t.ok(code.length < 100)
+      })
     }
   });
 }
