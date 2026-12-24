@@ -15,7 +15,7 @@ import {
   type OnComment,
   type OnToken,
 } from "../options.ts";
-import { Token } from "../token.ts";
+import { KeywordDescTable, Token } from "../token.ts";
 import { PrivateScope } from "./private-scope.ts";
 import { Scope, type ScopeKind } from "./scope.ts";
 
@@ -358,6 +358,18 @@ export class Parser {
       this.currentLocation,
       type,
       ...params,
+    );
+  }
+
+  reportUnexpectedToken(): never {
+    const token = this.getToken();
+    const description = KeywordDescTable[token & Token.Type];
+
+    throw new ParseError(
+      this.tokenStart,
+      this.currentLocation,
+      Errors.UnexpectedToken,
+      description,
     );
   }
 

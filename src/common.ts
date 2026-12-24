@@ -161,10 +161,7 @@ export function matchOrInsertSemicolon(parser: Parser, context: Context): void {
     (parser.flags & Flags.NewLine) === 0 &&
     (parser.getToken() & Token.IsAutoSemicolon) !== Token.IsAutoSemicolon
   ) {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 
   if (!consumeOpt(parser, context, Token.Semicolon)) {

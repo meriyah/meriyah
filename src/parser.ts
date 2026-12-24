@@ -2278,10 +2278,7 @@ function parseUsingDeclarationOrExpressionStatement(
       (context & Context.Module) === 0 &&
       (context & Context.InReturnContext) === 0
     ) {
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[parser.getToken() & Token.Type],
-      );
+      parser.reportUnexpectedToken();
     }
 
     return parseLexicalDeclaration(
@@ -3660,10 +3657,7 @@ function parseImportDeclaration(
         case Token.Period:
           return parseImportMetaDeclaration(parser, context, start);
         default:
-          parser.report(
-            Errors.UnexpectedToken,
-            KeywordDescTable[parser.getToken() & Token.Type],
-          );
+          parser.reportUnexpectedToken();
       }
     }
 
@@ -3712,12 +3706,7 @@ function parseImportNamespaceSpecifier(
 
   // 'import * as class from "foo":'
   if ((parser.getToken() & Token.IsStringOrNumber) === Token.IsStringOrNumber) {
-    throw new ParseError(
-      tokenStart,
-      parser.currentLocation,
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 
   return parser.finishNode<ESTree.ImportNamespaceSpecifier>(
@@ -4097,7 +4086,7 @@ function parseExportDeclaration(
       // export default  @decl ClassDeclaration[Default]
       case Token.Decorator:
         if (!(parser.features & Features.Decorators)) {
-          parser.report(Errors.UnexpectedToken, "@");
+          parser.reportUnexpectedToken();
         }
       // fall through to parseClassDeclaration which handles decorators
       case Token.ClassKeyword:
@@ -4481,10 +4470,7 @@ function parseExportDeclaration(
     }
     // falls through
     default:
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[parser.getToken() & Token.Type],
-      );
+      parser.reportUnexpectedToken();
   }
 
   const node: ESTree.ExportNamedDeclaration = {
@@ -5204,10 +5190,7 @@ function parseYieldExpressionOrIdentifier(
         );
       }
     } else if (parser.getToken() === Token.Multiply) {
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[parser.getToken() & Token.Type],
-      );
+      parser.reportUnexpectedToken();
     }
 
     // A YieldExpression is a complete AssignmentExpression, so a member access, call, tagged template or binary
@@ -5219,10 +5202,7 @@ function parseYieldExpressionOrIdentifier(
       (Token.IsMemberOrCallExpression | Token.IsBinaryOp)
     ) {
       if (argument === null && (parser.flags & Flags.NewLine) === 0) {
-        parser.report(
-          Errors.UnexpectedToken,
-          KeywordDescTable[parser.getToken() & Token.Type],
-        );
+        parser.reportUnexpectedToken();
       }
       parser.noContinuationAt = parser.tokenIndex;
     }
@@ -6354,8 +6334,7 @@ function parsePrimaryExpression(
     case Token.BigIntLiteral:
       return parseBigIntLiteral(parser, context);
     case Token.PrivateField: {
-      if (!allowPrivateId)
-        parser.report(Errors.UnexpectedToken, "PrivateField");
+      if (!allowPrivateId) parser.reportUnexpectedToken();
       const { tokenStart } = parser;
       const expression = parsePrivateIdentifier(
         parser,
@@ -6405,10 +6384,8 @@ function parsePrimaryExpression(
           canAssign,
         );
       }
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[parser.getToken() & Token.Type],
-      );
+
+      parser.reportUnexpectedToken();
   }
 }
 
@@ -6662,10 +6639,7 @@ function parseStringLiteral(
   if (parser.getToken() === Token.StringLiteral) {
     return parseLiteral<ESTree.StringLiteral>(parser, context);
   } else {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 }
 
@@ -6678,10 +6652,7 @@ function parseIdentifierOrStringLiteral(
   } else if (parser.getToken() & Token.IsIdentifier) {
     return parseIdentifier(parser, context);
   } else {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 }
 
@@ -6706,10 +6677,7 @@ function parseModuleExportName(
   } else if (isModuleExportName(parser.getToken())) {
     return parseIdentifier(parser, context);
   } else {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 }
 
@@ -7307,10 +7275,7 @@ function parseFunctionDeclaration(
     if (parser.getToken() & Token.IsIdentifier) {
       id = parseIdentifier(parser, context);
     } else {
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[parser.getToken() & Token.Type],
-      );
+      parser.reportUnexpectedToken();
     }
   }
 
@@ -7868,10 +7833,7 @@ function parseArrayExpressionOrPattern(
           parser.getToken() !== Token.Comma &&
           parser.getToken() !== Token.RightBracket
         )
-          parser.report(
-            Errors.UnexpectedToken,
-            KeywordDescTable[parser.getToken() & Token.Type],
-          );
+          parser.reportUnexpectedToken();
       } else {
         left = parseLeftHandSideExpression(
           parser,
@@ -9191,10 +9153,7 @@ function parseObjectLiteralOrPattern(
           } else if (token === Token.SetKeyword) {
             parser.report(Errors.InvalidGeneratorSetter);
           } else if (token !== Token.AsyncKeyword) {
-            parser.report(
-              Errors.UnexpectedToken,
-              KeywordDescTable[Token.Multiply & Token.Type],
-            );
+            parser.reportUnexpectedToken();
           } else if (parser.flags & Flags.NewLine) {
             parser.report(Errors.AsyncRestrictedProd);
           }
@@ -9227,10 +9186,7 @@ function parseObjectLiteralOrPattern(
             );
             destructible |= parser.assignable;
           } else {
-            parser.report(
-              Errors.UnexpectedToken,
-              KeywordDescTable[parser.getToken() & Token.Type],
-            );
+            parser.reportUnexpectedToken();
           }
           value = parseMethodDefinition(
             parser,
@@ -9935,10 +9891,7 @@ function parseObjectLiteralOrPattern(
           parser.report(Errors.InvalidObjLitKeyStar);
         }
       } else {
-        parser.report(
-          Errors.UnexpectedToken,
-          KeywordDescTable[token & Token.Type],
-        );
+        parser.reportUnexpectedToken();
       }
 
       destructible |=
@@ -11029,10 +10982,7 @@ function parseArrowFunctionExpression(
         (origin !== Origin.ForStatement && (context & Context.DisallowIn) === 0)
       ) {
         if ((parser.flags & Flags.NewLine) === 0) {
-          parser.report(
-            Errors.UnexpectedToken,
-            KeywordDescTable[parser.getToken() & Token.Type],
-          );
+          parser.reportUnexpectedToken();
         }
         parser.noContinuationAt = parser.tokenIndex;
       }
@@ -11194,10 +11144,7 @@ function parseFormalParametersOrFormalList(
           1,
         );
       } else {
-        parser.report(
-          Errors.UnexpectedToken,
-          KeywordDescTable[token & Token.Type],
-        );
+        parser.reportUnexpectedToken();
       }
 
       isNonSimpleParameterList = 1;
@@ -12325,10 +12272,7 @@ function parseDecorator(
       (context & Context.Strict &&
         (token & Token.FutureReserved) === Token.FutureReserved)
     ) {
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[token & Token.Type],
-      );
+      parser.reportUnexpectedToken();
     }
 
     if (
@@ -12758,10 +12702,7 @@ function parseClassElementList(
   } else if (token === Token.EscapedFutureReserved) {
     key = parseIdentifier(parser, context);
   } else {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 
   if (
@@ -12957,10 +12898,7 @@ function parsePropertyDefinition(
 
   // `async` on the same line as the name starts a method, which needs a parameter list
   if (state & PropertyKind.Async) {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
 
   if (parser.getToken() === Token.Assign) {
@@ -13097,10 +13035,7 @@ function parseBindingPattern(
     return parseAndClassifyIdentifier(parser, context, scope, kind, origin);
 
   if ((parser.getToken() & Token.IsPatternStart) !== Token.IsPatternStart)
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
 
   const left: any =
     parser.getToken() === Token.LeftBracket
@@ -13249,11 +13184,7 @@ function parseJSXRootElementOrFragment(
   }
 
   // Unexpected JSX Close
-  if (parser.getToken() === Token.Divide)
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+  if (parser.getToken() === Token.Divide) parser.reportUnexpectedToken();
 
   let closingElement: ESTree.JSXClosingElement | null = null;
   let children: ESTree.JSXChild[] = [];
@@ -13803,11 +13734,7 @@ function parseJSXExpressionContainer(
   const { tokenStart } = parser;
   if (parser.getToken() === Token.Ellipsis) {
     // A spread is only a child, `<a>{...b}</a>`, never an attribute value, `<a b={...c} />`
-    if (isAttr)
-      parser.report(
-        Errors.UnexpectedToken,
-        KeywordDescTable[Token.Ellipsis & Token.Type],
-      );
+    if (isAttr) parser.reportUnexpectedToken();
     return parseJSXSpreadChild(parser, context, privateScope, start);
   }
 
@@ -13918,10 +13845,7 @@ function parseJSXIdentifier(
   const start = parser.tokenStart;
 
   if (!(parser.getToken() & Token.IsIdentifier)) {
-    parser.report(
-      Errors.UnexpectedToken,
-      KeywordDescTable[parser.getToken() & Token.Type],
-    );
+    parser.reportUnexpectedToken();
   }
   const { tokenValue } = parser;
   nextToken(parser, context | Context.InJSXTag);

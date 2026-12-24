@@ -829,9 +829,9 @@ exports[`Module - Import Module - Import (fail) () => { import arrow from ""; } 
 `;
 
 exports[`Module - Import Module - Import (fail) import * as "foo" from "./f"; import { foo } from "./m"; 1`] = `
-"SyntaxError [1:7-1:17]: Unexpected token: 'string'
+"SyntaxError [1:12-1:17]: Unexpected token: 'string'
 > 1 | import * as "foo" from "./f"; import { foo } from "./m";
-    |        ^^^^^^^^^^ Unexpected token: 'string'"
+    |             ^^^^^ Unexpected token: 'string'"
 `;
 
 exports[`Module - Import Module - Import (fail) import * as foo from "./f"; import { foo } from "./m"; 1`] = `
