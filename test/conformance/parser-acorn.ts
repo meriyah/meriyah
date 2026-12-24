@@ -47,7 +47,7 @@ function transformAcornAstToMeriyah({
 
     switch (node.type) {
       case "Program":
-        return Object.assign(node, {comments});
+        return Object.assign(node, { comments });
 
       case "Block":
         return Object.assign(node, { type: "MultiLine" });
