@@ -50,6 +50,7 @@ async function buildNpmPackage() {
       outdir: distDirectory,
       naming: "meriyah.min.mjs",
       minify: true,
+      emitDCEAnnotations: true,
     }),
   ]);
 

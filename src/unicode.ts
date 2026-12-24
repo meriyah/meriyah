@@ -1,6 +1,6 @@
 // Unicode v18.0.0 support
 
-const unicodeLookup = ((compressed, lookup) => {
+const unicodeLookup = /* @__PURE__ */ ((compressed, lookup) => {
     const result = new Uint32Array(69632)
     let index = 0;
     let subIndex = 0
