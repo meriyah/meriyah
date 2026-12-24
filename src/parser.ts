@@ -3188,7 +3188,7 @@ function parseForStatement(
       init.type === "Identifier" &&
       parser.getToken() === Token.OfKeyword
     ) {
-      parser.report(Errors.ForOfAsync);
+      throw new ParseError(tokenStart, parser.startPosition, Errors.ForOfAsync);
     }
   }
 

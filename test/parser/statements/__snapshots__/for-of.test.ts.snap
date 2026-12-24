@@ -110,26 +110,26 @@ exports[`Statements - For of Statements - For of (fail) for ({a=1}() of y); 1`] 
 
 exports[`Statements - For of Statements - For of (fail) for (async
 of x); 1`] = `
-"SyntaxError [2:0-2:2]: The left-hand side of a for-of loop may not be 'async'
-  1 | for (async
-> 2 | of x);
-    | ^^ The left-hand side of a for-of loop may not be 'async'"
+"SyntaxError [1:5-1:10]: The left-hand side of a for-of loop may not be 'async'
+> 1 | for (async
+    |      ^^^^^ The left-hand side of a for-of loop may not be 'async'
+  2 | of x);"
 `;
 
 exports[`Statements - For of Statements - For of (fail) for (async /*
 */ of x); 1`] = `
-"SyntaxError [2:3-2:5]: The left-hand side of a for-of loop may not be 'async'
-  1 | for (async /*
-> 2 | */ of x);
-    |    ^^ The left-hand side of a for-of loop may not be 'async'"
+"SyntaxError [1:5-1:10]: The left-hand side of a for-of loop may not be 'async'
+> 1 | for (async /*
+    |      ^^^^^ The left-hand side of a for-of loop may not be 'async'
+  2 | */ of x);"
 `;
 
 exports[`Statements - For of Statements - For of (fail) for (async // comment
 of => {};;); 1`] = `
-"SyntaxError [2:0-2:2]: The left-hand side of a for-of loop may not be 'async'
-  1 | for (async // comment
-> 2 | of => {};;);
-    | ^^ The left-hand side of a for-of loop may not be 'async'"
+"SyntaxError [1:5-1:10]: The left-hand side of a for-of loop may not be 'async'
+> 1 | for (async // comment
+    |      ^^^^^ The left-hand side of a for-of loop may not be 'async'
+  2 | of => {};;);"
 `;
 
 exports[`Statements - For of Statements - For of (fail) for (let of x) y 1`] = `
