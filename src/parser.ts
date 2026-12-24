@@ -5649,6 +5649,15 @@ function parseUpdateExpression(
 
   nextToken(parser, context);
 
+  // `a++` can not be extended by a member access, call or tagged template, and neither can
+  // an expression that ends with it, such as `-a++` or `await a++`.
+  if (
+    (parser.getToken() & Token.IsMemberOrCallExpression) ===
+    Token.IsMemberOrCallExpression
+  ) {
+    parser.noContinuationAt = parser.tokenIndex;
+  }
+
   parser.assignable = AssignmentTargetKind.Invalid;
 
   return parser.finishNode<ESTree.UpdateExpression>(
@@ -5692,9 +5701,10 @@ function parseMemberOrUpdateExpression(
     (parser.getToken() & Token.IsMemberOrCallExpression) ===
     Token.IsMemberOrCallExpression
   ) {
-    // A `yield` expression without an operand or an unparenthesized arrow function can not
-    // be extended by a member access, call or tagged template. After a line break the token
-    // can only start a new statement through ASI, so stop before it.
+    // A `yield` expression without an operand, an unparenthesized arrow function or an
+    // expression that ends with a postfix `++` or `--` can not be extended by a member
+    // access, call or tagged template. After a line break the token can only start a new
+    // statement through ASI, so stop before it.
     if (parser.noContinuationAt === parser.tokenIndex) {
       return expr;
     }

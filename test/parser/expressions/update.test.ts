@@ -23,6 +23,19 @@ describe("Expressions - Update", () => {
     "({...[a]++})",
     "x = [[a]--]",
     "f(...[a]++)",
+    // `a++` is not a member or call target, also in a unary or `await` expression
+    "a++.b",
+    "a++()",
+    "+a++.b",
+    "+a++?.b",
+    "+a++[b]",
+    "!a--()",
+    "typeof a++`b`",
+    "- -a++.b",
+    "a + +b++(c)",
+    "+a++\n?.b",
+    "[-a++\n(b)]",
+    "async () => { await a++.b }",
   ]);
   pass("Expressions - Update (pass)", [
     "foo\n++\nbar",
@@ -41,5 +54,17 @@ describe("Expressions - Update", () => {
     "--a.a",
     "++foo",
     "bar++",
+    // Two statements
+    { code: "-a++\n(b)", options: { ranges: true } },
+    "!a--\n[b].c",
+    "typeof a++\n`b`",
+    "delete a.b++\n(c)",
+    "a + +b++\n(c)",
+    "async () => { await a++\n(b) }",
+    // One statement
+    "(+a++)(b)",
+    "(+a++).b",
+    "-a++\n+ b",
+    "!a++ instanceof b",
   ]);
 });
