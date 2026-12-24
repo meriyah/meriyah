@@ -245,7 +245,7 @@ export const KeywordDescTable = [
   'Template', '@', 'target', 'meta', 'LineFeed', 'Escaped', 'JSXText'
 ];
 
-export const descKeywordTable = new Map<string, Token>([
+export const descKeywordTable = /* @__PURE__ */ new Map<string, Token>([
   ['this', Token.ThisKeyword],
   ['function', Token.FunctionKeyword],
   ['if', Token.IfKeyword],
@@ -307,7 +307,8 @@ export const descKeywordTable = new Map<string, Token>([
   ['accessor', Token.AccessorKeyword],
 ]);
 
-const keywordLengths = [...descKeywordTable.keys()].map((keyword) => keyword.length);
+const keys = /* @__PURE__ */Array.from(/* @__PURE__ */descKeywordTable.keys())
+const keywordLengths = /* @__PURE__ */ keys.map((keyword) => keyword.length);
 
-export const minKeywordLength = Math.min(...keywordLengths);
-export const maxKeywordLength = Math.max(...keywordLengths);
+export const minKeywordLength = /* @__PURE__ */ Math.min.apply(null, keywordLengths);
+export const maxKeywordLength = /* @__PURE__ */ Math.max.apply(null, keywordLengths);

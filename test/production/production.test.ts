@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { describe, it } from "bun:test";
+import packageJson from "../../package.json" with { type: "json" };
 
 const IS_CI = Boolean(Bun.env.CI);
 
@@ -58,6 +59,7 @@ if (IS_CI) {
         const meriyah = await import(url.href);
 
         t.equal(typeof meriyah.version, "string");
+        t.equal(meriyah.version, packageJson.version);
         t.doesNotThrow(() => {
           meriyah.parse("foo()");
           meriyah.parse('import foo from "foo"', { sourceType: "module" });
@@ -67,22 +69,26 @@ if (IS_CI) {
       });
 
       it(`dist file ${file} should be pure`, async () => {
-        const testFile = fileURLToPath(new URL('foo.mjs', DIST_DIRECTORY));
+        const testFile = fileURLToPath(new URL("foo.mjs", DIST_DIRECTORY));
         const result = await Bun.build({
           entrypoints: [testFile],
           files: {
             [testFile]: `
               export {version} from "./${file}";
-            `
-          }
-        })
-        t.equal(result.success, true)
-        t.deepEqual(result.logs, [])
-        t.equal(result.outputs.length, 1)
+            `,
+          },
+          minify: {
+            // FIXME: We should not need this to make the bundled code drop everything but `version`
+            syntax: true,
+          },
+        });
+        t.equal(result.success, true);
+        t.deepEqual(result.logs, []);
+        t.equal(result.outputs.length, 1);
 
-        const code = await result.outputs[0].text()
-        t.ok(code.length < 100)
-      })
+        const code = await result.outputs[0].text();
+        t.ok(code.length < 100, `Unexpected code:\n${code}`);
+      });
     }
   });
 }

@@ -169,7 +169,7 @@ async function generate(exports: {
   const content = `
 // Unicode v${UNICODE_VERSION} support
 
-const unicodeLookup = ${makeDecompress(compress)};
+const unicodeLookup = /* @__PURE__ */ ${makeDecompress(compress)};
 
 ${specifiers
   .map(
