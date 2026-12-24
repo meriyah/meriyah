@@ -6330,7 +6330,7 @@ function parsePrimaryExpression(
       return parseBigIntLiteral(parser, context);
     case Token.PrivateField: {
       if (!allowPrivateId)
-        parser.report(Errors.UnexpectedToken, "PrivateField");
+        parser.unexpectedToken();
       const { tokenStart } = parser;
       const expression = parsePrivateIdentifier(
         parser,
