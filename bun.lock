@@ -23,6 +23,7 @@
         "standard-changelog": "^8.1.0",
         "test262-parser-runner": "^0.5.0",
         "test262-stream": "^1.4.0",
+        "tinybench": "^6.2.6",
       },
     },
   },
@@ -459,6 +460,8 @@
     "test262-parser-runner": ["test262-parser-runner@0.5.0", "", { "dependencies": { "chalk": "^2.3.1", "test262": "git+https://github.com/tc39/test262.git", "test262-stream": "^1.2.0" } }, "sha512-2PhJh69+SW4t/mRcTa/r0BkaZKmqW9H3kwURN85KmSGfTBcx+G+a1j1ekt4LnkJu926yFG+FtgikJW/eG1tPsg=="],
 
     "test262-stream": ["test262-stream@1.4.0", "", { "dependencies": { "js-yaml": "^3.2.1", "klaw": "^2.1.0" } }, "sha512-s364askxqgyWAtIwvYCG5nYT3P32g9ByEt1ML49ubFlPE52GA6fG5ZZGmf4y/YJgKtppRAZZ7YVd9NOsk1oUxA=="],
+
+    "tinybench": ["tinybench@6.2.6", "", {}, "sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg=="],
 
     "tinyexec": ["tinyexec@1.6.0", "", {}, "sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw=="],
 
