@@ -132,6 +132,11 @@ function scanBadTemplate(
     switch (ch) {
       case Chars.CarriageReturn:
         onCarriageReturn();
+        // `<CR><LF>` is one line terminator, counted at the `<LF>`
+        if (parser.source.charCodeAt(parser.index + 1) !== Chars.LineFeed) {
+          parser.column = -1;
+          parser.line++;
+        }
         break;
       case Chars.LineFeed:
       case Chars.LineSeparator:
