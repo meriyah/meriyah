@@ -508,6 +508,9 @@ describe("Miscellaneous - JSX", () => {
     { code: "<a:b-c />", options: { jsx: true, ranges: true } },
     { code: "<a:b-c></a:b-c>", options: { jsx: true } },
     { code: '<a-b:c-d e-f:g-h="1" />', options: { jsx: true } },
+    { code: "<a-é></a-é>", options: { jsx: true, ranges: true } },
+    { code: "<a b-é={1} />", options: { jsx: true, ranges: true } },
+    { code: "<a-𠮷:b-é />", options: { jsx: true, ranges: true, loc: true } },
     { code: "<a e:f-g />", options: { jsx: true, ranges: true } },
     {
       code: "<A aa={aa.bb.cc} bb={bb.cc.dd}><div>{aa.b}</div></A>",

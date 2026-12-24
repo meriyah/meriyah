@@ -3,7 +3,8 @@ import { type Context, Flags } from "../common.ts";
 import { Errors } from "../errors.ts";
 import { type Parser } from "../parser/parser.ts";
 import { Token } from "../token.ts";
-import { CharFlags, CharTypes } from "./charClassifier.ts";
+import { CharFlags, CharTypes, isIdentifierPart } from "./charClassifier.ts";
+import { consumePossibleSurrogatePair } from "./common.ts";
 import { decodeHTMLStrict } from "./decodeHTML.ts";
 import {
   advanceChar,
@@ -168,9 +169,13 @@ export function nextJSXToken(parser: Parser) {
 export function rescanJSXIdentifier(parser: Parser): Token {
   if (parser.getToken() & Token.IsIdentifier) {
     const { index } = parser;
-    let char = parser.currentChar;
-    while (CharTypes[char] & (CharFlags.Hyphen | CharFlags.IdentifierPart)) {
-      char = advanceChar(parser);
+    while (parser.index < parser.end) {
+      const merged = consumePossibleSurrogatePair(parser);
+      const char = merged || parser.currentChar;
+      if (!(CharTypes[char] & CharFlags.Hyphen) && !isIdentifierPart(char))
+        break;
+      if (merged) advanceChar(parser);
+      advanceChar(parser);
     }
     parser.tokenValue += parser.source.slice(index, parser.index);
     parser.setToken(Token.Identifier, true);
