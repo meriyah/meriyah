@@ -10142,6 +10142,9 @@ function parseMethodFormals(
           inGroup,
           1,
         );
+      } else if (parser.getToken() === Token.Assign) {
+        // A default value needs a name or a pattern before it
+        parser.report(Errors.UnexpectedToken, "=");
       }
 
       isNonSimpleParameterList = 1;
