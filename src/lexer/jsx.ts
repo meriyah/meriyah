@@ -24,10 +24,9 @@ export function scanJSXAttributeValue(parser: Parser, context: Context): Token {
   parser.startIndex = parser.tokenIndex = parser.index;
   parser.startColumn = parser.tokenColumn = parser.column;
   parser.startLine = parser.tokenLine = parser.line;
+  // white space and comments may come before the value
   parser.setToken(
-    CharTypes[parser.currentChar] & CharFlags.StringLiteral
-      ? scanJSXString(parser)
-      : scanSingleToken(parser, context, LexerState.None),
+    scanSingleToken(parser, context, LexerState.JSXAttributeValue),
   );
   return parser.getToken();
 }
@@ -37,7 +36,7 @@ export function scanJSXAttributeValue(parser: Parser, context: Context): Token {
  *
  * @param parser The parser object
  */
-function scanJSXString(parser: Parser): Token {
+export function scanJSXString(parser: Parser): Token {
   const quote = parser.currentChar;
   let char = advanceChar(parser);
   const start = parser.index;

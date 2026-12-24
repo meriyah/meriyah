@@ -137,6 +137,33 @@ describe("Miscellaneous - JSX", () => {
     });
   }
 
+  // White space and comments after `=` don't make the value a normal string
+  for (const [name, separator] of [
+    ["a space", " "],
+    ["a tab", "\t"],
+    ["<LF>", "\n"],
+    ["<CR><LF> and spaces", "\r\n  "],
+    ["a comment", "/* c */"],
+    ["a line comment", "// c\n"],
+  ] as const) {
+    it(`reads a JSX attribute value after ${name}`, () => {
+      const rawValue = String.raw`"&amp; \u{x} C:\"`;
+      const source = `<a b=${separator}${rawValue} c =${separator}'x\ny' />`;
+      const ast = parseSource(source, { jsx: true, raw: true, ranges: true });
+      const element = (ast.body[0] as ESTree.ExpressionStatement)
+        .expression as ESTree.JSXElement;
+      const [first, second] = element.openingElement.attributes.map(
+        (attribute) =>
+          (attribute as ESTree.JSXAttribute).value as ESTree.StringLiteral,
+      );
+
+      t.equal(first.value, "& \\u{x} C:\\");
+      t.equal(first.raw, rawValue);
+      t.equal(source.slice(first.start, first.end), rawValue);
+      t.equal(second.value, "x\ny");
+    });
+  }
+
   fail("Miscellaneous - JSX (fail)", [
     { code: "<a/> = 1", options: { jsx: true } },
     { code: "<a/> += 1", options: { jsx: true } },
