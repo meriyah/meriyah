@@ -6329,8 +6329,7 @@ function parsePrimaryExpression(
     case Token.BigIntLiteral:
       return parseBigIntLiteral(parser, context);
     case Token.PrivateField: {
-      if (!allowPrivateId)
-        parser.unexpectedToken();
+      if (!allowPrivateId) parser.unexpectedToken();
       const { tokenStart } = parser;
       const expression = parsePrivateIdentifier(
         parser,
@@ -13731,8 +13730,7 @@ function parseJSXExpressionContainer(
   const { tokenStart } = parser;
   if (parser.getToken() === Token.Ellipsis) {
     // A spread is only a child, `<a>{...b}</a>`, never an attribute value, `<a b={...c} />`
-    if (isAttr)
-      parser.unexpectedToken();
+    if (isAttr) parser.unexpectedToken();
     return parseJSXSpreadChild(parser, context, privateScope, start);
   }
 

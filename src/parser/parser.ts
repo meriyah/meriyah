@@ -361,13 +361,10 @@ export class Parser {
     );
   }
 
-  /**
-   * Throws an `unexpected token` error
-   * @param {...string[]} params
-   */
-  unexpectedToken(
-    description = KeywordDescTable[this.getToken() & Token.Type],
-  ): never {
+  unexpectedToken(): never {
+    const token = this.getToken();
+    const description = KeywordDescTable[token & Token.Type];
+
     throw new ParseError(
       this.tokenStart,
       this.currentLocation,
