@@ -102,7 +102,7 @@ function normalizeRanges(
 export function normalizeOptions(
   rawOptions: InternalOptions,
 ): NormalizedOptions {
-  let { features, next, ranges, sourceType, ...restOptions } = {
+  let { features, next, ranges, ...restOptions } = {
     validateRegex: true,
     features: Features.None,
     ...rawOptions,
@@ -112,17 +112,10 @@ export function normalizeOptions(
     features |= nextFeatures;
   }
 
-  ranges = normalizeRanges(ranges);
-
-  if (module && !sourceType) {
-    sourceType = "module";
-  }
-
   const options = {
     ...restOptions,
-    ranges,
+    ranges: normalizeRanges(ranges),
     features,
-    sourceType,
   } as NormalizedOptions;
 
   return options;
