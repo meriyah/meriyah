@@ -41,6 +41,56 @@ exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) function a
     | ^^^^^^^^^^^^^^^^^ Octal literals are not allowed in strict mode"
 `;
 
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) 'use strict'
+010 1`] = `
+"SyntaxError [2:0-2:3]: Octal literals are not allowed in strict mode
+  1 | 'use strict'
+> 2 | 010
+    | ^^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) 'use strict'
+00 1`] = `
+"SyntaxError [2:0-2:2]: Octal literals are not allowed in strict mode
+  1 | 'use strict'
+> 2 | 00
+    | ^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) 'use strict'
+0777 1`] = `
+"SyntaxError [2:0-2:4]: Octal literals are not allowed in strict mode
+  1 | 'use strict'
+> 2 | 0777
+    | ^^^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) 'use strict'
+0108 1`] = `
+"SyntaxError [2:0-2:4]: Octal literals are not allowed in strict mode
+  1 | 'use strict'
+> 2 | 0108
+    | ^^^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) function a() { 'use strict'
+010 } 1`] = `
+"SyntaxError [1:15-2:3]: Octal literals are not allowed in strict mode
+> 1 | function a() { 'use strict'
+    |                ^^^^^^^^^^^^
+> 2 | 010 }
+    | ^^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) () => { 'use strict'
+010 } 1`] = `
+"SyntaxError [1:8-2:3]: Octal literals are not allowed in strict mode
+> 1 | () => { 'use strict'
+    |         ^^^^^^^^^^^^
+> 2 | 010 }
+    | ^^^ Octal literals are not allowed in strict mode"
+`;
+
 exports[`Miscellaneous - Directives Miscellaneous - Directives (fail) "use strict" + "Hello\\312World" 1`] = `
 "SyntaxError [1:15-1:22]: Octal escape sequences are not allowed in strict mode
 > 1 | "use strict" + "Hello\\312World"

@@ -110,6 +110,7 @@ export function scanNumber(
       } else if (CharTypes[char] & CharFlags.Octal) {
         // Octal integer literals are not permitted in strict mode code
         if (context & Context.Strict) parser.report(Errors.StrictOctalEscape);
+        parser.flags |= Flags.Octal;
         kind = NumberKind.ImplicitOctal;
         while (CharTypes[char] & CharFlags.Decimal) {
           if (CharTypes[char] & CharFlags.ImplicitOctalDigits) {
