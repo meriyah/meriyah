@@ -141,9 +141,10 @@ function assertAst({
   if (shouldFail) {
     try {
       t.notDeepEqual(meriyahAst, foreignAst);
-    } catch {
+    } catch (error) {
       throw new Error(
         `'${testCase.name}' now have the same AST shape as '${parser.name}', please remove from 'notAligned'.`,
+        { cause: error },
       );
     }
 
