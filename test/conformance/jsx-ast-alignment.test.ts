@@ -42,7 +42,7 @@ if (FOCUSING_TEST) {
   t.equal(testCases.length, 1);
 }
 
-describe("AST alignment with Acorn (JSX)", () => {
+describe("AST alignment (JSX)", () => {
   for (const testCase of testCases) {
     if (testCase.error) {
       continue;
