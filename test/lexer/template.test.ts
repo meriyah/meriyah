@@ -87,6 +87,12 @@ describe("Lexer - Template", () => {
       [Context.None, Token.TemplateContinuation, "`${`", ""],
       [Context.None, Token.TemplateContinuation, "`$$${`", "$$"],
       [Context.None, Token.TemplateContinuation, "`$$${a}`", "$$"],
+      [
+        Context.None,
+        Token.TemplateContinuation,
+        "`a\\tb\r\nc\\\rd\\u{1f600}e${",
+        "a\tb\ncd😀e",
+      ],
     ];
 
     for (const [ctx, token, op, value] of tokens) {
