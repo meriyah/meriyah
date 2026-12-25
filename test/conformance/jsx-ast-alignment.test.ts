@@ -115,6 +115,7 @@ function assertParseResult({
     } catch (error) {
       throw new Error(
         `'${testCase.name}' now can be parsed by '${parser.name}' succsfully, please remove from 'unableToParse'.`,
+        { cause: error },
       );
     }
 
