@@ -1,80 +1,80 @@
 import * as t from "node:assert/strict";
 import jsxTestSuite from "jsx-test-suite";
-import { it } from "bun:test";
+import { it, describe } from "bun:test";
 import { parseMeriyah } from "./parser-meriyah.ts";
-import { parseAcorn } from "./parser-acorn.ts";
+import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
 
-const { TEST_JSX_FILE } = Bun.env;
+const IS_CI = Boolean(Bun.env.CI);
+const FOCUSING_TEST = "";
 
-const notAlignedTests: Set<string> = new Set([]);
-
-// How many of the `jsx-test-suite` cases are actually compared against Acorn.
-// `runTest` silently skips every case Acorn cannot parse, so a `parseAcorn` that
-// lost its JSX support skips all of them and this test passes while comparing
-// nothing. `jsx-test-suite` is version pinned, so this is an exact number.
-const EXPECTED_COMPARED_COUNT = 40;
+const failingTests: {
+  unableToParse: Set<string>;
+  notAligned: Set<string>;
+} = {
+  unableToParse: new Set([]),
+  notAligned: new Set([]),
+};
 
 let comparedCount = 0;
 
-console.debug("Running AST alignment tests with Acorn (JSX)");
+console.debug("Running AST alignment tests (JSX)");
 
-it(
-  "AST alignment with Acorn (JSX)",
-  () => {
-    let testCases = jsxTestSuite;
-    if (TEST_JSX_FILE) {
-      testCases = testCases.filter(({ name }) => name === TEST_JSX_FILE);
-      t.equal(testCases.length, 1);
+if (IS_CI) {
+  t.ok(!FOCUSING_TEST);
+}
+
+let testCases = jsxTestSuite;
+if (FOCUSING_TEST) {
+  testCases = testCases.filter(({ name }) => name === FOCUSING_TEST);
+  t.equal(testCases.length, 1);
+}
+
+describe("AST alignment with Acorn (JSX)", () => {
+  comparedCount = 0;
+  for (const testCase of testCases) {
+    if (testCase.error) {
+      continue;
     }
 
-    comparedCount = 0;
-    for (const testCase of testCases) {
+    it(testCase.name, () => {
       runTest(testCase);
-    }
-
-    if (!TEST_JSX_FILE) {
-      t.equal(
-        comparedCount,
-        EXPECTED_COMPARED_COUNT,
-        `Compared ${comparedCount} of ${testCases.length} 'jsx-test-suite' cases against Acorn, expected ${EXPECTED_COMPARED_COUNT}. ` +
-          "Cases Acorn cannot parse are skipped, so a drop means Acorn is no longer parsing JSX and this test is comparing nothing.",
-      );
-    }
-  },
-  Infinity,
-);
+    });
+  }
+});
 
 function runTest(testCase: (typeof jsxTestSuite)[number]) {
-  let acornAst = parseAcorn(testCase.input, { jsx: true });
+  let acornAst;
+  let parseError;
+  try {
+    acornAst = parseAcorn(testCase.input, {
+      sourceFile: testCase.name,
+      jsx: true,
+    });
+  } catch (error) {
+    if (!isAcornParseError(error)) {
+      throw error;
+    }
 
-  if (!acornAst) {
-    return;
+    parseError = error;
   }
 
-  comparedCount++;
+  const shouldFailToParse = failingTests.unableToParse.has(testCase.name);
+  if (shouldFailToParse) {
+    t.ok(parseError);
+  } else {
+    t.ok(acornAst);
+  }
+
+  if (parseError) {
+    return;
+  }
 
   const meriyahAst = parseMeriyah(testCase.input, { jsx: true });
 
-  if (notAlignedTests.has(testCase.name)) {
-    try {
-      t.notDeepEqual(meriyahAst, acornAst);
-    } catch {
-      throw new Error(
-        `'${testCase.name}' now have the same AST shape as Acorn, please remove from the 'notAlignedTests'.`,
-      );
-    }
-
-    return;
-  }
-
-  try {
+  const shouldNotAlign = failingTests.notAligned.has(testCase.name);
+  if (shouldNotAlign) {
+    t.notDeepEqual(meriyahAst, acornAst);
+  } else {
     t.deepEqual(meriyahAst, acornAst);
-  } catch (error) {
-    if (!TEST_JSX_FILE)
-      console.log(
-        `Test faild, use this commmand to debug\n$ TEST_JSX_FILE=${testCase.name} bun test ./test/conformance/jsx-ast-alignment.test.ts`,
-      );
-    console.error(testCase);
-    throw error;
   }
 }

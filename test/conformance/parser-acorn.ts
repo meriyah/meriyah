@@ -109,23 +109,14 @@ function parseAcorn(
 
   const comments: acorn.Comment[] = [];
 
-  let program;
-  try {
-    program = parser.parse(text, {
-      ecmaVersion: "latest",
-      locations: true,
-      ranges: true,
-      preserveParens: true,
-      ...options,
-      onComment: comments,
-    });
-  } catch (error) {
-    if (isAcornParseError(error)) {
-      return;
-    }
-
-    throw error;
-  }
+  let program = parser.parse(text, {
+    ecmaVersion: "latest",
+    locations: true,
+    ranges: true,
+    preserveParens: true,
+    ...options,
+    onComment: comments,
+  });
 
   return transformAcornAst({
     program,
@@ -134,4 +125,4 @@ function parseAcorn(
   });
 }
 
-export { parseAcorn };
+export { parseAcorn, isAcornParseError };
