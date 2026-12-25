@@ -63,7 +63,7 @@ export class Scope {
     origin: Origin,
   ) {
     if (kind & BindingKind.Variable) {
-      this.addVarName(context, name, kind, tokenStart, tokenEnd);
+      this.addVarName(name, kind, tokenStart, tokenEnd);
     } else {
       this.addBlockName(context, name, kind, tokenStart, tokenEnd, origin);
     }
@@ -75,14 +75,12 @@ export class Scope {
   /**
    * Adds a variable binding
    *
-   * @param context Context masks
    * @param name Binding name
    * @param type Binding kind
    * @param tokenStart Token start location
    * @param tokenEnd Token end location
    */
   addVarName(
-    context: Context,
     name: string,
     kind: BindingKind,
     tokenStart: Location,
@@ -96,42 +94,10 @@ export class Scope {
       const { variableBindings } = currentScope;
       const value = variableBindings.get(name);
 
-      if (value && value & BindingKind.LexicalBinding) {
-        if (
-          parser.options.webcompat &&
-          (context & Context.Strict) === 0 &&
-          ((kind & BindingKind.FunctionStatement &&
-            value & BindingKind.LexicalOrFunction) ||
-            (value & BindingKind.FunctionStatement &&
-              kind & BindingKind.LexicalOrFunction))
-        ) {
-          // No op
-        } else {
-          throw new ParseError(
-            tokenStart,
-            tokenEnd,
-            Errors.DuplicateBinding,
-            name,
-          );
-        }
-      }
-      if (currentScope === this) {
-        if (
-          value &&
-          value & BindingKind.ArgumentList &&
-          kind & BindingKind.ArgumentList
-        ) {
-          currentScope.recordScopeError(
-            Errors.DuplicateBinding,
-            tokenStart,
-            tokenEnd,
-            name,
-          );
-        }
-      }
       if (
         value &&
-        (value & BindingKind.CatchPattern ||
+        (value & BindingKind.LexicalBinding ||
+          value & BindingKind.CatchPattern ||
           (value & BindingKind.CatchIdentifier && !parser.options.webcompat))
       ) {
         throw new ParseError(
