@@ -3,19 +3,32 @@ import jsxTestSuite from "jsx-test-suite";
 import { it, describe } from "bun:test";
 import { parseMeriyah } from "./parser-meriyah.ts";
 import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
+import { parseBabel } from "./parser-babel.ts";
 
 const IS_CI = Boolean(Bun.env.CI);
 const FOCUSING_TEST = "";
 
-const failingTests: {
-  unableToParse: Set<string>;
-  notAligned: Set<string>;
-} = {
-  unableToParse: new Set([]),
-  notAligned: new Set([]),
-};
-
-let comparedCount = 0;
+const parsers = [
+  {
+    name: "acorn",
+    parse: (testCase: (typeof jsxTestSuite)[number]) =>
+      parseAcorn(testCase.input, {
+        sourceFile: testCase.name,
+        jsx: true,
+      }),
+    isParseError: isAcornParseError,
+    unableToParse: new Set<string>([]),
+    notAligned: new Set<string>([]),
+  },
+  {
+    name: "babel",
+    parse: (testCase: (typeof jsxTestSuite)[number]) =>
+      parseBabel(testCase.input, { plugins: ["jsx"] }),
+    isParseError: isAcornParseError,
+    unableToParse: new Set<string>([]),
+    notAligned: new Set<string>([]),
+  },
+];
 
 console.debug("Running AST alignment tests (JSX)");
 
@@ -30,51 +43,55 @@ if (FOCUSING_TEST) {
 }
 
 describe("AST alignment with Acorn (JSX)", () => {
-  comparedCount = 0;
   for (const testCase of testCases) {
     if (testCase.error) {
       continue;
     }
 
-    it(testCase.name, () => {
-      runTest(testCase);
-    });
+    runTest(testCase);
   }
 });
 
 function runTest(testCase: (typeof jsxTestSuite)[number]) {
-  let acornAst;
-  let parseError;
-  try {
-    acornAst = parseAcorn(testCase.input, {
-      sourceFile: testCase.name,
-      jsx: true,
-    });
-  } catch (error) {
-    if (!isAcornParseError(error)) {
-      throw error;
+  const results = parsers.map((parser) => {
+    let parseResult;
+    let parseError;
+
+    try {
+      parseResult = parser.parse(testCase);
+    } catch (error) {
+      if (!parser.isParseError(error)) {
+        throw error;
+      }
+      parseError = error;
     }
 
-    parseError = error;
-  }
+    return { parser, parseResult, parseError };
+  });
 
-  const shouldFailToParse = failingTests.unableToParse.has(testCase.name);
-  if (shouldFailToParse) {
-    t.ok(parseError);
-  } else {
-    t.ok(acornAst);
-  }
+  let meriyahAst;
 
-  if (parseError) {
-    return;
-  }
+  for (const { parser, parseResult, parseError } of results) {
+    it(`${parser.name}: ${testCase.name}`, () => {
+      const shouldFailToParse = parser.unableToParse.has(testCase.name);
+      if (shouldFailToParse) {
+        t.ok(parseError);
+      } else {
+        t.ok(parseResult);
+      }
 
-  const meriyahAst = parseMeriyah(testCase.input, { jsx: true });
+      if (parseError) {
+        return;
+      }
 
-  const shouldNotAlign = failingTests.notAligned.has(testCase.name);
-  if (shouldNotAlign) {
-    t.notDeepEqual(meriyahAst, acornAst);
-  } else {
-    t.deepEqual(meriyahAst, acornAst);
+      meriyahAst ??= parseMeriyah(testCase.input, { jsx: true });
+
+      const shouldNotAlign = parser.notAligned.has(testCase.name);
+      if (shouldNotAlign) {
+        t.notDeepEqual(meriyahAst, parseResult);
+      } else {
+        t.deepEqual(meriyahAst, parseResult);
+      }
+    });
   }
 }
