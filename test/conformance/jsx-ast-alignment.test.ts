@@ -1,7 +1,7 @@
 import * as t from "node:assert/strict";
 import jsxTestSuite from "jsx-test-suite";
 import { it, describe } from "bun:test";
-import { MeriyahAstWithComments, parseMeriyah } from "./parser-meriyah.ts";
+import { parseMeriyah } from "./parser-meriyah.ts";
 import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
 import { isBabelParseError, parseBabel } from "./parser-babel.ts";
 import { assertParseResult, assertAst } from "./assertion.ts";
