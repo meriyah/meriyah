@@ -4,6 +4,7 @@ import { it, describe } from "bun:test";
 import { MeriyahAstWithComments, parseMeriyah } from "./parser-meriyah.ts";
 import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
 import { isBabelParseError, parseBabel } from "./parser-babel.ts";
+import { assertParseResult, assertAst } from "./assertion.ts";
 
 const IS_CI = Boolean(Bun.env.CI);
 const FOCUSING_TEST = "";
@@ -94,62 +95,4 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
       });
     });
   }
-}
-
-function assertParseResult({
-  testCase,
-  parser,
-  parseResult,
-  parseError,
-  shouldFail,
-}: {
-  testCase: (typeof testCases)[number];
-  parser: (typeof parsers)[number];
-  parseResult: MeriyahAstWithComments | undefined;
-  parseError: Error | undefined;
-  shouldFail: boolean;
-}) {
-  if (shouldFail) {
-    try {
-      t.ok(parseError);
-    } catch (error) {
-      throw new Error(
-        `'${testCase.name}' now can be parsed by '${parser.name}' succsfully, please remove from 'unableToParse'.`,
-        { cause: error },
-      );
-    }
-
-    return;
-  }
-
-  t.ok(parseResult);
-}
-
-function assertAst({
-  testCase,
-  parser,
-  foreignAst,
-  meriyahAst,
-  shouldFail,
-}: {
-  testCase: (typeof testCases)[number];
-  parser: (typeof parsers)[number];
-  foreignAst: MeriyahAstWithComments;
-  meriyahAst: MeriyahAstWithComments;
-  shouldFail: boolean;
-}) {
-  if (shouldFail) {
-    try {
-      t.notDeepEqual(meriyahAst, foreignAst);
-    } catch (error) {
-      throw new Error(
-        `'${testCase.name}' now have the same AST shape as '${parser.name}', please remove from 'notAligned'.`,
-        { cause: error },
-      );
-    }
-
-    return;
-  }
-
-  t.deepEqual(meriyahAst, foreignAst);
 }
