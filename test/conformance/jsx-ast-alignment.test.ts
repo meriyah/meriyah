@@ -3,7 +3,7 @@ import jsxTestSuite from "jsx-test-suite";
 import { it, describe } from "bun:test";
 import { parseMeriyah } from "./parser-meriyah.ts";
 import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
-import { parseBabel } from "./parser-babel.ts";
+import { isBabelParseError, parseBabel } from "./parser-babel.ts";
 
 const IS_CI = Boolean(Bun.env.CI);
 const FOCUSING_TEST = "";
@@ -24,7 +24,7 @@ const parsers = [
     name: "babel",
     parse: (testCase: (typeof jsxTestSuite)[number]) =>
       parseBabel(testCase.input, { plugins: ["jsx"] }),
-    isParseError: isAcornParseError,
+    isParseError: isBabelParseError,
     unableToParse: new Set<string>([]),
     notAligned: new Set<string>([]),
   },

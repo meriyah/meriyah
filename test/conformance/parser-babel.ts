@@ -116,4 +116,8 @@ function parseBabel(
   });
 }
 
-export { parseBabel };
+
+const isBabelParseError = (error: unknown) =>
+  error instanceof SyntaxError && "loc" in error;
+
+export { parseBabel, isBabelParseError };

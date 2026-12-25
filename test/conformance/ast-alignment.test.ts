@@ -3,7 +3,7 @@ import { it } from "bun:test";
 import getTest262Fixtures, {
   type TestCase,
 } from "../../test262/get-test262-fixtures.ts";
-import { parseAcorn } from "./parser-acorn.ts";
+import { isAcornParseError, parseAcorn } from "./parser-acorn.ts";
 import { parseMeriyah } from "./parser-meriyah.ts";
 
 const { TEST262_FILE } = Bun.env;
@@ -61,12 +61,17 @@ it(
 );
 
 function runTest(testCase: TestCase) {
-  let acornAst = parseAcorn(testCase.contents, {
-    sourceType: testCase.sourceType,
-  });
 
-  if (!acornAst) {
-    return;
+  let acornAst;
+  try {
+    acornAst = parseAcorn(testCase.contents, {
+      sourceType: testCase.sourceType,
+    });
+  } catch (error) {
+    if (isAcornParseError(error)) {
+      return;
+    }
+    throw error;
   }
 
   comparedCount++;
