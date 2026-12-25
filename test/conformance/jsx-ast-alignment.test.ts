@@ -1,7 +1,7 @@
 import * as t from "node:assert/strict";
 import jsxTestSuite from "jsx-test-suite";
 import { it, describe } from "bun:test";
-import { parseMeriyah } from "./parser-meriyah.ts";
+import { MeriyahAstWithComments, parseMeriyah } from "./parser-meriyah.ts";
 import { parseAcorn, isAcornParseError } from "./parser-acorn.ts";
 import { isBabelParseError, parseBabel } from "./parser-babel.ts";
 
@@ -70,28 +70,84 @@ function runTest(testCase: (typeof jsxTestSuite)[number]) {
   });
 
   let meriyahAst;
-
   for (const { parser, parseResult, parseError } of results) {
     it(`${parser.name}: ${testCase.name}`, () => {
-      const shouldFailToParse = parser.unableToParse.has(testCase.name);
-      if (shouldFailToParse) {
-        t.ok(parseError);
-      } else {
-        t.ok(parseResult);
-      }
+      assertParseResult({
+        testCase,
+        parser,
+        parseResult,
+        parseError,
+        shouldFail: parser.unableToParse.has(testCase.name),
+      });
 
-      if (parseError) {
+      if (!parseResult) {
         return;
       }
 
       meriyahAst ??= parseMeriyah(testCase.input, { jsx: true });
-
-      const shouldNotAlign = parser.notAligned.has(testCase.name);
-      if (shouldNotAlign) {
-        t.notDeepEqual(meriyahAst, parseResult);
-      } else {
-        t.deepEqual(meriyahAst, parseResult);
-      }
+      assertAst({
+        testCase,
+        parser,
+        foreignAst: parseResult,
+        meriyahAst,
+        shouldFail: parser.notAligned.has(testCase.name),
+      });
     });
   }
+}
+
+function assertParseResult({
+  testCase,
+  parser,
+  parseResult,
+  parseError,
+  shouldFail,
+}: {
+  testCase: (typeof testCases)[number];
+  parser: (typeof parsers)[number];
+  parseResult: MeriyahAstWithComments | undefined;
+  parseError: Error | undefined;
+  shouldFail: boolean;
+}) {
+  if (shouldFail) {
+    try {
+      t.ok(parseError);
+    } catch (error) {
+      throw new Error(
+        `'${testCase.name}' now can be parsed by '${parser.name}' succsfully, please remove from 'unableToParse'.`,
+      );
+    }
+
+    return;
+  }
+
+  t.ok(parseResult);
+}
+
+function assertAst({
+  testCase,
+  parser,
+  foreignAst,
+  meriyahAst,
+  shouldFail,
+}: {
+  testCase: (typeof testCases)[number];
+  parser: (typeof parsers)[number];
+  foreignAst: MeriyahAstWithComments;
+  meriyahAst: MeriyahAstWithComments;
+  shouldFail: boolean;
+}) {
+  if (shouldFail) {
+    try {
+      t.notDeepEqual(meriyahAst, foreignAst);
+    } catch {
+      throw new Error(
+        `'${testCase.name}' now have the same AST shape as '${parser.name}', please remove from 'notAligned'.`,
+      );
+    }
+
+    return;
+  }
+
+  t.deepEqual(meriyahAst, foreignAst);
 }
