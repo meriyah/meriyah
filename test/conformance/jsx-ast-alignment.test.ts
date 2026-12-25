@@ -45,14 +45,10 @@ it(
 );
 
 function runTest(testCase: (typeof jsxTestSuite)[number]) {
-  let acornAst;
-  try {
-    acornAst = parseAcorn(testCase.input, { jsx: true });
-  } catch (error) {
-    if (error instanceof SyntaxError && "loc" in error) {
-      return;
-    }
-    throw error;
+  let acornAst = parseAcorn(testCase.input, { jsx: true });
+
+  if (!acornAst) {
+    return;
   }
 
   comparedCount++;

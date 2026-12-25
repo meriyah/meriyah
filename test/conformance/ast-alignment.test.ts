@@ -61,16 +61,12 @@ it(
 );
 
 function runTest(testCase: TestCase) {
-  let acornAst;
-  try {
-    acornAst = parseAcorn(testCase.contents, {
-      sourceType: testCase.sourceType,
-    });
-  } catch (error) {
-    if (error instanceof SyntaxError && "loc" in error) {
-      return;
-    }
-    throw error;
+  let acornAst = parseAcorn(testCase.contents, {
+    sourceType: testCase.sourceType,
+  });
+
+  if (!acornAst) {
+    return;
   }
 
   comparedCount++;

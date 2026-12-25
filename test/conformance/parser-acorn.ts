@@ -92,6 +92,9 @@ function transformAcornAst({
   });
 }
 
+const isAcornParseError = (error: unknown) =>
+  error instanceof SyntaxError && "loc" in error;
+
 let acornJsxParser;
 function parseAcorn(
   text: string,
@@ -105,14 +108,24 @@ function parseAcorn(
   }
 
   const comments: acorn.Comment[] = [];
-  const program = parser.parse(text, {
-    ecmaVersion: "latest",
-    locations: true,
-    ranges: true,
-    preserveParens: true,
-    ...options,
-    onComment: comments,
-  });
+
+  let program;
+  try {
+    program = parser.parse(text, {
+      ecmaVersion: "latest",
+      locations: true,
+      ranges: true,
+      preserveParens: true,
+      ...options,
+      onComment: comments,
+    });
+  } catch (error) {
+    if (isAcornParseError(error)) {
+      return;
+    }
+
+    throw error;
+  }
 
   return transformAcornAst({
     program,
