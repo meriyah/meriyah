@@ -58,4 +58,37 @@ describe("ParseError", () => {
       });
     }
   });
+
+  test("`range` and `loc` are the same position", () => {
+    for (const [source, range, start, end] of [
+      // Identifier escape
+      ["a\\u{", [1, 4], [1, 1], [1, 4]],
+      ["a\\u{110000}", [1, 9], [1, 1], [1, 9]],
+      // Numeric separator
+      ["x = 1_;", [6, 7], [1, 6], [1, 7]],
+      ["x = 1__0;", [6, 7], [1, 6], [1, 7]],
+      ["x = .1_;", [7, 8], [1, 7], [1, 8]],
+      ["x = .1__0;", [7, 8], [1, 7], [1, 8]],
+      // Line terminator in a regular expression
+      ["x = /ab\n/;", [4, 7], [1, 4], [1, 7]],
+      ["x = /ab\r\n/;", [4, 7], [1, 4], [1, 7]],
+      // End of the source after a line terminator
+      ["x(a\n", [3, 4], [1, 3], [2, 0]],
+      ["x(a\r\n", [3, 5], [1, 3], [2, 0]],
+    ] as const) {
+      let error: unknown;
+      try {
+        parse(source);
+      } catch (caught) {
+        error = caught;
+      }
+      expect(error).toMatchObject({
+        range,
+        loc: {
+          start: { line: start[0], column: start[1] },
+          end: { line: end[0], column: end[1] },
+        },
+      });
+    }
+  });
 });

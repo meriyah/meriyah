@@ -269,6 +269,8 @@ export function scanSingleToken(
         case Token.CarriageReturn:
           state |= LexerState.NewLine;
           scanNewLine(parser);
+          // `<CR><LF>` is one line terminator, don't start a token at the `<LF>`
+          if (parser.currentChar === Chars.LineFeed) consumeLineFeed(parser);
           break;
 
         case Token.LineFeed:

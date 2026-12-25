@@ -37,6 +37,16 @@ export function scanRegularExpression(parser: Parser): Token {
 
   loop: while (true) {
     const ch = parser.currentChar;
+
+    if (
+      ch === Chars.CarriageReturn ||
+      ch === Chars.LineFeed ||
+      ch === Chars.LineSeparator ||
+      ch === Chars.ParagraphSeparator
+    ) {
+      parser.report(Errors.UnterminatedRegExp);
+    }
+
     advanceChar(parser);
 
     if (preparseState & RegexState.Escape) {
@@ -57,15 +67,6 @@ export function scanRegularExpression(parser: Parser): Token {
           break;
         // No default
       }
-    }
-
-    if (
-      ch === Chars.CarriageReturn ||
-      ch === Chars.LineFeed ||
-      ch === Chars.LineSeparator ||
-      ch === Chars.ParagraphSeparator
-    ) {
-      parser.report(Errors.UnterminatedRegExp);
     }
 
     if (parser.index >= parser.source.length) {
