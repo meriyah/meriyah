@@ -108,7 +108,6 @@ function parseAcorn(
   }
 
   const comments: acorn.Comment[] = [];
-
   let program = parser.parse(text, {
     ecmaVersion: "latest",
     locations: true,
