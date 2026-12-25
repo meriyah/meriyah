@@ -1,16 +1,15 @@
 import * as babel from "@babel/parser";
+import * as babelTypes from "@babel/types";
 import { visitNode } from "../test-utils.ts";
 import type * as ESTree from "../../src/estree.ts";
 import type { MeriyahAstWithComments } from "./parser-meriyah.ts";
 import assert from "node:assert/strict";
 
-const isEmptyArray = (value: any) => Array.isArray(value) && value.length === 0;
-
 const getSingleLineCommentType = (
-  comment: babel.CommentLine,
+  comment: babelTypes.CommentLine,
   text: string,
 ): ESTree.CommentType => {
-  const firstFourCharacters = text.slice(comment.start, comment.start + 4);
+  const firstFourCharacters = text.slice(comment.start, comment.start! + 4);
 
   if (firstFourCharacters === "<!--") {
     return "HTMLOpen";
