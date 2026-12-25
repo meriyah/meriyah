@@ -92,6 +92,9 @@ function transformAcornAst({
   });
 }
 
+const isAcornParseError = (error: unknown) =>
+  error instanceof SyntaxError && "loc" in error;
+
 let acornJsxParser;
 function parseAcorn(
   text: string,
@@ -121,4 +124,4 @@ function parseAcorn(
   });
 }
 
-export { parseAcorn };
+export { parseAcorn, isAcornParseError };

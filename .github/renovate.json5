@@ -18,6 +18,10 @@
       groupName: "Acorn",
       matchPackageNames: ["acorn", "acorn-jsx"],
     },
+    {
+      groupName: "Babel",
+      matchPackageNames: ["@babel/*"],
+    },
   ],
   ignoreDeps: ["node"],
 }

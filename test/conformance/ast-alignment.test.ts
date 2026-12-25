@@ -3,7 +3,7 @@ import { it } from "bun:test";
 import getTest262Fixtures, {
   type TestCase,
 } from "../../test262/get-test262-fixtures.ts";
-import { parseAcorn } from "./parser-acorn.ts";
+import { isAcornParseError, parseAcorn } from "./parser-acorn.ts";
 import { parseMeriyah } from "./parser-meriyah.ts";
 
 const { TEST262_FILE } = Bun.env;
@@ -67,7 +67,7 @@ function runTest(testCase: TestCase) {
       sourceType: testCase.sourceType,
     });
   } catch (error) {
-    if (error instanceof SyntaxError && "loc" in error) {
+    if (isAcornParseError(error)) {
       return;
     }
     throw error;
