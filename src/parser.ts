@@ -2556,10 +2556,6 @@ function parseVariableDeclarationList(
     declarationKind,
   );
   const list: ESTree.VariableDeclarator[] = [firstDeclaration];
-  const resourceNames =
-    declarationKind && parser.options.lexical
-      ? new Set([(firstDeclaration.id as ESTree.Identifier).name])
-      : undefined;
   while (consumeOpt(parser, context, Token.Comma)) {
     bindingCount++;
     const declaration = parseVariableDeclaration(
@@ -2571,11 +2567,6 @@ function parseVariableDeclarationList(
       origin,
       declarationKind,
     );
-    if (resourceNames) {
-      const { name } = declaration.id as ESTree.Identifier;
-      if (resourceNames.has(name)) parser.report(Errors.DuplicateBinding, name);
-      resourceNames.add(name);
-    }
     list.push(declaration);
   }
 
@@ -2910,9 +2901,6 @@ function parseForStatement(
               ofStart,
             ),
           ];
-          const resourceNames = parser.options.lexical
-            ? new Set([ofValue])
-            : undefined;
 
           while (
             consumeOpt(parser, context | Context.DisallowIn, Token.Comma)
@@ -2926,12 +2914,6 @@ function parseForStatement(
               Origin.ForStatement,
               resourceDeclarationKind,
             );
-            if (resourceNames) {
-              const { name } = declaration.id as ESTree.Identifier;
-              if (resourceNames.has(name))
-                parser.report(Errors.DuplicateBinding, name);
-              resourceNames.add(name);
-            }
             declarations.push(declaration);
           }
 

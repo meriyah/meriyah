@@ -263,6 +263,76 @@ describe("Statements - using declarations", () => {
     });
   });
 
+  it("parses using as an identifier in a for head when no binding follows it", () => {
+    for (const [code, type] of [
+      ["for (using.x of y) {}", "ForOfStatement"],
+      ["for (using[x] of y) {}", "ForOfStatement"],
+      ["for (using in x) {}", "ForInStatement"],
+      ["for (using;;) {}", "ForStatement"],
+      ["for (using = 1;;) {}", "ForStatement"],
+    ] as const) {
+      const statement = parseSource(code).body[0];
+      expect(statement.type).toBe(type);
+      expect(JSON.stringify(statement)).not.toContain("VariableDeclaration");
+      expect(JSON.stringify(statement)).toContain('"name":"using"');
+    }
+  });
+
+  it("parses await using as an await expression in a classic for head when no binding follows it", () => {
+    for (const code of [
+      "async function f() { for (await using.x;;) {} }",
+      "async function f() { for (await using[0];;) {} }",
+    ]) {
+      const program = parseSource(code);
+      expect((program.body[0] as any).body.body[0].init).toMatchObject({
+        type: "AwaitExpression",
+        argument: {
+          type: "MemberExpression",
+          object: { type: "Identifier", name: "using" },
+        },
+      });
+    }
+  });
+
+  const invalidForHeads: Array<[code: string, message: string]> = [
+    [
+      "for (using of = a of b) {}",
+      "'for-of' loop head declarations can not have an initializer",
+    ],
+    [
+      "for (using of = a in b) {}",
+      "'for-in' loop head declarations can not have an initializer",
+    ],
+    ["for (using of;;) {}", "Missing initializer in using declaration"],
+    ["for (using of, b = 1;;) {}", "Missing initializer in using declaration"],
+    [
+      "for (using of = a, b of c) {}",
+      "Invalid left-hand side in for-of loop: Must have a single binding",
+    ],
+    [
+      "for (using of = a, b in c) {}",
+      "Invalid left-hand side in for-in loop: Must have a single binding",
+    ],
+    [
+      "async function f() { class C { static { for (await using x of y) {} } } }",
+      'cannot use "await" in static blocks',
+    ],
+    [
+      "async function f() { for (await x ** 2;;) {} }",
+      "Unary expressions as the left operand of an exponentiation expression must be disambiguated with parentheses",
+    ],
+    [
+      "async function f() { for (await using ** 2;;) {} }",
+      "Unary expressions as the left operand of an exponentiation expression must be disambiguated with parentheses",
+    ],
+  ];
+
+  for (const [code, message] of invalidForHeads) {
+    it(`rejects ${code}`, () => {
+      expect(() => parseSource(code)).toThrow(message);
+    });
+  }
+
   const duplicateBindingCases = [
     {
       name: "using declarations",
