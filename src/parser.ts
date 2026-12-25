@@ -13162,7 +13162,7 @@ function parseJSXRootElementOrFragment(
   start: Location,
 ): ESTree.JSXElement | ESTree.JSXFragment {
   // "<" is pre-consumed in parseJSXChildren
-  if (!inJSXChild) consume(parser, context, Token.LessThan);
+  if (!inJSXChild) consume(parser, context | Context.InJSXTag, Token.LessThan);
 
   // JSX fragments
   if (parser.getToken() === Token.GreaterThan) {
@@ -13392,12 +13392,12 @@ function parseJSXChildOrClosingElement(
     );
   if (parser.getToken() === Token.LessThan) {
     const { tokenStart } = parser;
-    nextToken(parser, context);
+    nextToken(parser, context | Context.InJSXTag);
     if (parser.getToken() === Token.Divide)
       return parseJSXClosingElement(parser, context, inJSXChild, tokenStart);
     return parseJSXRootElementOrFragment(
       parser,
-      context,
+      context & ~Context.InJSXTag,
       privateScope,
       /*inJSXChild*/ 1,
       tokenStart,
@@ -13430,12 +13430,12 @@ function parseJSXChildOrClosingFragment(
     );
   if (parser.getToken() === Token.LessThan) {
     const { tokenStart } = parser;
-    nextToken(parser, context);
+    nextToken(parser, context | Context.InJSXTag);
     if (parser.getToken() === Token.Divide)
       return parseJSXClosingFragment(parser, context, inJSXChild, tokenStart);
     return parseJSXRootElementOrFragment(
       parser,
-      context,
+      context & ~Context.InJSXTag,
       privateScope,
       /*inJSXChild*/ 1,
       tokenStart,
@@ -13604,18 +13604,19 @@ function parseJSXSpreadAttribute(
   privateScope: PrivateScope | undefined,
 ): ESTree.JSXSpreadAttribute {
   const start = parser.tokenStart;
+  const exprContext = context & ~Context.InJSXTag;
 
-  nextToken(parser, context); // skips: '{'
-  consume(parser, context, Token.Ellipsis);
+  nextToken(parser, exprContext); // skips: '{'
+  consume(parser, exprContext, Token.Ellipsis);
   const expression = parseExpression(
     parser,
-    context,
+    exprContext,
     privateScope,
     1,
     0,
     parser.tokenStart,
   );
-  consume(parser, context, Token.RightBrace);
+  consume(parser, context | Context.InJSXTag, Token.RightBrace);
   return parser.finishNode<ESTree.JSXSpreadAttribute>(
     {
       type: "JSXSpreadAttribute",
@@ -13654,12 +13655,15 @@ function parseJsxAttribute(
     const token = scanJSXAttributeValue(parser, context);
     switch (token) {
       case Token.StringLiteral:
-        value = parseLiteral<ESTree.StringLiteral>(parser, context);
+        value = parseLiteral<ESTree.StringLiteral>(
+          parser,
+          context | Context.InJSXTag,
+        );
         break;
       case Token.LessThan:
         value = parseJSXRootElementOrFragment(
           parser,
-          context,
+          context | Context.InJSXTag,
           privateScope,
           /*inJSXChild*/ 0,
           parser.tokenStart,
@@ -13731,13 +13735,14 @@ function parseJSXExpressionContainer(
   isAttr: 0 | 1,
 ): ESTree.JSXExpressionContainer | ESTree.JSXSpreadChild {
   const { tokenStart: start } = parser;
+  const exprContext = context & ~Context.InJSXTag;
 
-  nextToken(parser, context | Context.AllowRegExp);
+  nextToken(parser, exprContext | Context.AllowRegExp);
   const { tokenStart } = parser;
   if (parser.getToken() === Token.Ellipsis) {
     // A spread is only a child, `<a>{...b}</a>`, never an attribute value, `<a b={...c} />`
     if (isAttr) parser.reportUnexpectedToken();
-    return parseJSXSpreadChild(parser, context, privateScope, start);
+    return parseJSXSpreadChild(parser, exprContext, privateScope, start);
   }
 
   let expression: ESTree.Expression | ESTree.JSXEmptyExpression;
@@ -13753,7 +13758,7 @@ function parseJSXExpressionContainer(
   } else {
     expression = parseExpression(
       parser,
-      context,
+      exprContext,
       privateScope,
       1,
       0,
@@ -13771,7 +13776,7 @@ function parseJSXExpressionContainer(
   if (inJSXChild) {
     nextJSXToken(parser);
   } else {
-    nextToken(parser, context);
+    nextToken(parser, context | Context.InJSXTag);
   }
 
   return parser.finishNode<ESTree.JSXExpressionContainer>(
