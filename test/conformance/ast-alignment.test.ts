@@ -61,7 +61,6 @@ it(
 );
 
 function runTest(testCase: TestCase) {
-
   let acornAst;
   try {
     acornAst = parseAcorn(testCase.contents, {

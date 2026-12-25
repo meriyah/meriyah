@@ -44,8 +44,14 @@ function transformAcornBabelAst({
       const node = {
         ...babelNode,
         loc: {
-          start: { line: babelNode.loc!.start.line, column: babelNode.loc!.start.column },
-          end: { line: babelNode.loc!.end.line, column: babelNode.loc!.end.column },
+          start: {
+            line: babelNode.loc!.start.line,
+            column: babelNode.loc!.start.column,
+          },
+          end: {
+            line: babelNode.loc!.end.line,
+            column: babelNode.loc!.end.column,
+          },
         },
       };
 
@@ -53,7 +59,7 @@ function transformAcornBabelAst({
         case "Program":
           // @ts-expect-error -- missing in types
           if (node.interpreter === null) {
-          // @ts-expect-error -- missing in types
+            // @ts-expect-error -- missing in types
             delete node.interpreter;
           }
           return node;
@@ -73,7 +79,7 @@ function transformAcornBabelAst({
         case "FunctionDeclaration":
           // @ts-expect-error -- missing in types
           if (node.expression === false) {
-          // @ts-expect-error -- missing in types
+            // @ts-expect-error -- missing in types
             delete node.expression;
           }
           return node;
@@ -115,7 +121,6 @@ function parseBabel(
     text,
   });
 }
-
 
 const isBabelParseError = (error: unknown) =>
   error instanceof SyntaxError && "loc" in error;
