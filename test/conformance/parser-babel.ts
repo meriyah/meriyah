@@ -39,19 +39,21 @@ function transformAcornBabelAst({
 }): MeriyahAstWithComments {
   return visitNode(
     { ...file.program, comments: file.comments },
-    (node: Record<string, any>) => {
+    (babelNode: babelTypes.Node | babelTypes.Comment) => {
       // Convert to plain object
-      node = {
-        ...node,
+      const node = {
+        ...babelNode,
         loc: {
-          start: { line: node.loc.start.line, column: node.loc.start.column },
-          end: { line: node.loc.end.line, column: node.loc.end.column },
+          start: { line: babelNode.loc!.start.line, column: babelNode.loc!.start.column },
+          end: { line: babelNode.loc!.end.line, column: babelNode.loc!.end.column },
         },
       };
 
-      switch (node.type) {
+      switch (babelNode.type) {
         case "Program":
+          // @ts-expect-error -- missing in types
           if (node.interpreter === null) {
+          // @ts-expect-error -- missing in types
             delete node.interpreter;
           }
           return node;
@@ -64,12 +66,14 @@ function transformAcornBabelAst({
 
         case "CommentLine":
           return Object.assign(node, {
-            type: getSingleLineCommentType(node, text),
+            type: getSingleLineCommentType(babelNode, text),
             range: [node.start, node.end],
           });
 
         case "FunctionDeclaration":
+          // @ts-expect-error -- missing in types
           if (node.expression === false) {
+          // @ts-expect-error -- missing in types
             delete node.expression;
           }
           return node;
