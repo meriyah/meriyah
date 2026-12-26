@@ -394,11 +394,34 @@ export class Parser {
   }
 
   cloneIdentifier(original: ESTree.Identifier): ESTree.Identifier {
-    return structuredClone(original);
+    return this.cloneLocationInformation({ ...original }, original);
   }
 
   cloneStringLiteral(original: ESTree.StringLiteral): ESTree.StringLiteral {
-    return structuredClone(original);
+    return this.cloneLocationInformation({ ...original }, original);
+  }
+
+  // Runs for every shorthand property, where `structuredClone()` is too slow
+  private cloneLocationInformation<T extends ESTree.Node>(
+    node: T,
+    original: T,
+  ) {
+    const { ranges } = this.options;
+    if (ranges) {
+      if (ranges.start) node.start = original.start;
+      if (ranges.end) node.end = original.end;
+      if (ranges.range) node.range = [...original.range!];
+    }
+
+    if (this.options.loc) {
+      node.loc = {
+        ...original.loc,
+        start: { ...original.loc!.start },
+        end: { ...original.loc!.end },
+      };
+    }
+
+    return node;
   }
 }
 
