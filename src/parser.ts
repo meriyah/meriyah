@@ -9985,9 +9985,13 @@ function parseMethodFormals(
 
   const params: (ESTree.AssignmentPattern | ESTree.Parameter)[] = [];
 
-  parser.flags =
-    (parser.flags | Flags.NonSimpleParameterList) ^
-    Flags.NonSimpleParameterList;
+  // Drop what the parameters of an enclosing function left behind, so that
+  // `function f(eval, a = class { m(b) { b } }) {}` checks only the inner list
+  parser.flags &= ~(
+    Flags.NonSimpleParameterList |
+    Flags.StrictEvalArguments |
+    Flags.HasStrictReserved
+  );
   parser.strictReservedRange = null;
 
   if (parser.getToken() === Token.RightParen) {
