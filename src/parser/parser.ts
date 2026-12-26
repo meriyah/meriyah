@@ -401,6 +401,7 @@ export class Parser {
     return this.cloneLocationInformation({ ...original }, original);
   }
 
+  // Runs for every shorthand property, where `structuredClone()` is too slow
   private cloneLocationInformation<T extends ESTree.Node>(
     node: T,
     original: T,
