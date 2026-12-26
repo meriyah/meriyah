@@ -42,4 +42,20 @@ describe("ParseError", () => {
       }
     `);
   });
+
+  test("string that ends in a backslash at the end of the source", () => {
+    for (const source of ["'\\", '"\\', "'a\\"]) {
+      let error: unknown;
+      try {
+        parse(source);
+      } catch (caught) {
+        error = caught;
+      }
+      expect(isParseError(error)).toBe(true);
+      expect(error).toMatchObject({
+        description: "Unterminated string literal",
+        range: [0, source.length],
+      });
+    }
+  });
 });

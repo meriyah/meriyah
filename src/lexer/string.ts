@@ -50,7 +50,7 @@ export function scanString(
         const code = parseEscape(parser, context, char);
         if (code >= 0) ret += String.fromCodePoint(code);
         else handleStringError(parser, code as Escape, /* isTemplate */ 0);
-      } else {
+      } else if (parser.index < parser.end) {
         ret += String.fromCodePoint(char);
       }
       marker = parser.index + 1;
