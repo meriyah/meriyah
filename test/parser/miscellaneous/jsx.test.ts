@@ -164,6 +164,91 @@ describe("Miscellaneous - JSX", () => {
     });
   }
 
+  // `>` closing a JSX opening tag or fragment must not merge with a following `=`
+  // into `>=` (which belongs to the JSX text child).
+  for (const [label, source, expectedText] of [
+    ["after a string attribute", '<a b="x">=1</a>', "=1"],
+    ["after an expression attribute", "<a b={c}>===</a>", "==="],
+    ["after a spread attribute", "<a {...b}>=1</a>", "=1"],
+    ["after a self-closing element attribute", "<a b=<c />>=1</a>", "=1"],
+    ["after an element attribute", "<a b=<c>x</c>>=1</a>", "=1"],
+    ["after a fragment attribute", "<a b=<>x</>>=1</a>", "=1"],
+    ["after nested element attributes", '<a b=<c d="x">=1</c>>=2</a>', "=2"],
+    ["after a comment in an opening tag", '<a b="x" /* c */ >=1</a>', "=1"],
+    ["in an opening fragment", "<>=1</>", "=1"],
+    ["in a fragment after a comment", "< /* c */ >=1</>", "=1"],
+  ] as const) {
+    it(`does not scan >= across > ${label}`, () => {
+      const ast = parseSource(source, { jsx: true, ranges: true });
+      const root = (ast.body[0] as ESTree.ExpressionStatement).expression as
+        ESTree.JSXElement | ESTree.JSXFragment;
+      const text = root.children[0] as ESTree.JSXText;
+
+      t.equal(text.type, "JSXText");
+      t.equal(text.value, expectedText);
+      t.equal(source.slice(text.start, text.end), expectedText);
+    });
+  }
+
+  for (const [label, source] of [
+    ["inside a JSX element", "<a><>=1</></a>"],
+    ["inside a JSX fragment", "<><>=1</></>"],
+    ["in a fragment attribute value", "<a b=<>=1</>>=2</a>"],
+  ] as const) {
+    it(`does not scan >= across > of a nested opening fragment ${label}`, () => {
+      const ast = parseSource(source, { jsx: true });
+      const outer = (ast.body[0] as ESTree.ExpressionStatement).expression as
+        ESTree.JSXElement | ESTree.JSXFragment;
+      const fragment = (
+        outer.type === "JSXElement" && outer.openingElement.attributes.length
+          ? (outer.openingElement.attributes[0] as ESTree.JSXAttribute).value
+          : outer.children[0]
+      ) as ESTree.JSXFragment;
+
+      t.equal(fragment.type, "JSXFragment");
+      t.equal((fragment.children[0] as ESTree.JSXText).value, "=1");
+    });
+  }
+
+  // Expressions inside attribute values and expressions following a JSX root
+  // must still scan `>=` and `>>` as JavaScript operators.
+  for (const [source, expectedOperator] of [
+    ["<a b=<c>{1 >= 2}</c>>=3</a> >= 4", ">="],
+    ["<a b=<c d={1 >= 2} {...(3 >= 4)} />>=5</a> >> 6", ">>"],
+    ["<a b=<c>{<d /> >= 1}</c>>=2</a> >= 3", ">="],
+    ["<a b={1 >= 2}>=3</a> >= 4", ">="],
+    ["<a {...(1 >= 2)}>=3</a> >= 4", ">="],
+    ["<>=1</> >= 2", ">="],
+    ["<a b=<c />>=1</a>>=2", ">="],
+  ] as const) {
+    it(`keeps JavaScript >= / >> operators around ${source}`, () => {
+      const ast = parseSource(source, { jsx: true });
+      const expr = (ast.body[0] as ESTree.ExpressionStatement)
+        .expression as ESTree.BinaryExpression;
+
+      t.equal(expr.type, "BinaryExpression");
+      t.equal(expr.operator, expectedOperator);
+    });
+  }
+
+  // `>` in JSX text right after an opening tag or fragment is rejected as an
+  // unexpected `>` in JSX text, not as a `>>` shift operator.
+  for (const source of [
+    '<a b="x">></a>',
+    "<a b={c}>></a>",
+    "<a {...b}>></a>",
+    "<a b=<c />>></a>",
+    "<>></>",
+    "<a><>></></a>",
+  ]) {
+    it(`reports unexpected '>' in JSX text for ${source}`, () => {
+      t.throws(
+        () => parseSource(source, { jsx: true }),
+        /Unexpected token `>`\./,
+      );
+    });
+  }
+
   fail("Miscellaneous - JSX (fail)", [
     { code: "<a/> = 1", options: { jsx: true } },
     { code: "<a/> += 1", options: { jsx: true } },
