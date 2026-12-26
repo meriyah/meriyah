@@ -6530,7 +6530,7 @@ function parseImportExpression(
   let options: ESTree.Expression | null = null;
 
   if (parser.getToken() === Token.Comma) {
-    consume(parser, context, Token.Comma);
+    consume(parser, context | Context.AllowRegExp, Token.Comma);
 
     if (parser.getToken() !== Token.RightParen) {
       options = parseExpression(

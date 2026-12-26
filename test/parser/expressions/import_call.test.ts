@@ -148,6 +148,8 @@ describe("ImportCall", () => {
     'import("", "");',
     'import("",);',
     "import(a, b)",
+    "import(a, /b/)",
+    "import(a, /=b/g,)",
     "import(source,)",
     'let f = () => import("",);',
     'let f = () => import("", "");',
