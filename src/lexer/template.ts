@@ -17,6 +17,8 @@ export function scanTemplate(parser: Parser, context: Context): Token {
   parser.templateEscapeError = undefined;
 
   let char = advanceChar(parser);
+  // Copy unchanged text in runs, as in scanString.
+  let marker = parser.index;
 
   while (char !== Chars.Backtick) {
     if (
@@ -27,6 +29,9 @@ export function scanTemplate(parser: Parser, context: Context): Token {
       token = Token.TemplateContinuation;
       break;
     } else if (char === Chars.Backslash) {
+      if (marker < parser.index) {
+        ret += parser.source.slice(marker, parser.index);
+      }
       char = advanceChar(parser);
       if (char === Chars.CarriageReturn) hasCarriageReturn = true;
       if (
@@ -64,15 +69,17 @@ export function scanTemplate(parser: Parser, context: Context): Token {
           break;
         }
       }
+      marker = parser.index + 1;
     } else if (parser.index < parser.end) {
-      if (char === Chars.CarriageReturn) hasCarriageReturn = true;
-      if (
-        char === Chars.CarriageReturn &&
-        parser.source.charCodeAt(parser.index + 1) === Chars.LineFeed
-      ) {
-        parser.currentChar = parser.source.charCodeAt(++parser.index);
+      if (char === Chars.CarriageReturn) {
+        hasCarriageReturn = true;
+        ret += parser.source.slice(marker, parser.index) + "\n";
+        if (parser.source.charCodeAt(parser.index + 1) === Chars.LineFeed) {
+          parser.currentChar = parser.source.charCodeAt(++parser.index);
+        }
+        marker = parser.index + 1;
+        char = Chars.LineFeed;
       }
-      if (char === Chars.CarriageReturn) char = Chars.LineFeed;
 
       if (
         ((char & 83) < 3 && char === Chars.LineFeed) ||
@@ -81,19 +88,18 @@ export function scanTemplate(parser: Parser, context: Context): Token {
         parser.column = -1;
         parser.line++;
       }
-      ret += String.fromCodePoint(char);
     }
     if (parser.index >= parser.end) parser.report(Errors.UnterminatedTemplate);
     char = advanceChar(parser);
   }
 
   advanceChar(parser); // Consume the quote or opening brace
+  const end = parser.index - (token === Token.TemplateSpan ? 1 : 2);
+  const tokenRaw = parser.source.slice(start + 1, end);
+  if (ret !== null) {
+    ret += marker === start + 1 ? tokenRaw : parser.source.slice(marker, end);
+  }
   parser.tokenValue = ret;
-
-  const tokenRaw = parser.source.slice(
-    start + 1,
-    parser.index - (token === Token.TemplateSpan ? 1 : 2),
-  );
   parser.tokenRaw = hasCarriageReturn
     ? tokenRaw.replaceAll(/\r\n?/g, "\n")
     : tokenRaw;
