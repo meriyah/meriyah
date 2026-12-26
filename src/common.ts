@@ -66,7 +66,6 @@ export const enum BindingKind {
   Const = 1 << 4,
   Class = 1 << 5,
   FunctionLexical = 1 << 6,
-  FunctionStatement = 1 << 7,
   CatchPattern = 1 << 8,
   CatchIdentifier = 1 << 9,
   Async = 1 << 10,
@@ -75,8 +74,7 @@ export const enum BindingKind {
   GeneratorFunctionLexical = Generator | FunctionLexical,
   AsyncGeneratorFunctionLexical = Async | Generator | FunctionLexical,
   CatchIdentifierOrPattern = CatchIdentifier | CatchPattern,
-  LexicalOrFunction = Variable | FunctionLexical,
-  LexicalBinding = Let | Const | FunctionLexical | FunctionStatement | Class,
+  LexicalBinding = Let | Const | FunctionLexical | Class,
 }
 
 /**
