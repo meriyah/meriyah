@@ -32,9 +32,9 @@ exports[`RegExp /a{2,1} 1`] = `
 
 exports[`RegExp /[b-a]
 / 1`] = `
-"SyntaxError [1:0-1:7]: Unterminated regular expression
+"SyntaxError [1:0-1:6]: Unterminated regular expression
 > 1 | /[b-a]
-    | ^^^^^^^ Unterminated regular expression
+    | ^^^^^^ Unterminated regular expression
   2 | /"
 `;
 

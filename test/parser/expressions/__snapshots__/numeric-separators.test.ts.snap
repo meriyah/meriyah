@@ -7,13 +7,13 @@ exports[`Numeric separators Numeric separators (fail) 0_ 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 1_0_0_0_ 1`] = `
-"SyntaxError [1:8-1:8]: Numeric separators are not allowed at the end of numeric literals
+"SyntaxError [1:8-1:9]: Numeric separators are not allowed at the end of numeric literals
 > 1 | 1_0_0_0_
     |         ^ Numeric separators are not allowed at the end of numeric literals"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 09_0; 1`] = `
-"SyntaxError [1:3-1:3]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:3-1:4]: Only one underscore is allowed as numeric separator
 > 1 | 09_0;
     |    ^ Only one underscore is allowed as numeric separator"
 `;
@@ -31,13 +31,13 @@ exports[`Numeric separators Numeric separators (fail) 1e+_1 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 1_e+1 1`] = `
-"SyntaxError [1:2-1:2]: Numeric separators are not allowed at the end of numeric literals
+"SyntaxError [1:2-1:3]: Numeric separators are not allowed at the end of numeric literals
 > 1 | 1_e+1
     |   ^ Numeric separators are not allowed at the end of numeric literals"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 1__0 1`] = `
-"SyntaxError [1:2-1:2]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:2-1:3]: Only one underscore is allowed as numeric separator
 > 1 | 1__0
     |   ^ Only one underscore is allowed as numeric separator"
 `;
@@ -121,13 +121,13 @@ exports[`Numeric separators Numeric separators (fail) 0b1__1 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0.0_2_1_ 1`] = `
-"SyntaxError [1:8-1:8]: Numeric separators are not allowed at the end of numeric literals
+"SyntaxError [1:8-1:9]: Numeric separators are not allowed at the end of numeric literals
 > 1 | 0.0_2_1_
     |         ^ Numeric separators are not allowed at the end of numeric literals"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0.0__21 1`] = `
-"SyntaxError [1:4-1:4]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:4-1:5]: Only one underscore is allowed as numeric separator
 > 1 | 0.0__21
     |     ^ Only one underscore is allowed as numeric separator"
 `;
