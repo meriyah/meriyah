@@ -151,6 +151,23 @@ describe("Miscellaneous - Escaped keywords", () => {
   }
 
   for (const text of [
+    // The body of an arrow function does not inherit `await` and `yield` from the outside
+    String.raw`async => aw\u0061it`,
+    String.raw`async function f() { () => aw\u0061it }`,
+    String.raw`async function f() { a => aw\u0061it }`,
+    String.raw`async a => () => aw\u0061it`,
+    String.raw`class A { static { () => aw\u0061it } }`,
+    String.raw`function* g() { () => yi\u0065ld }`,
+    String.raw`function* g() { a => yi\u0065ld }`,
+  ]) {
+    it(text, () => {
+      t.doesNotThrow(() => {
+        parseSource(text);
+      });
+    });
+  }
+
+  for (const text of [
     String.raw`obj.bre\u0061k = 42;`,
     String.raw`for (\u0061sync of [7]);`,
   ]) {
