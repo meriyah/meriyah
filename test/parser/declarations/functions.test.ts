@@ -612,6 +612,9 @@ describe("Declarations - Function", () => {
   pass("Declarations - Function (pass)", [
     'function f(eval, a = function() { "use strict"; }) {}',
     'function f(static, a = () => { "use strict"; }) {}',
+    "function f(eval, a = class { m(b) { b } }) {}",
+    "function f(static, a = class { constructor(b) { b } }) {}",
+    'function f(yield, a = { m() { "use strict"; a } }) {}',
     {
       code: "function w(casecase){y:j:function casecase(){}}",
       options: { webcompat: true, ranges: true },
