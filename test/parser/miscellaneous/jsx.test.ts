@@ -210,6 +210,32 @@ describe("Miscellaneous - JSX", () => {
     });
   }
 
+  // What follows a spread child is JSX text, not JavaScript
+  for (const [source, expectedChildren] of [
+    ["<a>{...b} text</a>", ["{...b}", " text"]],
+    ["<a>{...b}, don't</a>", ["{...b}", ", don't"]],
+    ["<a>{...b}1st</a>", ["{...b}", "1st"]],
+    ["<a>{...b}&amp;</a>", ["{...b}", "&amp;"]],
+    ["<a>{...b} </a>", ["{...b}", " "]],
+    ["<a>{...b}/* c */</a>", ["{...b}", "/* c */"]],
+    ["<a>{...b}// c</a>", ["{...b}", "// c"]],
+    ["<a>\n{...b}\n<c />\n</a>", ["\n", "{...b}", "\n", "<c />", "\n"]],
+    ["<a>{...b} {...c} {d}</a>", ["{...b}", " ", "{...c}", " ", "{d}"]],
+    ["<a>{...b /* } */ } text</a>", ["{...b /* } */ }", " text"]],
+    ["<>{...b} text</>", ["{...b}", " text"]],
+  ] as const) {
+    it(`reads the text after a spread child in ${source}`, () => {
+      const ast = parseSource(source, { jsx: true, ranges: true });
+      const { children } = (ast.body[0] as ESTree.ExpressionStatement)
+        .expression as ESTree.JSXElement | ESTree.JSXFragment;
+
+      t.deepEqual(
+        children.map((child) => source.slice(child.start, child.end)),
+        expectedChildren,
+      );
+    });
+  }
+
   // Expressions inside attribute values and expressions following a JSX root
   // must still scan `>=` and `>>` as JavaScript operators.
   for (const [source, expectedOperator] of [

@@ -13812,7 +13812,17 @@ function parseJSXSpreadChild(
     0,
     parser.tokenStart,
   );
-  consume(parser, context, Token.RightBrace);
+
+  if (parser.getToken() !== Token.RightBrace) {
+    parser.report(
+      Errors.ExpectedToken,
+      KeywordDescTable[Token.RightBrace & Token.Type],
+    );
+  }
+
+  // JSX text may follow, as after an expression container
+  nextJSXToken(parser);
+
   return parser.finishNode<ESTree.JSXSpreadChild>(
     {
       type: "JSXSpreadChild",
