@@ -7641,14 +7641,6 @@ function parseArrayExpressionOrPattern(
                 } as any),
             tokenStart,
           );
-
-          destructible |=
-            (parser.destructible & DestructuringKind.Yield
-              ? DestructuringKind.Yield
-              : 0) |
-            (parser.destructible & DestructuringKind.Await
-              ? DestructuringKind.Await
-              : 0);
         } else if (
           parser.getToken() === Token.Comma ||
           parser.getToken() === Token.RightBracket
@@ -7668,13 +7660,6 @@ function parseArrayExpressionOrPattern(
               origin,
             );
           }
-          destructible |=
-            (parser.destructible & DestructuringKind.Yield
-              ? DestructuringKind.Yield
-              : 0) |
-            (parser.destructible & DestructuringKind.Await
-              ? DestructuringKind.Await
-              : 0);
         } else {
           destructible |=
             kind & BindingKind.ArgumentList
@@ -7826,7 +7811,7 @@ function parseArrayExpressionOrPattern(
           context,
           privateScope,
           1,
-          0,
+          inGroup,
           1,
           context & Context.DisallowIn ? 0 : 1,
         );
@@ -7878,8 +7863,13 @@ function parseArrayExpressionOrPattern(
       }
 
       // An element can replace the flags of its own nested pattern, `[[a()].b] = c`,
-      // but not those of the elements before it, `[a(), [b].c] = d`
-      destructible |= previousDestructible;
+      // but not those of the elements before it, `[a(), [b].c] = d`.
+      // A `yield` or `await` anywhere in an element counts for the enclosing arrow
+      // parameters, `(a = [x + (yield)]) => {}`
+      destructible |=
+        previousDestructible |
+        (parser.destructible &
+          (DestructuringKind.Await | DestructuringKind.Yield));
 
       if (
         destructible & DestructuringKind.CannotDestruct &&
@@ -9434,7 +9424,7 @@ function parseObjectLiteralOrPattern(
               context,
               privateScope,
               1,
-              0,
+              inGroup,
               1,
               context & Context.DisallowIn ? 0 : 1,
             );
@@ -9736,7 +9726,7 @@ function parseObjectLiteralOrPattern(
               context,
               privateScope,
               1,
-              0,
+              inGroup,
               1,
               context & Context.DisallowIn ? 0 : 1,
             );
