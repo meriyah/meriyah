@@ -237,12 +237,17 @@ function scanUnicodeEscape(parser: Parser): number {
   const char = parser.currentChar;
   // First handle a delimited Unicode escape, e.g. \u{1F4A9}
   if (char === Chars.LeftBrace) {
-    const begin = parser.index - 2;
+    // Start of the escape, before `\u`
+    const start = {
+      index: parser.index - 2,
+      line: parser.line,
+      column: parser.column - 2,
+    };
     while (CharTypes[advanceChar(parser)] & CharFlags.Hex) {
       codePoint = (codePoint << 4) | toHex(parser.currentChar);
       if (codePoint > Chars.NonBMPMax)
         throw new ParseError(
-          { index: begin, line: parser.line, column: parser.column },
+          start,
           parser.currentLocation,
           Errors.UnicodeOverflow,
         );
@@ -251,7 +256,7 @@ function scanUnicodeEscape(parser: Parser): number {
     // At least 4 characters have to be read
     if ((parser.currentChar as number) !== Chars.RightBrace) {
       throw new ParseError(
-        { index: begin, line: parser.line, column: parser.column },
+        start,
         parser.currentLocation,
         Errors.InvalidHexEscapeSequence,
       );

@@ -148,7 +148,7 @@ export function scanNumber(
                 {
                   index: parser.index + 1,
                   line: parser.line,
-                  column: parser.column,
+                  column: parser.column + 1,
                 },
                 Errors.ContinuousNumericSeparator,
               );
@@ -168,7 +168,7 @@ export function scanNumber(
             {
               index: parser.index + 1,
               line: parser.line,
-              column: parser.column,
+              column: parser.column + 1,
             },
             Errors.TrailingNumericSeparator,
           );
@@ -303,7 +303,11 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
       if (char === Chars.Underscore) {
         throw new ParseError(
           parser.currentLocation,
-          { index: parser.index + 1, line: parser.line, column: parser.column },
+          {
+            index: parser.index + 1,
+            line: parser.line,
+            column: parser.column + 1,
+          },
           Errors.ContinuousNumericSeparator,
         );
       }
@@ -319,7 +323,7 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
   if (allowSeparator) {
     throw new ParseError(
       parser.currentLocation,
-      { index: parser.index + 1, line: parser.line, column: parser.column },
+      { index: parser.index + 1, line: parser.line, column: parser.column + 1 },
       Errors.TrailingNumericSeparator,
     );
   }
