@@ -3779,6 +3779,10 @@ function parseImportSpecifierOrNamedImports(
           parser.getToken(),
           0,
         );
+        // Only reserved words are reported above, not other tokens
+        if (!isValidIdentifier(context, parser.getToken())) {
+          parser.reportUnexpectedToken();
+        }
       }
       tokenValue = parser.tokenValue;
       tokenStart = parser.tokenStart;
