@@ -161,6 +161,39 @@ describe("Statements - using declarations", () => {
     }
   });
 
+  it("parses a sequence that starts with a using arrow function", () => {
+    for (const lexical of [false, true]) {
+      for (const [code, bodyType] of [
+        ["using => a, b", "Identifier"],
+        ["using => {}, b", "BlockStatement"],
+      ]) {
+        const { body } = parseSource(code, { lexical, ranges: true });
+
+        expect(body).toHaveLength(1);
+        expect(body[0]).toMatchObject({
+          type: "ExpressionStatement",
+          start: 0,
+          end: code.length,
+          expression: {
+            type: "SequenceExpression",
+            start: 0,
+            end: code.length,
+            expressions: [
+              {
+                type: "ArrowFunctionExpression",
+                params: [{ type: "Identifier", name: "using" }],
+                body: { type: bodyType },
+                start: 0,
+                end: code.length - ", b".length,
+              },
+              { type: "Identifier", name: "b" },
+            ],
+          },
+        });
+      }
+    }
+  });
+
   it("keeps existing using arrow expression positions valid", () => {
     for (const code of [
       "(using) => 0",
