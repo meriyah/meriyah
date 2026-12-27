@@ -2312,7 +2312,7 @@ function parseUsingDeclarationOrExpressionStatement(
       (parser.flags | Flags.NonSimpleParameterList) ^
       Flags.NonSimpleParameterList;
 
-    const arrow = parseArrowFunctionExpression(
+    let expr: ESTree.Expression = parseArrowFunctionExpression(
       parser,
       context,
       arrowScope,
@@ -2322,7 +2322,19 @@ function parseUsingDeclarationOrExpressionStatement(
       tokenStart,
     );
 
-    return parseExpressionStatement(parser, context, arrow, tokenStart);
+    // `using => a, b`
+    if (parser.getToken() === Token.Comma) {
+      expr = parseSequenceExpression(
+        parser,
+        context,
+        privateScope,
+        0,
+        tokenStart,
+        expr,
+      );
+    }
+
+    return parseExpressionStatement(parser, context, expr, tokenStart);
   }
 
   return finishExpressionOrLabelledStatement(
