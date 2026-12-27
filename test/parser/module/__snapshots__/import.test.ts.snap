@@ -36,6 +36,42 @@ exports[`Module - Import Module - Import (fail) import { x as yi\\u0065ld } from
     |               ^^^^^^^^^^ Unexpected strict mode reserved word"
 `;
 
+exports[`Module - Import Module - Import (fail) import { x as } from "m" 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: '}'
+> 1 | import { x as } from "m"
+    |               ^ Unexpected token: '}'"
+`;
+
+exports[`Module - Import Module - Import (fail) import { x as } } from "m" 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: '}'
+> 1 | import { x as } } from "m"
+    |               ^ Unexpected token: '}'"
+`;
+
+exports[`Module - Import Module - Import (fail) import { x as { } from "m" 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: '{'
+> 1 | import { x as { } from "m"
+    |               ^ Unexpected token: '{'"
+`;
+
+exports[`Module - Import Module - Import (fail) import { x as ; } from "m" 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: ';'
+> 1 | import { x as ; } from "m"
+    |               ^ Unexpected token: ';'"
+`;
+
+exports[`Module - Import Module - Import (fail) import { x as #y } from "m" 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: 'PrivateField'
+> 1 | import { x as #y } from "m"
+    |               ^ Unexpected token: 'PrivateField'"
+`;
+
+exports[`Module - Import Module - Import (fail) import { "x" as \`y\` } from "m" 1`] = `
+"SyntaxError [1:16-1:19]: Unexpected token: 'template tail'
+> 1 | import { "x" as \`y\` } from "m"
+    |                 ^^^ Unexpected token: 'template tail'"
+`;
+
 exports[`Module - Import Module - Import (fail) import let from "a" 1`] = `
 "SyntaxError [1:7-1:10]: Unexpected strict mode reserved word
 > 1 | import let from "a"
@@ -313,9 +349,9 @@ exports[`Module - Import Module - Import (fail) import { foo 1`] = `
 `;
 
 exports[`Module - Import Module - Import (fail) import { foo as  1`] = `
-"SyntaxError [1:15-1:16]: Expected ','
+"SyntaxError [1:15-1:16]: Unexpected token: 'end of source'
 > 1 | import { foo as 
-    |                ^ Expected ','"
+    |                ^ Unexpected token: 'end of source'"
 `;
 
 exports[`Module - Import Module - Import (fail) import { foo as bar  1`] = `
@@ -487,9 +523,9 @@ exports[`Module - Import Module - Import (fail) import [ foo ] from "foo.js"; 1`
 `;
 
 exports[`Module - Import Module - Import (fail) import { foo as  2`] = `
-"SyntaxError [1:15-1:16]: Expected ','
+"SyntaxError [1:15-1:16]: Unexpected token: 'end of source'
 > 1 | import { foo as 
-    |                ^ Expected ','"
+    |                ^ Unexpected token: 'end of source'"
 `;
 
 exports[`Module - Import Module - Import (fail) import { foo as switch } from "module"; 2`] = `
