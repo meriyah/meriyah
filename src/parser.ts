@@ -10828,8 +10828,6 @@ function parseArrowFunctionExpression(
 
   if (parser.flags & Flags.NewLine) parser.report(Errors.InvalidLineBreak);
 
-  consume(parser, context | Context.AllowRegExp, Token.Arrow);
-
   // An arrow body is a function body: top-level `await` (`Context.InGlobal`) does not reach into it
   const modifierFlags =
     Context.InYieldContext |
@@ -10841,6 +10839,9 @@ function parseArrowFunctionExpression(
   context =
     ((context | modifierFlags) ^ modifierFlags) |
     (isAsync ? Context.InAwaitContext : 0);
+
+  // The token after `=>` is the first of the body, so scan it in the context of the body
+  consume(parser, context | Context.AllowRegExp, Token.Arrow);
 
   const expression = parser.getToken() !== Token.LeftBrace;
 
