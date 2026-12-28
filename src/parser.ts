@@ -3148,7 +3148,12 @@ function parseForStatement(
 
     destructible = parser.destructible;
 
-    if (destructible & DestructuringKind.SeenProto) {
+    // A pattern can repeat `__proto__`, and the literal is one before `=`, `of` or `in`
+    if (
+      destructible & DestructuringKind.SeenProto &&
+      parser.getToken() !== Token.Assign &&
+      (parser.getToken() & Token.IsInOrOf) !== Token.IsInOrOf
+    ) {
       parser.report(Errors.DuplicateProto);
     }
 

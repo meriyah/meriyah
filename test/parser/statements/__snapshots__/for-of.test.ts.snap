@@ -1,5 +1,23 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
+exports[`Statements - For of Statements - For of (fail) for ({__proto__: a, __proto__: b}.c of d); 1`] = `
+"SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
+> 1 | for ({__proto__: a, __proto__: b}.c of d);
+    |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Statements - For of Statements - For of (fail) for ([{__proto__: a, __proto__: b}].c of d); 1`] = `
+"SyntaxError [1:35-1:36]: Property name __proto__ appears more than once in object literal
+> 1 | for ([{__proto__: a, __proto__: b}].c of d);
+    |                                    ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Statements - For of Statements - For of (fail) for ({__proto__: 1, __proto__: 2} of a); 1`] = `
+"SyntaxError [1:17-1:18]: Invalid left-hand side in for-of
+> 1 | for ({__proto__: 1, __proto__: 2} of a);
+    |                  ^ Invalid left-hand side in for-of"
+`;
+
 exports[`Statements - For of Statements - For of (fail) for ([a + b] of c); 1`] = `
 "SyntaxError [1:6-1:11]: Invalid left-hand side in for-of
 > 1 | for ([a + b] of c);
@@ -4315,6 +4333,195 @@ exports[`Statements - For of Statements - For of (pass) for (let [p, q] of r); 1
         "type": "Identifier",
       },
       "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For of Statements - For of (pass) for ({__proto__: a, __proto__: b} of c); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "__proto__",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "a",
+              "type": "Identifier",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "__proto__",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "b",
+              "type": "Identifier",
+            },
+          },
+        ],
+        "type": "ObjectPattern",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For of Statements - For of (pass) for ([a, {__proto__: b, __proto__: c}] of d); 1`] = `
+{
+  "body": [
+    {
+      "await": false,
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "elements": [
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+        ],
+        "type": "ArrayPattern",
+      },
+      "right": {
+        "name": "d",
+        "type": "Identifier",
+      },
+      "type": "ForOfStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For of Statements - For of (pass) async () => { for await ({__proto__: a, __proto__: b} of c); } 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "body": [
+            {
+              "await": true,
+              "body": {
+                "type": "EmptyStatement",
+              },
+              "left": {
+                "properties": [
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "__proto__",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": false,
+                    "type": "Property",
+                    "value": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                  },
+                  {
+                    "computed": false,
+                    "key": {
+                      "name": "__proto__",
+                      "type": "Identifier",
+                    },
+                    "kind": "init",
+                    "method": false,
+                    "shorthand": false,
+                    "type": "Property",
+                    "value": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                  },
+                ],
+                "type": "ObjectPattern",
+              },
+              "right": {
+                "name": "c",
+                "type": "Identifier",
+              },
+              "type": "ForOfStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "expression": false,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
     },
   ],
   "sourceType": "script",
