@@ -8291,3 +8291,27 @@ exports[`Expressions - Async arrow Expressions - Async arrow async(async(a) = 1,
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (fail) async (a = ([].b(await))) => {} 1`] = `
+"SyntaxError [1:17-1:22]: Await expression not allowed in formal parameter
+> 1 | async (a = ([].b(await))) => {}
+    |                  ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (fail) async (a = ({}.b = await)) => {} 1`] = `
+"SyntaxError [1:19-1:24]: Await expression not allowed in formal parameter
+> 1 | async (a = ({}.b = await)) => {}
+    |                    ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (fail) async function f() { (a = ([].b(await c))) => {} } 1`] = `
+"SyntaxError [1:32-1:37]: Await expression not allowed in formal parameter
+> 1 | async function f() { (a = ([].b(await c))) => {} }
+    |                                 ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (fail) function* g() { (a = ({}.b[yield])) => {} } 1`] = `
+"SyntaxError [1:27-1:32]: Yield expression not allowed in formal parameter
+> 1 | function* g() { (a = ({}.b[yield])) => {} }
+    |                            ^^^^^ Yield expression not allowed in formal parameter"
+`;

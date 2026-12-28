@@ -353,6 +353,10 @@ describe("Expressions - Async arrow", () => {
     "function* g() { (a = async({}[yield] + 1)) => {} }",
     "async (a = async({}.b = await)) => {}",
     "function* g() { (a = async([].b = yield)) => {} }",
+    "async (a = ([].b(await))) => {}",
+    "async (a = ({}.b = await)) => {}",
+    "async function f() { (a = ([].b(await c))) => {} }",
+    "function* g() { (a = ({}.b[yield])) => {} }",
     {
       code: "async (a = `${await b}`) => {}",
       options: { sourceType: "module" },
