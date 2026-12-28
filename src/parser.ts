@@ -897,7 +897,7 @@ function parseLabelledStatement(
       ? parseFunctionDeclaration(
           parser,
           context,
-          scope?.createChildScope(),
+          scope,
           privateScope,
           0,
           HoistedFunctionFlags.None,
