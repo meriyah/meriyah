@@ -10400,7 +10400,7 @@ function parseParenthesizedExpression(
           context,
           privateScope,
           expr as ESTree.Expression,
-          0,
+          /* inGroup */ 1,
           0,
           tokenStart,
         );
@@ -10415,7 +10415,7 @@ function parseParenthesizedExpression(
             parser,
             context,
             privateScope,
-            0,
+            1,
             0,
             tokenStart,
             expr,
