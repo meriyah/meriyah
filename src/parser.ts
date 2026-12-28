@@ -145,7 +145,14 @@ function parseStatementList(
         );
       }
     }
-    const statement = parseDirective(parser, context, expr, token, tokenStart);
+    const statement = parseDirective(
+      parser,
+      context,
+      undefined,
+      expr,
+      token,
+      tokenStart,
+    );
     statements.push(statement);
     // The directive prologue ends at the first statement that isn't just a string literal
     if (statement.expression !== expr) break;
@@ -195,7 +202,14 @@ function parseModuleItemList(
     const { tokenStart } = parser;
     const token = parser.getToken();
     const expr = parseLiteral<ESTree.StringLiteral>(parser, context);
-    const statement = parseDirective(parser, context, expr, token, tokenStart);
+    const statement = parseDirective(
+      parser,
+      context,
+      undefined,
+      expr,
+      token,
+      tokenStart,
+    );
     statements.push(statement);
     // The directive prologue ends at the first statement that isn't just a string literal
     if (statement.expression !== expr) break;
@@ -396,7 +410,12 @@ function parseStatementListItem(
             start,
           );
         case Token.Period:
-          return parseImportMetaDeclaration(parser, context, start);
+          return parseImportMetaDeclaration(
+            parser,
+            context,
+            privateScope,
+            start,
+          );
         default:
           parser.report(Errors.InvalidImportExportSloppy, "import");
       }
@@ -1156,6 +1175,7 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
  *
  * @param parser Parser object
  * @param context Context masks
+ * @param privateScope Private scope object
  * @param expression AST expression node
  * @param token
  * @param start Start pos of node
@@ -1164,6 +1184,7 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
 function parseDirective(
   parser: Parser,
   context: Context,
+  privateScope: PrivateScope | undefined,
   expression: ESTree.SequenceExpression | ESTree.Expression,
   token: Token,
   start: Location,
@@ -1176,7 +1197,7 @@ function parseDirective(
     expression = parseMemberOrUpdateExpression(
       parser,
       context,
-      undefined,
+      privateScope,
       expression,
       0,
       0,
@@ -1187,7 +1208,7 @@ function parseDirective(
       expression = parseAssignmentExpression(
         parser,
         context,
-        undefined,
+        privateScope,
         0,
         0,
         start,
@@ -1198,7 +1219,7 @@ function parseDirective(
         expression = parseSequenceExpression(
           parser,
           context,
-          undefined,
+          privateScope,
           0,
           start,
           expression,
@@ -3551,6 +3572,8 @@ function parseImportDeclaration(
                   local: phaseOrLocal,
                 },
                 tokenStart,
+                // `from` has been read already
+                currentLocation,
               ),
             ];
             if (parser.getToken() !== Token.StringLiteral)
@@ -3649,7 +3672,7 @@ function parseImportDeclaration(
         case Token.LeftParen:
           return parseImportCallDeclaration(parser, context, undefined, start);
         case Token.Period:
-          return parseImportMetaDeclaration(parser, context, start);
+          return parseImportMetaDeclaration(parser, context, undefined, start);
         default:
           parser.reportUnexpectedToken();
       }
@@ -3853,6 +3876,7 @@ function parseImportSpecifierOrNamedImports(
 function parseImportMetaDeclaration(
   parser: Parser,
   context: Context,
+  privateScope: PrivateScope | undefined,
   start: Location,
 ): ESTree.ExpressionStatement {
   let expr: ESTree.Expression = parseImportMetaExpression(
@@ -3890,7 +3914,7 @@ function parseImportMetaDeclaration(
   expr = parseMemberOrUpdateExpression(
     parser,
     context,
-    undefined,
+    privateScope,
     expr,
     0,
     0,
@@ -3905,7 +3929,7 @@ function parseImportMetaDeclaration(
   expr = parseAssignmentExpression(
     parser,
     context,
-    undefined,
+    privateScope,
     0,
     0,
     start,
@@ -3913,7 +3937,14 @@ function parseImportMetaDeclaration(
   );
 
   if (parser.getToken() === Token.Comma) {
-    expr = parseSequenceExpression(parser, context, undefined, 0, start, expr);
+    expr = parseSequenceExpression(
+      parser,
+      context,
+      privateScope,
+      0,
+      start,
+      expr,
+    );
   }
 
   /**
@@ -5419,6 +5450,7 @@ function parseFunctionBody(
       const statement = parseDirective(
         parser,
         context,
+        privateScope,
         expr,
         token,
         tokenStart,
@@ -10381,7 +10413,7 @@ function parseParenthesizedExpression(
           context,
           privateScope,
           expr as ESTree.Expression,
-          0,
+          /* inGroup */ 1,
           0,
           tokenStart,
         );
@@ -10396,7 +10428,7 @@ function parseParenthesizedExpression(
             parser,
             context,
             privateScope,
-            0,
+            1,
             0,
             tokenStart,
             expr,

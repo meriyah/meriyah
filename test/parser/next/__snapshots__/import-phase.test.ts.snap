@@ -1226,3 +1226,217 @@ exports[`Enable one should not enables another one import.source("m") 1`] = `
 > 1 | import.source("m")
     |        ^^^^^^ The only valid meta property for import is 'import.meta'"
 `;
+
+exports[`Import Phase ranges import source from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "end": 23,
+      "loc": {
+        "end": {
+          "column": 23,
+          "line": 1,
+        },
+        "start": {
+          "column": 0,
+          "line": 1,
+        },
+      },
+      "phase": null,
+      "range": [
+        0,
+        23,
+      ],
+      "source": {
+        "end": 22,
+        "loc": {
+          "end": {
+            "column": 22,
+            "line": 1,
+          },
+          "start": {
+            "column": 19,
+            "line": 1,
+          },
+        },
+        "range": [
+          19,
+          22,
+        ],
+        "start": 19,
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "end": 13,
+          "loc": {
+            "end": {
+              "column": 13,
+              "line": 1,
+            },
+            "start": {
+              "column": 7,
+              "line": 1,
+            },
+          },
+          "local": {
+            "end": 13,
+            "loc": {
+              "end": {
+                "column": 13,
+                "line": 1,
+              },
+              "start": {
+                "column": 7,
+                "line": 1,
+              },
+            },
+            "name": "source",
+            "range": [
+              7,
+              13,
+            ],
+            "start": 7,
+            "type": "Identifier",
+          },
+          "range": [
+            7,
+            13,
+          ],
+          "start": 7,
+          "type": "ImportDefaultSpecifier",
+        },
+      ],
+      "start": 0,
+      "type": "ImportDeclaration",
+    },
+  ],
+  "end": 23,
+  "loc": {
+    "end": {
+      "column": 23,
+      "line": 1,
+    },
+    "start": {
+      "column": 0,
+      "line": 1,
+    },
+  },
+  "range": [
+    0,
+    23,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Import Phase ranges import source from from "m"; 1`] = `
+{
+  "body": [
+    {
+      "attributes": [],
+      "end": 28,
+      "loc": {
+        "end": {
+          "column": 28,
+          "line": 1,
+        },
+        "start": {
+          "column": 0,
+          "line": 1,
+        },
+      },
+      "phase": "source",
+      "range": [
+        0,
+        28,
+      ],
+      "source": {
+        "end": 27,
+        "loc": {
+          "end": {
+            "column": 27,
+            "line": 1,
+          },
+          "start": {
+            "column": 24,
+            "line": 1,
+          },
+        },
+        "range": [
+          24,
+          27,
+        ],
+        "start": 24,
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "end": 18,
+          "loc": {
+            "end": {
+              "column": 18,
+              "line": 1,
+            },
+            "start": {
+              "column": 14,
+              "line": 1,
+            },
+          },
+          "local": {
+            "end": 18,
+            "loc": {
+              "end": {
+                "column": 18,
+                "line": 1,
+              },
+              "start": {
+                "column": 14,
+                "line": 1,
+              },
+            },
+            "name": "from",
+            "range": [
+              14,
+              18,
+            ],
+            "start": 14,
+            "type": "Identifier",
+          },
+          "range": [
+            14,
+            18,
+          ],
+          "start": 14,
+          "type": "ImportDefaultSpecifier",
+        },
+      ],
+      "start": 0,
+      "type": "ImportDeclaration",
+    },
+  ],
+  "end": 28,
+  "loc": {
+    "end": {
+      "column": 28,
+      "line": 1,
+    },
+    "start": {
+      "column": 0,
+      "line": 1,
+    },
+  },
+  "range": [
+    0,
+    28,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;

@@ -50,6 +50,17 @@ pass("Import Phase without lexical tracking", [
   },
 ]);
 
+pass("Import Phase ranges", [
+  {
+    code: 'import source from "m";',
+    options: { ...enableImportSource, ranges: true, loc: true },
+  },
+  {
+    code: 'import source from from "m";',
+    options: { ...enableImportSource, ranges: true, loc: true },
+  },
+]);
+
 pass("Import Phase contextual identifiers", [
   { code: 'import defer from "m";', options: enableImportDefer },
   { code: 'import source from "m";', options: enableImportSource },
