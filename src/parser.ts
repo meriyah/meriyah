@@ -145,7 +145,14 @@ function parseStatementList(
         );
       }
     }
-    const statement = parseDirective(parser, context, expr, token, tokenStart);
+    const statement = parseDirective(
+      parser,
+      context,
+      undefined,
+      expr,
+      token,
+      tokenStart,
+    );
     statements.push(statement);
     // The directive prologue ends at the first statement that isn't just a string literal
     if (statement.expression !== expr) break;
@@ -195,7 +202,14 @@ function parseModuleItemList(
     const { tokenStart } = parser;
     const token = parser.getToken();
     const expr = parseLiteral<ESTree.StringLiteral>(parser, context);
-    const statement = parseDirective(parser, context, expr, token, tokenStart);
+    const statement = parseDirective(
+      parser,
+      context,
+      undefined,
+      expr,
+      token,
+      tokenStart,
+    );
     statements.push(statement);
     // The directive prologue ends at the first statement that isn't just a string literal
     if (statement.expression !== expr) break;
@@ -1156,6 +1170,7 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
  *
  * @param parser Parser object
  * @param context Context masks
+ * @param privateScope Private scope object
  * @param expression AST expression node
  * @param token
  * @param start Start pos of node
@@ -1164,6 +1179,7 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
 function parseDirective(
   parser: Parser,
   context: Context,
+  privateScope: PrivateScope | undefined,
   expression: ESTree.SequenceExpression | ESTree.Expression,
   token: Token,
   start: Location,
@@ -1176,7 +1192,7 @@ function parseDirective(
     expression = parseMemberOrUpdateExpression(
       parser,
       context,
-      undefined,
+      privateScope,
       expression,
       0,
       0,
@@ -1187,7 +1203,7 @@ function parseDirective(
       expression = parseAssignmentExpression(
         parser,
         context,
-        undefined,
+        privateScope,
         0,
         0,
         start,
@@ -1198,7 +1214,7 @@ function parseDirective(
         expression = parseSequenceExpression(
           parser,
           context,
-          undefined,
+          privateScope,
           0,
           start,
           expression,
@@ -5419,6 +5435,7 @@ function parseFunctionBody(
       const statement = parseDirective(
         parser,
         context,
+        privateScope,
         expr,
         token,
         tokenStart,

@@ -109,6 +109,10 @@ describe("Private methods", () => {
       code: "class A { m() { class B { [this.#x]() {} } } } #x",
       options: { lexical: true },
     },
+    {
+      code: 'class A { #a; m() { "s".concat(this.#b); } }',
+      options: { lexical: true },
+    },
   ]);
 
   for (const text of [
@@ -545,6 +549,27 @@ describe("Private methods", () => {
     {
       code: "class C { accessor #x = 1 }",
       options: { ranges: true, loc: true, features: Features.Decorators },
+    },
+    // A string literal at the start of a function body, where a directive could be
+    {
+      code: 'class A { #a; m() { "s".concat(this.#a); } }',
+      options: { lexical: true },
+    },
+    {
+      code: 'class A { #a; m() { "s" + this.#a; } }',
+      options: { lexical: true },
+    },
+    {
+      code: 'class A { #a; m() { "s", this.#a; } }',
+      options: { lexical: true },
+    },
+    {
+      code: 'class A { #a; m() { "use strict"; "s"[this.#a]; } }',
+      options: { lexical: true },
+    },
+    {
+      code: 'class A { #a; m() { () => { "s".concat(this.#a); } } }',
+      options: { lexical: true },
     },
   ]);
 });
