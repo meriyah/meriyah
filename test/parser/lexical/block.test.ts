@@ -451,6 +451,30 @@ describe("Lexical - Block", () => {
       code: "{ class async {}; { var async; } }",
       options: { webcompat: true, lexical: true },
     },
+    {
+      code: "{ a: function f() {} let f }",
+      options: { webcompat: true, lexical: true },
+    },
+    {
+      code: "{ let f; a: function f() {} }",
+      options: { webcompat: true, lexical: true },
+    },
+    {
+      code: "{ a: function f() {} var f }",
+      options: { webcompat: true, lexical: true },
+    },
+    {
+      code: "{ a: b: function f() {} let f }",
+      options: { webcompat: true, lexical: true },
+    },
+    {
+      code: "switch (0) { case 0: a: function f() {} default: let f }",
+      options: { webcompat: true, lexical: true },
+    },
+    {
+      code: "try {} catch (f) { a: function f() {} }",
+      options: { webcompat: true, lexical: true },
+    },
   ]);
 
   for (const text of [
@@ -518,6 +542,9 @@ describe("Lexical - Block", () => {
     "function f() {}  var f;",
     "{ function a(){} function a(){} }",
     "{ var a; { let a; } }",
+    "{ a: function f() {} function f() {} }",
+    "{ a: function f() {} b: function f() {} }",
+    "{ let f; { a: function f() {} } }",
     outdent`
       {
         let result;

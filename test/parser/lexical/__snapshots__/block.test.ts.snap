@@ -1013,3 +1013,39 @@ exports[`Lexical - Block Lexical - Block (fail) { class async {}; { var async; }
 > 1 | { class async {}; { var async; } }
     |                         ^^^^^ Duplicate binding 'async'"
 `;
+
+exports[`Lexical - Block Lexical - Block (fail) { a: function f() {} let f } 1`] = `
+"SyntaxError [1:25-1:26]: Duplicate binding 'f'
+> 1 | { a: function f() {} let f }
+    |                          ^ Duplicate binding 'f'"
+`;
+
+exports[`Lexical - Block Lexical - Block (fail) { let f; a: function f() {} } 1`] = `
+"SyntaxError [1:21-1:22]: Duplicate binding 'f'
+> 1 | { let f; a: function f() {} }
+    |                      ^ Duplicate binding 'f'"
+`;
+
+exports[`Lexical - Block Lexical - Block (fail) { a: function f() {} var f } 1`] = `
+"SyntaxError [1:25-1:26]: Duplicate binding 'f'
+> 1 | { a: function f() {} var f }
+    |                          ^ Duplicate binding 'f'"
+`;
+
+exports[`Lexical - Block Lexical - Block (fail) { a: b: function f() {} let f } 1`] = `
+"SyntaxError [1:28-1:29]: Duplicate binding 'f'
+> 1 | { a: b: function f() {} let f }
+    |                             ^ Duplicate binding 'f'"
+`;
+
+exports[`Lexical - Block Lexical - Block (fail) switch (0) { case 0: a: function f() {} default: let f } 1`] = `
+"SyntaxError [1:53-1:54]: Duplicate binding 'f'
+> 1 | switch (0) { case 0: a: function f() {} default: let f }
+    |                                                      ^ Duplicate binding 'f'"
+`;
+
+exports[`Lexical - Block Lexical - Block (fail) try {} catch (f) { a: function f() {} } 1`] = `
+"SyntaxError [1:31-1:32]: 'f' shadowed a catch clause binding
+> 1 | try {} catch (f) { a: function f() {} }
+    |                                ^ 'f' shadowed a catch clause binding"
+`;
