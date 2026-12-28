@@ -410,7 +410,12 @@ function parseStatementListItem(
             start,
           );
         case Token.Period:
-          return parseImportMetaDeclaration(parser, context, start);
+          return parseImportMetaDeclaration(
+            parser,
+            context,
+            privateScope,
+            start,
+          );
         default:
           parser.report(Errors.InvalidImportExportSloppy, "import");
       }
@@ -3667,7 +3672,7 @@ function parseImportDeclaration(
         case Token.LeftParen:
           return parseImportCallDeclaration(parser, context, undefined, start);
         case Token.Period:
-          return parseImportMetaDeclaration(parser, context, start);
+          return parseImportMetaDeclaration(parser, context, undefined, start);
         default:
           parser.reportUnexpectedToken();
       }
@@ -3871,6 +3876,7 @@ function parseImportSpecifierOrNamedImports(
 function parseImportMetaDeclaration(
   parser: Parser,
   context: Context,
+  privateScope: PrivateScope | undefined,
   start: Location,
 ): ESTree.ExpressionStatement {
   let expr: ESTree.Expression = parseImportMetaExpression(
@@ -3908,7 +3914,7 @@ function parseImportMetaDeclaration(
   expr = parseMemberOrUpdateExpression(
     parser,
     context,
-    undefined,
+    privateScope,
     expr,
     0,
     0,
@@ -3923,7 +3929,7 @@ function parseImportMetaDeclaration(
   expr = parseAssignmentExpression(
     parser,
     context,
-    undefined,
+    privateScope,
     0,
     0,
     start,
@@ -3931,7 +3937,14 @@ function parseImportMetaDeclaration(
   );
 
   if (parser.getToken() === Token.Comma) {
-    expr = parseSequenceExpression(parser, context, undefined, 0, start, expr);
+    expr = parseSequenceExpression(
+      parser,
+      context,
+      privateScope,
+      0,
+      start,
+      expr,
+    );
   }
 
   /**

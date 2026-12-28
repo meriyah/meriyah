@@ -205,6 +205,10 @@ describe("Import Meta", () => {
     { code: String.raw`import.m\u0065ta;`, options: { sourceType: "module" } },
     { code: String.raw`import.\u006deta;`, options: { sourceType: "module" } },
     { code: "import.meta2;", options: { sourceType: "module" } },
+    {
+      code: "class A { #a; m() { import.meta.b(this.#c); } }",
+      options: { sourceType: "module", lexical: true },
+    },
   ]);
 
   pass("Import Meta (pass)", [
@@ -248,6 +252,18 @@ describe("Import Meta", () => {
     {
       code: "import.meta.url",
       options: { sourceType: "module", ranges: true, loc: true },
+    },
+    {
+      code: "class A { #a; m() { import.meta.b(this.#a); } }",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "class A { #a; m() { import.meta.b = this.#a; } }",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "class A { #a; m() { import.meta.b, this.#a; } }",
+      options: { sourceType: "module", lexical: true },
     },
   ]);
 });

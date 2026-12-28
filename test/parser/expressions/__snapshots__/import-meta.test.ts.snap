@@ -1424,3 +1424,291 @@ exports[`Import Meta Import Meta (pass) import.meta.url 1`] = `
   "type": "Program",
 }
 `;
+
+exports[`Import Meta Expressions - Import Meta (fail) class A { #a; m() { import.meta.b(this.#c); } } 1`] = `
+"SyntaxError [1:40-1:41]: Private identifier #c is not defined
+> 1 | class A { #a; m() { import.meta.b(this.#c); } }
+    |                                         ^ Private identifier #c is not defined"
+`;
+
+exports[`Import Meta Import Meta (pass) class A { #a; m() { import.meta.b(this.#a); } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "arguments": [
+                        {
+                          "computed": false,
+                          "object": {
+                            "type": "ThisExpression",
+                          },
+                          "optional": false,
+                          "property": {
+                            "name": "a",
+                            "type": "PrivateIdentifier",
+                          },
+                          "type": "MemberExpression",
+                        },
+                      ],
+                      "callee": {
+                        "computed": false,
+                        "object": {
+                          "meta": {
+                            "name": "import",
+                            "type": "Identifier",
+                          },
+                          "property": {
+                            "name": "meta",
+                            "type": "Identifier",
+                          },
+                          "type": "MetaProperty",
+                        },
+                        "optional": false,
+                        "property": {
+                          "name": "b",
+                          "type": "Identifier",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "optional": false,
+                      "type": "CallExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Import Meta Import Meta (pass) class A { #a; m() { import.meta.b = this.#a; } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "left": {
+                        "computed": false,
+                        "object": {
+                          "meta": {
+                            "name": "import",
+                            "type": "Identifier",
+                          },
+                          "property": {
+                            "name": "meta",
+                            "type": "Identifier",
+                          },
+                          "type": "MetaProperty",
+                        },
+                        "optional": false,
+                        "property": {
+                          "name": "b",
+                          "type": "Identifier",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "operator": "=",
+                      "right": {
+                        "computed": false,
+                        "object": {
+                          "type": "ThisExpression",
+                        },
+                        "optional": false,
+                        "property": {
+                          "name": "a",
+                          "type": "PrivateIdentifier",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "type": "AssignmentExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Import Meta Import Meta (pass) class A { #a; m() { import.meta.b, this.#a; } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "expressions": [
+                        {
+                          "computed": false,
+                          "object": {
+                            "meta": {
+                              "name": "import",
+                              "type": "Identifier",
+                            },
+                            "property": {
+                              "name": "meta",
+                              "type": "Identifier",
+                            },
+                            "type": "MetaProperty",
+                          },
+                          "optional": false,
+                          "property": {
+                            "name": "b",
+                            "type": "Identifier",
+                          },
+                          "type": "MemberExpression",
+                        },
+                        {
+                          "computed": false,
+                          "object": {
+                            "type": "ThisExpression",
+                          },
+                          "optional": false,
+                          "property": {
+                            "name": "a",
+                            "type": "PrivateIdentifier",
+                          },
+                          "type": "MemberExpression",
+                        },
+                      ],
+                      "type": "SequenceExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
