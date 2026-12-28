@@ -715,6 +715,9 @@ describe("Miscellaneous - JSX", () => {
     },
     { code: "<Component {...{...props, y: 1 }} />", options: { jsx: true } },
     { code: "<Component {...props} y={1} />", options: { jsx: true } },
+    { code: "<a {.../b/.exec(c)?.groups} />", options: { jsx: true } },
+    { code: "<a {... /=/} />", options: { jsx: true } },
+    { code: "<a>{.../b/.exec(c)}</a>", options: { jsx: true } },
     {
       code: outdent`
         var div = (

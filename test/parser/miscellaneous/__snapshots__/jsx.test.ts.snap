@@ -17041,3 +17041,173 @@ exports[`Miscellaneous - JSX Miscellaneous - JSX (pass) <a/>==1 1`] = `
   "type": "Program",
 }
 `;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (pass) <a {.../b/.exec(c)?.groups} /> 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "argument": {
+                "expression": {
+                  "computed": false,
+                  "object": {
+                    "arguments": [
+                      {
+                        "name": "c",
+                        "type": "Identifier",
+                      },
+                    ],
+                    "callee": {
+                      "computed": false,
+                      "object": {
+                        "regex": {
+                          "flags": "",
+                          "pattern": "b",
+                        },
+                        "type": "Literal",
+                        "value": /b/,
+                      },
+                      "optional": false,
+                      "property": {
+                        "name": "exec",
+                        "type": "Identifier",
+                      },
+                      "type": "MemberExpression",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "optional": true,
+                  "property": {
+                    "name": "groups",
+                    "type": "Identifier",
+                  },
+                  "type": "MemberExpression",
+                },
+                "type": "ChainExpression",
+              },
+              "type": "JSXSpreadAttribute",
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (pass) <a {... /=/} /> 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "children": [],
+        "closingElement": null,
+        "openingElement": {
+          "attributes": [
+            {
+              "argument": {
+                "regex": {
+                  "flags": "",
+                  "pattern": "=",
+                },
+                "type": "Literal",
+                "value": /=/,
+              },
+              "type": "JSXSpreadAttribute",
+            },
+          ],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": true,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (pass) <a>{.../b/.exec(c)}</a> 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "children": [
+          {
+            "expression": {
+              "arguments": [
+                {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+              ],
+              "callee": {
+                "computed": false,
+                "object": {
+                  "regex": {
+                    "flags": "",
+                    "pattern": "b",
+                  },
+                  "type": "Literal",
+                  "value": /b/,
+                },
+                "optional": false,
+                "property": {
+                  "name": "exec",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "JSXSpreadChild",
+          },
+        ],
+        "closingElement": {
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "type": "JSXClosingElement",
+        },
+        "openingElement": {
+          "attributes": [],
+          "name": {
+            "name": "a",
+            "type": "JSXIdentifier",
+          },
+          "selfClosing": false,
+          "type": "JSXOpeningElement",
+        },
+        "type": "JSXElement",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
