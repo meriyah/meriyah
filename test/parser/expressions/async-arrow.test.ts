@@ -1100,5 +1100,30 @@ describe("Expressions - Async arrow", () => {
     "async function f() { (a = async () => f(...await b)) => {} }",
     "async function f() { f(...await b); (a) => 1 }",
     { code: "async(async(a) = 1, async(b))", options: { webcompat: true } },
+    // The arguments of an `async()` call in a default value aren't parameters of the function
+    {
+      code: "function f(a = async(arguments)) { a }",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "(function (a = async(eval, 1)) { a })",
+      options: { sourceType: "module" },
+    },
+    {
+      code: "function f(a = function* () { async(yield) }) { a }",
+      options: { sourceType: "module" },
+    },
+    "class A { m(a = async(arguments[0])) { a } }",
+    "class A { constructor(a = () => async(arguments)) { a } }",
+  ]);
+
+  fail("Expressions - Async arrow (strict mode parameters)", [
+    { code: "async (eval) => {}", options: { impliedStrict: true } },
+    { code: "async (arguments) => 1", options: { impliedStrict: true } },
+    { code: "async (a, package) => {}", options: { impliedStrict: true } },
+    'async (eval) => { "use strict" }',
+    'async (a, arguments) => { "use strict" }',
+    'async (package) => { "use strict" }',
+    'function f(a = async (eval) => { "use strict" }) { a }',
   ]);
 });
