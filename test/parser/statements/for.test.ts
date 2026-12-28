@@ -529,6 +529,8 @@ describe("Statements - For", () => {
     "for (var a = () => {}\n+1;;);",
     "for ([{__proto__: 1, __proto__: 2}];;);",
     "for ({__proto__: 1, __proto__: 2};;);",
+    "for ({__proto__: a, __proto__: b}.c = 1;;);",
+    "for ({__proto__: a, __proto__: b}, c;;);",
     { code: "for ({x=y} ;;) b;", options: { impliedStrict: true } },
     "for({a=0};;);",
     "for ({a=1}.x = 1;;);",
@@ -1026,5 +1028,7 @@ describe("Statements - For", () => {
     { code: "for(\na=1,\nb=2;;);", options: { loc: true, ranges: true } },
     "for ({y}.z += 1;;);",
     "for ([a][0] &&= 1;;);",
+    "for ({__proto__: a, __proto__: b} = {};;);",
+    "for ([{__proto__: a, __proto__: b}] = [{}];;);",
   ]);
 });

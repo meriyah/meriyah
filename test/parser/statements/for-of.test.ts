@@ -108,6 +108,9 @@ describe("Statements - For of", () => {
   }
 
   fail("Statements - For of (fail)", [
+    "for ({__proto__: a, __proto__: b}.c of d);",
+    "for ([{__proto__: a, __proto__: b}].c of d);",
+    "for ({__proto__: 1, __proto__: 2} of a);",
     "for ([a + b] of c);",
     "for ({ a: [b + c] } of d);",
     "for ([[a + b].c, (d, e)] of f);",
@@ -952,5 +955,8 @@ describe("Statements - For of", () => {
     "for (const y of list);",
     "for(const x = 1; ; ) {}",
     "for (let [p, q] of r);",
+    "for ({__proto__: a, __proto__: b} of c);",
+    "for ([a, {__proto__: b, __proto__: c}] of d);",
+    "async () => { for await ({__proto__: a, __proto__: b} of c); }",
   ]);
 });

@@ -480,6 +480,7 @@ describe("Statements - For in", () => {
   }
 
   fail("Statements - For in (fail)", [
+    "for ({__proto__: a, __proto__: b}.c in d);",
     "for (var x in {}) function* g() {}",
     "for ([(x, y)] in {}) {}",
     "for ({ m() {} } in {}) {}",
@@ -868,5 +869,7 @@ describe("Statements - For in", () => {
       code: "for (var a = (x = b in c) => {} in {});",
       options: { webcompat: true },
     },
+    "for ({__proto__: a, __proto__: b} in c);",
+    "for ([{__proto__: a, __proto__: b}] in c);",
   ]);
 });

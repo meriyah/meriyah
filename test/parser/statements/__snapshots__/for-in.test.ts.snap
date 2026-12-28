@@ -1,5 +1,11 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
+exports[`Statements - For in Statements - For in (fail) for ({__proto__: a, __proto__: b}.c in d); 1`] = `
+"SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
+> 1 | for ({__proto__: a, __proto__: b}.c in d);
+    |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
 exports[`Statements - For in Statements - For in (fail) for (var x in {}) function* g() {} 1`] = `
 "SyntaxError [1:18-1:26]: Without web compatibility enabled functions can not be declared at top level, inside a block, or as the body of an if statement
 > 1 | for (var x in {}) function* g() {}
@@ -6351,6 +6357,119 @@ exports[`Statements - For in Statements - For in (pass) for (var a = (x = b in c
       "right": {
         "properties": [],
         "type": "ObjectExpression",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in Statements - For in (pass) for ({__proto__: a, __proto__: b} in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "__proto__",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "a",
+              "type": "Identifier",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "__proto__",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "b",
+              "type": "Identifier",
+            },
+          },
+        ],
+        "type": "ObjectPattern",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
+      },
+      "type": "ForInStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For in Statements - For in (pass) for ([{__proto__: a, __proto__: b}] in c); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "left": {
+        "elements": [
+          {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "__proto__",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+        ],
+        "type": "ArrayPattern",
+      },
+      "right": {
+        "name": "c",
+        "type": "Identifier",
       },
       "type": "ForInStatement",
     },

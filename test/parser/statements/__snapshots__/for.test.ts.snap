@@ -38,6 +38,18 @@ exports[`Statements - For Statements - For (pass) for ({__proto__: 1, __proto__:
     |                                  ^ Property name __proto__ appears more than once in object literal"
 `;
 
+exports[`Statements - For Statements - For (pass) for ({__proto__: a, __proto__: b}.c = 1;;); 1`] = `
+"SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
+> 1 | for ({__proto__: a, __proto__: b}.c = 1;;);
+    |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
+exports[`Statements - For Statements - For (pass) for ({__proto__: a, __proto__: b}, c;;); 1`] = `
+"SyntaxError [1:33-1:34]: Property name __proto__ appears more than once in object literal
+> 1 | for ({__proto__: a, __proto__: b}, c;;);
+    |                                  ^ Property name __proto__ appears more than once in object literal"
+`;
+
 exports[`Statements - For Statements - For (pass) for ({x=y} ;;) b; 1`] = `
 "SyntaxError [1:11-1:12]: Invalid left-hand side in for-loop
 > 1 | for ({x=y} ;;) b;
@@ -7754,6 +7766,136 @@ exports[`Statements - For Statements - For (pass) for ([a][0] &&= 1;;); 1`] = `
         "right": {
           "type": "Literal",
           "value": 1,
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For Statements - For (pass) for ({__proto__: a, __proto__: b} = {};;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "properties": [
+            {
+              "computed": false,
+              "key": {
+                "name": "__proto__",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "name": "a",
+                "type": "Identifier",
+              },
+            },
+            {
+              "computed": false,
+              "key": {
+                "name": "__proto__",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "name": "b",
+                "type": "Identifier",
+              },
+            },
+          ],
+          "type": "ObjectPattern",
+        },
+        "operator": "=",
+        "right": {
+          "properties": [],
+          "type": "ObjectExpression",
+        },
+        "type": "AssignmentExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For Statements - For (pass) for ([{__proto__: a, __proto__: b}] = [{}];;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "left": {
+          "elements": [
+            {
+              "properties": [
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "__proto__",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "shorthand": false,
+                  "type": "Property",
+                  "value": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                },
+                {
+                  "computed": false,
+                  "key": {
+                    "name": "__proto__",
+                    "type": "Identifier",
+                  },
+                  "kind": "init",
+                  "method": false,
+                  "shorthand": false,
+                  "type": "Property",
+                  "value": {
+                    "name": "b",
+                    "type": "Identifier",
+                  },
+                },
+              ],
+              "type": "ObjectPattern",
+            },
+          ],
+          "type": "ArrayPattern",
+        },
+        "operator": "=",
+        "right": {
+          "elements": [
+            {
+              "properties": [],
+              "type": "ObjectExpression",
+            },
+          ],
+          "type": "ArrayExpression",
         },
         "type": "AssignmentExpression",
       },
