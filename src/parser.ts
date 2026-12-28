@@ -13600,7 +13600,7 @@ function parseJSXSpreadAttribute(
   const exprContext = context & ~Context.InJSXTag;
 
   nextToken(parser, exprContext); // skips: '{'
-  consume(parser, exprContext, Token.Ellipsis);
+  consume(parser, exprContext | Context.AllowRegExp, Token.Ellipsis);
   const expression = parseExpression(
     parser,
     exprContext,
@@ -13793,7 +13793,7 @@ function parseJSXSpreadChild(
   privateScope: PrivateScope | undefined,
   start: Location,
 ): ESTree.JSXSpreadChild {
-  consume(parser, context, Token.Ellipsis);
+  consume(parser, context | Context.AllowRegExp, Token.Ellipsis);
   const expression = parseExpression(
     parser,
     context,
