@@ -3551,6 +3551,8 @@ function parseImportDeclaration(
                   local: phaseOrLocal,
                 },
                 tokenStart,
+                // `from` has been read already
+                currentLocation,
               ),
             ];
             if (parser.getToken() !== Token.StringLiteral)
