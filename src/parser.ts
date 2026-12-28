@@ -11674,12 +11674,6 @@ function parseAsyncArrowOrCallExpression(
         currentLocation,
       );
 
-      if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments) {
-        parser.flags |= Flags.StrictEvalArguments;
-      } else if ((token & Token.FutureReserved) === Token.FutureReserved) {
-        parser.flags |= Flags.HasStrictReserved;
-      }
-
       expr = parsePrimaryExpression(
         parser,
         context,

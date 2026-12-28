@@ -8315,3 +8315,386 @@ exports[`Expressions - Async arrow Expressions - Async arrow (fail) function* g(
 > 1 | function* g() { (a = ({}.b[yield])) => {} }
     |                            ^^^^^ Yield expression not allowed in formal parameter"
 `;
+
+exports[`Expressions - Async arrow Expressions - Async arrow function f(a = async(arguments)) { a } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "right": {
+            "arguments": [
+              {
+                "name": "arguments",
+                "type": "Identifier",
+              },
+            ],
+            "callee": {
+              "name": "async",
+              "type": "Identifier",
+            },
+            "optional": false,
+            "type": "CallExpression",
+          },
+          "type": "AssignmentPattern",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (function (a = async(eval, 1)) { a }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "body": [
+            {
+              "expression": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "type": "ExpressionStatement",
+            },
+          ],
+          "type": "BlockStatement",
+        },
+        "generator": false,
+        "id": null,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "arguments": [
+                {
+                  "name": "eval",
+                  "type": "Identifier",
+                },
+                {
+                  "type": "Literal",
+                  "value": 1,
+                },
+              ],
+              "callee": {
+                "name": "async",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "type": "CallExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "FunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow function f(a = function* () { async(yield) }) { a } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": false,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [
+        {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "right": {
+            "async": false,
+            "body": {
+              "body": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "argument": null,
+                        "delegate": false,
+                        "type": "YieldExpression",
+                      },
+                    ],
+                    "callee": {
+                      "name": "async",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "type": "ExpressionStatement",
+                },
+              ],
+              "type": "BlockStatement",
+            },
+            "generator": true,
+            "id": null,
+            "params": [],
+            "type": "FunctionExpression",
+          },
+          "type": "AssignmentPattern",
+        },
+      ],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow class A { m(a = async(arguments[0])) { a } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "arguments": [
+                      {
+                        "computed": true,
+                        "object": {
+                          "name": "arguments",
+                          "type": "Identifier",
+                        },
+                        "optional": false,
+                        "property": {
+                          "type": "Literal",
+                          "value": 0,
+                        },
+                        "type": "MemberExpression",
+                      },
+                    ],
+                    "callee": {
+                      "name": "async",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow class A { constructor(a = () => async(arguments)) { a } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "arguments": [
+                        {
+                          "name": "arguments",
+                          "type": "Identifier",
+                        },
+                      ],
+                      "callee": {
+                        "name": "async",
+                        "type": "Identifier",
+                      },
+                      "optional": false,
+                      "type": "CallExpression",
+                    },
+                    "expression": true,
+                    "generator": false,
+                    "params": [],
+                    "type": "ArrowFunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (eval) => {} 1`] = `
+"SyntaxError [1:13-1:15]: Invalid left-hand side in async arrow
+> 1 | async (eval) => {}
+    |              ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (arguments) => 1 1`] = `
+"SyntaxError [1:18-1:20]: Invalid left-hand side in async arrow
+> 1 | async (arguments) => 1
+    |                   ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (a, package) => {} 1`] = `
+"SyntaxError [1:10-1:17]: Unexpected token: 'package'
+> 1 | async (a, package) => {}
+    |           ^^^^^^^ Unexpected token: 'package'"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (eval) => { "use strict" } 1`] = `
+"SyntaxError [1:31-1:32]: Unexpected eval or arguments in strict mode
+> 1 | async (eval) => { "use strict" }
+    |                                ^ Unexpected eval or arguments in strict mode"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (a, arguments) => { "use strict" } 1`] = `
+"SyntaxError [1:39-1:40]: Unexpected eval or arguments in strict mode
+> 1 | async (a, arguments) => { "use strict" }
+    |                                        ^ Unexpected eval or arguments in strict mode"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) async (package) => { "use strict" } 1`] = `
+"SyntaxError [1:34-1:35]: Unexpected strict mode reserved word
+> 1 | async (package) => { "use strict" }
+    |                                   ^ Unexpected strict mode reserved word"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parameters) function f(a = async (eval) => { "use strict" }) { a } 1`] = `
+"SyntaxError [1:46-1:47]: Unexpected eval or arguments in strict mode
+> 1 | function f(a = async (eval) => { "use strict" }) { a }
+    |                                               ^ Unexpected eval or arguments in strict mode"
+`;
