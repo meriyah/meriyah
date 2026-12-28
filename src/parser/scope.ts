@@ -86,7 +86,6 @@ export class Scope {
     tokenStart: Location,
     tokenEnd: Location,
   ): void {
-    const { parser } = this;
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     let currentScope: Scope | undefined = this;
 
@@ -94,11 +93,14 @@ export class Scope {
       const { variableBindings } = currentScope;
       const value = variableBindings.get(name);
 
+      // A `var` may reuse the name of a simple catch parameter
+      // (`catch (e) { var e; }`): the early error only applies to a
+      // destructuring catch parameter (BindingPattern), not to a
+      // BindingIdentifier. See ECMA-262, Catch static semantics.
       if (
         value &&
         (value & BindingKind.LexicalBinding ||
-          value & BindingKind.CatchPattern ||
-          (value & BindingKind.CatchIdentifier && !parser.options.webcompat))
+          value & BindingKind.CatchPattern)
       ) {
         throw new ParseError(
           tokenStart,

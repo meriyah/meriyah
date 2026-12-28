@@ -5,6 +5,36 @@ import { parseSource } from "../../../src/parser.ts";
 import { fail } from "../../test-utils.ts";
 
 describe("Lexical - Try", () => {
+  // ECMA-262 Catch static semantics: a `var` may reuse the name of a
+  // simple catch parameter; only a destructuring catch parameter
+  // conflicts with `var` declarations in the block.
+  for (const code of [
+    "try {} catch (e) { var e; }",
+    "try {} catch (e) { var e = 1; }",
+    "try {} catch (e) { for (var e;;) {} }",
+    "'use strict'; try {} catch (e) { var e; }",
+    "var e; try {} catch (e) { var e; }",
+    "try {} catch (foo) { try {} catch (_) { var foo; } }",
+  ]) {
+    it(code, () => {
+      t.doesNotThrow(() => {
+        parseSource(code, { lexical: true });
+      });
+    });
+  }
+
+  for (const code of [
+    "try {} catch ({ e }) { var e; }",
+    "try {} catch ([e]) { var e; }",
+    "try {} catch (e) { let e; }",
+    "let e; try {} catch (e) { var e; }",
+  ]) {
+    it(code, () => {
+      t.throws(() => {
+        parseSource(code, { lexical: true });
+      });
+    });
+  }
   for (const declaration of [
     "var e",
     "var f, e",
@@ -90,25 +120,7 @@ describe("Lexical - Try", () => {
       code: "try {} catch (arguments) { }",
       options: { impliedStrict: true, lexical: true },
     },
-    {
-      code: 'try { throw "try"; } catch (x) { for (var x = y; x !== y; x++) {}}',
-      options: { impliedStrict: true, lexical: true },
-    },
     { code: "try {} catch (arguments) { }", options: { impliedStrict: true } },
-    {
-      code: "try {} catch (e) { for (var e in y) {} }",
-      options: { lexical: true },
-    },
-    {
-      code: "try {} catch (e) { for (var e;;) {} }",
-      options: { lexical: true },
-    },
-    { code: "try {} catch (e) { var e = x; }", options: { lexical: true } },
-    { code: "try {} catch(e) { var e; }", options: { lexical: true } },
-    {
-      code: "try { } catch (x) { for (var x of []) {} }",
-      options: { impliedStrict: true, lexical: true },
-    },
     {
       code: "try { } catch (x) { let x; }",
       options: { impliedStrict: true, lexical: true },
@@ -121,21 +133,12 @@ describe("Lexical - Try", () => {
     { code: "try {} catch ([a,a]) { }", options: { lexical: true } },
     { code: "try {} catch ([a] = b) { }", options: { lexical: true } },
     { code: "try {} catch (a) { const a = 1; } ", options: { lexical: true } },
-    {
-      code: "try { } catch (x) { for (var x of []) {} }",
-      options: { lexical: true },
-    },
     { code: "try { } catch (x) { let x; }", options: { lexical: true } },
     {
       code: "try { } catch (e) { async function f(){} async function f(){} }",
       options: { lexical: true },
     },
-    { code: "try {} catch (foo) { var foo; }", options: { lexical: true } },
     { code: "try {} catch (foo) { let foo; }", options: { lexical: true } },
-    {
-      code: "try {} catch (foo) { try {} catch (_) { var foo; } }",
-      options: { lexical: true },
-    },
     { code: "try {} catch ([foo]) { var foo; }", options: { lexical: true } },
     { code: "try {} catch ({ foo }) { var foo; }", options: { lexical: true } },
     {
@@ -151,18 +154,9 @@ describe("Lexical - Try", () => {
       options: { lexical: true },
     },
     {
-      code: "try {} catch (e) { for (var e;;) {} }",
-      options: { lexical: true },
-    },
-    {
-      code: "try {} catch (e) { for (var e in y) {} }",
-      options: { lexical: true },
-    },
-    {
       code: "try { } catch ([x, x]) {}",
       options: { impliedStrict: true, lexical: true },
     },
-    { code: "try {} catch (foo) { var foo; }", options: { lexical: true } },
     { code: "try {} catch (foo) { let foo = 1; }", options: { lexical: true } },
     { code: "try {} catch (foo) { let foo; }", options: { lexical: true } },
     {
@@ -173,26 +167,14 @@ describe("Lexical - Try", () => {
       code: "try { } catch ([x, x]) {}",
       options: { impliedStrict: true, lexical: true },
     },
-    {
-      code: "try { } catch (x) { for (var x of []) {} }",
-      options: { lexical: true },
-    },
     { code: "try { } catch (x) { let x; }", options: { lexical: true } },
     { code: "try {} catch(e) { let e; }", options: { lexical: true } },
-    {
-      code: "try {} catch(e) { for(var e of 0); }",
-      options: { lexical: true },
-    },
     { code: "try {} catch ({a: e, b: e}) {}", options: { lexical: true } },
     { code: "try {} catch ({a: e, b: e}) {}", options: { lexical: true } },
     { code: "try {} catch ({e = 0, a: e}) {}", options: { lexical: true } },
     { code: "try {} catch ({e, e}) {}", options: { lexical: true } },
     {
       code: "function f() { try {} catch (e) { function e(){} } }",
-      options: { lexical: true },
-    },
-    {
-      code: "try {} catch (e) { for (var e of y) {} }",
       options: { lexical: true },
     },
     {
@@ -203,8 +185,6 @@ describe("Lexical - Try", () => {
       code: "try {} catch (e) { const e = x; }",
       options: { webcompat: true, lexical: true },
     },
-    { code: "try {} catch (e) { var e = x; }", options: { lexical: true } },
-    { code: "try {} catch (e) { var e = x; }", options: { lexical: true } },
     {
       code: "let foo; try {} catch (foo) {} let foo;",
       options: { lexical: true },
@@ -220,14 +200,6 @@ describe("Lexical - Try", () => {
     { code: "try {} catch (foo) { let foo; }", options: { lexical: true } },
     { code: "try {} catch (e) { let e = x; }", options: { lexical: true } },
     { code: "try {} catch (e) { const e = x; }", options: { lexical: true } },
-    {
-      code: "try {} catch (e) { for (var e;;) {} }",
-      options: { lexical: true },
-    },
-    {
-      code: "try {} catch (e) { for (var e in y) {} }",
-      options: { lexical: true },
-    },
     {
       code: "try {} catch ({ a: foo, b: { c: [foo] } }) {}",
       options: { lexical: true },
@@ -285,12 +257,10 @@ describe("Lexical - Try", () => {
       code: "try { } finally { function(){} function(){} }",
       options: { lexical: true },
     },
-    { code: "try {} catch (e) { var e = x; }", options: { lexical: true } },
     {
       code: "try { } finally { function *f(){} function *f(){} }",
       options: { lexical: true },
     },
-    { code: "try {} catch (e) { { var e = x; } }", options: { lexical: true } },
     { code: "const a = 1, a = 2", options: { lexical: true } },
     {
       code: "try { } finally { function f(){} function f(){} }",

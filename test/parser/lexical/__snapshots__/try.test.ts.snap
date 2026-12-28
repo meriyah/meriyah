@@ -6,46 +6,10 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch (arguments) { } 1`] = `
     |               ^^^^^^^^^ Unexpected eval or arguments in strict mode"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try { throw "try"; } catch (x) { for (var x = y; x !== y; x++) {}} 1`] = `
-"SyntaxError [1:42-1:43]: Duplicate binding 'x'
-> 1 | try { throw "try"; } catch (x) { for (var x = y; x !== y; x++) {}}
-    |                                           ^ Duplicate binding 'x'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try {} catch (arguments) { } 2`] = `
 "SyntaxError [1:14-1:23]: Unexpected eval or arguments in strict mode
 > 1 | try {} catch (arguments) { }
     |               ^^^^^^^^^ Unexpected eval or arguments in strict mode"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e in y) {} } 1`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e in y) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e;;) {} } 1`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e;;) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { var e = x; } 1`] = `
-"SyntaxError [1:23-1:24]: Duplicate binding 'e'
-> 1 | try {} catch (e) { var e = x; }
-    |                        ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch(e) { var e; } 1`] = `
-"SyntaxError [1:22-1:23]: Duplicate binding 'e'
-> 1 | try {} catch(e) { var e; }
-    |                       ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { for (var x of []) {} } 1`] = `
-"SyntaxError [1:29-1:30]: Duplicate binding 'x'
-> 1 | try { } catch (x) { for (var x of []) {} }
-    |                              ^ Duplicate binding 'x'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { let x; } 1`] = `
@@ -84,12 +48,6 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch (a) { const a = 1; }  1
     |                          ^ 'a' shadowed a catch clause binding"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { for (var x of []) {} } 2`] = `
-"SyntaxError [1:29-1:30]: Duplicate binding 'x'
-> 1 | try { } catch (x) { for (var x of []) {} }
-    |                              ^ Duplicate binding 'x'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { let x; } 2`] = `
 "SyntaxError [1:24-1:25]: 'x' shadowed a catch clause binding
 > 1 | try { } catch (x) { let x; }
@@ -102,22 +60,10 @@ exports[`Lexical - Try Lexical - Try (fail) try { } catch (e) { async function f
     |                                                         ^ Duplicate binding 'f'"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { var foo; } 1`] = `
-"SyntaxError [1:25-1:28]: Duplicate binding 'foo'
-> 1 | try {} catch (foo) { var foo; }
-    |                          ^^^ Duplicate binding 'foo'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { let foo; } 1`] = `
 "SyntaxError [1:25-1:28]: 'foo' shadowed a catch clause binding
 > 1 | try {} catch (foo) { let foo; }
     |                          ^^^ 'foo' shadowed a catch clause binding"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { try {} catch (_) { var foo; } } 1`] = `
-"SyntaxError [1:44-1:47]: Duplicate binding 'foo'
-> 1 | try {} catch (foo) { try {} catch (_) { var foo; } }
-    |                                             ^^^ Duplicate binding 'foo'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) try {} catch ([foo]) { var foo; } 1`] = `
@@ -150,28 +96,10 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { function foo() 
     |                               ^^^ 'foo' shadowed a catch clause binding"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e;;) {} } 2`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e;;) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e in y) {} } 2`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e in y) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try { } catch ([x, x]) {} 1`] = `
 "SyntaxError [1:19-1:20]: Duplicate binding 'x'
 > 1 | try { } catch ([x, x]) {}
     |                    ^ Duplicate binding 'x'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { var foo; } 2`] = `
-"SyntaxError [1:25-1:28]: Duplicate binding 'foo'
-> 1 | try {} catch (foo) { var foo; }
-    |                          ^^^ Duplicate binding 'foo'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) try {} catch (foo) { let foo = 1; } 1`] = `
@@ -198,12 +126,6 @@ exports[`Lexical - Try Lexical - Try (fail) try { } catch ([x, x]) {} 2`] = `
     |                    ^ Duplicate binding 'x'"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { for (var x of []) {} } 3`] = `
-"SyntaxError [1:29-1:30]: Duplicate binding 'x'
-> 1 | try { } catch (x) { for (var x of []) {} }
-    |                              ^ Duplicate binding 'x'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try { } catch (x) { let x; } 3`] = `
 "SyntaxError [1:24-1:25]: 'x' shadowed a catch clause binding
 > 1 | try { } catch (x) { let x; }
@@ -214,12 +136,6 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch(e) { let e; } 1`] = `
 "SyntaxError [1:22-1:23]: 'e' shadowed a catch clause binding
 > 1 | try {} catch(e) { let e; }
     |                       ^ 'e' shadowed a catch clause binding"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch(e) { for(var e of 0); } 1`] = `
-"SyntaxError [1:26-1:27]: Duplicate binding 'e'
-> 1 | try {} catch(e) { for(var e of 0); }
-    |                           ^ Duplicate binding 'e'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) try {} catch ({a: e, b: e}) {} 1`] = `
@@ -252,12 +168,6 @@ exports[`Lexical - Try Lexical - Try (fail) function f() { try {} catch (e) { fu
     |                                            ^ 'e' shadowed a catch clause binding"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e of y) {} } 1`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e of y) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { let e = x; } 1`] = `
 "SyntaxError [1:23-1:24]: 'e' shadowed a catch clause binding
 > 1 | try {} catch (e) { let e = x; }
@@ -268,18 +178,6 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { const e = x; } 1`
 "SyntaxError [1:25-1:26]: 'e' shadowed a catch clause binding
 > 1 | try {} catch (e) { const e = x; }
     |                          ^ 'e' shadowed a catch clause binding"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { var e = x; } 2`] = `
-"SyntaxError [1:23-1:24]: Duplicate binding 'e'
-> 1 | try {} catch (e) { var e = x; }
-    |                        ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { var e = x; } 3`] = `
-"SyntaxError [1:23-1:24]: Duplicate binding 'e'
-> 1 | try {} catch (e) { var e = x; }
-    |                        ^ Duplicate binding 'e'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) let foo; try {} catch (foo) {} let foo; 1`] = `
@@ -316,18 +214,6 @@ exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { const e = x; } 2`
 "SyntaxError [1:25-1:26]: 'e' shadowed a catch clause binding
 > 1 | try {} catch (e) { const e = x; }
     |                          ^ 'e' shadowed a catch clause binding"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e;;) {} } 3`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e;;) {} }
-    |                             ^ Duplicate binding 'e'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { for (var e in y) {} } 3`] = `
-"SyntaxError [1:28-1:29]: Duplicate binding 'e'
-> 1 | try {} catch (e) { for (var e in y) {} }
-    |                             ^ Duplicate binding 'e'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) try {} catch ({ a: foo, b: { c: [foo] } }) {} 2`] = `
@@ -438,22 +324,10 @@ exports[`Lexical - Try Lexical - Try (fail) try { } finally { function(){} funct
     |                           ^ Function declaration must have a name in this context"
 `;
 
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { var e = x; } 4`] = `
-"SyntaxError [1:23-1:24]: Duplicate binding 'e'
-> 1 | try {} catch (e) { var e = x; }
-    |                        ^ Duplicate binding 'e'"
-`;
-
 exports[`Lexical - Try Lexical - Try (fail) try { } finally { function *f(){} function *f(){} } 1`] = `
 "SyntaxError [1:44-1:45]: Duplicate binding 'f'
 > 1 | try { } finally { function *f(){} function *f(){} }
     |                                             ^ Duplicate binding 'f'"
-`;
-
-exports[`Lexical - Try Lexical - Try (fail) try {} catch (e) { { var e = x; } } 1`] = `
-"SyntaxError [1:25-1:26]: Duplicate binding 'e'
-> 1 | try {} catch (e) { { var e = x; } }
-    |                          ^ Duplicate binding 'e'"
 `;
 
 exports[`Lexical - Try Lexical - Try (fail) const a = 1, a = 2 1`] = `
