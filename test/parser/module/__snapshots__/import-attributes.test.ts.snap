@@ -655,3 +655,107 @@ exports[`Import Attributes Import Attributes (pass) export { foo, } from './foo'
   "type": "Program",
 }
 `;
+
+exports[`Import Attributes Expressions - Import Attributes (fail) import x from 'm' with { if: 'a', \\u0069f: 'b' } 1`] = `
+"SyntaxError [1:47-1:48]: Duplicate binding 'if'
+> 1 | import x from 'm' with { if: 'a', \\u0069f: 'b' }
+    |                                                ^ Duplicate binding 'if'"
+`;
+
+exports[`Import Attributes Import Attributes (pass) import x from 'm' with { \\u0069f: 'a' } 1`] = `
+{
+  "body": [
+    {
+      "attributes": [
+        {
+          "key": {
+            "name": "if",
+            "type": "Identifier",
+          },
+          "type": "ImportAttribute",
+          "value": {
+            "type": "Literal",
+            "value": "a",
+          },
+        },
+      ],
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [
+        {
+          "local": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "type": "ImportDefaultSpecifier",
+        },
+      ],
+      "type": "ImportDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Import Attributes Import Attributes (pass) import 'm' with { st\\u0061tic: 'a' } 1`] = `
+{
+  "body": [
+    {
+      "attributes": [
+        {
+          "key": {
+            "name": "static",
+            "type": "Identifier",
+          },
+          "type": "ImportAttribute",
+          "value": {
+            "type": "Literal",
+            "value": "a",
+          },
+        },
+      ],
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "specifiers": [],
+      "type": "ImportDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Import Attributes Import Attributes (pass) export * from 'm' with { \\u0069f: 'a' } 1`] = `
+{
+  "body": [
+    {
+      "attributes": [
+        {
+          "key": {
+            "name": "if",
+            "type": "Identifier",
+          },
+          "type": "ImportAttribute",
+          "value": {
+            "type": "Literal",
+            "value": "a",
+          },
+        },
+      ],
+      "exported": null,
+      "source": {
+        "type": "Literal",
+        "value": "m",
+      },
+      "type": "ExportAllDeclaration",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
