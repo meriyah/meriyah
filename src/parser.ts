@@ -6679,7 +6679,7 @@ function parseIdentifierOrStringLiteral(
 ): ESTree.Identifier | ESTree.StringLiteral {
   if (parser.getToken() === Token.StringLiteral) {
     return parseLiteral<ESTree.StringLiteral>(parser, context);
-  } else if (parser.getToken() & Token.IsIdentifier) {
+  } else if (isModuleExportName(parser.getToken())) {
     return parseIdentifier(parser, context);
   } else {
     parser.reportUnexpectedToken();
@@ -6711,7 +6711,8 @@ function parseModuleExportName(
   }
 }
 
-// ModuleExportName is an IdentifierName, so it can be any keyword, also with an escape, `export { \u0069f } from 'm'`
+// ModuleExportName and the key of an import attribute are an IdentifierName or a string literal,
+// so they can be any keyword, also with an escape, `export { \u0069f } from 'm'`
 function isModuleExportName(token: Token): boolean {
   return (
     (token & Token.IsIdentifier) !== 0 ||

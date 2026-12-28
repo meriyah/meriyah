@@ -151,6 +151,10 @@ describe("Import Attributes", () => {
       code: "export foo, { foo2 } from './foo.json' with { \"type\": 'json' };",
       options: { sourceType: "module" },
     },
+    {
+      code: String.raw`import x from 'm' with { if: 'a', \u0069f: 'b' }`,
+      options: { sourceType: "module" },
+    },
   ]);
 
   pass("Import Attributes (pass)", [
@@ -200,6 +204,18 @@ describe("Import Attributes", () => {
     },
     {
       code: "export { foo, } from './foo' with { type: 'html' };",
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`import x from 'm' with { \u0069f: 'a' }`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`import 'm' with { st\u0061tic: 'a' }`,
+      options: { sourceType: "module" },
+    },
+    {
+      code: String.raw`export * from 'm' with { \u0069f: 'a' }`,
       options: { sourceType: "module" },
     },
   ]);
