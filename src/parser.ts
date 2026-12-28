@@ -7356,9 +7356,13 @@ function parseFunctionExpression(
   // FunctionExpression:
   //      function BindingIdentifier[opt](FormalParameters){ FunctionBody }
 
-  nextToken(parser, context | Context.AllowRegExp);
+  // The name doesn't inherit `yield` and `await` from the enclosing function, `function* f() { (function yi\u0065ld() {}) }`
+  const nameContext =
+    context & ~(Context.InYieldContext | Context.InAwaitContext);
 
-  const isGenerator = optionalBit(parser, context, Token.Multiply);
+  nextToken(parser, nameContext | Context.AllowRegExp);
+
+  const isGenerator = optionalBit(parser, nameContext, Token.Multiply);
   const generatorAndAsyncFlags =
     (isAsync ? Context.InAwaitContext : 0) |
     (isGenerator ? Context.InYieldContext : 0);

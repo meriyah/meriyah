@@ -381,8 +381,8 @@ export function validateFunctionName(
     parser.report(Errors.KeywordNotId);
   }
 
-  // The name of a function expression is scanned in the enclosing context, so an
-  // escaped `yield` or `await` here can still carry the keyword token
+  // The name of a function expression is scanned without `yield` and `await`, so when
+  // they are escaped the token here still carries the keyword
   if (
     context & (Context.InAwaitContext | Context.Module) &&
     (t & ~Token.IsEscaped) === Token.AwaitKeyword

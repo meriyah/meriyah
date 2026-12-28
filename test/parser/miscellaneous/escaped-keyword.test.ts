@@ -159,6 +159,13 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`class A { static { () => aw\u0061it } }`,
     String.raw`function* g() { () => yi\u0065ld }`,
     String.raw`function* g() { a => yi\u0065ld }`,
+    // Neither does the name of a function expression
+    String.raw`async function f() { (function aw\u0061it() {}) }`,
+    String.raw`async function f() { (function* aw\u0061it() {}) }`,
+    String.raw`async () => function aw\u0061it() {}`,
+    String.raw`class A { static { (function aw\u0061it() {}) } }`,
+    String.raw`function* g() { (function yi\u0065ld() {}) }`,
+    String.raw`function* g() { (async function yi\u0065ld() {}) }`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -192,6 +199,9 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`(async function* yi\u0065ld() {})`,
     String.raw`(async function aw\u0061it() {})`,
     String.raw`(async function* aw\u0061it() {})`,
+    String.raw`function* g() { (function* yi\u0065ld() {}) }`,
+    String.raw`async function f() { (async function aw\u0061it() {}) }`,
+    String.raw`async function f() { function aw\u0061it() {} }`,
     {
       code: String.raw`(function aw\u0061it() {})`,
       options: { sourceType: "module" },
