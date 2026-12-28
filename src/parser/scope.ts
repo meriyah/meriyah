@@ -99,8 +99,7 @@ export class Scope {
       // BindingIdentifier. See ECMA-262, Catch static semantics.
       if (
         value &&
-        (value & BindingKind.LexicalBinding ||
-          value & BindingKind.CatchPattern)
+        (value & BindingKind.LexicalBinding || value & BindingKind.CatchPattern)
       ) {
         throw new ParseError(
           tokenStart,
