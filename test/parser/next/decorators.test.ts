@@ -80,6 +80,12 @@ describe("Decorators", () => {
     "(class { @dec accessor x})",
     "(class { @dec accessor x = 1})",
     "(@dec class {})",
+    // The line break ends the field, the decorator belongs to the next member
+    "class A { static\n@dec b }",
+    "class A { get\n@dec b() {} }",
+    "class A { set\n@dec static b }",
+    "class A { static get\n@dec b }",
+    "class A { @a static\n@b c }",
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -105,6 +111,14 @@ describe("Decorators", () => {
     {
       code: "class A { accessor @dec a}",
       options: { sourceType: "module", features: Features.Decorators },
+    },
+    {
+      code: "class A { static @dec a }",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "class A { get @dec a() {} }",
+      options: { features: Features.Decorators },
     },
     {
       code: "class A {  constructor(@foo x) {} }",
@@ -370,6 +384,10 @@ describe("Decorators", () => {
     {
       code: "class A {  @deco #prop; #foo = 2; test() {  this.#foo; }}",
       options: { features: Features.Decorators },
+    },
+    {
+      code: "class A { static\n@dec b }",
+      options: { features: Features.Decorators, ranges: true },
     },
     {
       code: "(class A { @foo get getter(){} })",

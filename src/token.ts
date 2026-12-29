@@ -189,7 +189,7 @@ export const enum Token {
   CarriageReturn    = 130,
   PrivateField      = 131,
   Template          = 132,
-  Decorator         = 133,
+  Decorator         = 133 | IsClassField, // @
   Target            = 134 | IsExpressionStart | IsIdentifier,
   Meta              = 135 | IsExpressionStart | IsIdentifier,
   LineFeed          = 136,

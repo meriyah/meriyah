@@ -12573,7 +12573,8 @@ function parseClassElementList(
           parser.getToken() !== Token.LeftParen &&
           (parser.getToken() & Token.IsAutoSemicolon) !==
             Token.IsAutoSemicolon &&
-          parser.getToken() !== Token.Assign
+          parser.getToken() !== Token.Assign &&
+          parser.getToken() !== Token.Decorator
         ) {
           return parseClassElementList(
             parser,
