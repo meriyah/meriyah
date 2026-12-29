@@ -3262,3 +3262,207 @@ exports[`Public fields Public fields (pass) class C { static x } 1`] = `
   "type": "Program",
 }
 `;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { x = @arguments class {} } 1`] = `
+"SyntaxError [1:15-1:24]: A class field initializer or static block may not contain arguments
+> 1 | class C { x = @arguments class {} }
+    |                ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { x = @arguments.a class {} } 1`] = `
+"SyntaxError [1:15-1:24]: A class field initializer or static block may not contain arguments
+> 1 | class C { x = @arguments.a class {} }
+    |                ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { x = @arguments() class {} } 1`] = `
+"SyntaxError [1:15-1:24]: A class field initializer or static block may not contain arguments
+> 1 | class C { x = @arguments() class {} }
+    |                ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { x = () => @arguments class {} } 1`] = `
+"SyntaxError [1:21-1:30]: A class field initializer or static block may not contain arguments
+> 1 | class C { x = () => @arguments class {} }
+    |                      ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { x = class { @arguments y } } 1`] = `
+"SyntaxError [1:23-1:32]: A class field initializer or static block may not contain arguments
+> 1 | class C { x = class { @arguments y } }
+    |                        ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (fail) class C { static { @arguments class A {} } } 1`] = `
+"SyntaxError [1:20-1:29]: A class field initializer or static block may not contain arguments
+> 1 | class C { static { @arguments class A {} } }
+    |                     ^^^^^^^^^ A class field initializer or static block may not contain arguments"
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (pass) class C { @arguments x } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [
+              {
+                "expression": {
+                  "name": "arguments",
+                  "type": "Identifier",
+                },
+                "type": "Decorator",
+              },
+            ],
+            "key": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (pass) class C { x = @a.arguments class {} } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [],
+            "key": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": {
+              "body": {
+                "body": [],
+                "type": "ClassBody",
+              },
+              "decorators": [
+                {
+                  "expression": {
+                    "computed": false,
+                    "object": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "property": {
+                      "name": "arguments",
+                      "type": "Identifier",
+                    },
+                    "type": "MemberExpression",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "id": null,
+              "superClass": null,
+              "type": "ClassExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Public fields Public fields - \`arguments\` in a decorator (pass) class C { x = function () { @arguments class A {} } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [],
+            "key": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "body": {
+                      "body": [],
+                      "type": "ClassBody",
+                    },
+                    "decorators": [
+                      {
+                        "expression": {
+                          "name": "arguments",
+                          "type": "Identifier",
+                        },
+                        "type": "Decorator",
+                      },
+                    ],
+                    "id": {
+                      "name": "A",
+                      "type": "Identifier",
+                    },
+                    "superClass": null,
+                    "type": "ClassDeclaration",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
