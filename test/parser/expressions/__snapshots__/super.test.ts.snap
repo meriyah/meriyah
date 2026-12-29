@@ -5938,3 +5938,221 @@ exports[`Expressions - Super Expressions - Super (pass) class x extends y { stat
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Super Expressions - Super (fail) class A extends B { @(super()) c } 1`] = `
+"SyntaxError [1:27-1:28]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { @(super()) c }
+    |                            ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super Expressions - Super (fail) class A extends B { @dec(super()) c() {} } 1`] = `
+"SyntaxError [1:30-1:31]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { @dec(super()) c() {} }
+    |                               ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super Expressions - Super (fail) class A extends B { constructor() { super(); } @(super()) c } 1`] = `
+"SyntaxError [1:54-1:55]: Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass
+> 1 | class A extends B { constructor() { super(); } @(super()) c }
+    |                                                       ^ Calls to super must be in the "constructor" method of a class expression or class declaration that has a superclass"
+`;
+
+exports[`Expressions - Super Expressions - Super (pass) class A extends B { constructor() { class C { @(super()) d } } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [],
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "body": {
+                      "body": [
+                        {
+                          "computed": false,
+                          "decorators": [
+                            {
+                              "expression": {
+                                "arguments": [],
+                                "callee": {
+                                  "type": "Super",
+                                },
+                                "optional": false,
+                                "type": "CallExpression",
+                              },
+                              "type": "Decorator",
+                            },
+                          ],
+                          "key": {
+                            "name": "d",
+                            "type": "Identifier",
+                          },
+                          "static": false,
+                          "type": "PropertyDefinition",
+                          "value": null,
+                        },
+                      ],
+                      "type": "ClassBody",
+                    },
+                    "decorators": [],
+                    "id": {
+                      "name": "C",
+                      "type": "Identifier",
+                    },
+                    "superClass": null,
+                    "type": "ClassDeclaration",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "B",
+        "type": "Identifier",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Super Expressions - Super (pass) class A extends B { constructor() { class C { @dec(() => super()) d() {} } } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [],
+            "key": {
+              "name": "constructor",
+              "type": "Identifier",
+            },
+            "kind": "constructor",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "body": {
+                      "body": [
+                        {
+                          "computed": false,
+                          "decorators": [
+                            {
+                              "expression": {
+                                "arguments": [
+                                  {
+                                    "async": false,
+                                    "body": {
+                                      "arguments": [],
+                                      "callee": {
+                                        "type": "Super",
+                                      },
+                                      "optional": false,
+                                      "type": "CallExpression",
+                                    },
+                                    "expression": true,
+                                    "generator": false,
+                                    "params": [],
+                                    "type": "ArrowFunctionExpression",
+                                  },
+                                ],
+                                "callee": {
+                                  "name": "dec",
+                                  "type": "Identifier",
+                                },
+                                "optional": false,
+                                "type": "CallExpression",
+                              },
+                              "type": "Decorator",
+                            },
+                          ],
+                          "key": {
+                            "name": "d",
+                            "type": "Identifier",
+                          },
+                          "kind": "method",
+                          "static": false,
+                          "type": "MethodDefinition",
+                          "value": {
+                            "async": false,
+                            "body": {
+                              "body": [],
+                              "type": "BlockStatement",
+                            },
+                            "generator": false,
+                            "id": null,
+                            "params": [],
+                            "type": "FunctionExpression",
+                          },
+                        },
+                      ],
+                      "type": "ClassBody",
+                    },
+                    "decorators": [],
+                    "id": {
+                      "name": "C",
+                      "type": "Identifier",
+                    },
+                    "superClass": null,
+                    "type": "ClassDeclaration",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": {
+        "name": "B",
+        "type": "Identifier",
+      },
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

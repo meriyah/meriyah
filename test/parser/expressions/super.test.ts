@@ -1,5 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -642,6 +643,19 @@ describe("Expressions - Super", () => {
     "super",
     "super[]",
     "super()",
+    // The decorator of a class member runs outside of the class
+    {
+      code: "class A extends B { @(super()) c }",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "class A extends B { @dec(super()) c() {} }",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "class A extends B { constructor() { super(); } @(super()) c }",
+      options: { features: Features.Decorators },
+    },
   ]);
 
   pass("Expressions - Super (pass)", [
@@ -730,6 +744,14 @@ describe("Expressions - Super", () => {
     {
       code: "class x extends y { static properties = { ...super.constructor.properties }; }",
       options: { webcompat: true, ranges: true },
+    },
+    {
+      code: "class A extends B { constructor() { class C { @(super()) d } } }",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "class A extends B { constructor() { class C { @dec(() => super()) d() {} } } }",
+      options: { features: Features.Decorators },
     },
   ]);
 });
