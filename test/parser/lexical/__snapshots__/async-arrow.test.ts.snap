@@ -217,9 +217,9 @@ exports[`Lexical - Arrows Lexical - Arrows (fail) async ({x: y, "x": x = y}) => 
 `;
 
 exports[`Lexical - Arrows Lexical - Arrows (fail) async ({3: x, 4: x}) => a 1`] = `
-"SyntaxError [1:18-1:19]: Duplicate binding 'x'
+"SyntaxError [1:17-1:18]: Duplicate binding 'x'
 > 1 | async ({3: x, 4: x}) => a
-    |                   ^ Duplicate binding 'x'"
+    |                  ^ Duplicate binding 'x'"
 `;
 
 exports[`Lexical - Arrows Lexical - Arrows (fail) async ({x: x, x: x}) => a 1`] = `
