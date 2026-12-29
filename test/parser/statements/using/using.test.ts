@@ -440,3 +440,8 @@ fail("Statements - invalid using arrow expressions", [
   "using\n=> 0",
   { code: "await using\n=> 0", options: moduleOptions },
 ]);
+
+fail("Statements - await using errors", [
+  { code: "await /*\n*/ using resource = acquire();", options: moduleOptions },
+  { code: "await using ** 2;", options: moduleOptions },
+]);
