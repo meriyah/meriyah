@@ -145,6 +145,13 @@ describe("Decorators", () => {
       code: "class A { @abc constructor(){} }",
       options: { sourceType: "module", features: Features.Decorators },
     },
+    // With decorators disabled, the error is at the @ itself.
+    "if (ok) @dec class A {}",
+    "const A = @dec class {};",
+    {
+      code: "export @dec class A {}",
+      options: { sourceType: "module" },
+    },
     {
       code: "export default @decorator class Foo {}",
       options: { sourceType: "module" },
@@ -198,6 +205,10 @@ describe("Decorators", () => {
     {
       code: "class A { @foo && bar; method() {}  }",
       options: { features: Features.Decorators },
+    },
+    {
+      code: '@dec\nimport "mod";',
+      options: { features: Features.Decorators, sourceType: "module" },
     },
     {
       code: "@bar export const foo = 1;",
