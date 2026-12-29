@@ -5,6 +5,10 @@ describe("Numeric separators", () => {
   fail("Numeric separators (fail)", [
     "0_",
     "1_0_0_0_",
+    "1_",
+    "1.5_",
+    "1e5_",
+    "1_;",
     "09_0;",
     "1e_1",
     "1e+_1",
