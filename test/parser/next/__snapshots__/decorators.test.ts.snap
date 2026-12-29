@@ -6571,3 +6571,27 @@ exports[`Decorators Decorators (pass) class A { static
   "type": "Program",
 }
 `;
+
+exports[`Decorators Decorators (fail) if (1) @dec class A {} 1`] = `
+"SyntaxError [1:7-1:8]: Class declaration can't appear in single-statement context
+> 1 | if (1) @dec class A {}
+    |        ^ Class declaration can't appear in single-statement context"
+`;
+
+exports[`Decorators Decorators (fail) if (1); else @dec class {} 1`] = `
+"SyntaxError [1:13-1:14]: Class declaration can't appear in single-statement context
+> 1 | if (1); else @dec class {}
+    |              ^ Class declaration can't appear in single-statement context"
+`;
+
+exports[`Decorators Decorators (fail) for (;;) @dec class A {} 1`] = `
+"SyntaxError [1:9-1:10]: Class declaration can't appear in single-statement context
+> 1 | for (;;) @dec class A {}
+    |          ^ Class declaration can't appear in single-statement context"
+`;
+
+exports[`Decorators Decorators (fail) label: @dec class A {} 1`] = `
+"SyntaxError [1:7-1:8]: Class declaration can't appear in single-statement context
+> 1 | label: @dec class A {}
+    |        ^ Class declaration can't appear in single-statement context"
+`;
