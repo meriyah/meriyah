@@ -620,6 +620,8 @@ export function scanSingleToken(
 
           return Token.QuestionMark;
         }
+
+        // No default
       }
     } else {
       if ((char ^ Chars.LineSeparator) <= 1) {
