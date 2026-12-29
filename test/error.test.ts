@@ -59,6 +59,51 @@ describe("ParseError", () => {
     }
   });
 
+  const imports = { sourceType: "module", next: true, lexical: true } as const;
+  const jsx = { jsx: true };
+  for (const [options, source, description, range] of [
+    // The local name is `source` in a default import and `from` in the source phase import below.
+    [
+      imports,
+      'let source; import source from "m";',
+      "Duplicate binding 'source'",
+      [19, 25],
+    ],
+    [
+      imports,
+      'let source; import source, { x } from "m";',
+      "Duplicate binding 'source'",
+      [19, 25],
+    ],
+    [
+      imports,
+      'let from; import source from from "m";',
+      "Duplicate binding 'from'",
+      [24, 28],
+    ],
+    [
+      imports,
+      "import source from 0;",
+      "Import source must be string",
+      [19, 20],
+    ],
+    [jsx, "<>text</div>", "Expected '>'", [8, 11]],
+    [jsx, "<input value={name disabled />", "Expected '}'", [19, 27]],
+    [jsx, "<div>{name;}</div>", "Expected '}'", [10, 11]],
+    [jsx, "<div>{...items;}</div>", "Expected '}'", [14, 15]],
+  ] as const) {
+    test(`reports ${description} at the unexpected token in ${source}`, () => {
+      let error: unknown;
+      try {
+        parse(source, options);
+      } catch (caught) {
+        error = caught;
+      }
+      expect(isParseError(error)).toBe(true);
+      expect(error).toMatchObject({ description, range });
+    });
+  }
+
   test("`range` and `loc` are the same position", () => {
     for (const [source, range, start, end] of [
       // Identifier escape
