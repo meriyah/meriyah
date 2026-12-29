@@ -15621,3 +15621,318 @@ exports[`Expressions - Class Expressions - Class (pass) class a extends b { cons
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Class Expressions - Class (pass) (class { @dec("constructor") #a() {} }) 1`] = `
+{
+  "body": [
+    {
+      "end": 39,
+      "expression": {
+        "body": {
+          "body": [
+            {
+              "computed": false,
+              "decorators": [
+                {
+                  "end": 28,
+                  "expression": {
+                    "arguments": [
+                      {
+                        "end": 27,
+                        "range": [
+                          14,
+                          27,
+                        ],
+                        "start": 14,
+                        "type": "Literal",
+                        "value": "constructor",
+                      },
+                    ],
+                    "callee": {
+                      "end": 13,
+                      "name": "dec",
+                      "range": [
+                        10,
+                        13,
+                      ],
+                      "start": 10,
+                      "type": "Identifier",
+                    },
+                    "end": 28,
+                    "optional": false,
+                    "range": [
+                      10,
+                      28,
+                    ],
+                    "start": 10,
+                    "type": "CallExpression",
+                  },
+                  "range": [
+                    9,
+                    28,
+                  ],
+                  "start": 9,
+                  "type": "Decorator",
+                },
+              ],
+              "end": 36,
+              "key": {
+                "end": 31,
+                "name": "a",
+                "range": [
+                  29,
+                  31,
+                ],
+                "start": 29,
+                "type": "PrivateIdentifier",
+              },
+              "kind": "method",
+              "range": [
+                9,
+                36,
+              ],
+              "start": 9,
+              "static": false,
+              "type": "MethodDefinition",
+              "value": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "end": 36,
+                  "range": [
+                    34,
+                    36,
+                  ],
+                  "start": 34,
+                  "type": "BlockStatement",
+                },
+                "end": 36,
+                "generator": false,
+                "id": null,
+                "params": [],
+                "range": [
+                  31,
+                  36,
+                ],
+                "start": 31,
+                "type": "FunctionExpression",
+              },
+            },
+          ],
+          "end": 38,
+          "range": [
+            7,
+            38,
+          ],
+          "start": 7,
+          "type": "ClassBody",
+        },
+        "decorators": [],
+        "end": 38,
+        "id": null,
+        "range": [
+          1,
+          38,
+        ],
+        "start": 1,
+        "superClass": null,
+        "type": "ClassExpression",
+      },
+      "range": [
+        0,
+        39,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 39,
+  "range": [
+    0,
+    39,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class Expressions - Class (pass) (class { @dec("constructor") [a]() {} }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "body": {
+          "body": [
+            {
+              "computed": true,
+              "decorators": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "type": "Literal",
+                        "value": "constructor",
+                      },
+                    ],
+                    "callee": {
+                      "name": "dec",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "key": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "kind": "method",
+              "static": false,
+              "type": "MethodDefinition",
+              "value": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "generator": false,
+                "id": null,
+                "params": [],
+                "type": "FunctionExpression",
+              },
+            },
+          ],
+          "type": "ClassBody",
+        },
+        "decorators": [],
+        "id": null,
+        "superClass": null,
+        "type": "ClassExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class Expressions - Class (pass) (class { @dec("constructor") *a() {} }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "body": {
+          "body": [
+            {
+              "computed": false,
+              "decorators": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "type": "Literal",
+                        "value": "constructor",
+                      },
+                    ],
+                    "callee": {
+                      "name": "dec",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "type": "CallExpression",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "key": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "kind": "method",
+              "static": false,
+              "type": "MethodDefinition",
+              "value": {
+                "async": false,
+                "body": {
+                  "body": [],
+                  "type": "BlockStatement",
+                },
+                "generator": true,
+                "id": null,
+                "params": [],
+                "type": "FunctionExpression",
+              },
+            },
+          ],
+          "type": "ClassBody",
+        },
+        "decorators": [],
+        "id": null,
+        "superClass": null,
+        "type": "ClassExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Class Expressions - Class (pass) (class { @a.constructor [b] = 1 }) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "body": {
+          "body": [
+            {
+              "computed": true,
+              "decorators": [
+                {
+                  "expression": {
+                    "computed": false,
+                    "object": {
+                      "name": "a",
+                      "type": "Identifier",
+                    },
+                    "optional": false,
+                    "property": {
+                      "name": "constructor",
+                      "type": "Identifier",
+                    },
+                    "type": "MemberExpression",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "key": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "static": false,
+              "type": "PropertyDefinition",
+              "value": {
+                "type": "Literal",
+                "value": 1,
+              },
+            },
+          ],
+          "type": "ClassBody",
+        },
+        "decorators": [],
+        "id": null,
+        "superClass": null,
+        "type": "ClassExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

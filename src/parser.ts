@@ -12480,7 +12480,12 @@ function parseClassBody(
     // Evaluated outside of the class like a computed key, so `super()` belongs to the enclosing constructor
     const decorators = parseDecorators(parser, inheritedContext, privateScope);
 
-    if (decorators.length > 0 && parser.tokenValue === "constructor") {
+    // Only a name or a string sets `tokenValue`, before `[`, `*` or `#` it still belongs to the decorator
+    if (
+      decorators.length > 0 &&
+      parser.getToken() & (Token.IsIdentifier | Token.IsStringOrNumber) &&
+      parser.tokenValue === "constructor"
+    ) {
       parser.report(Errors.GeneratorConstructor);
     }
 
