@@ -159,6 +159,15 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`class A { static { () => aw\u0061it } }`,
     String.raw`function* g() { () => yi\u0065ld }`,
     String.raw`function* g() { a => yi\u0065ld }`,
+    // The token after a function belongs to the code around it
+    String.raw`async function f() {} aw\u0061it`,
+    String.raw`function* g() {} yi\u0065ld`,
+    "x = async function () {}\naw\\u0061it",
+    "async () => {}\naw\\u0061it",
+    "async () => a\naw\\u0061it",
+    "async a => b\naw\\u0061it",
+    "async (a, b) => c\naw\\u0061it",
+    "async => a\naw\\u0061it",
     // Neither does the name of a function expression
     String.raw`async function f() { (function aw\u0061it() {}) }`,
     String.raw`async function f() { (function* aw\u0061it() {}) }`,
@@ -323,6 +332,17 @@ describe("Miscellaneous - Escaped keywords", () => {
     { code: String.raw`impleme\u{006E}ts`, options: { impliedStrict: true } },
     { code: String.raw`impleme\u{006E}ts`, options: { sourceType: "module" } },
     String.raw`'use strict'; impleme\u{006E}ts`,
+    // The token after a directive without a semicolon is in strict mode code
+    "'use strict'\nimpl\\u0065ments",
+    "'use strict'\nst\\u0061tic = 1",
+    "'use strict'\nyi\\u0065ld",
+    "function f() { 'use strict'\nimpl\\u0065ments }",
+    // The token after a function belongs to the code around it
+    String.raw`async function f() { function g() {} aw\u0061it }`,
+    String.raw`function* f() { function g() {} yi\u0065ld }`,
+    "function* f() { () => {}\nyi\\u0065ld }",
+    "function* f() { async () => a\nyi\\u0065ld }",
+    "function* f() { x = function () {}\nyi\\u0065ld }",
     String.raw`[th\u{69}s] = []`,
     String.raw`th\u{69}s`,
     String.raw`[f\u0061lse] = []`,

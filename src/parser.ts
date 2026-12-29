@@ -29,6 +29,7 @@ import { Errors, ParseError } from "./errors.ts";
 import type * as ESTree from "./estree.ts";
 import { Features } from "./features.ts";
 import { isIdentifierPart } from "./lexer/charClassifier.ts";
+import { rescanEscapedWord } from "./lexer/identifier.ts";
 import { nextToken, skipHashBang } from "./lexer/index.ts";
 import {
   nextJSXToken,
@@ -128,6 +129,7 @@ function parseStatementList(
     const expr = parseLiteral<ESTree.StringLiteral>(parser, context);
     if (isValidStrictMode(parser, index, tokenIndex, tokenValue)) {
       context |= Context.Strict;
+      rescanEscapedWord(parser, context);
 
       if (parser.flags & Flags.Octal) {
         throw new ParseError(
@@ -1082,7 +1084,7 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
       }
       expr = parseArrowFromIdentifier(
         parser,
-        context | Context.InAwaitContext,
+        context,
         privateScope,
         parser.tokenValue,
         expr,
@@ -5423,6 +5425,7 @@ function parseFunctionBody(
       const expr = parseLiteral<ESTree.StringLiteral>(parser, context);
       if (isValidStrictMode(parser, index, tokenIndex, tokenValue)) {
         context |= Context.Strict;
+        rescanEscapedWord(parser, context);
         // TC39 deemed "use strict" directives to be an error when occurring
         // in the body of a function with non-simple parameter list, on
         // 29/7/2015. https://goo.gl/ueA7Ln
@@ -7259,6 +7262,8 @@ function parseFunctionDeclaration(
   //   async function * BindingIdentifier ( FormalParameters ) { FunctionBody }
   //   async function * ( FormalParameters ) { FunctionBody }
 
+  const enclosingContext = context;
+
   nextToken(parser, context | Context.AllowRegExp);
 
   const isGenerator = allowGen
@@ -7360,6 +7365,8 @@ function parseFunctionDeclaration(
     Origin.Declaration,
   );
 
+  rescanEscapedWord(parser, enclosingContext);
+
   return parser.finishNode<ESTree.FunctionDeclaration>(
     {
       type: "FunctionDeclaration",
@@ -7393,6 +7400,8 @@ function parseFunctionExpression(
   //
   // FunctionExpression:
   //      function BindingIdentifier[opt](FormalParameters){ FunctionBody }
+
+  const enclosingContext = context;
 
   // The name doesn't inherit `yield` and `await` from the enclosing function, `function* f() { (function yi\u0065ld() {}) }`
   const nameContext =
@@ -7466,6 +7475,8 @@ function parseFunctionExpression(
     funcNameToken,
     scope,
   );
+
+  rescanEscapedWord(parser, enclosingContext);
 
   parser.assignable = AssignmentTargetKind.Invalid;
   return parser.finishNode<ESTree.FunctionExpression>(
@@ -10880,6 +10891,8 @@ function parseArrowFunctionExpression(
 
   if (parser.flags & Flags.NewLine) parser.report(Errors.InvalidLineBreak);
 
+  const enclosingContext = context;
+
   // An arrow body is a function body: top-level `await` (`Context.InGlobal`) does not reach into it
   const modifierFlags =
     Context.InYieldContext |
@@ -11033,6 +11046,8 @@ function parseArrowFunctionExpression(
       parser.report(Errors.InvalidArrowPostfix);
     }
   }
+
+  rescanEscapedWord(parser, enclosingContext);
 
   parser.assignable = AssignmentTargetKind.Invalid;
 
@@ -11550,7 +11565,7 @@ function parseAsyncArrowAfterIdent(
 
   return parseArrowFromIdentifier(
     parser,
-    (context & ~Context.InStaticBlock) | Context.InAwaitContext,
+    context,
     privateScope,
     parser.tokenValue,
     parseIdentifier(parser, context),
@@ -11929,7 +11944,7 @@ function parseAsyncArrowOrCallExpression(
 
     return parseParenthesizedArrow(
       parser,
-      arrowContext | Context.InAwaitContext,
+      arrowContext,
       scope,
       privateScope,
       params,
