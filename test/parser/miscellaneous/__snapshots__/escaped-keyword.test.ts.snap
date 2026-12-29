@@ -1331,3 +1331,15 @@ exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (f
 > 1 | async function f() { function aw\\u0061it() {} }
     |                               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { class A { [aw\\u0061it] = 1 } } 1`] = `
+"SyntaxError [1:32-1:42]: Unexpected token: 'escaped keyword'
+> 1 | async function f() { class A { [aw\\u0061it] = 1 } }
+    |                                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) class A { a = aw\\u0061it } 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | class A { a = aw\\u0061it }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
