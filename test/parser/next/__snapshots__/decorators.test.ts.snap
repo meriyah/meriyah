@@ -36,6 +36,24 @@ exports[`Decorators Decorators (fail) class A { @abc constructor(){} } 1`] = `
     |                ^^^^^^^^^^^ Decorators can't be used with a constructor"
 `;
 
+exports[`Decorators Decorators (fail) if (ok) @dec class A {} 1`] = `
+"SyntaxError [1:8-1:9]: Unexpected token: '@'
+> 1 | if (ok) @dec class A {}
+    |         ^ Unexpected token: '@'"
+`;
+
+exports[`Decorators Decorators (fail) const A = @dec class {}; 1`] = `
+"SyntaxError [1:10-1:11]: Unexpected token: '@'
+> 1 | const A = @dec class {};
+    |           ^ Unexpected token: '@'"
+`;
+
+exports[`Decorators Decorators (fail) export @dec class A {} 1`] = `
+"SyntaxError [1:7-1:8]: Unexpected token: '@'
+> 1 | export @dec class A {}
+    |        ^ Unexpected token: '@'"
+`;
+
 exports[`Decorators Decorators (fail) export default @decorator class Foo {} 1`] = `
 "SyntaxError [1:15-1:16]: Unexpected token: '@'
 > 1 | export default @decorator class Foo {}
@@ -128,6 +146,14 @@ exports[`Decorators Decorators (fail) class A { @foo && bar; method() {}  } 1`] 
 "SyntaxError [1:15-1:17]: Unexpected token: '&&'
 > 1 | class A { @foo && bar; method() {}  }
     |                ^^ Unexpected token: '&&'"
+`;
+
+exports[`Decorators Decorators (fail) @dec
+import "mod"; 1`] = `
+"SyntaxError [2:0-2:6]: Leading decorators must be attached to a class declaration
+  1 | @dec
+> 2 | import "mod";
+    | ^^^^^^ Leading decorators must be attached to a class declaration"
 `;
 
 exports[`Decorators Decorators (fail) @bar export const foo = 1; 1`] = `
