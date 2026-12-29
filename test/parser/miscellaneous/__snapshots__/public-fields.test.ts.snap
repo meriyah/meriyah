@@ -229,9 +229,9 @@ exports[`Public fields Public fields (fail) class C { static 'prototype'
 `;
 
 exports[`Public fields Public fields (fail) class A { "x" = arguments; } 1`] = `
-"SyntaxError [1:16-1:25]: Unexpected eval or arguments in strict mode
+"SyntaxError [1:16-1:25]: A class field initializer or static block may not contain arguments
 > 1 | class A { "x" = arguments; }
-    |                 ^^^^^^^^^ Unexpected eval or arguments in strict mode"
+    |                 ^^^^^^^^^ A class field initializer or static block may not contain arguments"
 `;
 
 exports[`Public fields Public fields (fail) class A { "x" = super(); } 1`] = `
@@ -253,9 +253,9 @@ exports[`Public fields Public fields (fail) class A { static "x" = super(); } 1`
 `;
 
 exports[`Public fields Public fields (fail) class A { static "x" = arguments; } 1`] = `
-"SyntaxError [1:23-1:32]: Unexpected eval or arguments in strict mode
+"SyntaxError [1:23-1:32]: A class field initializer or static block may not contain arguments
 > 1 | class A { static "x" = arguments; }
-    |                        ^^^^^^^^^ Unexpected eval or arguments in strict mode"
+    |                        ^^^^^^^^^ A class field initializer or static block may not contain arguments"
 `;
 
 exports[`Public fields Public fields (fail) var C = class { x = () => arguments); } 1`] = `
@@ -271,9 +271,9 @@ exports[`Public fields Public fields (fail) var C = class { x = () => eval); } 1
 `;
 
 exports[`Public fields Public fields (fail) class A { static "x" = arguments; } 2`] = `
-"SyntaxError [1:23-1:32]: Unexpected eval or arguments in strict mode
+"SyntaxError [1:23-1:32]: A class field initializer or static block may not contain arguments
 > 1 | class A { static "x" = arguments; }
-    |                        ^^^^^^^^^ Unexpected eval or arguments in strict mode"
+    |                        ^^^^^^^^^ A class field initializer or static block may not contain arguments"
 `;
 
 exports[`Public fields Public fields (fail) class C { #m = function() { return "bar"; }; Child = class extends C { access() { return super.#m; } method() { return super.#m(); } } } 1`] = `
