@@ -43,8 +43,7 @@ export function scanNumber(
         char = advanceChar(parser); // skips 'X', 'x'
         while (CharTypes[char] & (CharFlags.Hex | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator)
-              parser.report(Errors.ContinuousNumericSeparator);
+            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -55,22 +54,15 @@ export function scanNumber(
           char = advanceChar(parser);
         }
 
-        if (digits === 0 || !allowSeparator) {
-          parser.report(
-            digits === 0
-              ? Errors.MissingHexDigits
-              : Errors.TrailingNumericSeparator,
-          );
-        }
+        if (digits === 0) parser.report(Errors.MissingHexDigits);
+        if (!allowSeparator) throw trailingSeparatorError(parser);
         // Octal
       } else if ((char | 32) === Chars.LowerO) {
         kind = NumberKind.Octal | NumberKind.ValidBigIntKind;
         char = advanceChar(parser); // skips 'X', 'x'
         while (CharTypes[char] & (CharFlags.Octal | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) {
-              parser.report(Errors.ContinuousNumericSeparator);
-            }
+            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -80,19 +72,14 @@ export function scanNumber(
           digits++;
           char = advanceChar(parser);
         }
-        if (digits === 0 || !allowSeparator) {
-          parser.report(
-            digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator,
-          );
-        }
+        if (digits === 0) parser.report(Errors.Unexpected);
+        if (!allowSeparator) throw trailingSeparatorError(parser);
       } else if ((char | 32) === Chars.LowerB) {
         kind = NumberKind.Binary | NumberKind.ValidBigIntKind;
         char = advanceChar(parser); // skips 'B', 'b'
         while (CharTypes[char] & (CharFlags.Binary | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) {
-              parser.report(Errors.ContinuousNumericSeparator);
-            }
+            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -102,11 +89,8 @@ export function scanNumber(
           digits++;
           char = advanceChar(parser);
         }
-        if (digits === 0 || !allowSeparator) {
-          parser.report(
-            digits === 0 ? Errors.Unexpected : Errors.TrailingNumericSeparator,
-          );
-        }
+        if (digits === 0) parser.report(Errors.Unexpected);
+        if (!allowSeparator) throw trailingSeparatorError(parser);
       } else if (CharTypes[char] & CharFlags.Octal) {
         // Octal integer literals are not permitted in strict mode code
         if (context & Context.Strict) parser.report(Errors.StrictOctalEscape);
@@ -143,15 +127,7 @@ export function scanNumber(
               char === Chars.Underscore ||
               kind & NumberKind.NonOctalDecimal
             ) {
-              throw new ParseError(
-                parser.currentLocation,
-                {
-                  index: parser.index + 1,
-                  line: parser.line,
-                  column: parser.column + 1,
-                },
-                Errors.ContinuousNumericSeparator,
-              );
+              throw separatorErrorAtCurrentChar(parser);
             }
             allowSeparator = 1;
             continue;
@@ -162,17 +138,7 @@ export function scanNumber(
           --digit;
         }
 
-        if (allowSeparator) {
-          throw new ParseError(
-            {
-              index: parser.index - 1,
-              line: parser.line,
-              column: parser.column - 1,
-            },
-            parser.currentLocation,
-            Errors.TrailingNumericSeparator,
-          );
-        }
+        if (allowSeparator) throw trailingSeparatorError(parser);
 
         if (digit >= 0 && !isIdentifierStart(char) && char !== Chars.Period) {
           // Most numbers are pure decimal integers without fractional component
@@ -300,17 +266,7 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
     if (char === Chars.Underscore) {
       const { index } = parser;
       char = advanceChar(parser);
-      if (char === Chars.Underscore) {
-        throw new ParseError(
-          parser.currentLocation,
-          {
-            index: parser.index + 1,
-            line: parser.line,
-            column: parser.column + 1,
-          },
-          Errors.ContinuousNumericSeparator,
-        );
-      }
+      if (char === Chars.Underscore) throw separatorErrorAtCurrentChar(parser);
       allowSeparator = 1;
       ret += parser.source.substring(start, index);
       start = parser.index;
@@ -320,13 +276,29 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
     char = advanceChar(parser);
   }
 
-  if (allowSeparator) {
-    throw new ParseError(
-      { index: parser.index - 1, line: parser.line, column: parser.column - 1 },
-      parser.currentLocation,
-      Errors.TrailingNumericSeparator,
-    );
-  }
+  if (allowSeparator) throw trailingSeparatorError(parser);
 
   return ret + parser.source.substring(start, parser.index);
+}
+
+/**
+ * A `_` that can't be a separator, reported at the current character, the second `_` in `1__0` or `0x1__0`
+ */
+function separatorErrorAtCurrentChar(parser: Parser): ParseError {
+  return new ParseError(
+    parser.currentLocation,
+    { index: parser.index + 1, line: parser.line, column: parser.column + 1 },
+    Errors.ContinuousNumericSeparator,
+  );
+}
+
+/**
+ * A `_` at the end of a numeric literal, reported at the `_` before the current character, `1_` or `0x1_`
+ */
+function trailingSeparatorError(parser: Parser): ParseError {
+  return new ParseError(
+    { index: parser.index - 1, line: parser.line, column: parser.column - 1 },
+    parser.currentLocation,
+    Errors.TrailingNumericSeparator,
+  );
 }
