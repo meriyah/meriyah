@@ -94,6 +94,21 @@ pass("Import Phase contextual identifiers with next disabled", [
   { code: "import.meta.url", options: disableBoth },
 ]);
 
+fail("Import Phase duplicate bindings", [
+  {
+    code: 'let source; import source from "m";',
+    options: { ...enableImportSource, lexical: true },
+  },
+  {
+    code: 'let source; import source, { x } from "m";',
+    options: { ...enableImportSource, lexical: true },
+  },
+  {
+    code: 'let from; import source from from "m";',
+    options: { ...enableImportSource, lexical: true },
+  },
+]);
+
 fail("Import Phase invalid forms", [
   { code: 'import defer * as let from "m";', options: enableImportDefer },
   { code: 'import defer * as yield from "m";', options: enableImportDefer },
@@ -105,6 +120,7 @@ fail("Import Phase invalid forms", [
   { code: 'import source {a} from "m";', options: enableImportSource },
   { code: 'import defer "m";', options: enableImportDefer },
   { code: 'import source "m";', options: enableImportSource },
+  { code: "import source from 0;", options: enableImportSource },
   {
     code: String.raw`import d\u0065fer * as ns from "m";`,
     options: enableImportDefer,

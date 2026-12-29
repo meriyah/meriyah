@@ -1095,6 +1095,24 @@ exports[`Import Phase contextual identifiers with next disabled import.meta.url 
 }
 `;
 
+exports[`Import Phase duplicate bindings let source; import source from "m"; 1`] = `
+"SyntaxError [1:19-1:25]: Duplicate binding 'source'
+> 1 | let source; import source from "m";
+    |                    ^^^^^^ Duplicate binding 'source'"
+`;
+
+exports[`Import Phase duplicate bindings let source; import source, { x } from "m"; 1`] = `
+"SyntaxError [1:19-1:25]: Duplicate binding 'source'
+> 1 | let source; import source, { x } from "m";
+    |                    ^^^^^^ Duplicate binding 'source'"
+`;
+
+exports[`Import Phase duplicate bindings let from; import source from from "m"; 1`] = `
+"SyntaxError [1:24-1:28]: Duplicate binding 'from'
+> 1 | let from; import source from from "m";
+    |                         ^^^^ Duplicate binding 'from'"
+`;
+
 exports[`Import Phase invalid forms import defer * as let from "m"; 1`] = `
 "SyntaxError [1:18-1:21]: Unexpected strict mode reserved word
 > 1 | import defer * as let from "m";
@@ -1153,6 +1171,12 @@ exports[`Import Phase invalid forms import source "m"; 1`] = `
 "SyntaxError [1:14-1:17]: 'import source' must be followed by a default import
 > 1 | import source "m";
     |               ^^^ 'import source' must be followed by a default import"
+`;
+
+exports[`Import Phase invalid forms import source from 0; 1`] = `
+"SyntaxError [1:19-1:20]: Import source must be string
+> 1 | import source from 0;
+    |                    ^ Import source must be string"
 `;
 
 exports[`Import Phase invalid forms import d\\u0065fer * as ns from "m"; 1`] = `

@@ -186,6 +186,12 @@ exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <p></> 1`] = `
     |      ^ Unexpected token: '>'"
 `;
 
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <>text</div> 1`] = `
+"SyntaxError [1:8-1:11]: Expected '>'
+> 1 | <>text</div>
+    |         ^^^ Expected '>'"
+`;
+
 exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <p><q></p> 1`] = `
 "SyntaxError [1:10-1:10]: Expected corresponding JSX closing tag for p
 > 1 | <p><q></p>
@@ -226,6 +232,24 @@ exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <div id={}></div> 1`] = 
 "SyntaxError [1:9-1:10]: JSX attributes must only be assigned a non-empty 'expression'
 > 1 | <div id={}></div>
     |          ^ JSX attributes must only be assigned a non-empty 'expression'"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <input value={name disabled /> 1`] = `
+"SyntaxError [1:19-1:27]: Expected '}'
+> 1 | <input value={name disabled />
+    |                    ^^^^^^^^ Expected '}'"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <div>{name;}</div> 1`] = `
+"SyntaxError [1:10-1:11]: Expected '}'
+> 1 | <div>{name;}</div>
+    |           ^ Expected '}'"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <div>{...items;}</div> 1`] = `
+"SyntaxError [1:14-1:15]: Expected '}'
+> 1 | <div>{...items;}</div>
+    |               ^ Expected '}'"
 `;
 
 exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <div>one</div><div>two</div> 1`] = `
