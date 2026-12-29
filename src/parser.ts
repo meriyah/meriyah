@@ -6464,17 +6464,10 @@ function parseImportCallOrMetaExpression(
 
   expr = parseImportExpression(parser, context, privateScope, inGroup, start);
 
+  // The caller parses what follows, so that it can tell `import(a)` from `import(a).b`
   parser.assignable = AssignmentTargetKind.Invalid;
 
-  return parseMemberOrUpdateExpression(
-    parser,
-    context,
-    privateScope,
-    expr,
-    inGroup,
-    0,
-    start,
-  );
+  return expr;
 }
 
 /**
