@@ -91,6 +91,16 @@ describe("ImportCall", () => {
     'import("") >>>= 2',
     'import("") **= 2',
     "new import(x);",
+    // A member of an import call can be assigned to, but it is not a binding
+    "(import(x).y) => {}",
+    "(import(x)[y], z) => {}",
+    "([import(x).y]) => {}",
+    "({ z: import(x).y = 1 }) => {}",
+    "(...import(x).y) => {}",
+    "async (import(x).y, z) => {}",
+    "let [import(x).y] = z",
+    "function f({ z: import(x).y }) {}",
+    "class A extends import(x).y++ {}",
   ]);
 
   for (const text of [
@@ -161,6 +171,11 @@ describe("ImportCall", () => {
     "import(b) instanceof Promise;",
     "import(b).then(f) || x;",
     "import(b).x = 1;",
+    "[import(x).y] = z",
+    "({ z: import(x)[y] = 1 } = {})",
+    "for (import(x).y of z);",
+    "async (import(x).y, z)",
+    "class A extends import(x).y {}",
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {

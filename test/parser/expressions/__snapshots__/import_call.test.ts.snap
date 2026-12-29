@@ -716,3 +716,57 @@ exports[`ImportCall ImportCall (pass) function loadImport(file) { import(file).t
   "type": "Program",
 }
 `;
+
+exports[`ImportCall Import call (fail) (import(x).y) => {} 1`] = `
+"SyntaxError [1:14-1:16]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (import(x).y) => {}
+    |               ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`ImportCall Import call (fail) (import(x)[y], z) => {} 1`] = `
+"SyntaxError [1:18-1:20]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (import(x)[y], z) => {}
+    |                   ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`ImportCall Import call (fail) ([import(x).y]) => {} 1`] = `
+"SyntaxError [1:16-1:18]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | ([import(x).y]) => {}
+    |                 ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`ImportCall Import call (fail) ({ z: import(x).y = 1 }) => {} 1`] = `
+"SyntaxError [1:25-1:27]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | ({ z: import(x).y = 1 }) => {}
+    |                          ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`ImportCall Import call (fail) (...import(x).y) => {} 1`] = `
+"SyntaxError [1:17-1:19]: The left-hand side of the arrow can only be destructed through assignment
+> 1 | (...import(x).y) => {}
+    |                  ^^ The left-hand side of the arrow can only be destructed through assignment"
+`;
+
+exports[`ImportCall Import call (fail) async (import(x).y, z) => {} 1`] = `
+"SyntaxError [1:23-1:25]: Invalid left-hand side in async arrow
+> 1 | async (import(x).y, z) => {}
+    |                        ^^ Invalid left-hand side in async arrow"
+`;
+
+exports[`ImportCall Import call (fail) let [import(x).y] = z 1`] = `
+"SyntaxError [1:18-1:19]: The binding declaration is not destructible
+> 1 | let [import(x).y] = z
+    |                   ^ The binding declaration is not destructible"
+`;
+
+exports[`ImportCall Import call (fail) function f({ z: import(x).y }) {} 1`] = `
+"SyntaxError [1:29-1:30]: The binding declaration is not destructible
+> 1 | function f({ z: import(x).y }) {}
+    |                              ^ The binding declaration is not destructible"
+`;
+
+exports[`ImportCall Import call (fail) class A extends import(x).y++ {} 1`] = `
+"SyntaxError [1:27-1:29]: Expected '{'
+> 1 | class A extends import(x).y++ {}
+    |                            ^^ Expected '{'"
+`;
