@@ -43,7 +43,14 @@ export function scanNumber(
         char = advanceChar(parser); // skips 'X', 'x'
         while (CharTypes[char] & (CharFlags.Hex | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
+            if (!allowSeparator) {
+              throw separatorErrorAtCurrentChar(
+                parser,
+                digits === 0
+                  ? Errors.LeadingNumericSeparator
+                  : Errors.ContinuousNumericSeparator,
+              );
+            }
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -62,7 +69,14 @@ export function scanNumber(
         char = advanceChar(parser); // skips 'X', 'x'
         while (CharTypes[char] & (CharFlags.Octal | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
+            if (!allowSeparator) {
+              throw separatorErrorAtCurrentChar(
+                parser,
+                digits === 0
+                  ? Errors.LeadingNumericSeparator
+                  : Errors.ContinuousNumericSeparator,
+              );
+            }
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -79,7 +93,14 @@ export function scanNumber(
         char = advanceChar(parser); // skips 'B', 'b'
         while (CharTypes[char] & (CharFlags.Binary | CharFlags.Underscore)) {
           if (char === Chars.Underscore) {
-            if (!allowSeparator) throw separatorErrorAtCurrentChar(parser);
+            if (!allowSeparator) {
+              throw separatorErrorAtCurrentChar(
+                parser,
+                digits === 0
+                  ? Errors.LeadingNumericSeparator
+                  : Errors.ContinuousNumericSeparator,
+              );
+            }
             allowSeparator = 0;
             char = advanceChar(parser);
             continue;
@@ -282,13 +303,19 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
 }
 
 /**
- * A `_` that can't be a separator, reported at the current character, the second `_` in `1__0` or `0x1__0`
+ * A `_` that can't be a separator, reported at the current character, the second `_` in `1__0` or `0x1__0`,
+ * or the `_` before any digit in `0x_1`
  */
-function separatorErrorAtCurrentChar(parser: Parser): ParseError {
+function separatorErrorAtCurrentChar(
+  parser: Parser,
+  type:
+    | Errors.ContinuousNumericSeparator
+    | Errors.LeadingNumericSeparator = Errors.ContinuousNumericSeparator,
+): ParseError {
   return new ParseError(
     parser.currentLocation,
     { index: parser.index + 1, line: parser.line, column: parser.column + 1 },
-    Errors.ContinuousNumericSeparator,
+    type,
   );
 }
 

@@ -67,9 +67,9 @@ exports[`Numeric separators Numeric separators (fail) 1__0 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0x_1 1`] = `
-"SyntaxError [1:2-1:3]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:2-1:3]: Numeric separators are not allowed before the first digit
 > 1 | 0x_1
-    |   ^ Only one underscore is allowed as numeric separator"
+    |   ^ Numeric separators are not allowed before the first digit"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0x1__1 1`] = `
@@ -97,9 +97,9 @@ exports[`Numeric separators Numeric separators (fail) 0_x_1 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0b_0101 1`] = `
-"SyntaxError [1:2-1:3]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:2-1:3]: Numeric separators are not allowed before the first digit
 > 1 | 0b_0101
-    |   ^ Only one underscore is allowed as numeric separator"
+    |   ^ Numeric separators are not allowed before the first digit"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0b11_ 1`] = `
@@ -115,9 +115,9 @@ exports[`Numeric separators Numeric separators (fail) 0o7__77 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0o_777 1`] = `
-"SyntaxError [1:2-1:3]: Only one underscore is allowed as numeric separator
+"SyntaxError [1:2-1:3]: Numeric separators are not allowed before the first digit
 > 1 | 0o_777
-    |   ^ Only one underscore is allowed as numeric separator"
+    |   ^ Numeric separators are not allowed before the first digit"
 `;
 
 exports[`Numeric separators Numeric separators (fail) 0o777_ 1`] = `
