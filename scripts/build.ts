@@ -1,3 +1,4 @@
+import { rm } from "node:fs/promises";
 import path from "node:path";
 import packageJson from "../package.json" with { type: "json" };
 
@@ -90,5 +91,6 @@ async function buildJsrPackage() {
   );
 }
 
+await rm(distDirectory, { recursive: true, force: true });
 await buildEntry();
 await Promise.all([buildNpmPackage(), buildJsrPackage()]);
