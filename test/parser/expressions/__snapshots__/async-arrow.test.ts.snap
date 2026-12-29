@@ -8698,3 +8698,285 @@ exports[`Expressions - Async arrow Expressions - Async arrow (strict mode parame
 > 1 | function f(a = async (eval) => { "use strict" }) { a }
     |                                               ^ Unexpected eval or arguments in strict mode"
 `;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) async (x = @await class {}) => 1 1`] = `
+"SyntaxError [1:12-1:17]: Await expression not allowed in formal parameter
+> 1 | async (x = @await class {}) => 1
+    |             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) async (x = @await.a() class {}) => 1 1`] = `
+"SyntaxError [1:12-1:17]: Await expression not allowed in formal parameter
+> 1 | async (x = @await.a() class {}) => 1
+    |             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) async (x = class { @await y }) => 1 1`] = `
+"SyntaxError [1:20-1:25]: Await expression not allowed in formal parameter
+> 1 | async (x = class { @await y }) => 1
+    |                     ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) async () => (x = @a(await b) class {}) => 1 1`] = `
+"SyntaxError [1:20-1:25]: Await expression not allowed in formal parameter
+> 1 | async () => (x = @a(await b) class {}) => 1
+    |                     ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) async () => (x = class { @a(await b) y }) => 1 1`] = `
+"SyntaxError [1:28-1:33]: Await expression not allowed in formal parameter
+> 1 | async () => (x = class { @a(await b) y }) => 1
+    |                             ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) function* f() { (x = @a(yield) class {}) => 1 } 1`] = `
+"SyntaxError [1:24-1:29]: Yield expression not allowed in formal parameter
+> 1 | function* f() { (x = @a(yield) class {}) => 1 }
+    |                         ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (fail) (x = @a(await b) class {}) => 1 1`] = `
+"SyntaxError [1:8-1:13]: Await expression not allowed in formal parameter
+> 1 | (x = @a(await b) class {}) => 1
+    |         ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (pass) async (x = @await class {}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "operator": "=",
+            "right": {
+              "body": {
+                "body": [],
+                "type": "ClassBody",
+              },
+              "decorators": [
+                {
+                  "expression": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "id": null,
+              "superClass": null,
+              "type": "ClassExpression",
+            },
+            "type": "AssignmentExpression",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (pass) (x = @await class {}) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "right": {
+              "body": {
+                "body": [],
+                "type": "ClassBody",
+              },
+              "decorators": [
+                {
+                  "expression": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "Decorator",
+                },
+              ],
+              "id": null,
+              "superClass": null,
+              "type": "ClassExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (pass) async () => (x = @a(await b) class {}) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "left": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "body": {
+              "body": [],
+              "type": "ClassBody",
+            },
+            "decorators": [
+              {
+                "expression": {
+                  "arguments": [
+                    {
+                      "argument": {
+                        "name": "b",
+                        "type": "Identifier",
+                      },
+                      "type": "AwaitExpression",
+                    },
+                  ],
+                  "callee": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "optional": false,
+                  "type": "CallExpression",
+                },
+                "type": "Decorator",
+              },
+            ],
+            "id": null,
+            "superClass": null,
+            "type": "ClassExpression",
+          },
+          "type": "AssignmentExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Async arrow Expressions - Async arrow, \`await\` and \`yield\` in a decorator (pass) function* f() { (x = @a(yield) class {}), y => 1 } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "expressions": [
+                {
+                  "left": {
+                    "name": "x",
+                    "type": "Identifier",
+                  },
+                  "operator": "=",
+                  "right": {
+                    "body": {
+                      "body": [],
+                      "type": "ClassBody",
+                    },
+                    "decorators": [
+                      {
+                        "expression": {
+                          "arguments": [
+                            {
+                              "argument": null,
+                              "delegate": false,
+                              "type": "YieldExpression",
+                            },
+                          ],
+                          "callee": {
+                            "name": "a",
+                            "type": "Identifier",
+                          },
+                          "optional": false,
+                          "type": "CallExpression",
+                        },
+                        "type": "Decorator",
+                      },
+                    ],
+                    "id": null,
+                    "superClass": null,
+                    "type": "ClassExpression",
+                  },
+                  "type": "AssignmentExpression",
+                },
+                {
+                  "async": false,
+                  "body": {
+                    "type": "Literal",
+                    "value": 1,
+                  },
+                  "expression": true,
+                  "generator": false,
+                  "params": [
+                    {
+                      "name": "y",
+                      "type": "Identifier",
+                    },
+                  ],
+                  "type": "ArrowFunctionExpression",
+                },
+              ],
+              "type": "SequenceExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

@@ -1,6 +1,7 @@
 import * as t from "node:assert/strict";
 import { outdent } from "outdent";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -1129,5 +1130,39 @@ describe("Expressions - Async arrow", () => {
     'async (a, arguments) => { "use strict" }',
     'async (package) => { "use strict" }',
     'function f(a = async (eval) => { "use strict" }) { a }',
+  ]);
+
+  const decorators = { features: Features.Decorators };
+
+  fail("Expressions - Async arrow, `await` and `yield` in a decorator (fail)", [
+    { code: "async (x = @await class {}) => 1", options: decorators },
+    { code: "async (x = @await.a() class {}) => 1", options: decorators },
+    { code: "async (x = class { @await y }) => 1", options: decorators },
+    {
+      code: "async () => (x = @a(await b) class {}) => 1",
+      options: decorators,
+    },
+    {
+      code: "async () => (x = class { @a(await b) y }) => 1",
+      options: decorators,
+    },
+    {
+      code: "function* f() { (x = @a(yield) class {}) => 1 }",
+      options: decorators,
+    },
+    {
+      code: "(x = @a(await b) class {}) => 1",
+      options: { ...decorators, sourceType: "module" },
+    },
+  ]);
+
+  pass("Expressions - Async arrow, `await` and `yield` in a decorator (pass)", [
+    { code: "async (x = @await class {})", options: decorators },
+    { code: "(x = @await class {}) => 1", options: decorators },
+    { code: "async () => (x = @a(await b) class {})", options: decorators },
+    {
+      code: "function* f() { (x = @a(yield) class {}), y => 1 }",
+      options: decorators,
+    },
   ]);
 });

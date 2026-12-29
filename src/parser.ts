@@ -12307,16 +12307,8 @@ function parseDecorator(
       parser.reportUnexpectedToken();
     }
 
-    if (
-      token === Token.AwaitKeyword &&
-      context & (Context.InAwaitContext | Context.Module)
-    ) {
-      parser.report(Errors.AwaitIdentInModuleOrAsyncFunc);
-    }
-
-    if (token === Token.YieldKeyword && context & Context.InYieldContext) {
-      parser.report(Errors.DisallowedInContext, "yield");
-    }
+    // Checks `await` and `yield`, and records an `await` for `async(x = @await class {}) => 1`
+    isStrictReservedWord(parser, context, token);
 
     let memberExpression: ESTree.Identifier | ESTree.MemberExpression =
       parseIdentifier(parser, context);
@@ -12355,7 +12347,7 @@ function parseDecorator(
         parser,
         (context | Context.DisallowIn) ^ Context.DisallowIn,
         privateScope,
-        0,
+        1,
       );
 
       expression = parser.finishNode<ESTree.CallExpression>(
