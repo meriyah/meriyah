@@ -621,8 +621,7 @@ export function scanSingleToken(
           return Token.QuestionMark;
         }
 
-        default:
-        // unreachable
+        // No default
       }
     } else {
       if ((char ^ Chars.LineSeparator) <= 1) {
