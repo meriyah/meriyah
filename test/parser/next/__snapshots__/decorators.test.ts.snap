@@ -13,9 +13,9 @@ exports[`Decorators Decorators (fail) class A { @dec accessor a() {}} 1`] = `
 `;
 
 exports[`Decorators Decorators (fail) class A { accessor @dec a} 1`] = `
-"SyntaxError [1:19-1:20]: Invalid key token
+"SyntaxError [1:19-1:20]: Unexpected token: '@'
 > 1 | class A { accessor @dec a}
-    |                    ^ Invalid key token"
+    |                    ^ Unexpected token: '@'"
 `;
 
 exports[`Decorators Decorators (fail) class A {  constructor(@foo x) {} } 1`] = `
@@ -6439,6 +6439,132 @@ exports[`Decorators Decorators (pass) class C {
   "range": [
     0,
     91,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Decorators Decorators (fail) class A { static @dec a } 1`] = `
+"SyntaxError [1:17-1:18]: Unexpected token: '@'
+> 1 | class A { static @dec a }
+    |                  ^ Unexpected token: '@'"
+`;
+
+exports[`Decorators Decorators (fail) class A { get @dec a() {} } 1`] = `
+"SyntaxError [1:14-1:15]: Unexpected token: '@'
+> 1 | class A { get @dec a() {} }
+    |               ^ Unexpected token: '@'"
+`;
+
+exports[`Decorators Decorators (pass) class A { static
+@dec b } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "decorators": [],
+            "end": 16,
+            "key": {
+              "end": 16,
+              "name": "static",
+              "range": [
+                10,
+                16,
+              ],
+              "start": 10,
+              "type": "Identifier",
+            },
+            "range": [
+              10,
+              16,
+            ],
+            "start": 10,
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "decorators": [
+              {
+                "end": 21,
+                "expression": {
+                  "end": 21,
+                  "name": "dec",
+                  "range": [
+                    18,
+                    21,
+                  ],
+                  "start": 18,
+                  "type": "Identifier",
+                },
+                "range": [
+                  17,
+                  21,
+                ],
+                "start": 17,
+                "type": "Decorator",
+              },
+            ],
+            "end": 23,
+            "key": {
+              "end": 23,
+              "name": "b",
+              "range": [
+                22,
+                23,
+              ],
+              "start": 22,
+              "type": "Identifier",
+            },
+            "range": [
+              17,
+              23,
+            ],
+            "start": 17,
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+        ],
+        "end": 25,
+        "range": [
+          8,
+          25,
+        ],
+        "start": 8,
+        "type": "ClassBody",
+      },
+      "decorators": [],
+      "end": 25,
+      "id": {
+        "end": 7,
+        "name": "A",
+        "range": [
+          6,
+          7,
+        ],
+        "start": 6,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        25,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 25,
+  "range": [
+    0,
+    25,
   ],
   "sourceType": "script",
   "start": 0,
