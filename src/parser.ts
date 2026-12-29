@@ -8821,7 +8821,6 @@ function parseObjectLiteralOrPattern(
           if (tokenValue === "__proto__") prototypeCount++;
 
           if (parser.getToken() & Token.IsIdentifier) {
-            const tokenAfterColon = parser.getToken();
             const valueAfterColon = parser.tokenValue;
 
             value = parsePrimaryExpression(
@@ -8867,10 +8866,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else {
                   scope?.addVarOrBlock(
                     context,
                     valueAfterColon,
@@ -9547,7 +9543,6 @@ function parseObjectLiteralOrPattern(
 
           const { tokenStart, tokenValue, currentLocation } = parser;
           valueStart = tokenStart;
-          const tokenAfterColon = parser.getToken();
 
           if (parser.getToken() & Token.IsIdentifier) {
             value = parsePrimaryExpression(
@@ -9583,8 +9578,7 @@ function parseObjectLiteralOrPattern(
                   : DestructuringKind.CannotDestruct;
               if (
                 parser.assignable & AssignmentTargetKind.Simple &&
-                token === Token.Assign &&
-                (tokenAfterColon & Token.IsIdentifier) === Token.IsIdentifier
+                token === Token.Assign
               ) {
                 scope?.addVarOrBlock(
                   context,
@@ -9619,10 +9613,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else {
                   scope?.addVarOrBlock(
                     context,
                     tokenValue,
