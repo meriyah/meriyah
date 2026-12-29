@@ -1,6 +1,7 @@
 import * as t from "node:assert/strict";
 import { outdent } from "outdent";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -346,5 +347,28 @@ describe("Public fields", () => {
     { code: "class A { a = b = c }", options: { ranges: true } },
     { code: "class A { a = b += c }", options: { ranges: true } },
     { code: "class C { static x }", options: { ranges: true, loc: true } },
+  ]);
+
+  const decorators = { features: Features.Decorators };
+
+  fail("Public fields - `arguments` in a decorator (fail)", [
+    { code: "class C { x = @arguments class {} }", options: decorators },
+    { code: "class C { x = @arguments.a class {} }", options: decorators },
+    { code: "class C { x = @arguments() class {} }", options: decorators },
+    { code: "class C { x = () => @arguments class {} }", options: decorators },
+    { code: "class C { x = class { @arguments y } }", options: decorators },
+    {
+      code: "class C { static { @arguments class A {} } }",
+      options: decorators,
+    },
+  ]);
+
+  pass("Public fields - `arguments` in a decorator (pass)", [
+    { code: "class C { @arguments x }", options: decorators },
+    { code: "class C { x = @a.arguments class {} }", options: decorators },
+    {
+      code: "class C { x = function () { @arguments class A {} } }",
+      options: decorators,
+    },
   ]);
 });

@@ -12320,6 +12320,18 @@ function parseDecorator(
     let memberExpression: ESTree.Identifier | ESTree.MemberExpression =
       parseIdentifier(parser, context);
 
+    if (
+      context & Context.InClass &&
+      !(context & Context.InMethodOrFunction) &&
+      memberExpression.name === "arguments"
+    ) {
+      throw new ParseError(
+        expressionStart,
+        parser.startPosition,
+        Errors.InvalidClassFieldArgEval,
+      );
+    }
+
     while (parser.getToken() === Token.Period) {
       nextToken(
         parser,
