@@ -12961,9 +12961,6 @@ function parsePropertyDefinition(
 
     const { tokenStart } = parser;
 
-    if (parser.getToken() === Token.Arguments)
-      parser.report(Errors.StrictEvalArguments);
-
     // A class field initializer is a function boundary. Yield/await recorded
     // while parsing it belong to this initializer, not to an enclosing
     // parameter list.
