@@ -1,6 +1,7 @@
 import * as t from "node:assert/strict";
 import { outdent } from "outdent";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -1522,5 +1523,22 @@ describe("Expressions - Class", () => {
     `,
     "class a extends b { constructor() {} static constructor() {} ['constructor']() {} }",
     "class a extends b { constructor() { class c extends d { constructor() {} } } }",
+    // Here `constructor` belongs to the decorator, not to the name of the member
+    {
+      code: '(class { @dec("constructor") #a() {} })',
+      options: { features: Features.Decorators, ranges: true },
+    },
+    {
+      code: '(class { @dec("constructor") [a]() {} })',
+      options: { features: Features.Decorators },
+    },
+    {
+      code: '(class { @dec("constructor") *a() {} })',
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "(class { @a.constructor [b] = 1 })",
+      options: { features: Features.Decorators },
+    },
   ]);
 });
