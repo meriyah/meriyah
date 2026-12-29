@@ -1,5 +1,6 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -205,6 +206,17 @@ describe("Import Meta", () => {
     { code: String.raw`import.m\u0065ta;`, options: { sourceType: "module" } },
     { code: String.raw`import.\u006deta;`, options: { sourceType: "module" } },
     { code: "import.meta2;", options: { sourceType: "module" } },
+    { code: 'import."meta"', options: { sourceType: "module" } },
+    { code: "import.'meta'.url", options: { sourceType: "module" } },
+    { code: "import.`meta`", options: { sourceType: "module" } },
+    {
+      code: 'import."defer"(a)',
+      options: { sourceType: "module", features: Features.ImportDefer },
+    },
+    {
+      code: "import.`source`(a)",
+      options: { sourceType: "module", features: Features.ImportSource },
+    },
     {
       code: "class A { #a; m() { import.meta.b(this.#c); } }",
       options: { sourceType: "module", lexical: true },
