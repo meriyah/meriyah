@@ -567,6 +567,11 @@ function parseStatement(
             ? Errors.WebCompatFunction
             : Errors.SloppyFunction,
       );
+    case Token.Decorator:
+      if (!(parser.features & Features.Decorators)) {
+        parser.report(Errors.UnexpectedToken, "@");
+      }
+    // fall through, a decorator starts a class declaration
     case Token.ClassKeyword:
       parser.report(Errors.ClassForbiddenAsStatement);
 

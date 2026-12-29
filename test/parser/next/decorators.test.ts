@@ -121,6 +121,22 @@ describe("Decorators", () => {
       options: { features: Features.Decorators },
     },
     {
+      code: "if (1) @dec class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "if (1); else @dec class {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "for (;;) @dec class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "label: @dec class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
       code: "class A {  constructor(@foo x) {} }",
       options: { sourceType: "module", features: Features.Decorators },
     },
