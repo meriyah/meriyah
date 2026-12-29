@@ -5326,12 +5326,6 @@ function parseAwaitExpressionOrIdentifier(
         Errors.AwaitIdentInModuleOrAsyncFunc,
       );
 
-    if (context & Context.InArgumentList && context & Context.InAwaitContext)
-      throw new ParseError(
-        start,
-        parser.startPosition,
-        Errors.AwaitIdentInModuleOrAsyncFunc,
-      );
     // "await" can be identifier out of async func.
     return possibleIdentifierOrArrowFunc;
   }
@@ -6366,8 +6360,6 @@ function parsePrimaryExpression(
       return parseTemplate(parser, context, privateScope, inGroup);
     case Token.NewKeyword:
       return parseNewExpression(parser, context, privateScope, inGroup);
-    case Token.BigIntLiteral:
-      return parseBigIntLiteral(parser, context);
     case Token.PrivateField: {
       if (!allowPrivateId) parser.reportUnexpectedToken();
       const { tokenStart } = parser;
