@@ -5401,6 +5401,17 @@ function parseFunctionBody(
 
   const body: ESTree.Statement[] = [];
 
+  // A function body is a function boundary. Yield/await recorded while parsing it
+  // belong to this body, not to an enclosing parameter list, and yield/await
+  // recorded by an enclosing parameter list before this body must survive it.
+  const previousAwaitYield =
+    parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
+  const previousFirstAwaitLocation = parser.firstAwaitLocation;
+  const previousFirstYieldLocation = parser.firstYieldLocation;
+  parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
+  parser.firstAwaitLocation = null;
+  parser.firstYieldLocation = null;
+
   if (parser.getToken() !== Token.RightBrace) {
     while (parser.getToken() === Token.StringLiteral) {
       const { index, tokenStart, tokenIndex, tokenValue } = parser;
@@ -5489,17 +5500,6 @@ function parseFunctionBody(
       Flags.EightAndNine);
   // Don't let the range of these parameters leak into a later function
   parser.strictReservedRange = null;
-
-  // A function body is a function boundary. Yield/await recorded while parsing it
-  // belong to this body, not to an enclosing parameter list, and yield/await
-  // recorded by an enclosing parameter list before this body must survive it.
-  const previousAwaitYield =
-    parser.destructible & (DestructuringKind.Yield | DestructuringKind.Await);
-  const previousFirstAwaitLocation = parser.firstAwaitLocation;
-  const previousFirstYieldLocation = parser.firstYieldLocation;
-  parser.destructible &= ~(DestructuringKind.Yield | DestructuringKind.Await);
-  parser.firstAwaitLocation = null;
-  parser.firstYieldLocation = null;
 
   while (parser.getToken() !== Token.RightBrace) {
     body.push(

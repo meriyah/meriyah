@@ -1068,3 +1068,295 @@ exports[`Miscellaneous - Directives Miscellaneous - Directives (pass) "a" + 1;
   "type": "Program",
 }
 `;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives, body in an arrow parameter (pass) function* f() { (a = function* () { "x" + (yield) }) => 1 } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [
+                        {
+                          "expression": {
+                            "left": {
+                              "type": "Literal",
+                              "value": "x",
+                            },
+                            "operator": "+",
+                            "right": {
+                              "argument": null,
+                              "delegate": false,
+                              "type": "YieldExpression",
+                            },
+                            "type": "BinaryExpression",
+                          },
+                          "type": "ExpressionStatement",
+                        },
+                      ],
+                      "type": "BlockStatement",
+                    },
+                    "generator": true,
+                    "id": null,
+                    "params": [],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives, body in an arrow parameter (pass) function* f() { (a = function () { "x"[(yield)] }) => 1 } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "async": false,
+              "body": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "left": {
+                    "name": "a",
+                    "type": "Identifier",
+                  },
+                  "right": {
+                    "async": false,
+                    "body": {
+                      "body": [
+                        {
+                          "expression": {
+                            "computed": true,
+                            "object": {
+                              "type": "Literal",
+                              "value": "x",
+                            },
+                            "optional": false,
+                            "property": {
+                              "name": "yield",
+                              "type": "Identifier",
+                            },
+                            "type": "MemberExpression",
+                          },
+                          "type": "ExpressionStatement",
+                        },
+                      ],
+                      "type": "BlockStatement",
+                    },
+                    "generator": false,
+                    "id": null,
+                    "params": [],
+                    "type": "FunctionExpression",
+                  },
+                  "type": "AssignmentPattern",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives, body in an arrow parameter (pass) async () => (a = async () => { "x" + (await b) }) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "async": false,
+          "body": {
+            "type": "Literal",
+            "value": 1,
+          },
+          "expression": true,
+          "generator": false,
+          "params": [
+            {
+              "left": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "right": {
+                "async": true,
+                "body": {
+                  "body": [
+                    {
+                      "expression": {
+                        "left": {
+                          "type": "Literal",
+                          "value": "x",
+                        },
+                        "operator": "+",
+                        "right": {
+                          "argument": {
+                            "name": "b",
+                            "type": "Identifier",
+                          },
+                          "type": "AwaitExpression",
+                        },
+                        "type": "BinaryExpression",
+                      },
+                      "type": "ExpressionStatement",
+                    },
+                  ],
+                  "type": "BlockStatement",
+                },
+                "expression": false,
+                "generator": false,
+                "params": [],
+                "type": "ArrowFunctionExpression",
+              },
+              "type": "AssignmentPattern",
+            },
+          ],
+          "type": "ArrowFunctionExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives, body in an arrow parameter (pass) async (a = async () => { "use strict"; "x", (await b) }) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "right": {
+              "async": true,
+              "body": {
+                "body": [
+                  {
+                    "directive": "use strict",
+                    "expression": {
+                      "type": "Literal",
+                      "value": "use strict",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                  {
+                    "expression": {
+                      "expressions": [
+                        {
+                          "type": "Literal",
+                          "value": "x",
+                        },
+                        {
+                          "argument": {
+                            "name": "b",
+                            "type": "Identifier",
+                          },
+                          "type": "AwaitExpression",
+                        },
+                      ],
+                      "type": "SequenceExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "expression": false,
+              "generator": false,
+              "params": [],
+              "type": "ArrowFunctionExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Miscellaneous - Directives Miscellaneous - Directives, body in an arrow parameter (fail) async () => (a = async () => { "x" + (await b) }, c = await b) => 1 1`] = `
+"SyntaxError [1:54-1:59]: Await expression not allowed in formal parameter
+> 1 | async () => (a = async () => { "x" + (await b) }, c = await b) => 1
+    |                                                       ^^^^^ Await expression not allowed in formal parameter"
+`;

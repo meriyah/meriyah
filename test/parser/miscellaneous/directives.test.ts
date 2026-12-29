@@ -405,4 +405,16 @@ describe("Miscellaneous - Directives", () => {
     'function f() { "a".x; "use strict"; with (a) {} }',
     { code: '"a" + 1;\n"b"', options: { sourceType: "module" } },
   ]);
+
+  // `await` and `yield` in the first statement belong to the body, not to the parameters around it
+  pass("Miscellaneous - Directives, body in an arrow parameter (pass)", [
+    'function* f() { (a = function* () { "x" + (yield) }) => 1 }',
+    'function* f() { (a = function () { "x"[(yield)] }) => 1 }',
+    'async () => (a = async () => { "x" + (await b) }) => 1',
+    'async (a = async () => { "use strict"; "x", (await b) }) => 1',
+  ]);
+
+  fail("Miscellaneous - Directives, body in an arrow parameter (fail)", [
+    'async () => (a = async () => { "x" + (await b) }, c = await b) => 1',
+  ]);
 });
