@@ -113,6 +113,25 @@ describe("Miscellaneous - onToken", () => {
     ]);
   });
 
+  it("tokenize string, null and regular expression literals", () => {
+    const source = '["foo", null, /foo/i]';
+    const tokens: [string, string][] = [];
+    parseSource(source, {
+      onToken(token, start, end) {
+        tokens.push([token, source.slice(start, end)]);
+      },
+    });
+    t.deepEqual(tokens, [
+      ["Punctuator", "["],
+      ["StringLiteral", '"foo"'],
+      ["Punctuator", ","],
+      ["NullLiteral", "null"],
+      ["Punctuator", ","],
+      ["RegularExpression", "/foo/i"],
+      ["Punctuator", "]"],
+    ]);
+  });
+
   it("tokenize template literal", () => {
     const tokens: any[] = [];
     const source = "var a = `${a}b${c}d`;";
