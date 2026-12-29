@@ -175,6 +175,11 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`class A { static { (function aw\u0061it() {}) } }`,
     String.raw`function* g() { (function yi\u0065ld() {}) }`,
     String.raw`function* g() { (async function yi\u0065ld() {}) }`,
+    // Neither does the initializer of a class field
+    String.raw`async function f() { class A { a = aw\u0061it } }`,
+    String.raw`async () => { class A { static a = aw\u0061it } }`,
+    String.raw`async function f() { class A { #a = aw\u0061it.b } }`,
+    String.raw`class A { static { class B { a = aw\u0061it } } }`,
   ]) {
     it(text, () => {
       t.doesNotThrow(() => {
@@ -211,6 +216,11 @@ describe("Miscellaneous - Escaped keywords", () => {
     String.raw`function* g() { (function* yi\u0065ld() {}) }`,
     String.raw`async function f() { (async function aw\u0061it() {}) }`,
     String.raw`async function f() { function aw\u0061it() {} }`,
+    String.raw`async function f() { class A { [aw\u0061it] = 1 } }`,
+    {
+      code: String.raw`class A { a = aw\u0061it }`,
+      options: { sourceType: "module" },
+    },
     {
       code: String.raw`(function aw\u0061it() {})`,
       options: { sourceType: "module" },

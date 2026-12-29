@@ -12588,7 +12588,8 @@ function parseClassElementList(
           parser.getToken() !== Token.LeftParen &&
           (parser.getToken() & Token.IsAutoSemicolon) !==
             Token.IsAutoSemicolon &&
-          parser.getToken() !== Token.Assign
+          parser.getToken() !== Token.Assign &&
+          parser.getToken() !== Token.Decorator
         ) {
           return parseClassElementList(
             parser,
@@ -12948,13 +12949,6 @@ function parsePropertyDefinition(
   }
 
   if (parser.getToken() === Token.Assign) {
-    nextToken(parser, context | Context.AllowRegExp);
-
-    const { tokenStart } = parser;
-
-    if (parser.getToken() === Token.Arguments)
-      parser.report(Errors.StrictEvalArguments);
-
     // Initializer[+In, ~Yield, ~Await]: a module top-level `await` must not reach the initializer either.
     const modifierFlags =
       Context.InYieldContext |
@@ -12973,6 +12967,14 @@ function parsePropertyDefinition(
       (state & PropertyKind.Constructor ? Context.InConstructor : 0) |
       Context.SuperProperty |
       Context.AllowNewTarget;
+
+    // The token after `=` is the first of the initializer, so scan it in the context of the initializer
+    nextToken(parser, context | Context.AllowRegExp);
+
+    const { tokenStart } = parser;
+
+    if (parser.getToken() === Token.Arguments)
+      parser.report(Errors.StrictEvalArguments);
 
     // A class field initializer is a function boundary. Yield/await recorded
     // while parsing it belong to this initializer, not to an enclosing
