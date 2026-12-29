@@ -41,7 +41,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "rm -rf dist && bun run scripts/build.ts",
+    "build": "bun run scripts/build.ts",
     "lint": "bun check && bun lint --no-script && bun fmt --check && bun run lint:cspell && bun run lint:knip && bun run lint:unicode && bun run lint:snapshots",
     "lint:cspell": "cspell . --gitignore",
     "lint:knip": "knip",
