@@ -1485,4 +1485,56 @@ describe("Expressions - Arrow", () => {
     `,
     { code: "(async() = 1, async(b))", options: { webcompat: true } },
   ]);
+
+  fail(
+    "Expressions - Arrow, `await` and `yield` inside of a parameter (fail)",
+    [
+      "async (x = ++a[await]) => 1",
+      "async () => (x = --a[await b]) => 1",
+      "function* f() { (x = ++a[yield]) => 1 }",
+      "async () => (x = class { get [await b]() {} }) => 1",
+      "async () => (x = class { async *[await b]() {} }) => 1",
+      "function* f() { (x = class { static set [yield](a) {} }) => 1 }",
+      { code: "async (x = <a>{await}</a>) => 1", options: { jsx: true } },
+      {
+        code: "async () => (x = <a>{await b}</a>) => 1",
+        options: { jsx: true },
+      },
+      {
+        code: "async () => (x = <a>{...await b}</a>) => 1",
+        options: { jsx: true },
+      },
+      {
+        code: "function* f() { (x = <a b={yield} />) => 1 }",
+        options: { jsx: true },
+      },
+      {
+        code: "function* f() { (x = <a {...yield} />) => 1 }",
+        options: { jsx: true },
+      },
+      {
+        code: "(x = <a>{await b}</a>) => 1",
+        options: { jsx: true, sourceType: "module" },
+      },
+    ],
+  );
+
+  pass(
+    "Expressions - Arrow, `await` and `yield` inside of a parenthesized expression (pass)",
+    [
+      "async () => (x = ++a[await b])",
+      "(x = ++a[await]) => 1",
+      "function* f() { (x = class { get [yield]() {} }) }",
+      { code: "async (x = <a>{await}</a>)", options: { jsx: true } },
+      { code: "(x = <a>{await}</a>) => 1", options: { jsx: true } },
+      {
+        code: "async () => (<a>{await b}</a>, (c) => 1)",
+        options: { jsx: true },
+      },
+      {
+        code: "function* f() { (x = <a {...yield} />) }",
+        options: { jsx: true },
+      },
+    ],
+  );
 });

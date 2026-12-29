@@ -11664,3 +11664,485 @@ exports[`Expressions - Arrow Expressions - Arrow (pass) (async() = 1, async(b)) 
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async (x = ++a[await]) => 1 1`] = `
+"SyntaxError [1:15-1:20]: Await expression not allowed in formal parameter
+> 1 | async (x = ++a[await]) => 1
+    |                ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async () => (x = --a[await b]) => 1 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async () => (x = --a[await b]) => 1
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) function* f() { (x = ++a[yield]) => 1 } 1`] = `
+"SyntaxError [1:25-1:30]: Yield expression not allowed in formal parameter
+> 1 | function* f() { (x = ++a[yield]) => 1 }
+    |                          ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async () => (x = class { get [await b]() {} }) => 1 1`] = `
+"SyntaxError [1:30-1:35]: Await expression not allowed in formal parameter
+> 1 | async () => (x = class { get [await b]() {} }) => 1
+    |                               ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async () => (x = class { async *[await b]() {} }) => 1 1`] = `
+"SyntaxError [1:33-1:38]: Await expression not allowed in formal parameter
+> 1 | async () => (x = class { async *[await b]() {} }) => 1
+    |                                  ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) function* f() { (x = class { static set [yield](a) {} }) => 1 } 1`] = `
+"SyntaxError [1:41-1:46]: Yield expression not allowed in formal parameter
+> 1 | function* f() { (x = class { static set [yield](a) {} }) => 1 }
+    |                                          ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async (x = <a>{await}</a>) => 1 1`] = `
+"SyntaxError [1:15-1:20]: Await expression not allowed in formal parameter
+> 1 | async (x = <a>{await}</a>) => 1
+    |                ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async () => (x = <a>{await b}</a>) => 1 1`] = `
+"SyntaxError [1:21-1:26]: Await expression not allowed in formal parameter
+> 1 | async () => (x = <a>{await b}</a>) => 1
+    |                      ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) async () => (x = <a>{...await b}</a>) => 1 1`] = `
+"SyntaxError [1:24-1:29]: Await expression not allowed in formal parameter
+> 1 | async () => (x = <a>{...await b}</a>) => 1
+    |                         ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) function* f() { (x = <a b={yield} />) => 1 } 1`] = `
+"SyntaxError [1:27-1:32]: Yield expression not allowed in formal parameter
+> 1 | function* f() { (x = <a b={yield} />) => 1 }
+    |                            ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) function* f() { (x = <a {...yield} />) => 1 } 1`] = `
+"SyntaxError [1:28-1:33]: Yield expression not allowed in formal parameter
+> 1 | function* f() { (x = <a {...yield} />) => 1 }
+    |                             ^^^^^ Yield expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parameter (fail) (x = <a>{await b}</a>) => 1 1`] = `
+"SyntaxError [1:9-1:14]: Await expression not allowed in formal parameter
+> 1 | (x = <a>{await b}</a>) => 1
+    |          ^^^^^ Await expression not allowed in formal parameter"
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) async () => (x = ++a[await b]) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "left": {
+            "name": "x",
+            "type": "Identifier",
+          },
+          "operator": "=",
+          "right": {
+            "argument": {
+              "computed": true,
+              "object": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "optional": false,
+              "property": {
+                "argument": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "type": "AwaitExpression",
+              },
+              "type": "MemberExpression",
+            },
+            "operator": "++",
+            "prefix": true,
+            "type": "UpdateExpression",
+          },
+          "type": "AssignmentExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) (x = ++a[await]) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "right": {
+              "argument": {
+                "computed": true,
+                "object": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "optional": false,
+                "property": {
+                  "name": "await",
+                  "type": "Identifier",
+                },
+                "type": "MemberExpression",
+              },
+              "operator": "++",
+              "prefix": true,
+              "type": "UpdateExpression",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) function* f() { (x = class { get [yield]() {} }) } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "left": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "body": {
+                  "body": [
+                    {
+                      "computed": true,
+                      "key": {
+                        "argument": null,
+                        "delegate": false,
+                        "type": "YieldExpression",
+                      },
+                      "kind": "get",
+                      "static": false,
+                      "type": "MethodDefinition",
+                      "value": {
+                        "async": false,
+                        "body": {
+                          "body": [],
+                          "type": "BlockStatement",
+                        },
+                        "generator": false,
+                        "id": null,
+                        "params": [],
+                        "type": "FunctionExpression",
+                      },
+                    },
+                  ],
+                  "type": "ClassBody",
+                },
+                "id": null,
+                "superClass": null,
+                "type": "ClassExpression",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) async (x = <a>{await}</a>) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "arguments": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "operator": "=",
+            "right": {
+              "children": [
+                {
+                  "expression": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "JSXExpressionContainer",
+                },
+              ],
+              "closingElement": {
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "type": "JSXClosingElement",
+              },
+              "openingElement": {
+                "attributes": [],
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "selfClosing": false,
+                "type": "JSXOpeningElement",
+              },
+              "type": "JSXElement",
+            },
+            "type": "AssignmentExpression",
+          },
+        ],
+        "callee": {
+          "name": "async",
+          "type": "Identifier",
+        },
+        "optional": false,
+        "type": "CallExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) (x = <a>{await}</a>) => 1 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "left": {
+              "name": "x",
+              "type": "Identifier",
+            },
+            "right": {
+              "children": [
+                {
+                  "expression": {
+                    "name": "await",
+                    "type": "Identifier",
+                  },
+                  "type": "JSXExpressionContainer",
+                },
+              ],
+              "closingElement": {
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "type": "JSXClosingElement",
+              },
+              "openingElement": {
+                "attributes": [],
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "selfClosing": false,
+                "type": "JSXOpeningElement",
+              },
+              "type": "JSXElement",
+            },
+            "type": "AssignmentPattern",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) async () => (<a>{await b}</a>, (c) => 1) 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "async": true,
+        "body": {
+          "expressions": [
+            {
+              "children": [
+                {
+                  "expression": {
+                    "argument": {
+                      "name": "b",
+                      "type": "Identifier",
+                    },
+                    "type": "AwaitExpression",
+                  },
+                  "type": "JSXExpressionContainer",
+                },
+              ],
+              "closingElement": {
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "type": "JSXClosingElement",
+              },
+              "openingElement": {
+                "attributes": [],
+                "name": {
+                  "name": "a",
+                  "type": "JSXIdentifier",
+                },
+                "selfClosing": false,
+                "type": "JSXOpeningElement",
+              },
+              "type": "JSXElement",
+            },
+            {
+              "async": false,
+              "body": {
+                "type": "Literal",
+                "value": 1,
+              },
+              "expression": true,
+              "generator": false,
+              "params": [
+                {
+                  "name": "c",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "ArrowFunctionExpression",
+            },
+          ],
+          "type": "SequenceExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "type": "ArrowFunctionExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Arrow Expressions - Arrow, \`await\` and \`yield\` inside of a parenthesized expression (pass) function* f() { (x = <a {...yield} />) } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "left": {
+                "name": "x",
+                "type": "Identifier",
+              },
+              "operator": "=",
+              "right": {
+                "children": [],
+                "closingElement": null,
+                "openingElement": {
+                  "attributes": [
+                    {
+                      "argument": {
+                        "argument": null,
+                        "delegate": false,
+                        "type": "YieldExpression",
+                      },
+                      "type": "JSXSpreadAttribute",
+                    },
+                  ],
+                  "name": {
+                    "name": "a",
+                    "type": "JSXIdentifier",
+                  },
+                  "selfClosing": true,
+                  "type": "JSXOpeningElement",
+                },
+                "type": "JSXElement",
+              },
+              "type": "AssignmentExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "f",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

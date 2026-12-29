@@ -6088,6 +6088,7 @@ function parseUpdateExpressionPrefixed(
   privateScope: PrivateScope | undefined,
   inNew: 0 | 1,
   isLHS: 0 | 1,
+  inGroup: 0 | 1,
   start: Location,
 ): ESTree.UpdateExpression {
   //  UpdateExpression ::
@@ -6105,7 +6106,7 @@ function parseUpdateExpressionPrefixed(
     context,
     privateScope,
     0,
-    0,
+    inGroup,
     1,
   );
 
@@ -6288,6 +6289,7 @@ function parsePrimaryExpression(
         privateScope,
         inNew,
         isLHS,
+        inGroup,
         start,
       );
     case Token.DeleteKeyword:
@@ -12780,7 +12782,7 @@ function parseClassElementList(
         parser,
         inheritedContext,
         privateScope,
-        /* inGroup */ 0,
+        inGroup,
       );
     } else if (parser.getToken() === Token.PrivateField) {
       kind |= PropertyKind.PrivateField;
@@ -13661,7 +13663,7 @@ function parseJSXSpreadAttribute(
     exprContext,
     privateScope,
     1,
-    0,
+    1,
     parser.tokenStart,
   );
   consume(parser, context | Context.InJSXTag, Token.RightBrace);
@@ -13809,7 +13811,7 @@ function parseJSXExpressionContainer(
       exprContext,
       privateScope,
       1,
-      0,
+      1,
       tokenStart,
     );
   }
@@ -13854,7 +13856,7 @@ function parseJSXSpreadChild(
     context,
     privateScope,
     1,
-    0,
+    1,
     parser.tokenStart,
   );
 
