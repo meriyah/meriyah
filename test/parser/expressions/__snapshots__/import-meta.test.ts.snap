@@ -1712,3 +1712,33 @@ exports[`Import Meta Import Meta (pass) class A { #a; m() { import.meta.b, this.
   "type": "Program",
 }
 `;
+
+exports[`Import Meta Expressions - Import Meta (fail) import."meta" 1`] = `
+"SyntaxError [1:7-1:13]: The only valid meta property for import is 'import.meta'
+> 1 | import."meta"
+    |        ^^^^^^ The only valid meta property for import is 'import.meta'"
+`;
+
+exports[`Import Meta Expressions - Import Meta (fail) import.'meta'.url 1`] = `
+"SyntaxError [1:7-1:13]: The only valid meta property for import is 'import.meta'
+> 1 | import.'meta'.url
+    |        ^^^^^^ The only valid meta property for import is 'import.meta'"
+`;
+
+exports[`Import Meta Expressions - Import Meta (fail) import.\`meta\` 1`] = `
+"SyntaxError [1:7-1:13]: The only valid meta property for import is 'import.meta'
+> 1 | import.\`meta\`
+    |        ^^^^^^ The only valid meta property for import is 'import.meta'"
+`;
+
+exports[`Import Meta Expressions - Import Meta (fail) import."defer"(a) 1`] = `
+"SyntaxError [1:7-1:14]: The only valid meta property for import is 'import.meta'
+> 1 | import."defer"(a)
+    |        ^^^^^^^ The only valid meta property for import is 'import.meta'"
+`;
+
+exports[`Import Meta Expressions - Import Meta (fail) import.\`source\`(a) 1`] = `
+"SyntaxError [1:7-1:15]: The only valid meta property for import is 'import.meta'
+> 1 | import.\`source\`(a)
+    |        ^^^^^^^^ The only valid meta property for import is 'import.meta'"
+`;

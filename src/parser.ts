@@ -6491,14 +6491,16 @@ function parseImportMetaExpression(
 
   nextToken(parser, context); // skips: '.'
   const token = parser.getToken();
+  // A string or a template can have the same value, `import."meta"`
+  const name = token & Token.IsIdentifier ? parser.tokenValue : null;
   const isPhaseDefer =
     parser.features & Features.ImportDefer &&
     (token & Token.IsEscaped) === 0 &&
-    parser.tokenValue === "defer";
+    name === "defer";
   const isPhaseSource =
     parser.features & Features.ImportSource &&
     (token & Token.IsEscaped) === 0 &&
-    parser.tokenValue === "source";
+    name === "source";
 
   if (isPhaseDefer || isPhaseSource) {
     if (inNew) parser.report(Errors.InvalidImportNew);
@@ -6523,7 +6525,7 @@ function parseImportMetaExpression(
     );
   }
 
-  if (token !== Token.Meta && parser.tokenValue !== "meta") {
+  if (token !== Token.Meta && name !== "meta") {
     parser.report(Errors.InvalidImportMeta);
   } else if (token & Token.IsEscaped) {
     parser.report(Errors.InvalidEscapedImportMeta);
