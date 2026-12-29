@@ -4208,6 +4208,7 @@ function parseExportDeclaration(
           );
         } else {
           // `async` is an identifier reference here, e.g. `export default async + 1;`
+          parser.assignable = AssignmentTargetKind.Simple;
           declaration = parseMemberOrUpdateExpression(
             parser,
             context,

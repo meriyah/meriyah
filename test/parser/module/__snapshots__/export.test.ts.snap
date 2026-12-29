@@ -1791,6 +1791,154 @@ exports[`Module - Export Module - Export (pass) export default async + 1; 1`] = 
 }
 `;
 
+exports[`Module - Export Module - Export (pass) 1; export default async = 1; 1`] = `
+{
+  "body": [
+    {
+      "end": 2,
+      "expression": {
+        "end": 1,
+        "range": [
+          0,
+          1,
+        ],
+        "start": 0,
+        "type": "Literal",
+        "value": 1,
+      },
+      "range": [
+        0,
+        2,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+    {
+      "declaration": {
+        "end": 27,
+        "left": {
+          "end": 23,
+          "name": "async",
+          "range": [
+            18,
+            23,
+          ],
+          "start": 18,
+          "type": "Identifier",
+        },
+        "operator": "=",
+        "range": [
+          18,
+          27,
+        ],
+        "right": {
+          "end": 27,
+          "range": [
+            26,
+            27,
+          ],
+          "start": 26,
+          "type": "Literal",
+          "value": 1,
+        },
+        "start": 18,
+        "type": "AssignmentExpression",
+      },
+      "end": 28,
+      "range": [
+        3,
+        28,
+      ],
+      "start": 3,
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "end": 28,
+  "range": [
+    0,
+    28,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Module - Export Module - Export (pass) f(); export default async++; 1`] = `
+{
+  "body": [
+    {
+      "end": 4,
+      "expression": {
+        "arguments": [],
+        "callee": {
+          "end": 1,
+          "name": "f",
+          "range": [
+            0,
+            1,
+          ],
+          "start": 0,
+          "type": "Identifier",
+        },
+        "end": 3,
+        "optional": false,
+        "range": [
+          0,
+          3,
+        ],
+        "start": 0,
+        "type": "CallExpression",
+      },
+      "range": [
+        0,
+        4,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+    {
+      "declaration": {
+        "argument": {
+          "end": 25,
+          "name": "async",
+          "range": [
+            20,
+            25,
+          ],
+          "start": 20,
+          "type": "Identifier",
+        },
+        "end": 27,
+        "operator": "++",
+        "prefix": false,
+        "range": [
+          20,
+          27,
+        ],
+        "start": 20,
+        "type": "UpdateExpression",
+      },
+      "end": 28,
+      "range": [
+        5,
+        28,
+      ],
+      "start": 5,
+      "type": "ExportDefaultDeclaration",
+    },
+  ],
+  "end": 28,
+  "range": [
+    0,
+    28,
+  ],
+  "sourceType": "module",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
 exports[`Module - Export Module - Export (pass) export default async.x; 1`] = `
 {
   "body": [
