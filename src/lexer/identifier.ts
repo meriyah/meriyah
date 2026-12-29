@@ -120,75 +120,89 @@ export function scanIdentifierSlowCase(
     length >= minKeywordLength &&
     length <= maxKeywordLength
   ) {
-    const token = descKeywordTable.get(parser.tokenValue);
-    if (token === void 0)
-      return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
-    if (!hasEscape) return token;
-
-    // `eval` and `arguments` are identifiers, but keep their flag for the strict mode checks
-    if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments)
-      return token | Token.IsEscaped;
-
-    if (token === Token.AwaitKeyword) {
-      // await is only reserved word in async functions or modules
-      if ((context & (Context.Module | Context.InAwaitContext)) === 0) {
-        return token | Token.IsEscaped;
-      }
-      return Token.EscapedReserved;
-    }
-
-    if (context & Context.Strict) {
-      if (token === Token.StaticKeyword) {
-        return Token.EscapedFutureReserved;
-      }
-      if ((token & Token.FutureReserved) === Token.FutureReserved) {
-        return Token.EscapedFutureReserved;
-      }
-      if ((token & Token.Reserved) === Token.Reserved) {
-        if (
-          context & Context.AllowEscapedKeyword &&
-          (context & Context.InGlobal) === 0
-        ) {
-          return token | Token.IsEscaped;
-        } else {
-          return Token.EscapedReserved;
-        }
-      }
-      return Token.AnyIdentifier | Token.IsEscaped;
-    }
-    if (
-      context & Context.AllowEscapedKeyword &&
-      (context & Context.InGlobal) === 0 &&
-      (token & Token.Reserved) === Token.Reserved
-    ) {
-      return token | Token.IsEscaped;
-    }
-    if (token === Token.YieldKeyword) {
-      return context & Context.AllowEscapedKeyword
-        ? Token.AnyIdentifier | Token.IsEscaped
-        : context & Context.InYieldContext
-          ? Token.EscapedReserved
-          : token | Token.IsEscaped;
-    }
-
-    // async is not reserved; it can be used as a variable name
-    // or statement label without restriction
-    if (token === Token.AsyncKeyword) {
-      // Escaped "async" such as \u0061sync can only be identifier
-      // not as "async" keyword
-      return Token.AnyIdentifier | Token.IsEscaped;
-    }
-    if ((token & Token.FutureReserved) === Token.FutureReserved) {
-      // In non-strict mode, future reserved can be identifier.
-      return token | Token.Contextual | Token.IsEscaped;
-    }
-    if ((token & Token.Reserved) === Token.Reserved) {
-      return Token.EscapedReserved;
-    }
-    // Contextual keywords such as `get` or `of` are plain identifiers when escaped
-    return Token.AnyIdentifier | Token.IsEscaped;
+    return hasEscape
+      ? getEscapedWordToken(context, parser.tokenValue)
+      : (descKeywordTable.get(parser.tokenValue) ?? Token.Identifier);
   }
   return Token.Identifier | (hasEscape ? Token.IsEscaped : 0);
+}
+
+function getEscapedWordToken(context: Context, word: string): Token {
+  const token = descKeywordTable.get(word);
+  if (token === void 0) return Token.Identifier | Token.IsEscaped;
+
+  // `eval` and `arguments` are identifiers, but keep their flag for the strict mode checks
+  if ((token & Token.IsEvalOrArguments) === Token.IsEvalOrArguments)
+    return token | Token.IsEscaped;
+
+  if (token === Token.AwaitKeyword) {
+    // await is only reserved word in async functions or modules
+    if ((context & (Context.Module | Context.InAwaitContext)) === 0) {
+      return token | Token.IsEscaped;
+    }
+    return Token.EscapedReserved;
+  }
+
+  if (context & Context.Strict) {
+    if (token === Token.StaticKeyword) {
+      return Token.EscapedFutureReserved;
+    }
+    if ((token & Token.FutureReserved) === Token.FutureReserved) {
+      return Token.EscapedFutureReserved;
+    }
+    if ((token & Token.Reserved) === Token.Reserved) {
+      if (
+        context & Context.AllowEscapedKeyword &&
+        (context & Context.InGlobal) === 0
+      ) {
+        return token | Token.IsEscaped;
+      } else {
+        return Token.EscapedReserved;
+      }
+    }
+    return Token.AnyIdentifier | Token.IsEscaped;
+  }
+  if (
+    context & Context.AllowEscapedKeyword &&
+    (context & Context.InGlobal) === 0 &&
+    (token & Token.Reserved) === Token.Reserved
+  ) {
+    return token | Token.IsEscaped;
+  }
+  if (token === Token.YieldKeyword) {
+    return context & Context.AllowEscapedKeyword
+      ? Token.AnyIdentifier | Token.IsEscaped
+      : context & Context.InYieldContext
+        ? Token.EscapedReserved
+        : token | Token.IsEscaped;
+  }
+
+  // async is not reserved; it can be used as a variable name
+  // or statement label without restriction
+  if (token === Token.AsyncKeyword) {
+    // Escaped "async" such as \u0061sync can only be identifier
+    // not as "async" keyword
+    return Token.AnyIdentifier | Token.IsEscaped;
+  }
+  if ((token & Token.FutureReserved) === Token.FutureReserved) {
+    // In non-strict mode, future reserved can be identifier.
+    return token | Token.Contextual | Token.IsEscaped;
+  }
+  if ((token & Token.Reserved) === Token.Reserved) {
+    return Token.EscapedReserved;
+  }
+  // Contextual keywords such as `get` or `of` are plain identifiers when escaped
+  return Token.AnyIdentifier | Token.IsEscaped;
+}
+
+/**
+ * Classifies an escaped word again. The first token after a directive or a function
+ * is scanned before the context that it belongs to is known.
+ */
+export function rescanEscapedWord(parser: Parser, context: Context): void {
+  if (parser.getToken() & Token.IsEscaped) {
+    parser.setToken(getEscapedWordToken(context, parser.tokenValue), true);
+  }
 }
 
 /**

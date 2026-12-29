@@ -78,6 +78,36 @@ exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (f
     |                  ^^^^^^^^^^ Can not use \`await\` as identifier in module or async func"
 `;
 
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* g() { (function* yi\\u0065ld() {}) } 1`] = `
+"SyntaxError [1:27-1:37]: 'yield' may not be used as an identifier in this context
+> 1 | function* g() { (function* yi\\u0065ld() {}) }
+    |                            ^^^^^^^^^^ 'yield' may not be used as an identifier in this context"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { (async function aw\\u0061it() {}) } 1`] = `
+"SyntaxError [1:37-1:47]: Can not use \`await\` as identifier in module or async func
+> 1 | async function f() { (async function aw\\u0061it() {}) }
+    |                                      ^^^^^^^^^^ Can not use \`await\` as identifier in module or async func"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { function aw\\u0061it() {} } 1`] = `
+"SyntaxError [1:30-1:40]: Unexpected token: 'escaped keyword'
+> 1 | async function f() { function aw\\u0061it() {} }
+    |                               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { class A { [aw\\u0061it] = 1 } } 1`] = `
+"SyntaxError [1:32-1:42]: Unexpected token: 'escaped keyword'
+> 1 | async function f() { class A { [aw\\u0061it] = 1 } }
+    |                                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) class A { a = aw\\u0061it } 1`] = `
+"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
+> 1 | class A { a = aw\\u0061it }
+    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
 exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) (function aw\\u0061it() {}) 1`] = `
 "SyntaxError [1:10-1:20]: Expected '('
 > 1 | (function aw\\u0061it() {})
@@ -604,6 +634,74 @@ exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (f
 "SyntaxError [1:14-1:31]: Unexpected token: 'escaped future reserved keyword'
 > 1 | 'use strict'; impleme\\u{006E}ts
     |               ^^^^^^^^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) 'use strict'
+impl\\u0065ments 1`] = `
+"SyntaxError [2:0-2:15]: Unexpected token: 'escaped future reserved keyword'
+  1 | 'use strict'
+> 2 | impl\\u0065ments
+    | ^^^^^^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) 'use strict'
+st\\u0061tic = 1 1`] = `
+"SyntaxError [2:0-2:11]: Unexpected token: 'escaped future reserved keyword'
+  1 | 'use strict'
+> 2 | st\\u0061tic = 1
+    | ^^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) 'use strict'
+yi\\u0065ld 1`] = `
+"SyntaxError [2:0-2:10]: Unexpected token: 'escaped future reserved keyword'
+  1 | 'use strict'
+> 2 | yi\\u0065ld
+    | ^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function f() { 'use strict'
+impl\\u0065ments } 1`] = `
+"SyntaxError [2:0-2:15]: Unexpected token: 'escaped future reserved keyword'
+  1 | function f() { 'use strict'
+> 2 | impl\\u0065ments }
+    | ^^^^^^^^^^^^^^^ Unexpected token: 'escaped future reserved keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { function g() {} aw\\u0061it } 1`] = `
+"SyntaxError [1:37-1:47]: Unexpected token: 'escaped keyword'
+> 1 | async function f() { function g() {} aw\\u0061it }
+    |                                      ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* f() { function g() {} yi\\u0065ld } 1`] = `
+"SyntaxError [1:32-1:42]: Unexpected token: 'escaped keyword'
+> 1 | function* f() { function g() {} yi\\u0065ld }
+    |                                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* f() { () => {}
+yi\\u0065ld } 1`] = `
+"SyntaxError [2:0-2:10]: Unexpected token: 'escaped keyword'
+  1 | function* f() { () => {}
+> 2 | yi\\u0065ld }
+    | ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* f() { async () => a
+yi\\u0065ld } 1`] = `
+"SyntaxError [2:0-2:10]: Unexpected token: 'escaped keyword'
+  1 | function* f() { async () => a
+> 2 | yi\\u0065ld }
+    | ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
+`;
+
+exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* f() { x = function () {}
+yi\\u0065ld } 1`] = `
+"SyntaxError [2:0-2:10]: Unexpected token: 'escaped keyword'
+  1 | function* f() { x = function () {}
+> 2 | yi\\u0065ld }
+    | ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
 
 exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) [th\\u{69}s] = [] 1`] = `
@@ -1312,34 +1410,4 @@ exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (f
 "SyntaxError [1:17-1:30]: Invalid left-hand side in assignment
 > 1 | "use strict"; ({ l\\u0065t() {} } = b)
     |                  ^^^^^^^^^^^^^ Invalid left-hand side in assignment"
-`;
-
-exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) function* g() { (function* yi\\u0065ld() {}) } 1`] = `
-"SyntaxError [1:27-1:37]: 'yield' may not be used as an identifier in this context
-> 1 | function* g() { (function* yi\\u0065ld() {}) }
-    |                            ^^^^^^^^^^ 'yield' may not be used as an identifier in this context"
-`;
-
-exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { (async function aw\\u0061it() {}) } 1`] = `
-"SyntaxError [1:37-1:47]: Can not use \`await\` as identifier in module or async func
-> 1 | async function f() { (async function aw\\u0061it() {}) }
-    |                                      ^^^^^^^^^^ Can not use \`await\` as identifier in module or async func"
-`;
-
-exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { function aw\\u0061it() {} } 1`] = `
-"SyntaxError [1:30-1:40]: Unexpected token: 'escaped keyword'
-> 1 | async function f() { function aw\\u0061it() {} }
-    |                               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) async function f() { class A { [aw\\u0061it] = 1 } } 1`] = `
-"SyntaxError [1:32-1:42]: Unexpected token: 'escaped keyword'
-> 1 | async function f() { class A { [aw\\u0061it] = 1 } }
-    |                                 ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
-`;
-
-exports[`Miscellaneous - Escaped keywords Miscellaneous - Escaped identifiers (failures) class A { a = aw\\u0061it } 1`] = `
-"SyntaxError [1:14-1:24]: Unexpected token: 'escaped keyword'
-> 1 | class A { a = aw\\u0061it }
-    |               ^^^^^^^^^^ Unexpected token: 'escaped keyword'"
 `;
