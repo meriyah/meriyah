@@ -18233,3 +18233,166 @@ exports[`Expressions - Yield Expressions - Yield (pass) function* g() { (a = fun
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Yield Expressions - Yield (pass) function* g() { yield @dec class {} } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "end": 35,
+            "expression": {
+              "argument": {
+                "body": {
+                  "body": [],
+                  "end": 35,
+                  "range": [
+                    33,
+                    35,
+                  ],
+                  "start": 33,
+                  "type": "ClassBody",
+                },
+                "decorators": [
+                  {
+                    "end": 26,
+                    "expression": {
+                      "end": 26,
+                      "name": "dec",
+                      "range": [
+                        23,
+                        26,
+                      ],
+                      "start": 23,
+                      "type": "Identifier",
+                    },
+                    "range": [
+                      22,
+                      26,
+                    ],
+                    "start": 22,
+                    "type": "Decorator",
+                  },
+                ],
+                "end": 35,
+                "id": null,
+                "range": [
+                  22,
+                  35,
+                ],
+                "start": 22,
+                "superClass": null,
+                "type": "ClassExpression",
+              },
+              "delegate": false,
+              "end": 35,
+              "range": [
+                16,
+                35,
+              ],
+              "start": 16,
+              "type": "YieldExpression",
+            },
+            "range": [
+              16,
+              35,
+            ],
+            "start": 16,
+            "type": "ExpressionStatement",
+          },
+        ],
+        "end": 37,
+        "range": [
+          14,
+          37,
+        ],
+        "start": 14,
+        "type": "BlockStatement",
+      },
+      "end": 37,
+      "generator": true,
+      "id": {
+        "end": 11,
+        "name": "g",
+        "range": [
+          10,
+          11,
+        ],
+        "start": 10,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        0,
+        37,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 37,
+  "range": [
+    0,
+    37,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Yield Expressions - Yield (pass) function* g() { yield
+@dec class A {} } 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "expression": {
+              "argument": null,
+              "delegate": false,
+              "type": "YieldExpression",
+            },
+            "type": "ExpressionStatement",
+          },
+          {
+            "body": {
+              "body": [],
+              "type": "ClassBody",
+            },
+            "decorators": [
+              {
+                "expression": {
+                  "name": "dec",
+                  "type": "Identifier",
+                },
+                "type": "Decorator",
+              },
+            ],
+            "id": {
+              "name": "A",
+              "type": "Identifier",
+            },
+            "superClass": null,
+            "type": "ClassDeclaration",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "generator": true,
+      "id": {
+        "name": "g",
+        "type": "Identifier",
+      },
+      "params": [],
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

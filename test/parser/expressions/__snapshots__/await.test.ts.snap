@@ -4503,3 +4503,163 @@ exports[`Expressions - Await Expressions - Await (pass) async () => await/x/g 1`
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Await Expressions - Await (pass) async () => await @dec class {} 1`] = `
+{
+  "body": [
+    {
+      "end": 31,
+      "expression": {
+        "async": true,
+        "body": {
+          "argument": {
+            "body": {
+              "body": [],
+              "end": 31,
+              "range": [
+                29,
+                31,
+              ],
+              "start": 29,
+              "type": "ClassBody",
+            },
+            "decorators": [
+              {
+                "end": 22,
+                "expression": {
+                  "end": 22,
+                  "name": "dec",
+                  "range": [
+                    19,
+                    22,
+                  ],
+                  "start": 19,
+                  "type": "Identifier",
+                },
+                "range": [
+                  18,
+                  22,
+                ],
+                "start": 18,
+                "type": "Decorator",
+              },
+            ],
+            "end": 31,
+            "id": null,
+            "range": [
+              18,
+              31,
+            ],
+            "start": 18,
+            "superClass": null,
+            "type": "ClassExpression",
+          },
+          "end": 31,
+          "range": [
+            12,
+            31,
+          ],
+          "start": 12,
+          "type": "AwaitExpression",
+        },
+        "end": 31,
+        "expression": true,
+        "generator": false,
+        "params": [],
+        "range": [
+          0,
+          31,
+        ],
+        "start": 0,
+        "type": "ArrowFunctionExpression",
+      },
+      "range": [
+        0,
+        31,
+      ],
+      "start": 0,
+      "type": "ExpressionStatement",
+    },
+  ],
+  "end": 31,
+  "range": [
+    0,
+    31,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Await Expressions - Await (pass) await
+@dec class {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "argument": {
+          "body": {
+            "body": [],
+            "type": "ClassBody",
+          },
+          "decorators": [
+            {
+              "expression": {
+                "name": "dec",
+                "type": "Identifier",
+              },
+              "type": "Decorator",
+            },
+          ],
+          "id": null,
+          "superClass": null,
+          "type": "ClassExpression",
+        },
+        "type": "AwaitExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "module",
+  "type": "Program",
+}
+`;
+
+exports[`Expressions - Await Expressions - Await (pass) await
+@dec class A {} 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "name": "await",
+        "type": "Identifier",
+      },
+      "type": "ExpressionStatement",
+    },
+    {
+      "body": {
+        "body": [],
+        "type": "ClassBody",
+      },
+      "decorators": [
+        {
+          "expression": {
+            "name": "dec",
+            "type": "Identifier",
+          },
+          "type": "Decorator",
+        },
+      ],
+      "id": {
+        "name": "A",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

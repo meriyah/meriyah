@@ -1,6 +1,7 @@
 import * as t from "node:assert/strict";
 import { outdent } from "outdent";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -973,5 +974,20 @@ describe("Expressions - Await", () => {
     { code: "y = await/x/g", options: { sourceType: "module" } },
     "async function f(){ await/x/g }",
     "async () => await/x/g",
+
+    // The operand of `await` can be a decorated class expression
+    {
+      code: "async () => await @dec class {}",
+      options: { features: Features.Decorators, ranges: true },
+    },
+    {
+      code: "await\n@dec class {}",
+      options: { sourceType: "module", features: Features.Decorators },
+    },
+    // `await` is an identifier here, and the decorator starts a declaration
+    {
+      code: "await\n@dec class A {}",
+      options: { features: Features.Decorators },
+    },
   ]);
 });

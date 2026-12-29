@@ -1,6 +1,7 @@
 import * as t from "node:assert/strict";
 import { outdent } from "outdent";
 import { describe, it } from "bun:test";
+import { Features } from "../../../src/features.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -1339,6 +1340,15 @@ describe("Expressions - Yield", () => {
     {
       code: "class C { #x; *m(o) { yield #x in o; } }",
       options: { ranges: true },
+    },
+    // or with a decorator, unless a line break ends the expression
+    {
+      code: "function* g() { yield @dec class {} }",
+      options: { features: Features.Decorators, ranges: true },
+    },
+    {
+      code: "function* g() { yield\n@dec class A {} }",
+      options: { features: Features.Decorators },
     },
     // `yield` is still a valid identifier in parameter defaults outside generators
     "x = async (a = b ? yield : c) => {}",
