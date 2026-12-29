@@ -12477,7 +12477,8 @@ function parseClassBody(
     // See: https://github.com/tc39/proposal-decorators
 
     const decoratorStart = parser.tokenStart;
-    const decorators = parseDecorators(parser, context, privateScope);
+    // Evaluated outside of the class like a computed key, so `super()` belongs to the enclosing constructor
+    const decorators = parseDecorators(parser, inheritedContext, privateScope);
 
     if (decorators.length > 0 && parser.tokenValue === "constructor") {
       parser.report(Errors.GeneratorConstructor);
