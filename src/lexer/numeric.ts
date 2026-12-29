@@ -164,12 +164,12 @@ export function scanNumber(
 
         if (allowSeparator) {
           throw new ParseError(
-            parser.currentLocation,
             {
-              index: parser.index + 1,
+              index: parser.index - 1,
               line: parser.line,
-              column: parser.column + 1,
+              column: parser.column - 1,
             },
+            parser.currentLocation,
             Errors.TrailingNumericSeparator,
           );
         }
@@ -322,8 +322,8 @@ function scanDecimalDigitsOrSeparator(parser: Parser, char: number): string {
 
   if (allowSeparator) {
     throw new ParseError(
+      { index: parser.index - 1, line: parser.line, column: parser.column - 1 },
       parser.currentLocation,
-      { index: parser.index + 1, line: parser.line, column: parser.column + 1 },
       Errors.TrailingNumericSeparator,
     );
   }
