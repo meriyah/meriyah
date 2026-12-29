@@ -2396,53 +2396,37 @@ function parseAwaitUsingDeclarationOrExpressionStatement(
   if (context & Context.InStaticBlock)
     parser.report(Errors.InvalidAwaitInStaticBlock);
 
+  // The caller already checked that `using` follows `await` on the same line.
   nextToken(parser, context | Context.AllowRegExp);
-
-  let argument: ESTree.Expression;
+  const usingStart = parser.tokenStart;
+  const usingIdentifier = parseIdentifier(parser, context);
 
   if (
     (parser.flags & Flags.NewLine) === 0 &&
-    parser.getToken() === Token.UsingKeyword
+    isResourceBindingStart(parser.getToken())
   ) {
-    const usingStart = parser.tokenStart;
-    const usingIdentifier = parseIdentifier(parser, context);
-
-    if (
-      (parser.flags & Flags.NewLine) === 0 &&
-      isResourceBindingStart(parser.getToken())
-    ) {
-      return parseLexicalDeclaration(
-        parser,
-        context,
-        scope,
-        privateScope,
-        BindingKind.Const,
-        origin,
-        "await using",
-        start,
-        1,
-      );
-    }
-
-    argument = parseMemberOrUpdateExpression(
+    return parseLexicalDeclaration(
       parser,
       context,
+      scope,
       privateScope,
-      usingIdentifier,
-      0,
-      0,
-      usingStart,
-    );
-  } else {
-    argument = parseLeftHandSideExpression(
-      parser,
-      context,
-      privateScope,
-      0,
-      0,
+      BindingKind.Const,
+      origin,
+      "await using",
+      start,
       1,
     );
   }
+
+  const argument = parseMemberOrUpdateExpression(
+    parser,
+    context,
+    privateScope,
+    usingIdentifier,
+    0,
+    0,
+    usingStart,
+  );
 
   if (parser.getToken() === Token.Exponentiation)
     parser.report(Errors.InvalidExponentiationLHS);

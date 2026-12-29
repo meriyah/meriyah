@@ -27,3 +27,17 @@ exports[`Statements - invalid using arrow expressions await using
 > 2 | => 0
     | ^^ Unexpected token: '=>'"
 `;
+
+exports[`Statements - await using errors await /*
+*/ using resource = acquire(); 1`] = `
+"SyntaxError [2:9-2:17]: Unexpected token: 'identifier'
+  1 | await /*
+> 2 | */ using resource = acquire();
+    |          ^^^^^^^^ Unexpected token: 'identifier'"
+`;
+
+exports[`Statements - await using errors await using ** 2; 1`] = `
+"SyntaxError [1:12-1:14]: Unary expressions as the left operand of an exponentiation expression must be disambiguated with parentheses
+> 1 | await using ** 2;
+    |             ^^ Unary expressions as the left operand of an exponentiation expression must be disambiguated with parentheses"
+`;
