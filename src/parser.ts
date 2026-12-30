@@ -11300,7 +11300,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
       /* Property */
@@ -11336,7 +11336,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
       /* Template */
@@ -11369,7 +11369,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
     }

@@ -1495,6 +1495,11 @@ describe("Expressions - Arrow", () => {
       "async () => (x = class { get [await b]() {} }) => 1",
       "async () => (x = class { async *[await b]() {} }) => 1",
       "function* f() { (x = class { static set [yield](a) {} }) => 1 }",
+      "async (x = new a.b[await]) => 1",
+      "async () => (x = new a[0][await b]) => 1",
+      "function* f() { (x = new a.b[yield]) => 1 }",
+      "function* f() { (x = new a.b`${yield}`) => 1 }",
+      "function* f() { ([x = new a```${b}${yield}`]) => 1 }",
       { code: "async (x = <a>{await}</a>) => 1", options: { jsx: true } },
       {
         code: "async () => (x = <a>{await b}</a>) => 1",
@@ -1524,6 +1529,10 @@ describe("Expressions - Arrow", () => {
     [
       "async () => (x = ++a[await b])",
       "(x = ++a[await]) => 1",
+      "(x = new a.b[await]) => 1",
+      "async () => (x = new a.b[await c])",
+      "async () => (x = new a.b[async () => await c]) => 1",
+      "function* f() { (x = new a.b`${yield}`) }",
       "function* f() { (x = class { get [yield]() {} }) }",
       { code: "async (x = <a>{await}</a>)", options: { jsx: true } },
       { code: "(x = <a>{await}</a>) => 1", options: { jsx: true } },
