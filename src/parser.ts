@@ -12284,10 +12284,11 @@ function parseDecorator(
       privateScope,
       BindingKind.Empty,
       0,
-      1,
+      // `@() => {} class {}`: an arrow function needs its own parentheses
+      /* canAssign */ 0,
       0,
       1,
-      start,
+      expressionStart,
     );
   } else {
     const token = parser.getToken();

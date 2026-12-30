@@ -6621,3 +6621,115 @@ exports[`Decorators Decorators (fail) label: @dec class A {} 1`] = `
 > 1 | label: @dec class A {}
     |        ^ Class declaration can't appear in single-statement context"
 `;
+
+exports[`Decorators Decorators (fail) @() => {} class A {} 1`] = `
+"SyntaxError [1:4-1:6]: \`=>\` is an invalid assignment target
+> 1 | @() => {} class A {}
+    |     ^^ \`=>\` is an invalid assignment target"
+`;
+
+exports[`Decorators Decorators (fail) @(a) => a class A {} 1`] = `
+"SyntaxError [1:5-1:7]: \`=>\` is an invalid assignment target
+> 1 | @(a) => a class A {}
+    |      ^^ \`=>\` is an invalid assignment target"
+`;
+
+exports[`Decorators Decorators (fail) @(a, ...b) => {} class A {} 1`] = `
+"SyntaxError [1:11-1:13]: \`=>\` is an invalid assignment target
+> 1 | @(a, ...b) => {} class A {}
+    |            ^^ \`=>\` is an invalid assignment target"
+`;
+
+exports[`Decorators Decorators (fail) class A { @() => {} m() {} } 1`] = `
+"SyntaxError [1:14-1:16]: \`=>\` is an invalid assignment target
+> 1 | class A { @() => {} m() {} }
+    |               ^^ \`=>\` is an invalid assignment target"
+`;
+
+exports[`Decorators Decorators (pass) @(() => {}) class A {} 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [],
+        "end": 22,
+        "range": [
+          20,
+          22,
+        ],
+        "start": 20,
+        "type": "ClassBody",
+      },
+      "decorators": [
+        {
+          "end": 11,
+          "expression": {
+            "end": 11,
+            "expression": {
+              "async": false,
+              "body": {
+                "body": [],
+                "end": 10,
+                "range": [
+                  8,
+                  10,
+                ],
+                "start": 8,
+                "type": "BlockStatement",
+              },
+              "end": 10,
+              "expression": false,
+              "generator": false,
+              "params": [],
+              "range": [
+                2,
+                10,
+              ],
+              "start": 2,
+              "type": "ArrowFunctionExpression",
+            },
+            "range": [
+              1,
+              11,
+            ],
+            "start": 1,
+            "type": "ParenthesizedExpression",
+          },
+          "range": [
+            0,
+            11,
+          ],
+          "start": 0,
+          "type": "Decorator",
+        },
+      ],
+      "end": 22,
+      "id": {
+        "end": 19,
+        "name": "A",
+        "range": [
+          18,
+          19,
+        ],
+        "start": 18,
+        "type": "Identifier",
+      },
+      "range": [
+        0,
+        22,
+      ],
+      "start": 0,
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "end": 22,
+  "range": [
+    0,
+    22,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
