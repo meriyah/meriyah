@@ -583,6 +583,29 @@ describe("Statements - For await of", () => {
     });
   });
 
+  it("accepts a member of an async function as for await-of left-hand side", () => {
+    for (const left of [
+      "async function() {}.x",
+      "async function f() {}[0]",
+      "async function* () {}.x",
+      "async function() {}().x",
+    ]) {
+      t.doesNotThrow(() => {
+        parseSource(`for await (${left} of y);`, { sourceType: "module" });
+      });
+    }
+
+    for (const left of [
+      "async function() {}",
+      "async function() {}()",
+      "async\nfunction() {}.x",
+    ]) {
+      t.throws(() => {
+        parseSource(`for await (${left} of y);`, { sourceType: "module" });
+      });
+    }
+  });
+
   it("accepts `async` identifier as for await-of left-hand side", () => {
     t.doesNotThrow(() => {
       parseSource("let async; for await (async of [7]);", {

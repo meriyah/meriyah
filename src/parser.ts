@@ -3096,14 +3096,31 @@ function parseForStatement(
     //
     // Parsing this through parseLeftHandSideExpression would let parseAsyncExpression
     // treat `async of` as the start of an async arrow function.
-    const asyncIdentifier = parseIdentifier(parser, context);
+    let expression: ESTree.Identifier | ESTree.FunctionExpression =
+      parseIdentifier(parser, context);
 
-    parser.assignable = AssignmentTargetKind.Simple;
+    if (
+      (parser.flags & Flags.NewLine) === 0 &&
+      parser.getToken() === Token.FunctionKeyword
+    ) {
+      // `for await (async function() {}.x of y);`
+      expression = parseFunctionExpression(
+        parser,
+        context,
+        privateScope,
+        /* isAsync */ 1,
+        0,
+        tokenStart,
+      );
+    } else {
+      parser.assignable = AssignmentTargetKind.Simple;
+    }
+
     init = parseMemberOrUpdateExpression(
       parser,
       context | Context.DisallowIn,
       privateScope,
-      asyncIdentifier,
+      expression,
       0,
       0,
       tokenStart,
