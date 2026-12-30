@@ -132,6 +132,36 @@ describe("Miscellaneous - onToken", () => {
     ]);
   });
 
+  for (const [escaped, unescaped] of [
+    [String.raw`({ v\u0061r: 1 })`, "({ var: 1 })"],
+    [
+      String.raw`class A { st\u0061tic; yi\u0065ld; }`,
+      "class A { static; yield; }",
+    ],
+    [
+      String.raw`class A { cl\u0061ss() {} #a; imp\u006cements = 1 }`,
+      "class A { class() {} #a; implements = 1 }",
+    ],
+    [String.raw`a.n\u0075ll; \u{61}sync`, "a.null; async"],
+    [
+      String.raw`"use strict"; ({ l\u0065t: 1, n\u0075ll: 2 })`,
+      '"use strict"; ({ let: 1, null: 2 })',
+    ],
+  ] as const) {
+    it(`tokenize escaped words like the same words without escapes: ${escaped}`, () => {
+      const tokenize = (source: string) => {
+        const tokens: string[] = [];
+        parseSource(source, {
+          onToken(token) {
+            tokens.push(token);
+          },
+        });
+        return tokens;
+      };
+      t.deepEqual(tokenize(escaped), tokenize(unescaped));
+    });
+  }
+
   it("tokenize template literal", () => {
     const tokens: any[] = [];
     const source = "var a = `${a}b${c}d`;";
