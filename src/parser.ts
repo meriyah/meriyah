@@ -1089,9 +1089,6 @@ function parseAsyncArrowOrAsyncFunctionDeclaration(
   } else {
     if (parser.getToken() === Token.Arrow) {
       classifyIdentifier(parser, context, token);
-      if ((token & Token.FutureReserved) === Token.FutureReserved) {
-        parser.flags |= Flags.HasStrictReserved;
-      }
       expr = parseArrowFromIdentifier(
         parser,
         context,
@@ -5167,9 +5164,6 @@ function parseAsyncExpression(
   if (parser.getToken() === Token.Arrow) {
     classifyIdentifier(parser, context, token);
     if (inNew) parser.report(Errors.InvalidAsyncArrow);
-    if ((token & Token.FutureReserved) === Token.FutureReserved) {
-      parser.flags |= Flags.HasStrictReserved;
-    }
     return parseArrowFromIdentifier(
       parser,
       context,
