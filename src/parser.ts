@@ -5719,14 +5719,8 @@ function parseMemberOrUpdateExpression(
   start: Location,
   isLHS: 0 | 1 = 1,
 ): any {
-  // A postfix UpdateExpression is not a LeftHandSideExpression, so `extends a++ {}` stops before the `++`
-  if (
-    isLHS &&
-    (parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp &&
-    (parser.flags & Flags.NewLine) === 0
-  ) {
-    expr = parseUpdateExpression(parser, context, expr, start);
-  } else if (
+  // A loop and not a recursion, a long chain like `a.b().c()...` would overflow the stack
+  while (
     (parser.getToken() & Token.IsMemberOrCallExpression) ===
     Token.IsMemberOrCallExpression
   ) {
@@ -5734,9 +5728,7 @@ function parseMemberOrUpdateExpression(
     // expression that ends with a postfix `++` or `--` can not be extended by a member
     // access, call or tagged template. After a line break the token can only start a new
     // statement through ASI, so stop before it.
-    if (parser.noContinuationAt === parser.tokenIndex) {
-      return expr;
-    }
+    if (parser.noContinuationAt === parser.tokenIndex) break;
 
     context = (context | Context.DisallowIn) ^ Context.DisallowIn;
 
@@ -5921,17 +5913,15 @@ function parseMemberOrUpdateExpression(
           start,
         );
     }
+  }
 
-    expr = parseMemberOrUpdateExpression(
-      parser,
-      context,
-      privateScope,
-      expr,
-      inGroup,
-      1,
-      start,
-      isLHS,
-    );
+  // A postfix UpdateExpression is not a LeftHandSideExpression, so `extends a++ {}` stops before the `++`
+  if (
+    isLHS &&
+    (parser.getToken() & Token.IsUpdateOp) === Token.IsUpdateOp &&
+    (parser.flags & Flags.NewLine) === 0
+  ) {
+    expr = parseUpdateExpression(parser, context, expr, start);
   }
 
   // Finalize ChainExpression
