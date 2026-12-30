@@ -81,9 +81,14 @@ export function parseSource(
     body = parseModuleItemList(parser, context | Context.InGlobal, scope);
 
     if (scope) {
-      for (const name of parser.exportedBindings) {
+      for (const [name, [start, end]] of parser.exportedBindings) {
         if (!scope.hasVariable(name))
-          parser.report(Errors.UndeclaredExportedBinding, name);
+          throw new ParseError(
+            start,
+            end,
+            Errors.UndeclaredExportedBinding,
+            name,
+          );
       }
     }
   } else {
@@ -4084,6 +4089,7 @@ function parseExportDeclaration(
   // https://tc39.github.io/ecma262/#sec-exports
   nextToken(parser, context | Context.AllowRegExp);
 
+  const { tokenStart: defaultStart, currentLocation: defaultEnd } = parser;
   const isDefaultExport = consumeOpt(
     parser,
     context | Context.AllowRegExp,
@@ -4264,7 +4270,8 @@ function parseExportDeclaration(
     }
 
     // See: https://www.ecma-international.org/ecma-262/9.0/index.html#sec-exports-static-semantics-exportednames
-    if (scope) parser.declareUnboundVariable("default");
+    if (scope)
+      parser.declareUnboundVariable("default", defaultStart, defaultEnd);
 
     return parser.finishNode<ESTree.ExportDefaultDeclaration>(
       {
@@ -4287,7 +4294,12 @@ function parseExportDeclaration(
       const isNamedDeclaration = consumeOpt(parser, context, Token.AsKeyword);
 
       if (isNamedDeclaration) {
-        if (scope) parser.declareUnboundVariable(parser.tokenValue);
+        if (scope)
+          parser.declareUnboundVariable(
+            parser.tokenValue,
+            parser.tokenStart,
+            parser.currentLocation,
+          );
         exported = parseModuleExportName(parser, context);
       }
 
@@ -4334,8 +4346,9 @@ function parseExportDeclaration(
 
       nextToken(parser, context); // Skips: '{'
 
-      const tmpExportedNames: string[] = [];
-      const tmpExportedBindings: string[] = [];
+      type ExportedName = [name: string, start: Location, end: Location];
+      const tmpExportedNames: ExportedName[] = [];
+      const tmpExportedBindings: ExportedName[] = [];
       let hasLiteralLocal: 0 | 1 = 0;
       let reservedLocal: [Location, Location] | undefined;
 
@@ -4359,14 +4372,18 @@ function parseExportDeclaration(
             parser.report(Errors.InvalidKeywordAsAlias);
           }
           if (scope) {
-            tmpExportedNames.push(parser.tokenValue);
-            tmpExportedBindings.push(tokenValue);
+            tmpExportedNames.push([
+              parser.tokenValue,
+              parser.tokenStart,
+              parser.currentLocation,
+            ]);
+            tmpExportedBindings.push([tokenValue, tokenStart, localEnd]);
           }
           exported = parseModuleExportName(parser, context);
         } else {
           if (scope) {
-            tmpExportedNames.push(parser.tokenValue);
-            tmpExportedBindings.push(parser.tokenValue);
+            tmpExportedNames.push([tokenValue, tokenStart, localEnd]);
+            tmpExportedBindings.push([tokenValue, tokenStart, localEnd]);
           }
           exported =
             local.type === "Literal"
@@ -4406,7 +4423,7 @@ function parseExportDeclaration(
         attributes = parseImportAttributes(parser, context);
 
         if (scope) {
-          tmpExportedNames.forEach((n) => parser.declareUnboundVariable(n));
+          tmpExportedNames.forEach((n) => parser.declareUnboundVariable(...n));
         }
       } else {
         if (hasLiteralLocal) {
@@ -4421,8 +4438,8 @@ function parseExportDeclaration(
           );
 
         if (scope) {
-          tmpExportedNames.forEach((n) => parser.declareUnboundVariable(n));
-          tmpExportedBindings.forEach((b) => parser.addBindingToExports(b));
+          tmpExportedNames.forEach((n) => parser.declareUnboundVariable(...n));
+          tmpExportedBindings.forEach((b) => parser.addBindingToExports(...b));
         }
       }
 
@@ -7301,7 +7318,11 @@ function parseFunctionDeclaration(
 
       if (flags) {
         if (flags & HoistedClassFlags.Export) {
-          parser.declareUnboundVariable(parser.tokenValue);
+          parser.declareUnboundVariable(
+            parser.tokenValue,
+            parser.tokenStart,
+            parser.currentLocation,
+          );
         }
       }
     }
@@ -12087,7 +12108,11 @@ function parseClassDeclaration(
 
       if (flags) {
         if (flags & HoistedClassFlags.Export) {
-          parser.declareUnboundVariable(tokenValue);
+          parser.declareUnboundVariable(
+            tokenValue,
+            tokenStart,
+            currentLocation,
+          );
         }
       }
     }

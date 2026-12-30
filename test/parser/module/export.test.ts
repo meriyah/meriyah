@@ -1060,6 +1060,34 @@ describe("Module - Export", () => {
       code: String.raw`export { \u0061wait }`,
       options: { sourceType: "module", lexical: true },
     },
+    {
+      code: "export { a, b as c };\nlet a;\nfunction f() {}",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "export { b, b as c };\nfoo();",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "let a, b;\nexport { a, b as a, b };",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: 'let a;\nexport { a as b, a as "b", a };',
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "export default 1;\nexport default class {\n  a() {}\n}",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: "export let { a, b: [a1] } = c;\nexport { a1, a };",
+      options: { sourceType: "module", lexical: true },
+    },
+    {
+      code: 'export { a } from "m";\nexport * as a from "n";',
+      options: { sourceType: "module", lexical: true },
+    },
   ]);
 
   for (const text of [

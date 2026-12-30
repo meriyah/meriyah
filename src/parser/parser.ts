@@ -124,7 +124,7 @@ export class Parser {
    * https://tc39.es/ecma262/#sec-exports-static-semantics-exportedbindings
    */
 
-  exportedBindings = new Set<string>();
+  exportedBindings = new Map<string, [start: Location, end: Location]>();
 
   /**
    * Assignable state
@@ -321,9 +321,13 @@ export class Parser {
    * @see [Link](https://tc39.es/ecma262/$sec-exports-static-semantics-exportedbindings)
    *
    * @param name Exported binding name
+   * @param start Start of the name, for the error if it is not declared
+   * @param end End of the name
    */
-  addBindingToExports(name: string): void {
-    this.exportedBindings.add(name);
+  addBindingToExports(name: string, start: Location, end: Location): void {
+    if (!this.exportedBindings.has(name)) {
+      this.exportedBindings.set(name, [start, end]);
+    }
   }
 
   /**
@@ -333,12 +337,14 @@ export class Parser {
    * @see [Link](https://tc39.github.io/ecma262/$sec-exports-static-semantics-exportednames)
    *
    * @param name Exported name
+   * @param start Start of the name
+   * @param end End of the name
    */
-  declareUnboundVariable(name: string): void {
+  declareUnboundVariable(name: string, start: Location, end: Location): void {
     const { exportedNames } = this;
 
     if (exportedNames.has(name)) {
-      this.report(Errors.DuplicateExportBinding, name);
+      throw new ParseError(start, end, Errors.DuplicateExportBinding, name);
     }
 
     exportedNames.add(name);
