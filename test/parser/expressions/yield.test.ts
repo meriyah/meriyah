@@ -1286,7 +1286,10 @@ describe("Expressions - Yield", () => {
     "function f() { const yield = 10; }",
     "function f() { var o = { yield: 10 } }",
     "function f() { class C { *yield() { } } }",
-    // ['function* gf() {for(var a = yield in {});}', Context.None, {}],
+    {
+      code: "function* gf() {for(var a = yield in {});}",
+      options: { webcompat: true, ranges: true },
+    },
     "function* gf() { var o = { *yield() { } } }",
     {
       code: outdent`
