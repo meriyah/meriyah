@@ -780,6 +780,66 @@ exports[`Lexical - Lexical Lexical - Lexical (fail) { var x; } let x 1`] = `
     |                ^ Duplicate binding 'x'"
 `;
 
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) let {x: static} = {}, static; 1`] = `
+"SyntaxError [1:22-1:28]: Duplicate binding 'static'
+> 1 | let {x: static} = {}, static;
+    |                       ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) let {x: static = 1} = {}, static; 1`] = `
+"SyntaxError [1:26-1:32]: Duplicate binding 'static'
+> 1 | let {x: static = 1} = {}, static;
+    |                           ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) let {[x]: static} = {}, static; 1`] = `
+"SyntaxError [1:24-1:30]: Duplicate binding 'static'
+> 1 | let {[x]: static} = {}, static;
+    |                         ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) let {[x]: static = 1} = {}, static; 1`] = `
+"SyntaxError [1:28-1:34]: Duplicate binding 'static'
+> 1 | let {[x]: static = 1} = {}, static;
+    |                             ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) const {x: package} = {}; let package; 1`] = `
+"SyntaxError [1:29-1:36]: Duplicate binding 'package'
+> 1 | const {x: package} = {}; let package;
+    |                              ^^^^^^^ Duplicate binding 'package'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) { let {x: static} = {}; var static; } 1`] = `
+"SyntaxError [1:28-1:34]: Duplicate binding 'static'
+> 1 | { let {x: static} = {}; var static; }
+    |                             ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) function f({x: static}) { let static; } 1`] = `
+"SyntaxError [1:30-1:36]: Duplicate binding 'static'
+> 1 | function f({x: static}) { let static; }
+    |                               ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) function f([static], {x: static}) {} 1`] = `
+"SyntaxError [1:25-1:31]: Duplicate binding 'static'
+> 1 | function f([static], {x: static}) {}
+    |                          ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) ({x: static}, [static]) => 1 1`] = `
+"SyntaxError [1:15-1:21]: Duplicate binding 'static'
+> 1 | ({x: static}, [static]) => 1
+    |                ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patterns (fail) try {} catch ({x: static}) { let static; } 1`] = `
+"SyntaxError [1:33-1:39]: 'static' shadowed a catch clause binding
+> 1 | try {} catch ({x: static}) { let static; }
+    |                                  ^^^^^^ 'static' shadowed a catch clause binding"
+`;
+
 exports[`Lexical - Lexical Lexical - Object patterns with string and number keys (fail) let {"x": a, "y": a} = {}; 1`] = `
 "SyntaxError [1:18-1:19]: Duplicate binding 'a'
 > 1 | let {"x": a, "y": a} = {};

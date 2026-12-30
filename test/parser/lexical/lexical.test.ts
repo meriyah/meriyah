@@ -451,6 +451,49 @@ describe("Lexical - Lexical", () => {
     });
   }
 
+  fail("Lexical - Strict mode reserved words in object patterns (fail)", [
+    { code: "let {x: static} = {}, static;", options: { lexical: true } },
+    { code: "let {x: static = 1} = {}, static;", options: { lexical: true } },
+    { code: "let {[x]: static} = {}, static;", options: { lexical: true } },
+    { code: "let {[x]: static = 1} = {}, static;", options: { lexical: true } },
+    {
+      code: "const {x: package} = {}; let package;",
+      options: { lexical: true },
+    },
+    {
+      code: "{ let {x: static} = {}; var static; }",
+      options: { lexical: true },
+    },
+    {
+      code: "function f({x: static}) { let static; }",
+      options: { lexical: true },
+    },
+    {
+      code: "function f([static], {x: static}) {}",
+      options: { lexical: true },
+    },
+    { code: "({x: static}, [static]) => 1", options: { lexical: true } },
+    {
+      code: "try {} catch ({x: static}) { let static; }",
+      options: { lexical: true },
+    },
+  ]);
+
+  for (const text of [
+    "let {x: static} = {}, package;",
+    "let {static: x} = {}, static;",
+    "var {x: static} = {}, static;",
+    "function f({x: static}) { var static; }",
+    "function f({x: static}) { { let static; } }",
+    "({x: static} = {}); let static;",
+  ]) {
+    it(text, () => {
+      t.doesNotThrow(() => {
+        parseSource(text, { lexical: true });
+      });
+    });
+  }
+
   // The error is at the second `a`, not at what follows it
   fail("Lexical - Object patterns with string and number keys (fail)", [
     { code: 'let {"x": a, "y": a} = {};', options: { lexical: true } },

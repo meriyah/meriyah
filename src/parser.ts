@@ -3096,14 +3096,31 @@ function parseForStatement(
     //
     // Parsing this through parseLeftHandSideExpression would let parseAsyncExpression
     // treat `async of` as the start of an async arrow function.
-    const asyncIdentifier = parseIdentifier(parser, context);
+    let expression: ESTree.Identifier | ESTree.FunctionExpression =
+      parseIdentifier(parser, context);
 
-    parser.assignable = AssignmentTargetKind.Simple;
+    if (
+      (parser.flags & Flags.NewLine) === 0 &&
+      parser.getToken() === Token.FunctionKeyword
+    ) {
+      // `for await (async function() {}.x of y);`
+      expression = parseFunctionExpression(
+        parser,
+        context,
+        privateScope,
+        /* isAsync */ 1,
+        0,
+        tokenStart,
+      );
+    } else {
+      parser.assignable = AssignmentTargetKind.Simple;
+    }
+
     init = parseMemberOrUpdateExpression(
       parser,
       context | Context.DisallowIn,
       privateScope,
-      asyncIdentifier,
+      expression,
       0,
       0,
       tokenStart,
@@ -4208,6 +4225,7 @@ function parseExportDeclaration(
           );
         } else {
           // `async` is an identifier reference here, e.g. `export default async + 1;`
+          parser.assignable = AssignmentTargetKind.Simple;
           declaration = parseMemberOrUpdateExpression(
             parser,
             context,
@@ -5732,9 +5750,8 @@ function parseMemberOrUpdateExpression(
         );
 
         if (
-          context & Context.InClass &&
-          parser.getToken() === Token.PrivateField &&
-          parser.tokenValue === "super"
+          (expr as ESTree.Node).type === "Super" &&
+          parser.getToken() === Token.PrivateField
         ) {
           parser.report(Errors.InvalidSuperPrivate);
         }
@@ -8821,7 +8838,6 @@ function parseObjectLiteralOrPattern(
           if (tokenValue === "__proto__") prototypeCount++;
 
           if (parser.getToken() & Token.IsIdentifier) {
-            const tokenAfterColon = parser.getToken();
             const valueAfterColon = parser.tokenValue;
 
             value = parsePrimaryExpression(
@@ -8867,10 +8883,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else {
                   scope?.addVarOrBlock(
                     context,
                     valueAfterColon,
@@ -9546,7 +9559,6 @@ function parseObjectLiteralOrPattern(
 
           const { tokenStart, tokenValue, currentLocation } = parser;
           valueStart = tokenStart;
-          const tokenAfterColon = parser.getToken();
 
           if (parser.getToken() & Token.IsIdentifier) {
             value = parsePrimaryExpression(
@@ -9582,8 +9594,7 @@ function parseObjectLiteralOrPattern(
                   : DestructuringKind.CannotDestruct;
               if (
                 parser.assignable & AssignmentTargetKind.Simple &&
-                token === Token.Assign &&
-                (tokenAfterColon & Token.IsIdentifier) === Token.IsIdentifier
+                token === Token.Assign
               ) {
                 scope?.addVarOrBlock(
                   context,
@@ -9618,10 +9629,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else {
                   scope?.addVarOrBlock(
                     context,
                     tokenValue,
@@ -11261,6 +11269,13 @@ function parseMemberExpressionNoCall(
     if (token === Token.Period) {
       nextToken(parser, context | Context.AllowEscapedKeyword);
 
+      if (
+        (expr as ESTree.Node).type === "Super" &&
+        parser.getToken() === Token.PrivateField
+      ) {
+        parser.report(Errors.InvalidSuperPrivate);
+      }
+
       parser.assignable = AssignmentTargetKind.Simple;
 
       const property = parsePropertyOrPrivatePropertyName(
@@ -11284,7 +11299,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
       /* Property */
@@ -11320,7 +11335,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
       /* Template */
@@ -11353,7 +11368,7 @@ function parseMemberExpressionNoCall(
           },
           start,
         ),
-        0,
+        inGroup,
         start,
       );
     }
@@ -12282,10 +12297,11 @@ function parseDecorator(
       privateScope,
       BindingKind.Empty,
       0,
-      1,
+      // `@() => {} class {}`: an arrow function needs its own parentheses
+      /* canAssign */ 0,
       0,
       1,
-      start,
+      expressionStart,
     );
   } else {
     const token = parser.getToken();

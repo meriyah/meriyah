@@ -160,6 +160,7 @@ export const enum Errors {
   CantAssignToValidRHS,
   ContinuousNumericSeparator,
   TrailingNumericSeparator,
+  LeadingNumericSeparator,
   InvalidJSXAttributeValue,
   ExpectedJSXClosingTag,
   AdjacentJSXElements,
@@ -427,6 +428,8 @@ const errorMessages: {
     "Numeric separators are not allowed at the end of numeric literals",
   [Errors.ContinuousNumericSeparator]:
     "Only one underscore is allowed as numeric separator",
+  [Errors.LeadingNumericSeparator]:
+    "Numeric separators are not allowed before the first digit",
   [Errors.InvalidJSXAttributeValue]:
     "JSX value should be either an expression or a quoted JSX text",
   [Errors.ExpectedJSXClosingTag]:
