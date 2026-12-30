@@ -5733,9 +5733,8 @@ function parseMemberOrUpdateExpression(
         );
 
         if (
-          context & Context.InClass &&
-          parser.getToken() === Token.PrivateField &&
-          parser.tokenValue === "super"
+          (expr as ESTree.Node).type === "Super" &&
+          parser.getToken() === Token.PrivateField
         ) {
           parser.report(Errors.InvalidSuperPrivate);
         }
@@ -11262,6 +11261,13 @@ function parseMemberExpressionNoCall(
     /* Property */
     if (token === Token.Period) {
       nextToken(parser, context | Context.AllowEscapedKeyword);
+
+      if (
+        (expr as ESTree.Node).type === "Super" &&
+        parser.getToken() === Token.PrivateField
+      ) {
+        parser.report(Errors.InvalidSuperPrivate);
+      }
 
       parser.assignable = AssignmentTargetKind.Simple;
 

@@ -6664,3 +6664,276 @@ exports[`Private methods Private methods (pass) class A { #a; m() { () => { "s".
   "type": "Program",
 }
 `;
+
+exports[`Private methods Private methods (fail) class C extends B { #x; m() { new super.#x } } 1`] = `
+"SyntaxError [1:40-1:41]: Private fields can't be accessed on super
+> 1 | class C extends B { #x; m() { new super.#x } }
+    |                                         ^ Private fields can't be accessed on super"
+`;
+
+exports[`Private methods Private methods (fail) class C extends B { #x; m() { new super.#x() } } 1`] = `
+"SyntaxError [1:40-1:41]: Private fields can't be accessed on super
+> 1 | class C extends B { #x; m() { new super.#x() } }
+    |                                         ^ Private fields can't be accessed on super"
+`;
+
+exports[`Private methods Private methods (fail) ({ m() { super.#x } }) 1`] = `
+"SyntaxError [1:15-1:16]: Private fields can't be accessed on super
+> 1 | ({ m() { super.#x } })
+    |                ^ Private fields can't be accessed on super"
+`;
+
+exports[`Private methods Private methods (pass) class C { #x; m(o) { o.super.#x } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "x",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "computed": false,
+                      "object": {
+                        "computed": false,
+                        "object": {
+                          "name": "o",
+                          "type": "Identifier",
+                        },
+                        "optional": false,
+                        "property": {
+                          "name": "super",
+                          "type": "Identifier",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "optional": false,
+                      "property": {
+                        "name": "x",
+                        "type": "PrivateIdentifier",
+                      },
+                      "type": "MemberExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "name": "o",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Private methods Private methods (pass) class C { #x; m(o) { o["super"].#x } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "x",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "computed": false,
+                      "object": {
+                        "computed": true,
+                        "object": {
+                          "name": "o",
+                          "type": "Identifier",
+                        },
+                        "optional": false,
+                        "property": {
+                          "type": "Literal",
+                          "value": "super",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "optional": false,
+                      "property": {
+                        "name": "x",
+                        "type": "PrivateIdentifier",
+                      },
+                      "type": "MemberExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "name": "o",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Private methods Private methods (pass) class C { #x; m(o) { o?.super.#x } } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "computed": false,
+            "key": {
+              "name": "x",
+              "type": "PrivateIdentifier",
+            },
+            "static": false,
+            "type": "PropertyDefinition",
+            "value": null,
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "m",
+              "type": "Identifier",
+            },
+            "kind": "method",
+            "static": false,
+            "type": "MethodDefinition",
+            "value": {
+              "async": false,
+              "body": {
+                "body": [
+                  {
+                    "expression": {
+                      "expression": {
+                        "computed": false,
+                        "object": {
+                          "computed": false,
+                          "object": {
+                            "name": "o",
+                            "type": "Identifier",
+                          },
+                          "optional": true,
+                          "property": {
+                            "name": "super",
+                            "type": "Identifier",
+                          },
+                          "type": "MemberExpression",
+                        },
+                        "optional": false,
+                        "property": {
+                          "name": "x",
+                          "type": "PrivateIdentifier",
+                        },
+                        "type": "MemberExpression",
+                      },
+                      "type": "ChainExpression",
+                    },
+                    "type": "ExpressionStatement",
+                  },
+                ],
+                "type": "BlockStatement",
+              },
+              "generator": false,
+              "id": null,
+              "params": [
+                {
+                  "name": "o",
+                  "type": "Identifier",
+                },
+              ],
+              "type": "FunctionExpression",
+            },
+          },
+        ],
+        "type": "ClassBody",
+      },
+      "id": {
+        "name": "C",
+        "type": "Identifier",
+      },
+      "superClass": null,
+      "type": "ClassDeclaration",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
