@@ -19,6 +19,30 @@ describe("Expressions - Call", () => {
     });
   }
 
+  // The parser must not recurse once per link
+  for (const [link, nodesPerLink] of [
+    [".b", 1],
+    ["[0]", 1],
+    [".b()", 2],
+    ["?.b", 1],
+    ["`b`", 1],
+  ] as const) {
+    it(`a long chain of ${link}`, () => {
+      const links = 50_000;
+      const [statement] = parseSource(`a${link.repeat(links)}`).body as any[];
+      let node = statement.expression;
+      if (node.type === "ChainExpression") node = node.expression;
+
+      let count = 0;
+      while (node.type !== "Identifier") {
+        node = node.object ?? node.callee ?? node.tag;
+        count++;
+      }
+      t.equal(node.name, "a");
+      t.equal(count, links * nodesPerLink);
+    });
+  }
+
   for (const text of ["(...[1, 2, 3])", "......[1,2,3]"]) {
     it(`function fn() { 'use strict';} fn(${text});`, () => {
       t.throws(() => {
