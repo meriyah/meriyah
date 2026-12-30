@@ -18396,3 +18396,121 @@ exports[`Expressions - Yield Expressions - Yield (pass) function* g() { yield
   "type": "Program",
 }
 `;
+
+exports[`Expressions - Yield Expressions - Yield (pass) function* gf() {for(var a = yield in {});} 1`] = `
+{
+  "body": [
+    {
+      "async": false,
+      "body": {
+        "body": [
+          {
+            "body": {
+              "end": 41,
+              "range": [
+                40,
+                41,
+              ],
+              "start": 40,
+              "type": "EmptyStatement",
+            },
+            "end": 41,
+            "left": {
+              "declarations": [
+                {
+                  "end": 33,
+                  "id": {
+                    "end": 25,
+                    "name": "a",
+                    "range": [
+                      24,
+                      25,
+                    ],
+                    "start": 24,
+                    "type": "Identifier",
+                  },
+                  "init": {
+                    "argument": null,
+                    "delegate": false,
+                    "end": 33,
+                    "range": [
+                      28,
+                      33,
+                    ],
+                    "start": 28,
+                    "type": "YieldExpression",
+                  },
+                  "range": [
+                    24,
+                    33,
+                  ],
+                  "start": 24,
+                  "type": "VariableDeclarator",
+                },
+              ],
+              "end": 33,
+              "kind": "var",
+              "range": [
+                20,
+                33,
+              ],
+              "start": 20,
+              "type": "VariableDeclaration",
+            },
+            "range": [
+              16,
+              41,
+            ],
+            "right": {
+              "end": 39,
+              "properties": [],
+              "range": [
+                37,
+                39,
+              ],
+              "start": 37,
+              "type": "ObjectExpression",
+            },
+            "start": 16,
+            "type": "ForInStatement",
+          },
+        ],
+        "end": 42,
+        "range": [
+          15,
+          42,
+        ],
+        "start": 15,
+        "type": "BlockStatement",
+      },
+      "end": 42,
+      "generator": true,
+      "id": {
+        "end": 12,
+        "name": "gf",
+        "range": [
+          10,
+          12,
+        ],
+        "start": 10,
+        "type": "Identifier",
+      },
+      "params": [],
+      "range": [
+        0,
+        42,
+      ],
+      "start": 0,
+      "type": "FunctionDeclaration",
+    },
+  ],
+  "end": 42,
+  "range": [
+    0,
+    42,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;

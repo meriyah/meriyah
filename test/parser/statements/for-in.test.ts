@@ -55,6 +55,8 @@ describe("Statements - For in", () => {
     "for (var a = ++b in c);",
     "for (var a = b in c);",
     "for (var a = 0 in stored = a, {});",
+    "function* f() { for (var a = yield in {}); }",
+    "function* f() { for (var a = b ? c : yield in {}); }",
     "for (var a = (++effects, -1) in x);",
     "for (var a = (b in c) in {});",
     "for (var a = 1 || (b in c) in {});",
@@ -641,6 +643,28 @@ describe("Statements - For in", () => {
     "for ({a=1}[k] in y);",
     "for ([{a=1}][0] in y);",
   ]);
+  fail("Statements - For in (`yield` without an operand fail)", [
+    "function* f() { for (yield in {}); }",
+    "function* f() { for (var a = yield in {};;); }",
+    "function* f() { for (var a; yield in {};); }",
+    {
+      code: "function* f() { for (let a = yield in {}); }",
+      options: { webcompat: true },
+    },
+    {
+      code: "function* f() { for (var a = (yield in {}) in {}); }",
+      options: { webcompat: true },
+    },
+    {
+      code: "function* f() { for (var a = yield > b in {}); }",
+      options: { webcompat: true },
+    },
+    {
+      code: "function* f() { for (var a = yield * in {}); }",
+      options: { webcompat: true },
+    },
+  ]);
+
   fail("Statements - For in (parenthesized origin fail)", [
     { code: "for (var a = (x => {} in y);;);", options: { webcompat: false } },
     { code: "for (var a = (x => {} in y);;);", options: { webcompat: true } },

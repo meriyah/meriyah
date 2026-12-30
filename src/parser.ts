@@ -5227,6 +5227,10 @@ function parseYieldExpressionOrIdentifier(
 
     let argument: ESTree.Expression | null = null;
     let delegate = false; // yield*
+    // In a for head `in` is not an operator, it ends the initializer (`for (var x = yield in y)`)
+    const endsBeforeIn =
+      (context & Context.DisallowIn) !== 0 &&
+      parser.getToken() === Token.InKeyword;
 
     if ((parser.flags & Flags.NewLine) === 0) {
       delegate = consumeOpt(
@@ -5236,7 +5240,8 @@ function parseYieldExpressionOrIdentifier(
       );
       // A private name can start the operand as the left side of a brand check (`yield #x in obj`)
       if (
-        parser.getToken() & (Token.Contextual | Token.IsExpressionStart) ||
+        (!endsBeforeIn &&
+          parser.getToken() & (Token.Contextual | Token.IsExpressionStart)) ||
         parser.getToken() === Token.PrivateField ||
         delegate
       ) {
@@ -5261,7 +5266,11 @@ function parseYieldExpressionOrIdentifier(
       parser.getToken() &
       (Token.IsMemberOrCallExpression | Token.IsBinaryOp)
     ) {
-      if (argument === null && (parser.flags & Flags.NewLine) === 0) {
+      if (
+        argument === null &&
+        (parser.flags & Flags.NewLine) === 0 &&
+        !endsBeforeIn
+      ) {
         parser.reportUnexpectedToken();
       }
       parser.noContinuationAt = parser.tokenIndex;
