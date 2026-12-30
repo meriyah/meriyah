@@ -15,7 +15,7 @@ import {
   type OnComment,
   type OnToken,
 } from "../options.ts";
-import { KeywordDescTable, Token } from "../token.ts";
+import { descKeywordTable, KeywordDescTable, Token } from "../token.ts";
 import { PrivateScope } from "./private-scope.ts";
 import { Scope, type ScopeKind } from "./scope.ts";
 
@@ -247,8 +247,13 @@ export class Parser {
         if (!replaceLast && this.lastOnToken) {
           onToken(...this.lastOnToken);
         }
+        // Escaped words have tokens of their own, report them like the same words without escapes
+        const token =
+          value & Token.IsEscaped
+            ? (descKeywordTable.get(this.tokenValue) ?? Token.Identifier)
+            : value;
         this.lastOnToken = [
-          convertTokenType(value),
+          convertTokenType(token),
           this.tokenIndex,
           this.index,
           loc,
