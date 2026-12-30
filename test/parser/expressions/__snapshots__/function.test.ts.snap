@@ -7,15 +7,15 @@ exports[`Expressions - Functions Expressions - Functions (fail) (function foo(00
 `;
 
 exports[`Expressions - Functions Expressions - Functions (fail) (function foo(){ "use strict"; 007 }) 1`] = `
-"SyntaxError [1:31-1:32]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:31-1:34]: Octal literals are not allowed in strict mode
 > 1 | (function foo(){ "use strict"; 007 })
-    |                                ^ Octal escape sequences are not allowed in strict mode"
+    |                                ^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Functions Expressions - Functions (fail) "use strict"; (function foo(){  007 }) 1`] = `
-"SyntaxError [1:32-1:33]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:32-1:35]: Octal literals are not allowed in strict mode
 > 1 | "use strict"; (function foo(){  007 })
-    |                                 ^ Octal escape sequences are not allowed in strict mode"
+    |                                 ^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Functions Expressions - Functions (fail) (function break(){}) 1`] = `

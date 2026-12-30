@@ -1423,9 +1423,9 @@ exports[`Expressions - Object Expressions - Object (fail) "use\\040strict"; 1`] 
 `;
 
 exports[`Expressions - Object Expressions - Object (fail) var x = 012; 1`] = `
-"SyntaxError [1:8-1:9]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:8-1:11]: Octal literals are not allowed in strict mode
 > 1 | var x = 012;
-    |         ^ Octal escape sequences are not allowed in strict mode"
+    |         ^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Object Expressions - Object (fail) ({b}) = b; 1`] = `

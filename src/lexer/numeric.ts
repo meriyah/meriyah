@@ -113,8 +113,6 @@ export function scanNumber(
         if (digits === 0) parser.report(Errors.Unexpected);
         if (!allowSeparator) throw trailingSeparatorError(parser);
       } else if (CharTypes[char] & CharFlags.Octal) {
-        // Octal integer literals are not permitted in strict mode code
-        if (context & Context.Strict) parser.report(Errors.StrictOctalEscape);
         parser.flags |= Flags.Octal;
         kind = NumberKind.ImplicitOctal;
         while (CharTypes[char] & CharFlags.Decimal) {
@@ -126,8 +124,11 @@ export function scanNumber(
           value = value * 8 + (char - Chars.Zero);
           char = advanceChar(parser);
         }
+        // Legacy octal integer literals are not permitted in strict mode code
+        if (context & Context.Strict && kind & NumberKind.ImplicitOctal) {
+          parser.report(Errors.StrictOctalLiteral);
+        }
       } else if (CharTypes[char] & CharFlags.ImplicitOctalDigits) {
-        if (context & Context.Strict) parser.report(Errors.StrictOctalEscape);
         parser.flags |= Flags.Octal;
         kind = NumberKind.NonOctalDecimal;
       } else if (char === Chars.Underscore) {
@@ -161,7 +162,12 @@ export function scanNumber(
 
         if (allowSeparator) throw trailingSeparatorError(parser);
 
-        if (digit >= 0 && !isIdentifierStart(char) && char !== Chars.Period) {
+        if (
+          digit >= 0 &&
+          !isIdentifierStart(char) &&
+          char !== Chars.Period &&
+          (kind & NumberKind.NonOctalDecimal) === 0
+        ) {
           // Most numbers are pure decimal integers without fractional component
           // or exponential notation.  Handle that with optimized code.
           parser.tokenValue = value;
@@ -178,6 +184,10 @@ export function scanNumber(
         // A NonOctalDecimalIntegerLiteral (`08`, `0779`) has no numeric separators, and its leading
         // digits may have been read as octal above, so take the integer part from the source.
         while (CharTypes[char] & CharFlags.Decimal) char = advanceChar(parser);
+        // NonOctalDecimalIntegerLiterals are not permitted in strict mode code
+        if (context & Context.Strict) {
+          parser.report(Errors.StrictDecimalWithLeadingZero);
+        }
         value = parser.source.slice(parser.tokenIndex, parser.index);
       } else {
         value += scanDecimalDigitsOrSeparator(parser, char);

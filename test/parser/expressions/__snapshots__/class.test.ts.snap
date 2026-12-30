@@ -165,15 +165,15 @@ exports[`Expressions - Class Expressions - Class class foo { static async : 0 } 
 `;
 
 exports[`Expressions - Class Expressions - Class class E0 { 0123() {} } 1`] = `
-"SyntaxError [1:11-1:12]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:11-1:15]: Octal literals are not allowed in strict mode
 > 1 | class E0 { 0123() {} }
-    |            ^ Octal escape sequences are not allowed in strict mode"
+    |            ^^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Class Expressions - Class class E1 { 0123.1() {} } 1`] = `
-"SyntaxError [1:11-1:12]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:11-1:15]: Octal literals are not allowed in strict mode
 > 1 | class E1 { 0123.1() {} }
-    |            ^ Octal escape sequences are not allowed in strict mode"
+    |            ^^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Class Expressions - Class class yield { } 1`] = `

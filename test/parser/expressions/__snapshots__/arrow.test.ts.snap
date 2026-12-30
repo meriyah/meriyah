@@ -1835,9 +1835,9 @@ exports[`Expressions - Arrow Expressions - Array (fail) (10) => 0; 1`] = `
 `;
 
 exports[`Expressions - Arrow Expressions - Array (fail) "use strict"; (a) => 00; 1`] = `
-"SyntaxError [1:21-1:22]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:21-1:23]: Octal literals are not allowed in strict mode
 > 1 | "use strict"; (a) => 00;
-    |                      ^ Octal escape sequences are not allowed in strict mode"
+    |                      ^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Expressions - Arrow Expressions - Array (fail) ("a", b) => {} 2`] = `

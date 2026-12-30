@@ -157,9 +157,9 @@ exports[`Numeric separators Numeric separators (fail) 0.0__21 1`] = `
 `;
 
 exports[`Numeric separators Numeric separators (fail) "use strict"; 00_122 1`] = `
-"SyntaxError [1:14-1:15]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:14-1:16]: Octal literals are not allowed in strict mode
 > 1 | "use strict"; 00_122
-    |               ^ Octal escape sequences are not allowed in strict mode"
+    |               ^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Numeric separators Numeric separators (fail) "use strict"; 0_012 1`] = `
@@ -169,15 +169,15 @@ exports[`Numeric separators Numeric separators (fail) "use strict"; 0_012 1`] = 
 `;
 
 exports[`Numeric separators Numeric separators (fail) "use strict"; 07_7_7 1`] = `
-"SyntaxError [1:14-1:15]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:14-1:16]: Octal literals are not allowed in strict mode
 > 1 | "use strict"; 07_7_7
-    |               ^ Octal escape sequences are not allowed in strict mode"
+    |               ^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Numeric separators Numeric separators (fail) "use strict"; 07_7_7_ 1`] = `
-"SyntaxError [1:14-1:15]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:14-1:16]: Octal literals are not allowed in strict mode
 > 1 | "use strict"; 07_7_7_
-    |               ^ Octal escape sequences are not allowed in strict mode"
+    |               ^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Numeric separators Numeric separators (fail) "use strict"; 0__777 1`] = `

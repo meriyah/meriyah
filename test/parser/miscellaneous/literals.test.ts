@@ -1,7 +1,7 @@
 import * as t from "node:assert/strict";
 import { describe, it } from "bun:test";
 import { parseSource } from "../../../src/parser.ts";
-import { pass } from "../../test-utils.ts";
+import { fail, pass } from "../../test-utils.ts";
 
 describe("Miscellaneous - Literal", () => {
   for (const text of [
@@ -62,5 +62,20 @@ describe("Miscellaneous - Literal", () => {
     '("x")',
     String.raw`('\0')`,
     String.raw`('\7a')`,
+  ]);
+
+  // Legacy octal integer literals and decimal integer literals with a leading zero
+  fail("Miscellaneous - Literal, leading zero in strict mode (fail)", [
+    '"use strict"; 01',
+    '"use strict"; 0777',
+    '"use strict"; 01n',
+    '"use strict"; 08',
+    '"use strict"; 0789',
+    '"use strict"; 09.5',
+    '"use strict"; 08e1',
+    "class C { 08() {} }",
+    "function f() { 'use strict'; x = 019; }",
+    { code: "export default 07;", options: { sourceType: "module" } },
+    { code: "x = 09;", options: { impliedStrict: true } },
   ]);
 });
