@@ -591,27 +591,27 @@ exports[`Module - Export Module - Export (fail) var a; export const a = 0; 1`] =
 `;
 
 exports[`Module - Export Module - Export (fail) export var a; export var a; 1`] = `
-"SyntaxError [1:26-1:27]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export var a; export var a;
-    |                           ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a, a}; 1`] = `
-"SyntaxError [1:13-1:14]: Cannot export a duplicate name 'a'
+"SyntaxError [1:11-1:12]: Cannot export a duplicate name 'a'
 > 1 | export {a, a};
-    |              ^ Cannot export a duplicate name 'a'"
+    |            ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a, b as a}; 1`] = `
-"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
+"SyntaxError [1:16-1:17]: Cannot export a duplicate name 'a'
 > 1 | export {a, b as a};
-    |                   ^ Cannot export a duplicate name 'a'"
+    |                 ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a, a as a}; 1`] = `
-"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
+"SyntaxError [1:16-1:17]: Cannot export a duplicate name 'a'
 > 1 | export {a, a as a};
-    |                   ^ Cannot export a duplicate name 'a'"
+    |                 ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a}; export class a{}; 1`] = `
@@ -645,81 +645,81 @@ exports[`Module - Export Module - Export (fail) export let a; export let a; 2`] 
 `;
 
 exports[`Module - Export Module - Export (fail) export default 0; export default 0; 1`] = `
-"SyntaxError [1:34-1:35]: Cannot export a duplicate name 'default'
+"SyntaxError [1:25-1:32]: Cannot export a duplicate name 'default'
 > 1 | export default 0; export default 0;
-    |                                   ^ Cannot export a duplicate name 'default'"
+    |                          ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default 0; export default function f(){}; 1`] = `
-"SyntaxError [1:47-1:48]: Cannot export a duplicate name 'default'
+"SyntaxError [1:25-1:32]: Cannot export a duplicate name 'default'
 > 1 | export default 0; export default function f(){};
-    |                                                ^ Cannot export a duplicate name 'default'"
+    |                          ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default 0; export default class a {}; 1`] = `
-"SyntaxError [1:43-1:44]: Cannot export a duplicate name 'default'
+"SyntaxError [1:25-1:32]: Cannot export a duplicate name 'default'
 > 1 | export default 0; export default class a {};
-    |                                            ^ Cannot export a duplicate name 'default'"
+    |                          ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a}; 1`] = `
-"SyntaxError [1:10-1:11]: Exported binding 'a' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:9]: Exported binding 'a' needs to refer to a top-level declared variable
 > 1 | export {a};
-    |           ^ Exported binding 'a' needs to refer to a top-level declared variable"
+    |         ^ Exported binding 'a' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) var a; export {b as a}; 1`] = `
-"SyntaxError [1:22-1:23]: Exported binding 'b' needs to refer to a top-level declared variable
+"SyntaxError [1:15-1:16]: Exported binding 'b' needs to refer to a top-level declared variable
 > 1 | var a; export {b as a};
-    |                       ^ Exported binding 'b' needs to refer to a top-level declared variable"
+    |                ^ Exported binding 'b' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a as b}; var b; 1`] = `
-"SyntaxError [1:22-1:23]: Exported binding 'a' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:9]: Exported binding 'a' needs to refer to a top-level declared variable
 > 1 | export {a as b}; var b;
-    |                       ^ Exported binding 'a' needs to refer to a top-level declared variable"
+    |         ^ Exported binding 'a' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) let a; export {b as a}; 1`] = `
-"SyntaxError [1:22-1:23]: Exported binding 'b' needs to refer to a top-level declared variable
+"SyntaxError [1:15-1:16]: Exported binding 'b' needs to refer to a top-level declared variable
 > 1 | let a; export {b as a};
-    |                       ^ Exported binding 'b' needs to refer to a top-level declared variable"
+    |                ^ Exported binding 'b' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a as b}; let b; 1`] = `
-"SyntaxError [1:22-1:23]: Exported binding 'a' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:9]: Exported binding 'a' needs to refer to a top-level declared variable
 > 1 | export {a as b}; let b;
-    |                       ^ Exported binding 'a' needs to refer to a top-level declared variable"
+    |         ^ Exported binding 'a' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) var a; export {a, a} 1`] = `
-"SyntaxError [1:19-1:20]: Cannot export a duplicate name 'a'
+"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
 > 1 | var a; export {a, a}
-    |                    ^ Cannot export a duplicate name 'a'"
+    |                   ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {a, b, a} 1`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
+"SyntaxError [1:24-1:25]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {a, b, a}
-    |                          ^ Cannot export a duplicate name 'a'"
+    |                         ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {b, a, a} 1`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
+"SyntaxError [1:24-1:25]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {b, a, a}
-    |                          ^ Cannot export a duplicate name 'a'"
+    |                         ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {a, b, c} 1`] = `
-"SyntaxError [1:25-1:26]: Exported binding 'c' needs to refer to a top-level declared variable
+"SyntaxError [1:24-1:25]: Exported binding 'c' needs to refer to a top-level declared variable
 > 1 | var a, b; export {a, b, c}
-    |                          ^ Exported binding 'c' needs to refer to a top-level declared variable"
+    |                         ^ Exported binding 'c' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {a, b as a} 1`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:26-1:27]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {a, b as a}
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                           ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export let [x, x] = y; 1`] = `
@@ -759,39 +759,39 @@ exports[`Module - Export Module - Export (fail) export let x = y, {...x} = y; 1`
 `;
 
 exports[`Module - Export Module - Export (fail) var a; export {a}; export {a}; 1`] = `
-"SyntaxError [1:29-1:30]: Cannot export a duplicate name 'a'
+"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
 > 1 | var a; export {a}; export {a};
-    |                              ^ Cannot export a duplicate name 'a'"
+    |                            ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a,b; export {b, a}; export {a}; 1`] = `
-"SyntaxError [1:34-1:35]: Cannot export a duplicate name 'a'
+"SyntaxError [1:32-1:33]: Cannot export a duplicate name 'a'
 > 1 | var a,b; export {b, a}; export {a};
-    |                                   ^ Cannot export a duplicate name 'a'"
+    |                                 ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a,b; export {a}; export {a, b}; 1`] = `
-"SyntaxError [1:34-1:35]: Cannot export a duplicate name 'a'
+"SyntaxError [1:29-1:30]: Cannot export a duplicate name 'a'
 > 1 | var a,b; export {a}; export {a, b};
-    |                                   ^ Cannot export a duplicate name 'a'"
+    |                              ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {b as a}; export {a}; 1`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export {b as a}; export {a};
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a}; export {b as a}; 1`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export {a}; export {b as a};
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export { x as y }; 1`] = `
-"SyntaxError [1:17-1:18]: Exported binding 'x' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:10]: Exported binding 'x' needs to refer to a top-level declared variable
 > 1 | export { x as y };
-    |                  ^ Exported binding 'x' needs to refer to a top-level declared variable"
+    |          ^ Exported binding 'x' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export function f(){}; function f(){}; 1`] = `
@@ -843,9 +843,9 @@ exports[`Module - Export Module - Export (fail) export async function f(){}; fun
 `;
 
 exports[`Module - Export Module - Export (fail) export default function(){}; export default function(){}; 1`] = `
-"SyntaxError [1:56-1:57]: Cannot export a duplicate name 'default'
+"SyntaxError [1:36-1:43]: Cannot export a duplicate name 'default'
 > 1 | export default function(){}; export default function(){};
-    |                                                         ^ Cannot export a duplicate name 'default'"
+    |                                     ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default class x{}; export default async function x(){}; 1`] = `
@@ -873,9 +873,9 @@ exports[`Module - Export Module - Export (fail) export class x{}; export async f
 `;
 
 exports[`Module - Export Module - Export (fail) export default class x{}; export default function(){}; 1`] = `
-"SyntaxError [1:53-1:54]: Cannot export a duplicate name 'default'
+"SyntaxError [1:33-1:40]: Cannot export a duplicate name 'default'
 > 1 | export default class x{}; export default function(){};
-    |                                                      ^ Cannot export a duplicate name 'default'"
+    |                                  ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default class x{}; export default class x{}; 1`] = `
@@ -885,9 +885,9 @@ exports[`Module - Export Module - Export (fail) export default class x{}; export
 `;
 
 exports[`Module - Export Module - Export (fail) export default class x{}; export default () => {}; 1`] = `
-"SyntaxError [1:49-1:50]: Cannot export a duplicate name 'default'
+"SyntaxError [1:33-1:40]: Cannot export a duplicate name 'default'
 > 1 | export default class x{}; export default () => {};
-    |                                                  ^ Cannot export a duplicate name 'default'"
+    |                                  ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default async x => { let x; }; 1`] = `
@@ -933,9 +933,9 @@ exports[`Module - Export Module - Export (fail) export default async await => 1 
 `;
 
 exports[`Module - Export Module - Export (fail) export default function() {} export default function() {} 1`] = `
-"SyntaxError [1:56-1:57]: Cannot export a duplicate name 'default'
+"SyntaxError [1:36-1:43]: Cannot export a duplicate name 'default'
 > 1 | export default function() {} export default function() {}
-    |                                                         ^ Cannot export a duplicate name 'default'"
+    |                                     ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export function a() {} export default function a() {} 1`] = `
@@ -945,21 +945,21 @@ exports[`Module - Export Module - Export (fail) export function a() {} export de
 `;
 
 exports[`Module - Export Module - Export (fail) export function f(){}; export {f}; 1`] = `
-"SyntaxError [1:33-1:34]: Cannot export a duplicate name 'f'
+"SyntaxError [1:31-1:32]: Cannot export a duplicate name 'f'
 > 1 | export function f(){}; export {f};
-    |                                  ^ Cannot export a duplicate name 'f'"
+    |                                ^ Cannot export a duplicate name 'f'"
 `;
 
 exports[`Module - Export Module - Export (fail) export function f(){}; export {f}; 2`] = `
-"SyntaxError [1:33-1:34]: Cannot export a duplicate name 'f'
+"SyntaxError [1:31-1:32]: Cannot export a duplicate name 'f'
 > 1 | export function f(){}; export {f};
-    |                                  ^ Cannot export a duplicate name 'f'"
+    |                                ^ Cannot export a duplicate name 'f'"
 `;
 
 exports[`Module - Export Module - Export (fail) export class f {} export {f}; 1`] = `
-"SyntaxError [1:28-1:29]: Cannot export a duplicate name 'f'
+"SyntaxError [1:26-1:27]: Cannot export a duplicate name 'f'
 > 1 | export class f {} export {f};
-    |                             ^ Cannot export a duplicate name 'f'"
+    |                           ^ Cannot export a duplicate name 'f'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {f} export class f {}; 1`] = `
@@ -969,21 +969,21 @@ exports[`Module - Export Module - Export (fail) export {f} export class f {}; 1`
 `;
 
 exports[`Module - Export Module - Export (fail) export const x = y; export {f}; 1`] = `
-"SyntaxError [1:30-1:31]: Exported binding 'f' needs to refer to a top-level declared variable
-> 1 | export const x = y; export {f};
-    |                               ^ Exported binding 'f' needs to refer to a top-level declared variable"
-`;
-
-exports[`Module - Export Module - Export (fail) export let x = y; export {f}; 1`] = `
 "SyntaxError [1:28-1:29]: Exported binding 'f' needs to refer to a top-level declared variable
-> 1 | export let x = y; export {f};
+> 1 | export const x = y; export {f};
     |                             ^ Exported binding 'f' needs to refer to a top-level declared variable"
 `;
 
+exports[`Module - Export Module - Export (fail) export let x = y; export {f}; 1`] = `
+"SyntaxError [1:26-1:27]: Exported binding 'f' needs to refer to a top-level declared variable
+> 1 | export let x = y; export {f};
+    |                           ^ Exported binding 'f' needs to refer to a top-level declared variable"
+`;
+
 exports[`Module - Export Module - Export (fail) export {f}; export const x = y; 1`] = `
-"SyntaxError [1:30-1:31]: Exported binding 'f' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:9]: Exported binding 'f' needs to refer to a top-level declared variable
 > 1 | export {f}; export const x = y;
-    |                               ^ Exported binding 'f' needs to refer to a top-level declared variable"
+    |         ^ Exported binding 'f' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {f}; export async function f() {} 1`] = `
@@ -993,15 +993,15 @@ exports[`Module - Export Module - Export (fail) export {f}; export async functio
 `;
 
 exports[`Module - Export Module - Export (fail) export default x; export {y as default}; 1`] = `
-"SyntaxError [1:39-1:40]: Cannot export a duplicate name 'default'
+"SyntaxError [1:31-1:38]: Cannot export a duplicate name 'default'
 > 1 | export default x; export {y as default};
-    |                                        ^ Cannot export a duplicate name 'default'"
+    |                                ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) var x, y; export default x; export {y as default}; 1`] = `
-"SyntaxError [1:49-1:50]: Cannot export a duplicate name 'default'
+"SyntaxError [1:41-1:48]: Cannot export a duplicate name 'default'
 > 1 | var x, y; export default x; export {y as default};
-    |                                                  ^ Cannot export a duplicate name 'default'"
+    |                                          ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export async function f(){}; const f = foo; 1`] = `
@@ -1035,21 +1035,21 @@ exports[`Module - Export Module - Export (fail) export let foo; export let foo; 
 `;
 
 exports[`Module - Export Module - Export (fail) export {a}; export {b as a}; 2`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export {a}; export {b as a};
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a,b; export {b, a}; export {a}; 2`] = `
-"SyntaxError [1:34-1:35]: Cannot export a duplicate name 'a'
+"SyntaxError [1:32-1:33]: Cannot export a duplicate name 'a'
 > 1 | var a,b; export {b, a}; export {a};
-    |                                   ^ Cannot export a duplicate name 'a'"
+    |                                 ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a,b; export {a, b}; export {a}; 1`] = `
-"SyntaxError [1:34-1:35]: Cannot export a duplicate name 'a'
+"SyntaxError [1:32-1:33]: Cannot export a duplicate name 'a'
 > 1 | var a,b; export {a, b}; export {a};
-    |                                   ^ Cannot export a duplicate name 'a'"
+    |                                 ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export default function(a){ let a; } 1`] = `
@@ -1083,15 +1083,15 @@ exports[`Module - Export Module - Export (fail) export { for } 1`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) export {b as a}; export {a}; 2`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export {b as a}; export {a};
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {a}; export {b as a}; 3`] = `
-"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'a'
+"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
 > 1 | export {a}; export {b as a};
-    |                            ^ Cannot export a duplicate name 'a'"
+    |                          ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export let x = y, {...x} = y; 2`] = `
@@ -1119,39 +1119,39 @@ exports[`Module - Export Module - Export (fail) export function x(){}; export le
 `;
 
 exports[`Module - Export Module - Export (fail) export {x}; export let {...x} = y; 1`] = `
-"SyntaxError [1:28-1:29]: Cannot export a duplicate name 'x'
+"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'x'
 > 1 | export {x}; export let {...x} = y;
-    |                             ^ Cannot export a duplicate name 'x'"
+    |                            ^ Cannot export a duplicate name 'x'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {x}; export let [...x] = y; 1`] = `
-"SyntaxError [1:28-1:29]: Cannot export a duplicate name 'x'
+"SyntaxError [1:27-1:28]: Cannot export a duplicate name 'x'
 > 1 | export {x}; export let [...x] = y;
-    |                             ^ Cannot export a duplicate name 'x'"
+    |                            ^ Cannot export a duplicate name 'x'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {x}; export let [x] = y; 1`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'x'
+"SyntaxError [1:24-1:25]: Cannot export a duplicate name 'x'
 > 1 | export {x}; export let [x] = y;
-    |                          ^ Cannot export a duplicate name 'x'"
+    |                         ^ Cannot export a duplicate name 'x'"
 `;
 
 exports[`Module - Export Module - Export (fail) export let [x] = y; export {x}; 1`] = `
-"SyntaxError [1:30-1:31]: Cannot export a duplicate name 'x'
+"SyntaxError [1:28-1:29]: Cannot export a duplicate name 'x'
 > 1 | export let [x] = y; export {x};
-    |                               ^ Cannot export a duplicate name 'x'"
+    |                             ^ Cannot export a duplicate name 'x'"
 `;
 
 exports[`Module - Export Module - Export (fail) export async function f(){}; export {f}; 1`] = `
-"SyntaxError [1:39-1:40]: Cannot export a duplicate name 'f'
+"SyntaxError [1:37-1:38]: Cannot export a duplicate name 'f'
 > 1 | export async function f(){}; export {f};
-    |                                        ^ Cannot export a duplicate name 'f'"
+    |                                      ^ Cannot export a duplicate name 'f'"
 `;
 
 exports[`Module - Export Module - Export (fail) export var a = x, a = y; 1`] = `
-"SyntaxError [1:20-1:21]: Cannot export a duplicate name 'a'
+"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
 > 1 | export var a = x, a = y;
-    |                     ^ Cannot export a duplicate name 'a'"
+    |                   ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export class f {}; export function f() {} 1`] = `
@@ -1167,15 +1167,15 @@ exports[`Module - Export Module - Export (fail) export class f {}; export functi
 `;
 
 exports[`Module - Export Module - Export (fail) export var a = x, a = y; 2`] = `
-"SyntaxError [1:20-1:21]: Cannot export a duplicate name 'a'
+"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
 > 1 | export var a = x, a = y;
-    |                     ^ Cannot export a duplicate name 'a'"
+    |                   ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export var a = x, a = y; 3`] = `
-"SyntaxError [1:20-1:21]: Cannot export a duplicate name 'a'
+"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
 > 1 | export var a = x, a = y;
-    |                     ^ Cannot export a duplicate name 'a'"
+    |                   ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export let [x, x] = y; 2`] = `
@@ -1185,27 +1185,27 @@ exports[`Module - Export Module - Export (fail) export let [x, x] = y; 2`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {a, a, b} 1`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
+"SyntaxError [1:21-1:22]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {a, a, b}
-    |                          ^ Cannot export a duplicate name 'a'"
+    |                      ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {b, a, a} 2`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
+"SyntaxError [1:24-1:25]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {b, a, a}
-    |                          ^ Cannot export a duplicate name 'a'"
+    |                         ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a, b; export {a, b, a} 2`] = `
-"SyntaxError [1:25-1:26]: Cannot export a duplicate name 'a'
+"SyntaxError [1:24-1:25]: Cannot export a duplicate name 'a'
 > 1 | var a, b; export {a, b, a}
-    |                          ^ Cannot export a duplicate name 'a'"
+    |                         ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) var a; export {a, a} 2`] = `
-"SyntaxError [1:19-1:20]: Cannot export a duplicate name 'a'
+"SyntaxError [1:18-1:19]: Cannot export a duplicate name 'a'
 > 1 | var a; export {a, a}
-    |                    ^ Cannot export a duplicate name 'a'"
+    |                   ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) class C { method() { export default null; } } 1`] = `
@@ -1287,15 +1287,15 @@ exports[`Module - Export Module - Export (fail) function foo() { }; export { foo
 `;
 
 exports[`Module - Export Module - Export (fail) export {foo} 1`] = `
-"SyntaxError [1:11-1:12]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:11]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export {foo}
-    |            ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |         ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {Array} 1`] = `
-"SyntaxError [1:13-1:14]: Exported binding 'Array' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:13]: Exported binding 'Array' needs to refer to a top-level declared variable
 > 1 | export {Array}
-    |              ^ Exported binding 'Array' needs to refer to a top-level declared variable"
+    |         ^^^^^ Exported binding 'Array' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export function f() {}
@@ -1347,27 +1347,27 @@ export default function *f() {} 1`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) var canBeUndeclared; export {mustExist as canBeUndeclared}; 1`] = `
-"SyntaxError [1:58-1:59]: Exported binding 'mustExist' needs to refer to a top-level declared variable
+"SyntaxError [1:29-1:38]: Exported binding 'mustExist' needs to refer to a top-level declared variable
 > 1 | var canBeUndeclared; export {mustExist as canBeUndeclared};
-    |                                                           ^ Exported binding 'mustExist' needs to refer to a top-level declared variable"
+    |                              ^^^^^^^^^ Exported binding 'mustExist' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {mustExist as canBeUndeclared}; 1`] = `
-"SyntaxError [1:37-1:38]: Exported binding 'mustExist' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:17]: Exported binding 'mustExist' needs to refer to a top-level declared variable
 > 1 | export {mustExist as canBeUndeclared};
-    |                                      ^ Exported binding 'mustExist' needs to refer to a top-level declared variable"
+    |         ^^^^^^^^^ Exported binding 'mustExist' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) var x, y; export default x; export {y as default}; 2`] = `
-"SyntaxError [1:49-1:50]: Cannot export a duplicate name 'default'
+"SyntaxError [1:41-1:48]: Cannot export a duplicate name 'default'
 > 1 | var x, y; export default x; export {y as default};
-    |                                                  ^ Cannot export a duplicate name 'default'"
+    |                                          ^^^^^^^ Cannot export a duplicate name 'default'"
 `;
 
 exports[`Module - Export Module - Export (fail) export {foo, bar,}; 1`] = `
-"SyntaxError [1:18-1:19]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:11]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export {foo, bar,};
-    |                   ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |         ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { for } 2`] = `
@@ -1383,57 +1383,57 @@ exports[`Module - Export Module - Export (fail) export { for as foo } 1`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) export { arguments } 1`] = `
-"SyntaxError [1:19-1:20]: Exported binding 'arguments' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:18]: Exported binding 'arguments' needs to refer to a top-level declared variable
 > 1 | export { arguments }
-    |                    ^ Exported binding 'arguments' needs to refer to a top-level declared variable"
+    |          ^^^^^^^^^ Exported binding 'arguments' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { foo }; 1`] = `
-"SyntaxError [1:14-1:15]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export { foo };
-    |               ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |          ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { bar, }; 1`] = `
-"SyntaxError [1:15-1:16]: Exported binding 'bar' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: Exported binding 'bar' needs to refer to a top-level declared variable
 > 1 | export { bar, };
-    |                ^ Exported binding 'bar' needs to refer to a top-level declared variable"
+    |          ^^^ Exported binding 'bar' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { foo as foo2, baz } 1`] = `
-"SyntaxError [1:26-1:27]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export { foo as foo2, baz }
-    |                           ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |          ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { foo as foo3, baz as baz2, } 1`] = `
-"SyntaxError [1:35-1:36]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export { foo as foo3, baz as baz2, }
-    |                                    ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |          ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { foo as foo4, bar as bar2, foobar } 1`] = `
-"SyntaxError [1:42-1:43]: Exported binding 'foo' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:12]: Exported binding 'foo' needs to refer to a top-level declared variable
 > 1 | export { foo as foo4, bar as bar2, foobar }
-    |                                           ^ Exported binding 'foo' needs to refer to a top-level declared variable"
+    |          ^^^ Exported binding 'foo' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { x as default }; 1`] = `
-"SyntaxError [1:23-1:24]: Exported binding 'x' needs to refer to a top-level declared variable
+"SyntaxError [1:9-1:10]: Exported binding 'x' needs to refer to a top-level declared variable
 > 1 | export { x as default };
-    |                        ^ Exported binding 'x' needs to refer to a top-level declared variable"
+    |          ^ Exported binding 'x' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {aa as bb, x}; 1`] = `
-"SyntaxError [1:20-1:21]: Exported binding 'aa' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:10]: Exported binding 'aa' needs to refer to a top-level declared variable
 > 1 | export {aa as bb, x};
-    |                     ^ Exported binding 'aa' needs to refer to a top-level declared variable"
+    |         ^^ Exported binding 'aa' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export {foob}; 1`] = `
-"SyntaxError [1:13-1:14]: Exported binding 'foob' needs to refer to a top-level declared variable
+"SyntaxError [1:8-1:12]: Exported binding 'foob' needs to refer to a top-level declared variable
 > 1 | export {foob};
-    |              ^ Exported binding 'foob' needs to refer to a top-level declared variable"
+    |         ^^^^ Exported binding 'foob' needs to refer to a top-level declared variable"
 `;
 
 exports[`Module - Export Module - Export (fail) export { "a" as b }; 1`] = `
@@ -1455,33 +1455,33 @@ exports[`Module - Export Module - Export (fail) export { a as "\\uD83C" } from "
 `;
 
 exports[`Module - Export Module - Export (fail) export * as "foo" from "./f"; export { foo }; 1`] = `
-"SyntaxError [1:44-1:45]: Cannot export a duplicate name 'foo'
+"SyntaxError [1:39-1:42]: Cannot export a duplicate name 'foo'
 > 1 | export * as "foo" from "./f"; export { foo };
-    |                                             ^ Cannot export a duplicate name 'foo'"
+    |                                        ^^^ Cannot export a duplicate name 'foo'"
 `;
 
 exports[`Module - Export Module - Export (fail) export * as foo from "./f"; export { foo }; 1`] = `
-"SyntaxError [1:42-1:43]: Cannot export a duplicate name 'foo'
+"SyntaxError [1:37-1:40]: Cannot export a duplicate name 'foo'
 > 1 | export * as foo from "./f"; export { foo };
-    |                                           ^ Cannot export a duplicate name 'foo'"
+    |                                      ^^^ Cannot export a duplicate name 'foo'"
 `;
 
 exports[`Module - Export Module - Export (fail) export * as foo from "./f"; export { "foo" } from "./m"; 1`] = `
-"SyntaxError [1:55-1:56]: Cannot export a duplicate name 'foo'
+"SyntaxError [1:37-1:42]: Cannot export a duplicate name 'foo'
 > 1 | export * as foo from "./f"; export { "foo" } from "./m";
-    |                                                        ^ Cannot export a duplicate name 'foo'"
+    |                                      ^^^^^ Cannot export a duplicate name 'foo'"
 `;
 
 exports[`Module - Export Module - Export (fail) export * as foo from "./f"; export { "a" as "foo" } from "./m"; 1`] = `
-"SyntaxError [1:62-1:63]: Cannot export a duplicate name 'foo'
+"SyntaxError [1:44-1:49]: Cannot export a duplicate name 'foo'
 > 1 | export * as foo from "./f"; export { "a" as "foo" } from "./m";
-    |                                                               ^ Cannot export a duplicate name 'foo'"
+    |                                             ^^^^^ Cannot export a duplicate name 'foo'"
 `;
 
 exports[`Module - Export Module - Export (fail) export { a }; export { "\\u0061" } from "./m"; 1`] = `
-"SyntaxError [1:44-1:45]: Cannot export a duplicate name 'a'
+"SyntaxError [1:23-1:31]: Cannot export a duplicate name 'a'
 > 1 | export { a }; export { "\\u0061" } from "./m";
-    |                                             ^ Cannot export a duplicate name 'a'"
+    |                        ^^^^^^^^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) export async function a() {}
@@ -1525,15 +1525,15 @@ export async function a() {} 1`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) const a = 1; export {a as "a", a as "a"} 1`] = `
-"SyntaxError [1:39-1:40]: Cannot export a duplicate name 'a'
+"SyntaxError [1:36-1:39]: Cannot export a duplicate name 'a'
 > 1 | const a = 1; export {a as "a", a as "a"}
-    |                                        ^ Cannot export a duplicate name 'a'"
+    |                                     ^^^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (fail) const a = 1; export {a as "", a as ""} 1`] = `
-"SyntaxError [1:37-1:38]: Cannot export a duplicate name ''
+"SyntaxError [1:35-1:37]: Cannot export a duplicate name ''
 > 1 | const a = 1; export {a as "", a as ""}
-    |                                      ^ Cannot export a duplicate name ''"
+    |                                    ^^ Cannot export a duplicate name ''"
 `;
 
 exports[`Module - Export Module - Export (fail) export { if } 1`] = `
@@ -1576,6 +1576,68 @@ exports[`Module - Export Module - Export (fail) export { \\u0061wait } 1`] = `
 "SyntaxError [1:9-1:19]: A reserved word cannot be used as an exported binding without \`from\`
 > 1 | export { \\u0061wait }
     |          ^^^^^^^^^^ A reserved word cannot be used as an exported binding without \`from\`"
+`;
+
+exports[`Module - Export Module - Export (fail) export { a, b as c };
+let a;
+function f() {} 1`] = `
+"SyntaxError [1:12-1:13]: Exported binding 'b' needs to refer to a top-level declared variable
+> 1 | export { a, b as c };
+    |             ^ Exported binding 'b' needs to refer to a top-level declared variable
+  2 | let a;
+  3 | function f() {}"
+`;
+
+exports[`Module - Export Module - Export (fail) export { b, b as c };
+foo(); 1`] = `
+"SyntaxError [1:9-1:10]: Exported binding 'b' needs to refer to a top-level declared variable
+> 1 | export { b, b as c };
+    |          ^ Exported binding 'b' needs to refer to a top-level declared variable
+  2 | foo();"
+`;
+
+exports[`Module - Export Module - Export (fail) let a, b;
+export { a, b as a, b }; 1`] = `
+"SyntaxError [2:17-2:18]: Cannot export a duplicate name 'a'
+  1 | let a, b;
+> 2 | export { a, b as a, b };
+    |                  ^ Cannot export a duplicate name 'a'"
+`;
+
+exports[`Module - Export Module - Export (fail) let a;
+export { a as b, a as "b", a }; 1`] = `
+"SyntaxError [2:22-2:25]: Cannot export a duplicate name 'b'
+  1 | let a;
+> 2 | export { a as b, a as "b", a };
+    |                       ^^^ Cannot export a duplicate name 'b'"
+`;
+
+exports[`Module - Export Module - Export (fail) export default 1;
+export default class {
+  a() {}
+} 1`] = `
+"SyntaxError [2:7-2:14]: Cannot export a duplicate name 'default'
+  1 | export default 1;
+> 2 | export default class {
+    |        ^^^^^^^ Cannot export a duplicate name 'default'
+  3 |   a() {}
+  4 | }"
+`;
+
+exports[`Module - Export Module - Export (fail) export let { a, b: [a1] } = c;
+export { a1, a }; 1`] = `
+"SyntaxError [2:9-2:11]: Cannot export a duplicate name 'a1'
+  1 | export let { a, b: [a1] } = c;
+> 2 | export { a1, a };
+    |          ^^ Cannot export a duplicate name 'a1'"
+`;
+
+exports[`Module - Export Module - Export (fail) export { a } from "m";
+export * as a from "n"; 1`] = `
+"SyntaxError [2:12-2:13]: Cannot export a duplicate name 'a'
+  1 | export { a } from "m";
+> 2 | export * as a from "n";
+    |             ^ Cannot export a duplicate name 'a'"
 `;
 
 exports[`Module - Export Module - Export (pass) export default async 1`] = `

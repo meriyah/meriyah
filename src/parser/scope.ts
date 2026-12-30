@@ -68,7 +68,7 @@ export class Scope {
       this.addBlockName(context, name, kind, tokenStart, tokenEnd, origin);
     }
     if (origin & Origin.Export) {
-      this.parser.declareUnboundVariable(name);
+      this.parser.declareUnboundVariable(name, tokenStart, tokenEnd);
     }
   }
 
