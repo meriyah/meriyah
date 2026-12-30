@@ -7,6 +7,9 @@ import { fail, pass } from "../../test-utils.ts";
 
 describe("Private methods", () => {
   fail("Private methods (fail)", [
+    "class C extends B { #x; m() { new super.#x } }",
+    "class C extends B { #x; m() { new super.#x() } }",
+    "({ m() { super.#x } })",
     "class A { #a b() {} }",
     "class A { #a b }",
     "class A { #a #b }",
@@ -334,6 +337,10 @@ describe("Private methods", () => {
     });
   }
   pass("Private methods (pass)", [
+    // `super` is the name of a property
+    "class C { #x; m(o) { o.super.#x } }",
+    'class C { #x; m(o) { o["super"].#x } }',
+    "class C { #x; m(o) { o?.super.#x } }",
     "class A { #key; }",
     "class A { static async #_(value) { return await value;} }",
     { code: "class A { #a; #b; }", options: { ranges: true } },
