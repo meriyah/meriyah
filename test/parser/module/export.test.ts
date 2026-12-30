@@ -1402,6 +1402,14 @@ describe("Module - Export", () => {
       options: { sourceType: "module", ranges: true },
     },
     {
+      code: "1; export default async = 1;",
+      options: { sourceType: "module", ranges: true },
+    },
+    {
+      code: "f(); export default async++;",
+      options: { sourceType: "module", ranges: true },
+    },
+    {
       code: "export default async.x;",
       options: { sourceType: "module", ranges: true },
     },
