@@ -445,3 +445,14 @@ fail("Statements - await using errors", [
   { code: "await /*\n*/ using resource = acquire();", options: moduleOptions },
   { code: "await using ** 2;", options: moduleOptions },
 ]);
+
+fail("Statements - using declarations in a case or default clause", [
+  "switch (value) { case 0: using resource = acquire(); }",
+  "switch (value) { case 0: using resource = acquire() }",
+  "switch (value) {\n  default:\n    using resource = acquire();\n    break;\n}",
+  "async function f() { switch (value) { case 0: await using resource = acquire(); } }",
+  {
+    code: "switch (value) { default: await using resource = acquire(); }",
+    options: moduleOptions,
+  },
+]);

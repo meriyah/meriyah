@@ -1476,6 +1476,7 @@ function parseSwitchStatement(
       parser.getToken() !== Token.RightBrace &&
       parser.getToken() !== Token.DefaultKeyword
     ) {
+      const statementStart = parser.tokenStart;
       const statement = parseStatementListItem(
         parser,
         context | Context.InSwitch,
@@ -1486,11 +1487,17 @@ function parseSwitchStatement(
         },
       );
 
+      // A `using` declaration can't be directly in the statements of a case or default clause
       if (
         statement.type === "VariableDeclaration" &&
         (statement.kind === "using" || statement.kind === "await using")
       ) {
-        parser.report(Errors.UnexpectedToken, statement.kind);
+        throw new ParseError(
+          statementStart,
+          parser.startPosition,
+          Errors.UnexpectedToken,
+          statement.kind,
+        );
       }
 
       consequent.push(statement as ESTree.Statement);
