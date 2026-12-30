@@ -8868,10 +8868,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else if (isValidIdentifier(context, tokenAfterColon)) {
                   scope?.addVarOrBlock(
                     context,
                     valueAfterColon,
@@ -9585,7 +9582,7 @@ function parseObjectLiteralOrPattern(
               if (
                 parser.assignable & AssignmentTargetKind.Simple &&
                 token === Token.Assign &&
-                (tokenAfterColon & Token.IsIdentifier) === Token.IsIdentifier
+                isValidIdentifier(context, tokenAfterColon)
               ) {
                 scope?.addVarOrBlock(
                   context,
@@ -9620,10 +9617,7 @@ function parseObjectLiteralOrPattern(
                     AssignmentTargetKind.WebCompat)
                 ) {
                   destructible |= DestructuringKind.CannotDestruct;
-                } else if (
-                  (tokenAfterColon & Token.IsIdentifier) ===
-                  Token.IsIdentifier
-                ) {
+                } else if (isValidIdentifier(context, tokenAfterColon)) {
                   scope?.addVarOrBlock(
                     context,
                     tokenValue,

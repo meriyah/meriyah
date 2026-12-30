@@ -4801,3 +4801,217 @@ exports[`Declarations - Let let arrow in a single-statement position L: let => {
 > 1 | L: let => { "use strict" }
     |    ^^^ Unexpected strict mode reserved word"
 `;
+
+exports[`Declarations - Let Declarations - Let (fail) let { a: static, b: static } = c; 1`] = `
+"SyntaxError [1:20-1:26]: Duplicate binding 'static'
+> 1 | let { a: static, b: static } = c;
+    |                     ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) let { a: static } = b; let static = c; 1`] = `
+"SyntaxError [1:27-1:33]: Duplicate binding 'static'
+> 1 | let { a: static } = b; let static = c;
+    |                            ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) let { [a]: static, [b]: static } = c; 1`] = `
+"SyntaxError [1:24-1:30]: Duplicate binding 'static'
+> 1 | let { [a]: static, [b]: static } = c;
+    |                         ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) let { [a]: static = 1, [b]: static = 2 } = c; 1`] = `
+"SyntaxError [1:28-1:34]: Duplicate binding 'static'
+> 1 | let { [a]: static = 1, [b]: static = 2 } = c;
+    |                             ^^^^^^ Duplicate binding 'static'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) function f({ a: package, b: package }) {} 1`] = `
+"SyntaxError [1:28-1:35]: Duplicate binding 'package'
+> 1 | function f({ a: package, b: package }) {}
+    |                             ^^^^^^^ Duplicate binding 'package'"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) ({ a: package, b: package }) => 1; 1`] = `
+"SyntaxError [1:18-1:25]: Duplicate binding 'package'
+> 1 | ({ a: package, b: package }) => 1;
+    |                   ^^^^^^^ Duplicate binding 'package'"
+`;
+
+exports[`Declarations - Let Declarations - Let (pass) let { a: static, b: package } = c; { let static } 1`] = `
+{
+  "body": [
+    {
+      "declarations": [
+        {
+          "id": {
+            "properties": [
+              {
+                "computed": false,
+                "key": {
+                  "name": "a",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "static",
+                  "type": "Identifier",
+                },
+              },
+              {
+                "computed": false,
+                "key": {
+                  "name": "b",
+                  "type": "Identifier",
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "type": "Property",
+                "value": {
+                  "name": "package",
+                  "type": "Identifier",
+                },
+              },
+            ],
+            "type": "ObjectPattern",
+          },
+          "init": {
+            "name": "c",
+            "type": "Identifier",
+          },
+          "type": "VariableDeclarator",
+        },
+      ],
+      "kind": "let",
+      "type": "VariableDeclaration",
+    },
+    {
+      "body": [
+        {
+          "declarations": [
+            {
+              "id": {
+                "name": "static",
+                "type": "Identifier",
+              },
+              "init": null,
+              "type": "VariableDeclarator",
+            },
+          ],
+          "kind": "let",
+          "type": "VariableDeclaration",
+        },
+      ],
+      "type": "BlockStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let Declarations - Let (pass) ({ a: static, b: static }); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "properties": [
+          {
+            "computed": false,
+            "key": {
+              "name": "a",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "static",
+              "type": "Identifier",
+            },
+          },
+          {
+            "computed": false,
+            "key": {
+              "name": "b",
+              "type": "Identifier",
+            },
+            "kind": "init",
+            "method": false,
+            "shorthand": false,
+            "type": "Property",
+            "value": {
+              "name": "static",
+              "type": "Identifier",
+            },
+          },
+        ],
+        "type": "ObjectExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Declarations - Let Declarations - Let (pass) ({ a: static, b: static } = c); 1`] = `
+{
+  "body": [
+    {
+      "expression": {
+        "left": {
+          "properties": [
+            {
+              "computed": false,
+              "key": {
+                "name": "a",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "name": "static",
+                "type": "Identifier",
+              },
+            },
+            {
+              "computed": false,
+              "key": {
+                "name": "b",
+                "type": "Identifier",
+              },
+              "kind": "init",
+              "method": false,
+              "shorthand": false,
+              "type": "Property",
+              "value": {
+                "name": "static",
+                "type": "Identifier",
+              },
+            },
+          ],
+          "type": "ObjectPattern",
+        },
+        "operator": "=",
+        "right": {
+          "name": "c",
+          "type": "Identifier",
+        },
+        "type": "AssignmentExpression",
+      },
+      "type": "ExpressionStatement",
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

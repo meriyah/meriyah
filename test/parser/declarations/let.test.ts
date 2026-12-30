@@ -382,6 +382,24 @@ describe("Declarations - Let", () => {
   }
 
   fail("Declarations - Let (fail)", [
+    { code: "let { a: static, b: static } = c;", options: { lexical: true } },
+    {
+      code: "let { a: static } = b; let static = c;",
+      options: { lexical: true },
+    },
+    {
+      code: "let { [a]: static, [b]: static } = c;",
+      options: { lexical: true },
+    },
+    {
+      code: "let { [a]: static = 1, [b]: static = 2 } = c;",
+      options: { lexical: true },
+    },
+    {
+      code: "function f({ a: package, b: package }) {}",
+      options: { lexical: true },
+    },
+    { code: "({ a: package, b: package }) => 1;", options: { lexical: true } },
     {
       code: "let { a: as } = x; let as = 1;",
       options: { lexical: true },
@@ -612,6 +630,12 @@ describe("Declarations - Let", () => {
   ]);
 
   pass("Declarations - Let (pass)", [
+    {
+      code: "let { a: static, b: package } = c; { let static }",
+      options: { lexical: true },
+    },
+    { code: "({ a: static, b: static });", options: { lexical: true } },
+    { code: "({ a: static, b: static } = c);", options: { lexical: true } },
     "for (let {[x]: y = z} of obj);",
     "[x = true] = y",
     "let [,] = x;",
