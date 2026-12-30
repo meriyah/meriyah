@@ -7908,3 +7908,224 @@ exports[`Statements - For Statements - For (pass) for ([{__proto__: a, __proto__
   "type": "Program",
 }
 `;
+
+exports[`Statements - For Statements - For (pass) for (using => 1 of a); 1`] = `
+"SyntaxError [1:5-1:15]: Invalid left-hand side in for-of
+> 1 | for (using => 1 of a);
+    |      ^^^^^^^^^^ Invalid left-hand side in for-of"
+`;
+
+exports[`Statements - For Statements - For (pass) for (using => {} in a); 1`] = `
+"SyntaxError [1:5-1:16]: Invalid left-hand side in for-in
+> 1 | for (using => {} in a);
+    |      ^^^^^^^^^^^ Invalid left-hand side in for-in"
+`;
+
+exports[`Statements - For Statements - For (pass) for (using
+=> 1;;); 1`] = `
+"SyntaxError [2:0-2:2]: No line break is allowed after '=>'
+  1 | for (using
+> 2 | => 1;;);
+    | ^^ No line break is allowed after '=>'"
+`;
+
+exports[`Statements - For Statements - For (pass) for (using => 1;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "end": 19,
+        "range": [
+          18,
+          19,
+        ],
+        "start": 18,
+        "type": "EmptyStatement",
+      },
+      "end": 19,
+      "init": {
+        "async": false,
+        "body": {
+          "end": 15,
+          "range": [
+            14,
+            15,
+          ],
+          "start": 14,
+          "type": "Literal",
+          "value": 1,
+        },
+        "end": 15,
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "end": 10,
+            "name": "using",
+            "range": [
+              5,
+              10,
+            ],
+            "start": 5,
+            "type": "Identifier",
+          },
+        ],
+        "range": [
+          5,
+          15,
+        ],
+        "start": 5,
+        "type": "ArrowFunctionExpression",
+      },
+      "range": [
+        0,
+        19,
+      ],
+      "start": 0,
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "end": 19,
+  "range": [
+    0,
+    19,
+  ],
+  "sourceType": "script",
+  "start": 0,
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For Statements - For (pass) for (using => {}, a;;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "expressions": [
+          {
+            "async": false,
+            "body": {
+              "body": [],
+              "type": "BlockStatement",
+            },
+            "expression": false,
+            "generator": false,
+            "params": [
+              {
+                "name": "using",
+                "type": "Identifier",
+              },
+            ],
+            "type": "ArrowFunctionExpression",
+          },
+          {
+            "name": "a",
+            "type": "Identifier",
+          },
+        ],
+        "type": "SequenceExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For Statements - For (pass) for (using => (a in b);;); 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "type": "EmptyStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "left": {
+            "name": "a",
+            "type": "Identifier",
+          },
+          "operator": "in",
+          "right": {
+            "name": "b",
+            "type": "Identifier",
+          },
+          "type": "BinaryExpression",
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "using",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;
+
+exports[`Statements - For Statements - For (pass) for (using => 1;;) { let x } 1`] = `
+{
+  "body": [
+    {
+      "body": {
+        "body": [
+          {
+            "declarations": [
+              {
+                "id": {
+                  "name": "x",
+                  "type": "Identifier",
+                },
+                "init": null,
+                "type": "VariableDeclarator",
+              },
+            ],
+            "kind": "let",
+            "type": "VariableDeclaration",
+          },
+        ],
+        "type": "BlockStatement",
+      },
+      "init": {
+        "async": false,
+        "body": {
+          "type": "Literal",
+          "value": 1,
+        },
+        "expression": true,
+        "generator": false,
+        "params": [
+          {
+            "name": "using",
+            "type": "Identifier",
+          },
+        ],
+        "type": "ArrowFunctionExpression",
+      },
+      "test": null,
+      "type": "ForStatement",
+      "update": null,
+    },
+  ],
+  "sourceType": "script",
+  "type": "Program",
+}
+`;

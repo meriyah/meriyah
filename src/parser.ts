@@ -2831,6 +2831,7 @@ function parseForStatement(
           parser.report(Errors.ForOfLet);
       }
     } else if (token === Token.UsingKeyword) {
+      const { tokenValue } = parser;
       const usingIdentifier = parseIdentifier(parser, context);
 
       if (
@@ -2839,15 +2840,28 @@ function parseForStatement(
       ) {
         isVarDecl = false;
         parser.assignable = AssignmentTargetKind.Simple;
-        init = parseMemberOrUpdateExpression(
-          parser,
-          context,
-          privateScope,
-          usingIdentifier,
-          0,
-          0,
-          tokenStart,
-        );
+        init =
+          parser.getToken() === Token.Arrow
+            ? parseArrowFromIdentifier(
+                parser,
+                context | Context.DisallowIn,
+                privateScope,
+                tokenValue,
+                usingIdentifier,
+                0,
+                1,
+                0,
+                tokenStart,
+              )
+            : parseMemberOrUpdateExpression(
+                parser,
+                context,
+                privateScope,
+                usingIdentifier,
+                0,
+                0,
+                tokenStart,
+              );
       } else if (parser.getToken() === Token.OfKeyword) {
         const ofStart = parser.tokenStart;
         const ofEnd = parser.currentLocation;

@@ -521,6 +521,9 @@ describe("Statements - For", () => {
   }
 
   fail("Statements - For (pass)", [
+    "for (using => 1 of a);",
+    "for (using => {} in a);",
+    "for (using\n=> 1;;);",
     "for (let => a in b;;);",
     "for (let => 1 of x);",
     'for (let => { "use strict" };;);',
@@ -866,6 +869,10 @@ describe("Statements - For", () => {
     { code: "for (let => 1;;);", options: { ranges: true } },
     "for (let => {}, a;;);",
     "for (let => (a in b);;);",
+    { code: "for (using => 1;;);", options: { ranges: true } },
+    "for (using => {}, a;;);",
+    "for (using => (a in b);;);",
+    { code: "for (using => 1;;) { let x }", options: { lexical: true } },
     { code: "for (let => 1;;) { let x }", options: { lexical: true } },
     "for (let [,] = x;;);",
     "for(()=>{a in b};;);",
