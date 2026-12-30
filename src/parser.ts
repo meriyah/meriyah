@@ -9267,7 +9267,11 @@ function parseObjectLiteralOrPattern(
         if (parser.getToken() === Token.Colon) {
           consume(parser, context | Context.AllowRegExp, Token.Colon);
 
-          const { tokenStart } = parser;
+          const {
+            tokenStart,
+            tokenValue: valueAfterColon,
+            currentLocation,
+          } = parser;
           valueStart = tokenStart;
 
           if (tokenValue === "__proto__") prototypeCount++;
@@ -9285,11 +9289,6 @@ function parseObjectLiteralOrPattern(
               tokenStart,
             );
 
-            const {
-              tokenValue: valueAfterColon,
-              tokenStart: start,
-              currentLocation,
-            } = parser;
             const token = parser.getToken();
 
             value = parseMemberOrUpdateExpression(
@@ -9322,7 +9321,7 @@ function parseObjectLiteralOrPattern(
                     context,
                     valueAfterColon,
                     kind,
-                    start,
+                    tokenStart,
                     currentLocation,
                     origin,
                   );
@@ -9346,7 +9345,7 @@ function parseObjectLiteralOrPattern(
                   context,
                   valueAfterColon,
                   kind,
-                  start,
+                  tokenStart,
                   currentLocation,
                   origin,
                 );

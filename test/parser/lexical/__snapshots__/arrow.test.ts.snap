@@ -571,9 +571,9 @@ exports[`Lexical - Arrows Lexical - Arrows (fail) ({"x": y, x: x = y}) => { let 
 `;
 
 exports[`Lexical - Arrows Lexical - Arrows (fail) ({1: x, 2: x}) => a 1`] = `
-"SyntaxError [1:12-1:13]: Duplicate binding 'x'
+"SyntaxError [1:11-1:12]: Duplicate binding 'x'
 > 1 | ({1: x, 2: x}) => a
-    |             ^ Duplicate binding 'x'"
+    |            ^ Duplicate binding 'x'"
 `;
 
 exports[`Lexical - Arrows Lexical - Arrows (fail) ({2: y, "x": x = y}) => { let y; } 1`] = `

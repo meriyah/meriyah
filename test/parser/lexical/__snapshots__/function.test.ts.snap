@@ -733,9 +733,9 @@ exports[`Lexical - Function Lexical - Function (fail) function f(x, {a: {x}}) {}
 `;
 
 exports[`Lexical - Function Lexical - Function (fail) function f(x, {15: x}) {} 1`] = `
-"SyntaxError [1:20-1:21]: Duplicate binding 'x'
+"SyntaxError [1:19-1:20]: Duplicate binding 'x'
 > 1 | function f(x, {15: x}) {}
-    |                     ^ Duplicate binding 'x'"
+    |                    ^ Duplicate binding 'x'"
 `;
 
 exports[`Lexical - Function Lexical - Function (fail) function f({a: x, ...{x}}) {} 1`] = `
@@ -757,9 +757,9 @@ exports[`Lexical - Function Lexical - Function (fail) function f(x, {a: x}) {} 1
 `;
 
 exports[`Lexical - Function Lexical - Function (fail) function f(x, {"foo": x}) {} 1`] = `
-"SyntaxError [1:23-1:24]: Duplicate binding 'x'
+"SyntaxError [1:22-1:23]: Duplicate binding 'x'
 > 1 | function f(x, {"foo": x}) {}
-    |                        ^ Duplicate binding 'x'"
+    |                       ^ Duplicate binding 'x'"
 `;
 
 exports[`Lexical - Function Lexical - Function (fail) "use strict"; function foo(bar, bar){} 1`] = `

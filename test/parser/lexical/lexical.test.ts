@@ -493,4 +493,12 @@ describe("Lexical - Lexical", () => {
       });
     });
   }
+
+  // The error is at the second `a`, not at what follows it
+  fail("Lexical - Object patterns with string and number keys (fail)", [
+    { code: 'let {"x": a, "y": a} = {};', options: { lexical: true } },
+    { code: 'let {"x": a, "y": a = 1} = {};', options: { lexical: true } },
+    { code: "let {0: a, 1: a, z} = {};", options: { lexical: true } },
+    { code: 'function f({"x": a, "y": a}) {}', options: { lexical: true } },
+  ]);
 });

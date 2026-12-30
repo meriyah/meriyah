@@ -839,3 +839,27 @@ exports[`Lexical - Lexical Lexical - Strict mode reserved words in object patter
 > 1 | try {} catch ({x: static}) { let static; }
     |                                  ^^^^^^ 'static' shadowed a catch clause binding"
 `;
+
+exports[`Lexical - Lexical Lexical - Object patterns with string and number keys (fail) let {"x": a, "y": a} = {}; 1`] = `
+"SyntaxError [1:18-1:19]: Duplicate binding 'a'
+> 1 | let {"x": a, "y": a} = {};
+    |                   ^ Duplicate binding 'a'"
+`;
+
+exports[`Lexical - Lexical Lexical - Object patterns with string and number keys (fail) let {"x": a, "y": a = 1} = {}; 1`] = `
+"SyntaxError [1:18-1:19]: Duplicate binding 'a'
+> 1 | let {"x": a, "y": a = 1} = {};
+    |                   ^ Duplicate binding 'a'"
+`;
+
+exports[`Lexical - Lexical Lexical - Object patterns with string and number keys (fail) let {0: a, 1: a, z} = {}; 1`] = `
+"SyntaxError [1:14-1:15]: Duplicate binding 'a'
+> 1 | let {0: a, 1: a, z} = {};
+    |               ^ Duplicate binding 'a'"
+`;
+
+exports[`Lexical - Lexical Lexical - Object patterns with string and number keys (fail) function f({"x": a, "y": a}) {} 1`] = `
+"SyntaxError [1:25-1:26]: Duplicate binding 'a'
+> 1 | function f({"x": a, "y": a}) {}
+    |                          ^ Duplicate binding 'a'"
+`;
