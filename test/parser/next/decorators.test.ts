@@ -101,6 +101,22 @@ describe("Decorators", () => {
 
   fail("Decorators (fail)", [
     {
+      code: "@() => {} class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "@(a) => a class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "@(a, ...b) => {} class A {}",
+      options: { features: Features.Decorators },
+    },
+    {
+      code: "class A { @() => {} m() {} }",
+      options: { features: Features.Decorators },
+    },
+    {
       code: "class A { accessor a() {}}",
       options: { sourceType: "module", features: Features.Decorators },
     },
@@ -400,6 +416,14 @@ describe("Decorators", () => {
   });
 
   pass("Decorators (pass)", [
+    {
+      code: "@(() => {}) class A {}",
+      options: {
+        features: Features.Decorators,
+        ranges: true,
+        preserveParens: true,
+      },
+    },
     {
       code: "class A { @dec name = 0; }",
       options: { features: Features.Decorators, ranges: true, loc: true },
