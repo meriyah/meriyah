@@ -277,15 +277,15 @@ exports[`Declarations - Function Declarations - Functions (fail) function test({
 `;
 
 exports[`Declarations - Function Declarations - Functions (fail) function foo() { "use strict"; 00004; } 1`] = `
-"SyntaxError [1:31-1:32]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:31-1:36]: Octal literals are not allowed in strict mode
 > 1 | function foo() { "use strict"; 00004; }
-    |                                ^ Octal escape sequences are not allowed in strict mode"
+    |                                ^^^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Declarations - Function Declarations - Functions (fail) function foo() { 00004; } 1`] = `
-"SyntaxError [1:17-1:18]: Octal escape sequences are not allowed in strict mode
+"SyntaxError [1:17-1:22]: Octal literals are not allowed in strict mode
 > 1 | function foo() { 00004; }
-    |                  ^ Octal escape sequences are not allowed in strict mode"
+    |                  ^^^^^ Octal literals are not allowed in strict mode"
 `;
 
 exports[`Declarations - Function Declarations - Functions (fail) function 00004() { "use strict"; 00004; } 1`] = `

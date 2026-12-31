@@ -63,3 +63,69 @@ exports[`Miscellaneous - Literal Miscellaneous - Literal (pass) ('\\7a') 1`] = `
   "type": "Program",
 }
 `;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 01 1`] = `
+"SyntaxError [1:14-1:16]: Octal literals are not allowed in strict mode
+> 1 | "use strict"; 01
+    |               ^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 0777 1`] = `
+"SyntaxError [1:14-1:18]: Octal literals are not allowed in strict mode
+> 1 | "use strict"; 0777
+    |               ^^^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 01n 1`] = `
+"SyntaxError [1:14-1:16]: Octal literals are not allowed in strict mode
+> 1 | "use strict"; 01n
+    |               ^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 08 1`] = `
+"SyntaxError [1:14-1:16]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | "use strict"; 08
+    |               ^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 0789 1`] = `
+"SyntaxError [1:14-1:18]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | "use strict"; 0789
+    |               ^^^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 09.5 1`] = `
+"SyntaxError [1:14-1:16]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | "use strict"; 09.5
+    |               ^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) "use strict"; 08e1 1`] = `
+"SyntaxError [1:14-1:16]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | "use strict"; 08e1
+    |               ^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) class C { 08() {} } 1`] = `
+"SyntaxError [1:10-1:12]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | class C { 08() {} }
+    |           ^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) function f() { 'use strict'; x = 019; } 1`] = `
+"SyntaxError [1:33-1:36]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | function f() { 'use strict'; x = 019; }
+    |                                  ^^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) export default 07; 1`] = `
+"SyntaxError [1:15-1:17]: Octal literals are not allowed in strict mode
+> 1 | export default 07;
+    |                ^^ Octal literals are not allowed in strict mode"
+`;
+
+exports[`Miscellaneous - Literal Miscellaneous - Literal, leading zero in strict mode (fail) x = 09; 1`] = `
+"SyntaxError [1:4-1:6]: Decimal integer literals with a leading zero are forbidden in strict mode
+> 1 | x = 09;
+    |     ^^ Decimal integer literals with a leading zero are forbidden in strict mode"
+`;
