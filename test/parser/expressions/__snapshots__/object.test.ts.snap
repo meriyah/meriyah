@@ -31564,3 +31564,21 @@ exports[`Expressions - Object Expressions - Object - method parameter without a 
 > 1 | class A { static #f(= 1) {} }
     |                     ^ Unexpected token: '='"
 `;
+
+exports[`Expressions - Object Expressions - Object (fail) ({a: [b] = c + d += e}) 1`] = `
+"SyntaxError [1:5-1:16]: Invalid left-hand side in assignment
+> 1 | ({a: [b] = c + d += e})
+    |      ^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({'a': {b} = c + d -= e}) 1`] = `
+"SyntaxError [1:7-1:18]: Invalid left-hand side in assignment
+> 1 | ({'a': {b} = c + d -= e})
+    |        ^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
+
+exports[`Expressions - Object Expressions - Object (fail) ({[k]: [a] = b ?? c ??= d}) 1`] = `
+"SyntaxError [1:7-1:19]: Invalid left-hand side in assignment
+> 1 | ({[k]: [a] = b ?? c ??= d})
+    |        ^^^^^^^^^^^^ Invalid left-hand side in assignment"
+`;
