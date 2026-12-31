@@ -1463,8 +1463,9 @@ function parseSwitchStatement(
         parser.tokenStart,
       );
     } else {
+      if (seenDefault && parser.getToken() === Token.DefaultKeyword)
+        parser.report(Errors.MultipleDefaultsInSwitch);
       consume(parser, context | Context.AllowRegExp, Token.DefaultKeyword);
-      if (seenDefault) parser.report(Errors.MultipleDefaultsInSwitch);
       seenDefault = 1;
     }
     consume(parser, context | Context.AllowRegExp, Token.Colon);
