@@ -1463,8 +1463,7 @@ function parseSwitchStatement(
         parser.tokenStart,
       );
     } else {
-      if (seenDefault && parser.getToken() === Token.DefaultKeyword)
-        parser.report(Errors.MultipleDefaultsInSwitch);
+      if (seenDefault) parser.report(Errors.MultipleDefaultsInSwitch);
       consume(parser, context | Context.AllowRegExp, Token.DefaultKeyword);
       seenDefault = 1;
     }
