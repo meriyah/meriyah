@@ -597,9 +597,9 @@ exports[`Declarations - Async Function Declarations - Async Function (fail) asyn
 `;
 
 exports[`Declarations - Async Function Declarations - Async Function (fail) class A {async constructor() { }} 1`] = `
-"SyntaxError [1:26-1:27]: Class constructor may not be a accessor
+"SyntaxError [1:15-1:26]: Class constructor may not be a accessor
 > 1 | class A {async constructor() { }}
-    |                           ^ Class constructor may not be a accessor"
+    |                ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Declarations - Async Function Declarations - Async Function (fail) await 1`] = `

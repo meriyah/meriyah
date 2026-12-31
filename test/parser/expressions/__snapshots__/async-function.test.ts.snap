@@ -7,9 +7,9 @@ exports[`Expressions - Async function Expressions - Async function (fail) async 
 `;
 
 exports[`Expressions - Async function Expressions - Async function (fail) class C { async constructor() {} } 1`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+"SyntaxError [1:16-1:27]: Class constructor may not be a accessor
 > 1 | class C { async constructor() {} }
-    |                            ^ Class constructor may not be a accessor"
+    |                 ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Async function Expressions - Async function (fail) (async function(...x = []) {}) 1`] = `
