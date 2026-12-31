@@ -25,9 +25,9 @@ exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: defau
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: !function(){ break; }; } 1`] = `
-"SyntaxError [1:38-1:39]: Illegal break statement
+"SyntaxError [1:33-1:38]: Illegal break statement
 > 1 | switch(0) { case 0: !function(){ break; }; }
-    |                                       ^ Illegal break statement"
+    |                                  ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch (a) { case b: let [x] } 1`] = `
@@ -37,21 +37,21 @@ exports[`Statements  Switch Statements  Switch (fail) switch (a) { case b: let [
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: function f(){ break; } } 1`] = `
-"SyntaxError [1:39-1:40]: Illegal break statement
+"SyntaxError [1:34-1:39]: Illegal break statement
 > 1 | switch(0) { case 0: function f(){ break; } }
-    |                                        ^ Illegal break statement"
+    |                                   ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(0) { default: !function(){ break; }; } 1`] = `
-"SyntaxError [1:39-1:40]: Illegal break statement
+"SyntaxError [1:34-1:39]: Illegal break statement
 > 1 | switch(0) { default: !function(){ break; }; }
-    |                                        ^ Illegal break statement"
+    |                                   ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(0) { default: function f(){ break; } } 1`] = `
-"SyntaxError [1:40-1:41]: Illegal break statement
+"SyntaxError [1:35-1:40]: Illegal break statement
 > 1 | switch(0) { default: function f(){ break; } }
-    |                                         ^ Illegal break statement"
+    |                                    ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(x) { default: break; case y: break; case z: break; default: break; } 1`] = `

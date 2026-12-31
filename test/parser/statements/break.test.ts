@@ -5,6 +5,9 @@ import { fail, pass } from "../../test-utils.ts";
 describe("Statements - Break", () => {
   fail("Declarations - Break", [
     "break;",
+    // The error is at `break`, not at the next token
+    "function f() {\n  break\n}",
+    "if (a) break\nelse b();",
     //    ['break foo;', Context.None],
     "switch (x){ case z:    break y   }",
     "switch (x){ case z:    if (x) break y   }",

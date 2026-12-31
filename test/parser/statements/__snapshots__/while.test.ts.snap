@@ -43,15 +43,15 @@ exports[`Statements - While Statements - While (fail) while '' break; 2`] = `
 `;
 
 exports[`Statements - While Statements - While (fail) while(0) !function(){ break; }; 1`] = `
-"SyntaxError [1:27-1:28]: Illegal break statement
+"SyntaxError [1:22-1:27]: Illegal break statement
 > 1 | while(0) !function(){ break; };
-    |                            ^ Illegal break statement"
+    |                       ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - While Statements - While (fail) while(0) { function f(){ break; } } 1`] = `
-"SyntaxError [1:30-1:31]: Illegal break statement
+"SyntaxError [1:25-1:30]: Illegal break statement
 > 1 | while(0) { function f(){ break; } }
-    |                               ^ Illegal break statement"
+    |                          ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - While Statements - While (fail) while (false) label1: label2: function f() {} 1`] = `

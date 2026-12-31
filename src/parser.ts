@@ -1686,7 +1686,7 @@ function parseBreakStatement(
       parser.report(Errors.UnknownLabel, tokenValue);
     label = parseIdentifier(parser, context | Context.AllowRegExp);
   } else if ((context & (Context.InSwitch | Context.InIteration)) === 0) {
-    parser.report(Errors.IllegalBreak);
+    throw new ParseError(start, parser.startPosition, Errors.IllegalBreak);
   }
 
   matchOrInsertSemicolon(parser, context | Context.AllowRegExp);

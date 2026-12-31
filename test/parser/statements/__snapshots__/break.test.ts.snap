@@ -1,9 +1,9 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`Statements - Break Declarations - Break break; 1`] = `
-"SyntaxError [1:5-1:6]: Illegal break statement
+"SyntaxError [1:0-1:5]: Illegal break statement
 > 1 | break;
-    |      ^ Illegal break statement"
+    | ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break switch (x){ case z:    break y   } 1`] = `
@@ -85,39 +85,39 @@ exports[`Statements - Break Declarations - Break loop1: while (true) { loop2: fu
 `;
 
 exports[`Statements - Break Declarations - Break while (true) { () => { break; } } 1`] = `
-"SyntaxError [1:28-1:29]: Illegal break statement
+"SyntaxError [1:23-1:28]: Illegal break statement
 > 1 | while (true) { () => { break; } }
-    |                             ^ Illegal break statement"
+    |                        ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break while (true) { async () => { break; } } 1`] = `
-"SyntaxError [1:34-1:35]: Illegal break statement
+"SyntaxError [1:29-1:34]: Illegal break statement
 > 1 | while (true) { async () => { break; } }
-    |                                   ^ Illegal break statement"
+    |                              ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break for (;;) { ({ m() { break; } }) } 1`] = `
-"SyntaxError [1:25-1:26]: Illegal break statement
+"SyntaxError [1:20-1:25]: Illegal break statement
 > 1 | for (;;) { ({ m() { break; } }) }
-    |                          ^ Illegal break statement"
+    |                     ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break for (;;) { (class { m() { break; } }) } 1`] = `
-"SyntaxError [1:31-1:32]: Illegal break statement
+"SyntaxError [1:26-1:31]: Illegal break statement
 > 1 | for (;;) { (class { m() { break; } }) }
-    |                                ^ Illegal break statement"
+    |                           ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break for (;;) { (class { get x() { break; } }) } 1`] = `
-"SyntaxError [1:35-1:36]: Illegal break statement
+"SyntaxError [1:30-1:35]: Illegal break statement
 > 1 | for (;;) { (class { get x() { break; } }) }
-    |                                    ^ Illegal break statement"
+    |                               ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break for (;;) { (class { x = () => { break; } }) } 1`] = `
-"SyntaxError [1:37-1:38]: Illegal break statement
+"SyntaxError [1:32-1:37]: Illegal break statement
 > 1 | for (;;) { (class { x = () => { break; } }) }
-    |                                      ^ Illegal break statement"
+    |                                 ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break (function(){
@@ -249,11 +249,11 @@ try{
     y++;
   } while(0);
 } 1`] = `
-"SyntaxError [10:7-10:8]: Illegal break statement
+"SyntaxError [10:2-10:7]: Illegal break statement
    8 |   $ERROR('#1: throw "gonna leave it" lead to throwing exception');
    9 | } catch(e){
 > 10 |   break;
-     |        ^ Illegal break statement
+     |   ^^^^^ Illegal break statement
   11 |   LABEL2 : do {
   12 |     x++;
   13 |     y++;"
@@ -284,9 +284,9 @@ exports[`Statements - Break Declarations - Break break 1`] = `
 `;
 
 exports[`Statements - Break Declarations - Break { break } 1`] = `
-"SyntaxError [1:8-1:9]: Illegal break statement
+"SyntaxError [1:2-1:7]: Illegal break statement
 > 1 | { break }
-    |         ^ Illegal break statement"
+    |   ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break if (x) break 1`] = `
@@ -296,15 +296,15 @@ exports[`Statements - Break Declarations - Break if (x) break 1`] = `
 `;
 
 exports[`Statements - Break Declarations - Break function f(){    break    } 1`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
+"SyntaxError [1:17-1:22]: Illegal break statement
 > 1 | function f(){    break    }
-    |                           ^ Illegal break statement"
+    |                  ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break function f(){    if (x) break   } 1`] = `
-"SyntaxError [1:32-1:33]: Illegal break statement
+"SyntaxError [1:24-1:29]: Illegal break statement
 > 1 | function f(){    if (x) break   }
-    |                                 ^ Illegal break statement"
+    |                         ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break function f(){    break y   } 1`] = `
@@ -314,23 +314,23 @@ exports[`Statements - Break Declarations - Break function f(){    break y   } 1`
 `;
 
 exports[`Statements - Break Declarations - Break break; break; 1`] = `
-"SyntaxError [1:5-1:6]: Illegal break statement
+"SyntaxError [1:0-1:5]: Illegal break statement
 > 1 | break; break;
-    |      ^ Illegal break statement"
+    | ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break break
 break; 1`] = `
-"SyntaxError [2:0-2:5]: Illegal break statement
-  1 | break
-> 2 | break;
-    | ^^^^^ Illegal break statement"
+"SyntaxError [1:0-1:5]: Illegal break statement
+> 1 | break
+    | ^^^^^ Illegal break statement
+  2 | break;"
 `;
 
 exports[`Statements - Break Declarations - Break { break } 2`] = `
-"SyntaxError [1:8-1:9]: Illegal break statement
+"SyntaxError [1:2-1:7]: Illegal break statement
 > 1 | { break }
-    |         ^ Illegal break statement"
+    |   ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break if (x) break 2`] = `
@@ -340,21 +340,21 @@ exports[`Statements - Break Declarations - Break if (x) break 2`] = `
 `;
 
 exports[`Statements - Break Declarations - Break function f(){    break    } 2`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
+"SyntaxError [1:17-1:22]: Illegal break statement
 > 1 | function f(){    break    }
-    |                           ^ Illegal break statement"
+    |                  ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break () => {    break    } 1`] = `
-"SyntaxError [1:20-1:21]: Illegal break statement
+"SyntaxError [1:11-1:16]: Illegal break statement
 > 1 | () => {    break    }
-    |                     ^ Illegal break statement"
+    |            ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Declarations - Break () => {    if (x) break   } 1`] = `
-"SyntaxError [1:26-1:27]: Illegal break statement
+"SyntaxError [1:18-1:23]: Illegal break statement
 > 1 | () => {    if (x) break   }
-    |                           ^ Illegal break statement"
+    |                   ^^^^^ Illegal break statement"
 `;
 
 exports[`Statements - Break Statements - Break (pass) a: if (true) b: { break a; break b; }
@@ -1366,4 +1366,22 @@ exports[`Statements - Break Statements - Break (pass) a: { for (;;) { break a; }
   "sourceType": "script",
   "type": "Program",
 }
+`;
+
+exports[`Statements - Break Declarations - Break function f() {
+  break
+} 1`] = `
+"SyntaxError [2:2-2:7]: Illegal break statement
+  1 | function f() {
+> 2 |   break
+    |   ^^^^^ Illegal break statement
+  3 | }"
+`;
+
+exports[`Statements - Break Declarations - Break if (a) break
+else b(); 1`] = `
+"SyntaxError [1:7-1:12]: Illegal break statement
+> 1 | if (a) break
+    |        ^^^^^ Illegal break statement
+  2 | else b();"
 `;
