@@ -1,5 +1,27 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
+exports[`Declarations - Let Declarations - Let (fail) let { foo }
+bar(); 1`] = `
+"SyntaxError [1:4-1:11]: Missing initializer in destructuring declaration
+> 1 | let { foo }
+    |     ^^^^^^^ Missing initializer in destructuring declaration
+  2 | bar();"
+`;
+
+exports[`Declarations - Let Declarations - Let (fail) let [
+  foo
+]
+bar(); 1`] = `
+"SyntaxError [1:4-3:1]: Missing initializer in destructuring declaration
+> 1 | let [
+    |     ^
+> 2 |   foo
+    | ^^^^^
+> 3 | ]
+    | ^ Missing initializer in destructuring declaration
+  4 | bar();"
+`;
+
 exports[`Declarations - Let Declarations - Let (fail) let { a: as } = x; let as = 1; 1`] = `
 "SyntaxError [1:23-1:25]: Duplicate binding 'as'
 > 1 | let { a: as } = x; let as = 1;
@@ -151,9 +173,9 @@ exports[`Declarations - Let Declarations - Let (fail) for(let let in { }) { }; 1
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let [a]; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
 > 1 | let [a];
-    |        ^ Missing initializer in destructuring declaration"
+    |     ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let let; 1`] = `
@@ -249,15 +271,15 @@ exports[`Declarations - Let Declarations - Let (fail) let {a:=c} = z; 1`] = `
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {x:y=z}, {a:b=c} = obj; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:11]: Missing initializer in destructuring declaration
 > 1 | let {x:y=z}, {a:b=c} = obj;
-    |            ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {x:y=z}; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:11]: Missing initializer in destructuring declaration
 > 1 | let {x:y=z};
-    |            ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let b = async () => []; for (a in await b()); 1`] = `
@@ -267,27 +289,27 @@ exports[`Declarations - Let Declarations - Let (fail) let b = async () => []; fo
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let x = y, {z}; 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:11-1:14]: Missing initializer in destructuring declaration
 > 1 | let x = y, {z};
-    |               ^ Missing initializer in destructuring declaration"
+    |            ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let x, {y}; 1`] = `
-"SyntaxError [1:10-1:11]: Missing initializer in destructuring declaration
+"SyntaxError [1:7-1:10]: Missing initializer in destructuring declaration
 > 1 | let x, {y};
-    |           ^ Missing initializer in destructuring declaration"
+    |        ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {[Symbol.iterator]: a} of [] 1`] = `
-"SyntaxError [1:27-1:29]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:26]: Missing initializer in destructuring declaration
 > 1 | let {[Symbol.iterator]: a} of []
-    |                            ^^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^^^^^^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {0: a} of [] 1`] = `
-"SyntaxError [1:11-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:10]: Missing initializer in destructuring declaration
 > 1 | let {0: a} of []
-    |            ^^ Missing initializer in destructuring declaration"
+    |     ^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) (let {"a": a = 1} of []) 1`] = `
@@ -297,9 +319,9 @@ exports[`Declarations - Let Declarations - Let (fail) (let {"a": a = 1} of []) 1
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {0: a = 1} of [] 1`] = `
-"SyntaxError [1:15-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:14]: Missing initializer in destructuring declaration
 > 1 | let {0: a = 1} of []
-    |                ^^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [let];;;) {} 1`] = `
@@ -357,9 +379,9 @@ exports[`Declarations - Let Declarations - Let (fail) "use strict"; const [let] 
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {x}; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
 > 1 | let {x};
-    |        ^ Missing initializer in destructuring declaration"
+    |     ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let [x()] = x 1`] = `
@@ -609,9 +631,9 @@ exports[`Declarations - Let Declarations - Let (fail) let {[x]}; 1`] = `
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {[x]: y}; 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:12]: Missing initializer in destructuring declaration
 > 1 | let {[x]: y};
-    |             ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let x = {y=z} 1`] = `
@@ -627,9 +649,9 @@ exports[`Declarations - Let Declarations - Let (fail) let x = {y=z} => d 1`] = `
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {[x]: y = z}; 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:16]: Missing initializer in destructuring declaration
 > 1 | let {[x]: y = z};
-    |                 ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {...let} = {a: 1, b: 2}; 1`] = `
@@ -1009,21 +1031,21 @@ exports[`Declarations - Let Declarations - Let (fail) for (let foo = bar, zoo = 
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [foo];;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (let [foo];;);
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [foo = x];;); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:18]: Missing initializer in destructuring declaration
 > 1 | for (let [foo = x];;);
-    |                   ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [foo], bar;;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (let [foo], bar;;);
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [...foo,,] = obj;;); 1`] = `
@@ -1069,9 +1091,9 @@ exports[`Declarations - Let Declarations - Let (fail) for (let [foo,,bar] = arr)
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [foo], bar); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (let [foo], bar);
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let [...,] = obj); 1`] = `
@@ -1117,21 +1139,21 @@ exports[`Declarations - Let Declarations - Let (fail) for (let {x, y : z} = obj)
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let {x}, y); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (let {x}, y);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let {x}, {y} in z); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (let {x}, {y} in z);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) for (let {x}, y); 2`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (let {x}, y);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {...{a,b}} = foo 1`] = `
@@ -1218,18 +1240,18 @@ exports[`Declarations - Let Declarations - Let (fail) while (false) let
 
 exports[`Declarations - Let Declarations - Let (fail) let [x]
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
-  1 | let [x]
-> 2 | of
-    | ^^ Missing initializer in destructuring declaration"
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
+> 1 | let [x]
+    |     ^^^ Missing initializer in destructuring declaration
+  2 | of"
 `;
 
 exports[`Declarations - Let Declarations - Let (fail) let {x}
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
-  1 | let {x}
-> 2 | of
-    | ^^ Missing initializer in destructuring declaration"
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
+> 1 | let {x}
+    |     ^^^ Missing initializer in destructuring declaration
+  2 | of"
 `;
 
 exports[`Declarations - Let Declarations - Let (pass) for (let {[x]: y = z} of obj); 1`] = `

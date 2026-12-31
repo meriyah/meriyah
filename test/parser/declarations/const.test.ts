@@ -206,6 +206,13 @@ describe("Declarations - const", () => {
   }
 
   fail("Declarations - const (fail)", [
+    // The error is at the binding, not at the next token
+    "const foo\nbar();",
+    "const foo = 1, bar /* baz */\n\nqux();",
+    {
+      code: "export const foo\nexport const bar = 1;",
+      options: { sourceType: "module" },
+    },
     "const {foo,,} = x;",
     "const [.x] = obj;",
     "const [..x] = obj;",

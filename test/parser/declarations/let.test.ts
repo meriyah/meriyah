@@ -382,6 +382,9 @@ describe("Declarations - Let", () => {
   }
 
   fail("Declarations - Let (fail)", [
+    // The error is at the binding, not at the next token
+    "let { foo }\nbar();",
+    "let [\n  foo\n]\nbar();",
     {
       code: "let { a: as } = x; let as = 1;",
       options: { lexical: true },

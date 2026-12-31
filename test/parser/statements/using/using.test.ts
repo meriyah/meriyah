@@ -441,6 +441,13 @@ fail("Statements - invalid using arrow expressions", [
   { code: "await using\n=> 0", options: moduleOptions },
 ]);
 
+fail("Statements - using without an initializer", [
+  "{ using foo\nbar(); }",
+  "async () => { await using foo\nbar(); }",
+  "for (using of;;) {}",
+  "for (using foo;;) {}",
+]);
+
 fail("Statements - await using errors", [
   { code: "await /*\n*/ using resource = acquire();", options: moduleOptions },
   { code: "await using ** 2;", options: moduleOptions },

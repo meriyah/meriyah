@@ -345,15 +345,15 @@ exports[`Expressions - Arrow Expressions - Array (fail) x = ()c++=>{}; 1`] = `
 `;
 
 exports[`Expressions - Arrow Expressions - Array (fail) () => { let [x] } 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:12-1:15]: Missing initializer in destructuring declaration
 > 1 | () => { let [x] }
-    |                 ^ Missing initializer in destructuring declaration"
+    |             ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Expressions - Arrow Expressions - Array (fail) () => { let [] } 1`] = `
-"SyntaxError [1:15-1:16]: Missing initializer in destructuring declaration
+"SyntaxError [1:12-1:14]: Missing initializer in destructuring declaration
 > 1 | () => { let [] }
-    |                ^ Missing initializer in destructuring declaration"
+    |             ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Expressions - Arrow Expressions - Array (fail) a = b
