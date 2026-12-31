@@ -2,6 +2,7 @@ import * as t from "node:assert/strict";
 import * as acorn from "acorn";
 import { describe, it } from "bun:test";
 import { Context } from "../../../src/common.ts";
+import { isParseError } from "../../../src/errors.ts";
 import { parseSource } from "../../../src/parser.ts";
 import { fail, pass } from "../../test-utils.ts";
 
@@ -104,6 +105,39 @@ function getAcornTemplateQuasis(source: string) {
 }
 
 describe("Expressions - Template", () => {
+  describe("subsequent template interpolations", () => {
+    for (const prefix of ["", "tag"]) {
+      const kind = prefix ? "tagged" : "untagged";
+
+      it("reports an invalid continuation in a " + kind + " template", () => {
+        const source = prefix + backtick + "${first} + ${second;}" + backtick;
+        const semicolon = source.indexOf(";");
+
+        t.throws(
+          () => parseSource(source),
+          (error: unknown) => {
+            t.ok(isParseError(error));
+            t.match(error.description, /continuation of the template/);
+            t.deepEqual(error.range, [semicolon, semicolon + 1]);
+            return true;
+          },
+        );
+      });
+
+      it("retains the three quasis of a " + kind + " template", () => {
+        const source = prefix + backtick + "${first} + ${second}" + backtick;
+        const quasis = getMeriyahTemplateQuasis(source);
+        t.deepEqual(
+          quasis.map(({ value }) => value.raw),
+          ["", " + ", ""],
+        );
+        t.deepEqual(
+          quasis.map(({ tail }) => tail),
+          [false, false, true],
+        );
+      });
+    }
+  });
   describe("TemplateElement cooked CR normalization", () => {
     // ECMA-262 TV of LineTerminatorSequence maps both <CR> and <CR><LF> to <LF>.
     // Keep these fixtures aligned with Acorn, including the byte-level case from meriyah/meriyah#460.
