@@ -1,5 +1,31 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
+exports[`Declarations - const Declarations - const (fail) const foo
+bar(); 1`] = `
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
+> 1 | const foo
+    |       ^^^ Missing initializer in const declaration
+  2 | bar();"
+`;
+
+exports[`Declarations - const Declarations - const (fail) const foo = 1, bar /* baz */
+
+qux(); 1`] = `
+"SyntaxError [1:15-1:18]: Missing initializer in const declaration
+> 1 | const foo = 1, bar /* baz */
+    |                ^^^ Missing initializer in const declaration
+  2 |
+  3 | qux();"
+`;
+
+exports[`Declarations - const Declarations - const (fail) export const foo
+export const bar = 1; 1`] = `
+"SyntaxError [1:13-1:16]: Missing initializer in const declaration
+> 1 | export const foo
+    |              ^^^ Missing initializer in const declaration
+  2 | export const bar = 1;"
+`;
+
 exports[`Declarations - const Declarations - const (fail) const {foo,,} = x; 1`] = `
 "SyntaxError [1:11-1:12]: Unexpected token: ','
 > 1 | const {foo,,} = x;
@@ -43,21 +69,21 @@ exports[`Declarations - const Declarations - const (fail) const [...foo,] = obj;
 `;
 
 exports[`Declarations - const Declarations - const (fail) for (const {};;); 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+"SyntaxError [1:11-1:13]: Missing initializer in const declaration
 > 1 | for (const {};;);
-    |              ^ Missing initializer in const declaration"
+    |            ^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {}; 1`] = `
-"SyntaxError [1:8-1:9]: Missing initializer in const declaration
+"SyntaxError [1:6-1:8]: Missing initializer in const declaration
 > 1 | const {};
-    |         ^ Missing initializer in const declaration"
+    |       ^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) do const x = 1; while (false) 1`] = `
@@ -97,9 +123,9 @@ exports[`Declarations - const Declarations - const (fail) const [...[x], y] = [1
 `;
 
 exports[`Declarations - const Declarations - const (fail) const x, y = 1; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const x, y = 1;
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) do const x = 1; while (false) 2`] = `
@@ -139,15 +165,15 @@ exports[`Declarations - const Declarations - const (fail) const foo 1`] = `
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, bar; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, bar;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, bar 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, bar
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const
@@ -160,46 +186,46 @@ foo 1`] = `
 
 exports[`Declarations - const Declarations - const (fail) const
 foo() 1`] = `
-"SyntaxError [2:3-2:4]: Missing initializer in const declaration
+"SyntaxError [2:0-2:3]: Missing initializer in const declaration
   1 | const
 > 2 | foo()
-    |    ^ Missing initializer in const declaration"
+    | ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [foo] = arr, bar; 1`] = `
-"SyntaxError [1:22-1:23]: Missing initializer in const declaration
+"SyntaxError [1:19-1:22]: Missing initializer in const declaration
 > 1 | const [foo] = arr, bar;
-    |                       ^ Missing initializer in const declaration"
+    |                    ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, [bar] = arr2; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, [bar] = arr2;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [foo]; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+"SyntaxError [1:6-1:11]: Missing initializer in const declaration
 > 1 | const [foo];
-    |            ^ Missing initializer in const declaration"
+    |       ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [foo = x]; 1`] = `
-"SyntaxError [1:15-1:16]: Missing initializer in const declaration
+"SyntaxError [1:6-1:15]: Missing initializer in const declaration
 > 1 | const [foo = x];
-    |                ^ Missing initializer in const declaration"
+    |       ^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [foo], bar; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+"SyntaxError [1:6-1:11]: Missing initializer in const declaration
 > 1 | const [foo], bar;
-    |            ^ Missing initializer in const declaration"
+    |       ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, [bar]; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, [bar];
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [foo:bar] = obj; 1`] = `
@@ -335,45 +361,45 @@ exports[`Declarations - const Declarations - const (fail) const {x,, y} = obj; 1
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x} = a, obj; 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:15-1:18]: Missing initializer in const declaration
 > 1 | const {x} = a, obj;
-    |                   ^ Missing initializer in const declaration"
+    |                ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const x, {y} = obj; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const x, {y} = obj;
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x}; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const {x};
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x}, {y} = z; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const {x}, {y} = z;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const x, {y}; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const x, {y};
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x}, y; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const {x}, y;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const x = y, {z}; 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:13-1:16]: Missing initializer in const declaration
 > 1 | const x = y, {z};
-    |                 ^ Missing initializer in const declaration"
+    |              ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const let = 1; 1`] = `
@@ -389,21 +415,21 @@ exports[`Declarations - const Declarations - const (fail) let let = 1; 1`] = `
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x=y}; 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in const declaration
+"SyntaxError [1:6-1:11]: Missing initializer in const declaration
 > 1 | const {x=y};
-    |            ^ Missing initializer in const declaration"
+    |       ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x:y=z}; 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+"SyntaxError [1:6-1:13]: Missing initializer in const declaration
 > 1 | const {x:y=z};
-    |              ^ Missing initializer in const declaration"
+    |       ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x:y=z} = obj, {a:b=c}; 1`] = `
-"SyntaxError [1:28-1:29]: Missing initializer in const declaration
+"SyntaxError [1:21-1:28]: Missing initializer in const declaration
 > 1 | const {x:y=z} = obj, {a:b=c};
-    |                             ^ Missing initializer in const declaration"
+    |                      ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {a:=c} = z; 1`] = `
@@ -419,9 +445,9 @@ exports[`Declarations - const Declarations - const (fail) const {[x] = y} = z; 1
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {[x]: y}; 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:6-1:14]: Missing initializer in const declaration
 > 1 | const {[x]: y};
-    |               ^ Missing initializer in const declaration"
+    |       ^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {[x]} = z; 1`] = `
@@ -437,9 +463,9 @@ exports[`Declarations - const Declarations - const (fail) const {[x] = y} = z; 2
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {[x]: y = z}; 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:6-1:18]: Missing initializer in const declaration
 > 1 | const {[x]: y = z};
-    |                   ^ Missing initializer in const declaration"
+    |       ^^^^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {...[a]} = x 1`] = `
@@ -485,21 +511,21 @@ exports[`Declarations - const Declarations - const (fail) const [(x)] = [] 1`] =
 `;
 
 exports[`Declarations - const Declarations - const (fail) const a, [...x] = y 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const a, [...x] = y
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo; 2`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, bar = x; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, bar = x;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [a)] = []; 1`] = `
@@ -539,15 +565,15 @@ exports[`Declarations - const Declarations - const (fail) const [...a, b] = []; 
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo =x, bar; 1`] = `
-"SyntaxError [1:17-1:18]: Missing initializer in const declaration
+"SyntaxError [1:14-1:17]: Missing initializer in const declaration
 > 1 | const foo =x, bar;
-    |                  ^ Missing initializer in const declaration"
+    |               ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const foo, bar; 2`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in const declaration
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
 > 1 | const foo, bar;
-    |          ^ Missing initializer in const declaration"
+    |       ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [a, let, b] = [1, 2, 3]; 1`] = `
@@ -564,50 +590,50 @@ exports[`Declarations - const Declarations - const (fail) const {let} = 1; 1`] =
 
 exports[`Declarations - const Declarations - const (fail) const x
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const x
-> 2 | of
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
+> 1 | const x
+    |       ^ Missing initializer in const declaration
+  2 | of"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const x = 1, y
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const x = 1, y
-> 2 | of
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+> 1 | const x = 1, y
+    |              ^ Missing initializer in const declaration
+  2 | of"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const [x]
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const [x]
-> 2 | of
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
+> 1 | const [x]
+    |       ^^^ Missing initializer in const declaration
+  2 | of"
 `;
 
 exports[`Declarations - const Declarations - const (fail) const {x}
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | const {x}
-> 2 | of
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:6-1:9]: Missing initializer in const declaration
+> 1 | const {x}
+    |       ^^^ Missing initializer in const declaration
+  2 | of"
 `;
 
 exports[`Declarations - const Declarations - const (fail) switch (0) { case 0: const x
 of } 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | switch (0) { case 0: const x
-> 2 | of }
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:27-1:28]: Missing initializer in const declaration
+> 1 | switch (0) { case 0: const x
+    |                            ^ Missing initializer in const declaration
+  2 | of }"
 `;
 
 exports[`Declarations - const Declarations - const (fail) export const x
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in const declaration
-  1 | export const x
-> 2 | of
-    | ^^ Missing initializer in const declaration"
+"SyntaxError [1:13-1:14]: Missing initializer in const declaration
+> 1 | export const x
+    |              ^ Missing initializer in const declaration
+  2 | of"
 `;
 
 exports[`Declarations - const Declarations - const (pass) "use strict"; const { [eval]: []} = a; 1`] = `

@@ -31,9 +31,9 @@ exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: !funct
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch (a) { case b: let [x] } 1`] = `
-"SyntaxError [1:29-1:30]: Missing initializer in destructuring declaration
+"SyntaxError [1:25-1:28]: Missing initializer in destructuring declaration
 > 1 | switch (a) { case b: let [x] }
-    |                              ^ Missing initializer in destructuring declaration"
+    |                          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements  Switch Statements  Switch (fail) switch(0) { case 0: function f(){ break; } } 1`] = `

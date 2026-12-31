@@ -2708,7 +2708,10 @@ function parseVariableDeclaration(
     ((origin & Origin.ForStatement) === 0 ||
       (parser.getToken() & Token.IsInOrOf) !== Token.IsInOrOf)
   ) {
-    parser.report(
+    // Point at the binding, not at the next token, which can be on another line
+    throw new ParseError(
+      tokenStart,
+      parser.startPosition,
       Errors.DeclarationMissingInitializer,
       declarationKind ?? (kind & BindingKind.Const ? "const" : "destructuring"),
     );
@@ -2921,7 +2924,9 @@ function parseForStatement(
               );
             }
           } else if (parser.getToken() !== Token.InKeyword) {
-            parser.report(
+            throw new ParseError(
+              ofStart,
+              ofEnd,
               Errors.DeclarationMissingInitializer,
               resourceDeclarationKind,
             );

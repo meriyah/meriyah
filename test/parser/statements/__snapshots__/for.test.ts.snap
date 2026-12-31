@@ -93,15 +93,15 @@ exports[`Statements - For Statements - For (pass) for (let=10;;); 1`] = `
 `;
 
 exports[`Statements - For Statements - For (pass) for (const a;;); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const a;;);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const a,b,c;;); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const a,b,c;;);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var [foo] = arr, [bar] = arr2); 1`] = `
@@ -423,9 +423,9 @@ exports[`Statements - For Statements - For (pass) for (var [foo=a, bar=b] = arr)
 `;
 
 exports[`Statements - For Statements - For (pass) for (var [foo]); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (var [foo]);
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (x of y) foo: bar: function f(){} 1`] = `
@@ -441,21 +441,21 @@ exports[`Statements - For Statements - For (pass) for (x of y) foo: function f()
 `;
 
 exports[`Statements - For Statements - For (pass) for (var [foo = x]); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:18]: Missing initializer in destructuring declaration
 > 1 | for (var [foo = x]);
-    |                   ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var [foo], bar); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (var [foo], bar);
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var foo, [bar]); 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in destructuring declaration
+"SyntaxError [1:14-1:19]: Missing initializer in destructuring declaration
 > 1 | for (var foo, [bar]);
-    |                    ^ Missing initializer in destructuring declaration"
+    |               ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var [...foo] = obj); 1`] = `
@@ -615,33 +615,33 @@ exports[`Statements - For Statements - For (pass) for ({}); 1`] = `
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [z, z]; ; ) ; 1`] = `
-"SyntaxError [1:17-1:18]: Missing initializer in const declaration
+"SyntaxError [1:11-1:17]: Missing initializer in const declaration
 > 1 | for (const [z, z]; ; ) ;
-    |                  ^ Missing initializer in const declaration"
+    |            ^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [z]; ; ) ; 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const [z]; ; ) ;
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x = 5, y; ; ) ; 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in const declaration
+"SyntaxError [1:18-1:19]: Missing initializer in const declaration
 > 1 | for (const x = 5, y; ; ) ;
-    |                    ^ Missing initializer in const declaration"
+    |                   ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x; ; ) ; 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const x; ; ) ;
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [z, z]; ; ) ; 1`] = `
-"SyntaxError [1:15-1:16]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:15]: Missing initializer in destructuring declaration
 > 1 | for (let [z, z]; ; ) ;
-    |                ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {,,x} = obj); 3`] = `
@@ -723,51 +723,51 @@ exports[`Statements - For Statements - For (pass) for (var {x = y, z = a} = obj)
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x}, {y} = z); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (var {x}, {y} = z);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x}, y); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (var {x}, y);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var x = y, {z}); 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in destructuring declaration
+"SyntaxError [1:16-1:19]: Missing initializer in destructuring declaration
 > 1 | for (var x = y, {z});
-    |                    ^ Missing initializer in destructuring declaration"
+    |                 ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x}, y); 2`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:12]: Missing initializer in destructuring declaration
 > 1 | for (var {x}, y);
-    |             ^ Missing initializer in destructuring declaration"
+    |          ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x=y}); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | for (var {x=y});
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x:y=z}); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:16]: Missing initializer in destructuring declaration
 > 1 | for (var {x:y=z});
-    |                 ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x:y=z} = obj, {a:b=c}); 1`] = `
-"SyntaxError [1:31-1:32]: Missing initializer in destructuring declaration
+"SyntaxError [1:24-1:31]: Missing initializer in destructuring declaration
 > 1 | for (var {x:y=z} = obj, {a:b=c});
-    |                                ^ Missing initializer in destructuring declaration"
+    |                         ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {x:y=z}, {a:b=c} = obj); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:16]: Missing initializer in destructuring declaration
 > 1 | for (var {x:y=z}, {a:b=c} = obj);
-    |                 ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {a:=c} = z); 1`] = `
@@ -807,15 +807,15 @@ exports[`Statements - For Statements - For (pass) for(x of 3)p/ 1`] = `
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {[x]: y}); 1`] = `
-"SyntaxError [1:17-1:18]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:17]: Missing initializer in destructuring declaration
 > 1 | for (var {[x]: y});
-    |                  ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {[x]: y = z}); 1`] = `
-"SyntaxError [1:21-1:22]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:21]: Missing initializer in destructuring declaration
 > 1 | for (var {[x]: y = z});
-    |                      ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (var {[x]: y = z} = a); 1`] = `
@@ -885,51 +885,51 @@ exports[`Statements - For Statements - For (pass) for ((i in {})); 1`] = `
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [];;); 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:11]: Missing initializer in destructuring declaration
 > 1 | for (let [];;);
-    |            ^ Missing initializer in destructuring declaration"
+    |          ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [a = 0];;); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:16]: Missing initializer in destructuring declaration
 > 1 | for (let [a = 0];;);
-    |                 ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let a = 0, [];;); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in destructuring declaration
+"SyntaxError [1:16-1:18]: Missing initializer in destructuring declaration
 > 1 | for (let a = 0, [];;);
-    |                   ^ Missing initializer in destructuring declaration"
+    |                 ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [] = 0, [];;); 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in destructuring declaration
+"SyntaxError [1:17-1:19]: Missing initializer in destructuring declaration
 > 1 | for (let [] = 0, [];;);
-    |                    ^ Missing initializer in destructuring declaration"
+    |                  ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let {};;); 1`] = `
-"SyntaxError [1:11-1:12]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:11]: Missing initializer in destructuring declaration
 > 1 | for (let {};;);
-    |            ^ Missing initializer in destructuring declaration"
+    |          ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let {a = 0};;); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:16]: Missing initializer in destructuring declaration
 > 1 | for (let {a = 0};;);
-    |                 ^ Missing initializer in destructuring declaration"
+    |          ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let a = 0, {};;); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in destructuring declaration
+"SyntaxError [1:16-1:18]: Missing initializer in destructuring declaration
 > 1 | for (let a = 0, {};;);
-    |                   ^ Missing initializer in destructuring declaration"
+    |                 ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [] = 0, {};;); 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in destructuring declaration
+"SyntaxError [1:17-1:19]: Missing initializer in destructuring declaration
 > 1 | for (let [] = 0, {};;);
-    |                    ^ Missing initializer in destructuring declaration"
+    |                  ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let [...x = []] = []; a < 1; ) {} 1`] = `
@@ -1143,9 +1143,9 @@ exports[`Statements - For Statements - For (pass) for (const {x} = a, y = obj); 
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x} = a, obj); 1`] = `
-"SyntaxError [1:23-1:24]: Missing initializer in const declaration
+"SyntaxError [1:20-1:23]: Missing initializer in const declaration
 > 1 | for (const {x} = a, obj);
-    |                        ^ Missing initializer in const declaration"
+    |                     ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x = y} = obj); 1`] = `
@@ -1155,9 +1155,9 @@ exports[`Statements - For Statements - For (pass) for (const {x = y} = obj); 1`]
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x, {y} = obj); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const x, {y} = obj);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x = y, z = a} = obj); 1`] = `
@@ -1167,23 +1167,23 @@ exports[`Statements - For Statements - For (pass) for (const {x = y, z = a} = ob
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo;;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo;;);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const
 foo();;); 1`] = `
-"SyntaxError [2:3-2:4]: Missing initializer in const declaration
+"SyntaxError [2:0-2:3]: Missing initializer in const declaration
   1 | for (const
 > 2 | foo();;);
-    |    ^ Missing initializer in const declaration"
+    | ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [...,] = obj;;); 1`] = `
@@ -1193,9 +1193,9 @@ exports[`Statements - For Statements - For (pass) for (const [...,] = obj;;); 1`
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, bar); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, bar);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo = bar, zoo = boo); 1`] = `
@@ -1206,10 +1206,10 @@ exports[`Statements - For Statements - For (pass) for (const foo = bar, zoo = bo
 
 exports[`Statements - For Statements - For (pass) for (const
 foo); 1`] = `
-"SyntaxError [2:3-2:4]: Missing initializer in const declaration
+"SyntaxError [2:0-2:3]: Missing initializer in const declaration
   1 | for (const
 > 2 | foo);
-    |    ^ Missing initializer in const declaration"
+    | ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo = bar in x); 1`] = `
@@ -1225,9 +1225,9 @@ exports[`Statements - For Statements - For (pass) for (const foo = bar, zoo = bo
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, bar of x); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, bar of x);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (let a = b in c) {} 1`] = `
@@ -1255,39 +1255,39 @@ exports[`Statements - For Statements - For (pass) for (const foo = bar, zoo = bo
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, zoo of x); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, zoo of x);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar] = arr2;;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar] = arr2;;);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo];;); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo];;);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo = x];;); 1`] = `
-"SyntaxError [1:20-1:21]: Missing initializer in const declaration
+"SyntaxError [1:11-1:20]: Missing initializer in const declaration
 > 1 | for (const [foo = x];;);
-    |                     ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo], bar;;); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo], bar;;);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar];;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar];;);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [...foo, bar] = obj;;); 1`] = `
@@ -1363,45 +1363,45 @@ exports[`Statements - For Statements - For (pass) for (const {x : y, z, a : b = 
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x});
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, {y} = z); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, {y} = z);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, y); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, y);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, y); 2`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, y);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x=y}); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const {x=y});
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z} = obj, {a:b=c}); 1`] = `
-"SyntaxError [1:33-1:34]: Missing initializer in const declaration
+"SyntaxError [1:26-1:33]: Missing initializer in const declaration
 > 1 | for (const {x:y=z} = obj, {a:b=c});
-    |                                  ^ Missing initializer in const declaration"
+    |                           ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z}, {a:b=c} = obj); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:11-1:18]: Missing initializer in const declaration
 > 1 | for (const {x:y=z}, {a:b=c} = obj);
-    |                   ^ Missing initializer in const declaration"
+    |            ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {a:=c} = z); 1`] = `
@@ -1477,63 +1477,63 @@ exports[`Statements - For Statements - For (pass) for (const {x,, y} = obj;;); 1
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x} = a, obj;;); 1`] = `
-"SyntaxError [1:23-1:24]: Missing initializer in const declaration
+"SyntaxError [1:20-1:23]: Missing initializer in const declaration
 > 1 | for (const {x} = a, obj;;);
-    |                        ^ Missing initializer in const declaration"
+    |                     ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x, {y} = obj;;); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const x, {y} = obj;;);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, {y} = z;;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, {y} = z;;);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x, {y};;); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const x, {y};;);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, y;;); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, y;;);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x = y, {z};;); 1`] = `
-"SyntaxError [1:21-1:22]: Missing initializer in const declaration
+"SyntaxError [1:18-1:21]: Missing initializer in const declaration
 > 1 | for (const x = y, {z};;);
-    |                      ^ Missing initializer in const declaration"
+    |                   ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y};;); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const {x:y};;);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z};;); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:11-1:18]: Missing initializer in const declaration
 > 1 | for (const {x:y=z};;);
-    |                   ^ Missing initializer in const declaration"
+    |            ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z} = obj, {a:b=c};;); 1`] = `
-"SyntaxError [1:33-1:34]: Missing initializer in const declaration
+"SyntaxError [1:26-1:33]: Missing initializer in const declaration
 > 1 | for (const {x:y=z} = obj, {a:b=c};;);
-    |                                  ^ Missing initializer in const declaration"
+    |                           ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z}, {a:b=c} = obj;;); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:11-1:18]: Missing initializer in const declaration
 > 1 | for (const {x:y=z}, {a:b=c} = obj;;);
-    |                   ^ Missing initializer in const declaration"
+    |            ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {a:=c} = z;;); 1`] = `
@@ -1555,9 +1555,9 @@ exports[`Statements - For Statements - For (pass) for (const {[x]};;); 1`] = `
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x]: y};;); 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in const declaration
+"SyntaxError [1:11-1:19]: Missing initializer in const declaration
 > 1 | for (const {[x]: y};;);
-    |                    ^ Missing initializer in const declaration"
+    |            ^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x] = y} = z;;); 1`] = `
@@ -1567,9 +1567,9 @@ exports[`Statements - For Statements - For (pass) for (const {[x] = y} = z;;); 1
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x]: y = z};;); 1`] = `
-"SyntaxError [1:23-1:24]: Missing initializer in const declaration
+"SyntaxError [1:11-1:23]: Missing initializer in const declaration
 > 1 | for (const {[x]: y = z};;);
-    |                        ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [,,] = x); 1`] = `
@@ -1597,15 +1597,15 @@ exports[`Statements - For Statements - For (pass) for (const [foo,bar] = arr); 1
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo] = arr, bar); 1`] = `
-"SyntaxError [1:27-1:28]: Missing initializer in const declaration
+"SyntaxError [1:24-1:27]: Missing initializer in const declaration
 > 1 | for (const [foo] = arr, bar);
-    |                            ^ Missing initializer in const declaration"
+    |                         ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar] = arr2); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar] = arr2);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo = arr, [bar] = arr2); 1`] = `
@@ -1621,15 +1621,15 @@ exports[`Statements - For Statements - For (pass) for (const [foo=a, bar] = arr)
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo = x]); 1`] = `
-"SyntaxError [1:20-1:21]: Missing initializer in const declaration
+"SyntaxError [1:11-1:20]: Missing initializer in const declaration
 > 1 | for (const [foo = x]);
-    |                     ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo]); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo]);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x] = y} = z); 1`] = `
@@ -1639,45 +1639,45 @@ exports[`Statements - For Statements - For (pass) for (const {[x] = y} = z); 1`]
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x]: y = z}); 1`] = `
-"SyntaxError [1:23-1:24]: Missing initializer in const declaration
+"SyntaxError [1:11-1:23]: Missing initializer in const declaration
 > 1 | for (const {[x]: y = z});
-    |                        ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo], bar in arr); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo], bar in arr);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar] in arr); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar] in arr);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo]); 2`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo]);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo = x]); 2`] = `
-"SyntaxError [1:20-1:21]: Missing initializer in const declaration
+"SyntaxError [1:11-1:20]: Missing initializer in const declaration
 > 1 | for (const [foo = x]);
-    |                     ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo], bar); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const [foo], bar);
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar]); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar]);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [...foo, bar] in obj); 1`] = `
@@ -1765,45 +1765,45 @@ exports[`Statements - For Statements - For (pass) for (const {x,, y} in obj); 1`
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x, {y} in obj); 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in const declaration
+"SyntaxError [1:11-1:12]: Missing initializer in const declaration
 > 1 | for (const x, {y} in obj);
-    |             ^ Missing initializer in const declaration"
+    |            ^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x}, y); 3`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const {x}, y);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const x = y, {z}); 1`] = `
-"SyntaxError [1:21-1:22]: Missing initializer in const declaration
+"SyntaxError [1:18-1:21]: Missing initializer in const declaration
 > 1 | for (const x = y, {z});
-    |                      ^ Missing initializer in const declaration"
+    |                   ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y}); 1`] = `
-"SyntaxError [1:16-1:17]: Missing initializer in const declaration
+"SyntaxError [1:11-1:16]: Missing initializer in const declaration
 > 1 | for (const {x:y});
-    |                 ^ Missing initializer in const declaration"
+    |            ^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z}); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:11-1:18]: Missing initializer in const declaration
 > 1 | for (const {x:y=z});
-    |                   ^ Missing initializer in const declaration"
+    |            ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z} = obj, {a:b=c}); 2`] = `
-"SyntaxError [1:33-1:34]: Missing initializer in const declaration
+"SyntaxError [1:26-1:33]: Missing initializer in const declaration
 > 1 | for (const {x:y=z} = obj, {a:b=c});
-    |                                  ^ Missing initializer in const declaration"
+    |                           ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {x:y=z}, {a:b=c} in obj); 1`] = `
-"SyntaxError [1:18-1:19]: Missing initializer in const declaration
+"SyntaxError [1:11-1:18]: Missing initializer in const declaration
 > 1 | for (const {x:y=z}, {a:b=c} in obj);
-    |                   ^ Missing initializer in const declaration"
+    |            ^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const {[x] = y} in obj); 1`] = `
@@ -1813,15 +1813,15 @@ exports[`Statements - For Statements - For (pass) for (const {[x] = y} in obj); 
 `;
 
 exports[`Statements - For Statements - For (pass) for (const foo, [bar] of arr); 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in const declaration
+"SyntaxError [1:11-1:14]: Missing initializer in const declaration
 > 1 | for (const foo, [bar] of arr);
-    |               ^ Missing initializer in const declaration"
+    |            ^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [foo = x]); 3`] = `
-"SyntaxError [1:20-1:21]: Missing initializer in const declaration
+"SyntaxError [1:11-1:20]: Missing initializer in const declaration
 > 1 | for (const [foo = x]);
-    |                     ^ Missing initializer in const declaration"
+    |            ^^^^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Statements - For Statements - For (pass) for (const [...foo] = obj); 1`] = `

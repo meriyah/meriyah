@@ -133,15 +133,15 @@ exports[`Declarations - Var Declarations - Var (fail) var a.b; 1`] = `
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var []; 1`] = `
-"SyntaxError [1:6-1:7]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:6]: Missing initializer in destructuring declaration
 > 1 | var [];
-    |       ^ Missing initializer in destructuring declaration"
+    |     ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [a]; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
 > 1 | var [a];
-    |        ^ Missing initializer in destructuring declaration"
+    |     ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var { key: bar/x } = {} 1`] = `
@@ -487,39 +487,39 @@ exports[`Declarations - Var Declarations - Var (fail) class foo { method() { var
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo} 1`] = `
-"SyntaxError [1:8-1:9]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var {foo}
-    |         ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo=a} 1`] = `
-"SyntaxError [1:10-1:11]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:11]: Missing initializer in destructuring declaration
 > 1 | var {foo=a}
-    |           ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo:a} 1`] = `
-"SyntaxError [1:10-1:11]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:11]: Missing initializer in destructuring declaration
 > 1 | var {foo:a}
-    |           ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo:a=b} 1`] = `
-"SyntaxError [1:12-1:13]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:13]: Missing initializer in destructuring declaration
 > 1 | var {foo:a=b}
-    |             ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo}, bar 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var {foo}, bar
-    |          ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var foo, {bar} 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | var foo, {bar}
-    |              ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var
@@ -531,27 +531,27 @@ foo() 1`] = `
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo]; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var [foo];
-    |          ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo = x]; 1`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:13]: Missing initializer in destructuring declaration
 > 1 | var [foo = x];
-    |              ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo], bar; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var [foo], bar;
-    |          ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var foo, [bar]; 1`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | var foo, [bar];
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo:bar] = obj; 1`] = `
@@ -603,9 +603,9 @@ exports[`Declarations - Var Declarations - Var (fail) var [.x] = obj; 1`] = `
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {foo}; 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var {foo};
-    |          ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [.x] = obj; 2`] = `
@@ -653,21 +653,21 @@ foo() 2`] = `
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo = x]; 2`] = `
-"SyntaxError [1:13-1:14]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:13]: Missing initializer in destructuring declaration
 > 1 | var [foo = x];
-    |              ^ Missing initializer in destructuring declaration"
+    |     ^^^^^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo], bar; 2`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:9]: Missing initializer in destructuring declaration
 > 1 | var [foo], bar;
-    |          ^ Missing initializer in destructuring declaration"
+    |     ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var foo, [bar]; 2`] = `
-"SyntaxError [1:14-1:15]: Missing initializer in destructuring declaration
+"SyntaxError [1:9-1:14]: Missing initializer in destructuring declaration
 > 1 | var foo, [bar];
-    |               ^ Missing initializer in destructuring declaration"
+    |          ^^^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [foo:bar] = obj; 2`] = `
@@ -767,31 +767,31 @@ exports[`Declarations - Var Declarations - Var (fail) var {x,, y} = obj; 2`] = `
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {x}; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
 > 1 | var {x};
-    |        ^ Missing initializer in destructuring declaration"
+    |     ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {x}, {y} = z; 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in destructuring declaration
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
 > 1 | var {x}, {y} = z;
-    |        ^ Missing initializer in destructuring declaration"
+    |     ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var [x]
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
-  1 | var [x]
-> 2 | of
-    | ^^ Missing initializer in destructuring declaration"
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
+> 1 | var [x]
+    |     ^^^ Missing initializer in destructuring declaration
+  2 | of"
 `;
 
 exports[`Declarations - Var Declarations - Var (fail) var {x}
 of 1`] = `
-"SyntaxError [2:0-2:2]: Missing initializer in destructuring declaration
-  1 | var {x}
-> 2 | of
-    | ^^ Missing initializer in destructuring declaration"
+"SyntaxError [1:4-1:7]: Missing initializer in destructuring declaration
+> 1 | var {x}
+    |     ^^^ Missing initializer in destructuring declaration
+  2 | of"
 `;
 
 exports[`Declarations - Var Declarations - Var (pass) var ancestors = [/^VarDef$/, /^(Const|Let|Var)$/, /^Export$/]; 1`] = `

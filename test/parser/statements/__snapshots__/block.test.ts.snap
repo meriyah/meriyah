@@ -1,21 +1,21 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`Expressions - Block Expressions - Array (fail) { let {x} } 1`] = `
-"SyntaxError [1:10-1:11]: Missing initializer in destructuring declaration
+"SyntaxError [1:6-1:9]: Missing initializer in destructuring declaration
 > 1 | { let {x} }
-    |           ^ Missing initializer in destructuring declaration"
+    |       ^^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Expressions - Block Expressions - Array (fail) { let {} } 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:6-1:8]: Missing initializer in destructuring declaration
 > 1 | { let {} }
-    |          ^ Missing initializer in destructuring declaration"
+    |       ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Expressions - Block Expressions - Array (fail) { let [] } 1`] = `
-"SyntaxError [1:9-1:10]: Missing initializer in destructuring declaration
+"SyntaxError [1:6-1:8]: Missing initializer in destructuring declaration
 > 1 | { let [] }
-    |          ^ Missing initializer in destructuring declaration"
+    |       ^^ Missing initializer in destructuring declaration"
 `;
 
 exports[`Expressions - Block Expressions - Block (pass) {} 1`] = `

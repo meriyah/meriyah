@@ -1221,9 +1221,9 @@ exports[`Module - Export Module - Export (fail) { export default null; } 1`] = `
 `;
 
 exports[`Module - Export Module - Export (fail) export const const1; 1`] = `
-"SyntaxError [1:19-1:20]: Missing initializer in const declaration
+"SyntaxError [1:13-1:19]: Missing initializer in const declaration
 > 1 | export const const1;
-    |                    ^ Missing initializer in const declaration"
+    |              ^^^^^^ Missing initializer in const declaration"
 `;
 
 exports[`Module - Export Module - Export (fail) function foo() { }; export foo; 1`] = `

@@ -571,9 +571,9 @@ exports[`Lexical - Lexical Lexical - Lexical (fail) var x = a; const x = b; 1`] 
 `;
 
 exports[`Lexical - Lexical Lexical - Lexical (fail) const x; { let x; var y; } 1`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const x; { let x; var y; }
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Lexical - Lexical Lexical - Lexical (fail) var x = a; let x = b; 1`] = `
@@ -643,9 +643,9 @@ exports[`Lexical - Lexical Lexical - Lexical (fail) var x = a; const x = b; 3`] 
 `;
 
 exports[`Lexical - Lexical Lexical - Lexical (fail) const x; { let x; var y; } 2`] = `
-"SyntaxError [1:7-1:8]: Missing initializer in const declaration
+"SyntaxError [1:6-1:7]: Missing initializer in const declaration
 > 1 | const x; { let x; var y; }
-    |        ^ Missing initializer in const declaration"
+    |       ^ Missing initializer in const declaration"
 `;
 
 exports[`Lexical - Lexical Lexical - Lexical (fail) var x = a; let x = b; 2`] = `

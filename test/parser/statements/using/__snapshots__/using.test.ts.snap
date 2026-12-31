@@ -28,6 +28,34 @@ exports[`Statements - invalid using arrow expressions await using
     | ^^ Unexpected token: '=>'"
 `;
 
+exports[`Statements - using without an initializer { using foo
+bar(); } 1`] = `
+"SyntaxError [1:8-1:11]: Missing initializer in using declaration
+> 1 | { using foo
+    |         ^^^ Missing initializer in using declaration
+  2 | bar(); }"
+`;
+
+exports[`Statements - using without an initializer async () => { await using foo
+bar(); } 1`] = `
+"SyntaxError [1:26-1:29]: Missing initializer in await using declaration
+> 1 | async () => { await using foo
+    |                           ^^^ Missing initializer in await using declaration
+  2 | bar(); }"
+`;
+
+exports[`Statements - using without an initializer for (using of;;) {} 1`] = `
+"SyntaxError [1:11-1:13]: Missing initializer in using declaration
+> 1 | for (using of;;) {}
+    |            ^^ Missing initializer in using declaration"
+`;
+
+exports[`Statements - using without an initializer for (using foo;;) {} 1`] = `
+"SyntaxError [1:11-1:14]: Missing initializer in using declaration
+> 1 | for (using foo;;) {}
+    |            ^^^ Missing initializer in using declaration"
+`;
+
 exports[`Statements - await using errors await /*
 */ using resource = acquire(); 1`] = `
 "SyntaxError [2:9-2:17]: Unexpected token: 'identifier'
