@@ -12610,6 +12610,11 @@ function parseClassElementList(
   | ESTree.StaticBlock {
   let kind: PropertyKind = isStatic ? PropertyKind.Static : PropertyKind.None;
   let key: ESTree.Expression | ESTree.PrivateIdentifier | null = null;
+  // Range of the element name, to report a bad `constructor`/`prototype` at the name
+  // itself instead of at the token after it. A modifier (`static`, `get`, ...) is
+  // parsed as the key first and overwritten by the real name below.
+  let keyStart = parser.tokenStart;
+  let keyEnd = parser.startPosition;
   const token = parser.getToken();
 
   // Escaped reserved keyword can be used as ClassElementName which is NOT a Identifier,
@@ -12618,7 +12623,9 @@ function parseClassElementList(
     token & (Token.IsIdentifier | Token.FutureReserved) ||
     token === Token.EscapedReserved
   ) {
+    keyStart = parser.tokenStart;
     key = parseIdentifier(parser, context);
+    keyEnd = parser.startPosition;
 
     switch (token) {
       case Token.StaticKeyword:
@@ -12763,7 +12770,9 @@ function parseClassElementList(
       inGroup,
     );
   } else if ((token & Token.IsStringOrNumber) === Token.IsStringOrNumber) {
+    keyStart = parser.tokenStart;
     key = parseLiteral(parser, context);
+    keyEnd = parser.startPosition;
   } else if (token === Token.Multiply) {
     kind |= PropertyKind.Generator;
     nextToken(parser, context); // skip: '*'
@@ -12787,7 +12796,9 @@ function parseClassElementList(
       start,
     );
   } else if (token === Token.EscapedFutureReserved) {
+    keyStart = parser.tokenStart;
     key = parseIdentifier(parser, context);
+    keyEnd = parser.startPosition;
   } else {
     parser.reportUnexpectedToken();
   }
@@ -12805,12 +12816,16 @@ function parseClassElementList(
       parser.getToken() === Token.EscapedReserved ||
       parser.getToken() === Token.EscapedFutureReserved
     ) {
+      keyStart = parser.tokenStart;
       key = parseIdentifier(parser, context);
+      keyEnd = parser.startPosition;
     } else if (
       (parser.getToken() & Token.IsStringOrNumber) ===
       Token.IsStringOrNumber
     ) {
+      keyStart = parser.tokenStart;
       key = parseLiteral(parser, context);
+      keyEnd = parser.startPosition;
     } else if (parser.getToken() === Token.LeftBracket) {
       kind |= PropertyKind.Computed;
       key = parseComputedPropertyName(
@@ -12835,7 +12850,11 @@ function parseClassElementList(
           : null;
     if (keyName === "constructor") {
       if (parser.getToken() !== Token.LeftParen) {
-        parser.report(Errors.InvalidClassFieldConstructor);
+        throw new ParseError(
+          keyStart,
+          keyEnd,
+          Errors.InvalidClassFieldConstructor,
+        );
       } else if ((kind & PropertyKind.Static) === 0) {
         if (
           kind &
@@ -12844,10 +12863,15 @@ function parseClassElementList(
             PropertyKind.ClassField |
             PropertyKind.Generator)
         ) {
-          parser.report(Errors.InvalidConstructor, "accessor");
+          throw new ParseError(
+            keyStart,
+            keyEnd,
+            Errors.InvalidConstructor,
+            "accessor",
+          );
         }
         if (parser.flags & Flags.HasConstructor)
-          parser.report(Errors.DuplicateConstructor);
+          throw new ParseError(keyStart, keyEnd, Errors.DuplicateConstructor);
         parser.flags |= Flags.HasConstructor;
         // Only a non-static `constructor` is the class constructor. A static method with
         // that name is an ordinary method, so it can't call `super()`.
@@ -12860,7 +12884,7 @@ function parseClassElementList(
       kind & PropertyKind.Static &&
       keyName === "prototype"
     ) {
-      parser.report(Errors.StaticPrototype);
+      throw new ParseError(keyStart, keyEnd, Errors.StaticPrototype);
     }
   }
 

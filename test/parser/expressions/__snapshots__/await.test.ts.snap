@@ -1159,9 +1159,9 @@ exports[`Expressions - Await Expressions - Await (fail) class A { async static s
 `;
 
 exports[`Expressions - Await Expressions - Await (fail) class A { static async prototype() {} } 1`] = `
-"SyntaxError [1:32-1:33]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:23-1:32]: Classes may not have a static property named 'prototype'
 > 1 | class A { static async prototype() {} }
-    |                                 ^ Classes may not have a static property named 'prototype'"
+    |                        ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Await Expressions - Await (fail) async function method() { var x = await; } 1`] = `
@@ -1171,9 +1171,9 @@ exports[`Expressions - Await Expressions - Await (fail) async function method() 
 `;
 
 exports[`Expressions - Await Expressions - Await (fail) class A { async constructor() {} } 1`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+"SyntaxError [1:16-1:27]: Class constructor may not be a accessor
 > 1 | class A { async constructor() {} }
-    |                            ^ Class constructor may not be a accessor"
+    |                 ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Await Expressions - Await (fail) class A { async set foo() {} } 1`] = `

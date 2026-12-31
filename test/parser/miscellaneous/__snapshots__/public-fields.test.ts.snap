@@ -166,66 +166,66 @@ exports[`Public fields Public fields (fail) (class { async x }) 1`] = `
 
 exports[`Public fields Public fields (fail) class C { constructor
  [x]() {} } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a field called constructor
-  1 | class C { constructor
-> 2 |  [x]() {} }
-    |  ^ Classes may not have a field called constructor"
+"SyntaxError [1:10-1:21]: Classes may not have a field called constructor
+> 1 | class C { constructor
+    |           ^^^^^^^^^^^ Classes may not have a field called constructor
+  2 |  [x]() {} }"
 `;
 
 exports[`Public fields Public fields (fail) class C { constructor
  x() {} } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a field called constructor
-  1 | class C { constructor
-> 2 |  x() {} }
-    |  ^ Classes may not have a field called constructor"
+"SyntaxError [1:10-1:21]: Classes may not have a field called constructor
+> 1 | class C { constructor
+    |           ^^^^^^^^^^^ Classes may not have a field called constructor
+  2 |  x() {} }"
 `;
 
 exports[`Public fields Public fields (fail) class C { constructor
  *x() {} } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a field called constructor
-  1 | class C { constructor
-> 2 |  *x() {} }
-    |  ^ Classes may not have a field called constructor"
+"SyntaxError [1:10-1:21]: Classes may not have a field called constructor
+> 1 | class C { constructor
+    |           ^^^^^^^^^^^ Classes may not have a field called constructor
+  2 |  *x() {} }"
 `;
 
 exports[`Public fields Public fields (fail) class C { static constructor
  [x]() {} } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a field called constructor
-  1 | class C { static constructor
-> 2 |  [x]() {} }
-    |  ^ Classes may not have a field called constructor"
+"SyntaxError [1:17-1:28]: Classes may not have a field called constructor
+> 1 | class C { static constructor
+    |                  ^^^^^^^^^^^ Classes may not have a field called constructor
+  2 |  [x]() {} }"
 `;
 
 exports[`Public fields Public fields (fail) class C { 'constructor'
  x } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a field called constructor
-  1 | class C { 'constructor'
-> 2 |  x }
-    |  ^ Classes may not have a field called constructor"
+"SyntaxError [1:10-1:23]: Classes may not have a field called constructor
+> 1 | class C { 'constructor'
+    |           ^^^^^^^^^^^^^ Classes may not have a field called constructor
+  2 |  x }"
 `;
 
 exports[`Public fields Public fields (fail) class C { static prototype
  x } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a static property named 'prototype'
-  1 | class C { static prototype
-> 2 |  x }
-    |  ^ Classes may not have a static property named 'prototype'"
+"SyntaxError [1:17-1:26]: Classes may not have a static property named 'prototype'
+> 1 | class C { static prototype
+    |                  ^^^^^^^^^ Classes may not have a static property named 'prototype'
+  2 |  x }"
 `;
 
 exports[`Public fields Public fields (fail) class C { static prototype
  [x]() {} } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a static property named 'prototype'
-  1 | class C { static prototype
-> 2 |  [x]() {} }
-    |  ^ Classes may not have a static property named 'prototype'"
+"SyntaxError [1:17-1:26]: Classes may not have a static property named 'prototype'
+> 1 | class C { static prototype
+    |                  ^^^^^^^^^ Classes may not have a static property named 'prototype'
+  2 |  [x]() {} }"
 `;
 
 exports[`Public fields Public fields (fail) class C { static 'prototype'
  x } 1`] = `
-"SyntaxError [2:1-2:2]: Classes may not have a static property named 'prototype'
-  1 | class C { static 'prototype'
-> 2 |  x }
-    |  ^ Classes may not have a static property named 'prototype'"
+"SyntaxError [1:17-1:28]: Classes may not have a static property named 'prototype'
+> 1 | class C { static 'prototype'
+    |                  ^^^^^^^^^^^ Classes may not have a static property named 'prototype'
+  2 |  x }"
 `;
 
 exports[`Public fields Public fields (fail) class A { "x" = arguments; } 1`] = `

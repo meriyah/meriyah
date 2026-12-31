@@ -273,21 +273,21 @@ exports[`Expressions - Class Expressions - Class class l\\u0065t { } 1`] = `
 `;
 
 exports[`Expressions - Class Expressions - Class class E0 { static prototype() {} } 1`] = `
-"SyntaxError [1:27-1:28]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:18-1:27]: Classes may not have a static property named 'prototype'
 > 1 | class E0 { static prototype() {} }
-    |                            ^ Classes may not have a static property named 'prototype'"
+    |                   ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class E1 { static get prototype() {} } 1`] = `
-"SyntaxError [1:31-1:32]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:22-1:31]: Classes may not have a static property named 'prototype'
 > 1 | class E1 { static get prototype() {} }
-    |                                ^ Classes may not have a static property named 'prototype'"
+    |                       ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class E2 { static set prototype(x) {} } 1`] = `
-"SyntaxError [1:31-1:32]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:22-1:31]: Classes may not have a static property named 'prototype'
 > 1 | class E2 { static set prototype(x) {} }
-    |                                ^ Classes may not have a static property named 'prototype'"
+    |                       ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class function () { class A extends 0       { } } 1`] = `
@@ -855,21 +855,21 @@ exports[`Expressions - Class Expressions - Class class let {}\`; 1`] = `
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {get constructor(){}}) 1`] = `
-"SyntaxError [1:25-1:26]: Class constructor may not be a accessor
+"SyntaxError [1:14-1:25]: Class constructor may not be a accessor
 > 1 | (class A {get constructor(){}})
-    |                          ^ Class constructor may not be a accessor"
+    |               ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {set constructor(x){}}) 1`] = `
-"SyntaxError [1:25-1:26]: Class constructor may not be a accessor
+"SyntaxError [1:14-1:25]: Class constructor may not be a accessor
 > 1 | (class A {set constructor(x){}})
-    |                          ^ Class constructor may not be a accessor"
+    |               ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {*constructor(){}}) 1`] = `
-"SyntaxError [1:22-1:23]: Class constructor may not be a accessor
+"SyntaxError [1:11-1:22]: Class constructor may not be a accessor
 > 1 | (class A {*constructor(){}})
-    |                       ^ Class constructor may not be a accessor"
+    |            ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {async get foo(){}}) 1`] = `
@@ -963,39 +963,39 @@ exports[`Expressions - Class Expressions - Class (class A {* set 12(x){}}) 2`] =
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static set prototype(x){} } 1`] = `
-"SyntaxError [1:30-1:31]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:21-1:30]: Classes may not have a static property named 'prototype'
 > 1 | class x { static set prototype(x){} }
-    |                               ^ Classes may not have a static property named 'prototype'"
+    |                      ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static *prototype(){} } 1`] = `
-"SyntaxError [1:27-1:28]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:18-1:27]: Classes may not have a static property named 'prototype'
 > 1 | class x { static *prototype(){} }
-    |                            ^ Classes may not have a static property named 'prototype'"
+    |                   ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static prototype(){} } 1`] = `
-"SyntaxError [1:26-1:27]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:17-1:26]: Classes may not have a static property named 'prototype'
 > 1 | class x { static prototype(){} }
-    |                           ^ Classes may not have a static property named 'prototype'"
+    |                  ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static async *prototype(){} } 1`] = `
-"SyntaxError [1:33-1:34]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:24-1:33]: Classes may not have a static property named 'prototype'
 > 1 | class x { static async *prototype(){} }
-    |                                  ^ Classes may not have a static property named 'prototype'"
+    |                         ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static async *prot\\u006ftype(){} } 1`] = `
-"SyntaxError [1:38-1:39]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:24-1:38]: Classes may not have a static property named 'prototype'
 > 1 | class x { static async *prot\\u006ftype(){} }
-    |                                       ^ Classes may not have a static property named 'prototype'"
+    |                         ^^^^^^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { static "prototype"(){} } 1`] = `
-"SyntaxError [1:28-1:29]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:17-1:28]: Classes may not have a static property named 'prototype'
 > 1 | class x { static "prototype"(){} }
-    |                             ^ Classes may not have a static property named 'prototype'"
+    |                  ^^^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class w {  t.x(){}  } 1`] = `
@@ -1011,9 +1011,9 @@ exports[`Expressions - Class Expressions - Class class x extends ()=>1 {} 1`] = 
 `;
 
 exports[`Expressions - Class Expressions - Class class X {    async constructor() {}   } 1`] = `
-"SyntaxError [1:30-1:31]: Class constructor may not be a accessor
+"SyntaxError [1:19-1:30]: Class constructor may not be a accessor
 > 1 | class X {    async constructor() {}   }
-    |                               ^ Class constructor may not be a accessor"
+    |                    ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class class x{   async static static(){}    } 1`] = `
@@ -1041,9 +1041,9 @@ exports[`Expressions - Class Expressions - Class class x {    set set f(x){}    
 `;
 
 exports[`Expressions - Class Expressions - Class class x {    static prototype(){}    } 1`] = `
-"SyntaxError [1:29-1:30]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:20-1:29]: Classes may not have a static property named 'prototype'
 > 1 | class x {    static prototype(){}    }
-    |                              ^ Classes may not have a static property named 'prototype'"
+    |                     ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class class x { async get foo(){ }} 1`] = `
@@ -1201,27 +1201,27 @@ exports[`Expressions - Class Expressions - Class class A {"x"{}} 1`] = `
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {constructor(){}; constructor(){}}) 1`] = `
-"SyntaxError [1:38-1:39]: Duplicate constructor method in class
+"SyntaxError [1:27-1:38]: Duplicate constructor method in class
 > 1 | (class A {constructor(){}; constructor(){}})
-    |                                       ^ Duplicate constructor method in class"
+    |                            ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {a(){}; constructor(){}; constructor(){}}) 1`] = `
-"SyntaxError [1:45-1:46]: Duplicate constructor method in class
+"SyntaxError [1:34-1:45]: Duplicate constructor method in class
 > 1 | (class A {a(){}; constructor(){}; constructor(){}})
-    |                                              ^ Duplicate constructor method in class"
+    |                                   ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {a(){}; constructor(){}; a(){}; a(){}; a(){}; constructor(){}; a(){}}) 1`] = `
-"SyntaxError [1:66-1:67]: Duplicate constructor method in class
+"SyntaxError [1:55-1:66]: Duplicate constructor method in class
 > 1 | (class A {a(){}; constructor(){}; a(){}; a(){}; a(){}; constructor(){}; a(){}})
-    |                                                                   ^ Duplicate constructor method in class"
+    |                                                        ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {static constructor(){}; constructor(){}; constructor(){}}) 1`] = `
-"SyntaxError [1:62-1:63]: Duplicate constructor method in class
+"SyntaxError [1:51-1:62]: Duplicate constructor method in class
 > 1 | (class A {static constructor(){}; constructor(){}; constructor(){}})
-    |                                                               ^ Duplicate constructor method in class"
+    |                                                    ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {foo, bar(){}}) 1`] = `
@@ -1237,15 +1237,15 @@ exports[`Expressions - Class Expressions - Class class A {async get foo(){}} 1`]
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {set constructor(x){}}) 2`] = `
-"SyntaxError [1:25-1:26]: Class constructor may not be a accessor
+"SyntaxError [1:14-1:25]: Class constructor may not be a accessor
 > 1 | (class A {set constructor(x){}})
-    |                          ^ Class constructor may not be a accessor"
+    |               ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {async constructor(){}}) 1`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+"SyntaxError [1:16-1:27]: Class constructor may not be a accessor
 > 1 | (class A {async constructor(){}})
-    |                            ^ Class constructor may not be a accessor"
+    |                 ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class class a {**=f(){} 1`] = `
@@ -1267,33 +1267,33 @@ exports[`Expressions - Class Expressions - Class class A {async *=f(){}} 1`] = `
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {async *constructor(){}}) 1`] = `
-"SyntaxError [1:28-1:29]: Class constructor may not be a accessor
+"SyntaxError [1:17-1:28]: Class constructor may not be a accessor
 > 1 | (class A {async *constructor(){}})
-    |                             ^ Class constructor may not be a accessor"
+    |                  ^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {get "constructor"(){}}) 1`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+"SyntaxError [1:14-1:27]: Class constructor may not be a accessor
 > 1 | (class A {get "constructor"(){}})
-    |                            ^ Class constructor may not be a accessor"
+    |               ^^^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {async "constructor"(){}}) 1`] = `
-"SyntaxError [1:29-1:30]: Class constructor may not be a accessor
+"SyntaxError [1:16-1:29]: Class constructor may not be a accessor
 > 1 | (class A {async "constructor"(){}})
-    |                              ^ Class constructor may not be a accessor"
+    |                 ^^^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {constructor(){}; constructor(){};}) 1`] = `
-"SyntaxError [1:38-1:39]: Duplicate constructor method in class
+"SyntaxError [1:27-1:38]: Duplicate constructor method in class
 > 1 | (class A {constructor(){}; constructor(){};})
-    |                                       ^ Duplicate constructor method in class"
+    |                            ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A {get "constructor"(){}}) 2`] = `
-"SyntaxError [1:27-1:28]: Class constructor may not be a accessor
+"SyntaxError [1:14-1:27]: Class constructor may not be a accessor
 > 1 | (class A {get "constructor"(){}})
-    |                            ^ Class constructor may not be a accessor"
+    |               ^^^^^^^^^^^^^ Class constructor may not be a accessor"
 `;
 
 exports[`Expressions - Class Expressions - Class None class{}
@@ -1647,51 +1647,51 @@ exports[`Expressions - Class Expressions - Class (class A { ["get"] a() {} }) 1`
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static *prototype() {} }) 1`] = `
-"SyntaxError [1:28-1:29]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:19-1:28]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static *prototype() {} })
-    |                             ^ Classes may not have a static property named 'prototype'"
+    |                    ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static prototype() {} }) 1`] = `
-"SyntaxError [1:27-1:28]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:18-1:27]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static prototype() {} })
-    |                            ^ Classes may not have a static property named 'prototype'"
+    |                   ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static get prototype() {} }) 1`] = `
-"SyntaxError [1:31-1:32]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:22-1:31]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static get prototype() {} })
-    |                                ^ Classes may not have a static property named 'prototype'"
+    |                       ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static set prototype(_) {} }) 1`] = `
-"SyntaxError [1:31-1:32]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:22-1:31]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static set prototype(_) {} })
-    |                                ^ Classes may not have a static property named 'prototype'"
+    |                       ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static *prototype() {} }) 2`] = `
-"SyntaxError [1:28-1:29]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:19-1:28]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static *prototype() {} })
-    |                             ^ Classes may not have a static property named 'prototype'"
+    |                    ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static prototype() {} }) 2`] = `
-"SyntaxError [1:27-1:28]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:18-1:27]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static prototype() {} })
-    |                            ^ Classes may not have a static property named 'prototype'"
+    |                   ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static *prototype() {} }) 3`] = `
-"SyntaxError [1:28-1:29]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:19-1:28]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static *prototype() {} })
-    |                             ^ Classes may not have a static property named 'prototype'"
+    |                    ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static prototype() {} }) 3`] = `
-"SyntaxError [1:27-1:28]: Classes may not have a static property named 'prototype'
+"SyntaxError [1:18-1:27]: Classes may not have a static property named 'prototype'
 > 1 | (class A { static prototype() {} })
-    |                            ^ Classes may not have a static property named 'prototype'"
+    |                   ^^^^^^^^^ Classes may not have a static property named 'prototype'"
 `;
 
 exports[`Expressions - Class Expressions - Class (class A { static *get [x](){} }) 1`] = `
@@ -1713,39 +1713,39 @@ exports[`Expressions - Class Expressions - Class async function f(foo = class y 
 `;
 
 exports[`Expressions - Class Expressions - Class new class { constructor() {} start() { new class { constructor() {}}} constructor() {}} 1`] = `
-"SyntaxError [1:81-1:82]: Duplicate constructor method in class
+"SyntaxError [1:70-1:81]: Duplicate constructor method in class
 > 1 | new class { constructor() {} start() { new class { constructor() {}}} constructor() {}}
-    |                                                                                  ^ Duplicate constructor method in class"
+    |                                                                       ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class new class { constructor() {} start() { new class { } } constructor() {}} 1`] = `
-"SyntaxError [1:66-1:67]: Duplicate constructor method in class
+"SyntaxError [1:55-1:66]: Duplicate constructor method in class
 > 1 | new class { constructor() {} start() { new class { } } constructor() {}}
-    |                                                                   ^ Duplicate constructor method in class"
+    |                                                        ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class class a extends b { constructor() {} constructor() {} } 1`] = `
-"SyntaxError [1:48-1:49]: Duplicate constructor method in class
+"SyntaxError [1:37-1:48]: Duplicate constructor method in class
 > 1 | class a extends b { constructor() {} constructor() {} }
-    |                                                 ^ Duplicate constructor method in class"
+    |                                      ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class class a extends b { constructor() { super() } m() {} 'constructor'() {} } 1`] = `
-"SyntaxError [1:66-1:67]: Duplicate constructor method in class
+"SyntaxError [1:53-1:66]: Duplicate constructor method in class
 > 1 | class a extends b { constructor() { super() } m() {} 'constructor'() {} }
-    |                                                                   ^ Duplicate constructor method in class"
+    |                                                      ^^^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (class extends null { constructor() {} static constructor() {} constructor() {} }) 1`] = `
-"SyntaxError [1:74-1:75]: Duplicate constructor method in class
+"SyntaxError [1:63-1:74]: Duplicate constructor method in class
 > 1 | (class extends null { constructor() {} static constructor() {} constructor() {} })
-    |                                                                           ^ Duplicate constructor method in class"
+    |                                                                ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class class a extends b { constructor() { class c { constructor() {} } } constructor() {} } 1`] = `
-"SyntaxError [1:78-1:79]: Duplicate constructor method in class
+"SyntaxError [1:67-1:78]: Duplicate constructor method in class
 > 1 | class a extends b { constructor() { class c { constructor() {} } } constructor() {} }
-    |                                                                               ^ Duplicate constructor method in class"
+    |                                                                    ^^^^^^^^^^^ Duplicate constructor method in class"
 `;
 
 exports[`Expressions - Class Expressions - Class (pass) class A { x = a => b++
