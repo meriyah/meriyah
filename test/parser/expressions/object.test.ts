@@ -1486,6 +1486,10 @@ describe("Expressions - Object", () => {
     { code: "({a: {}() &&= 1})", options: { webcompat: true } },
     { code: "({[k]: f() ??= 1})", options: { webcompat: true } },
     "let {a: {}?.b = 1} = y;",
+    // An assignment to a nested pattern is not an assignment target
+    "({a: [b] = c + d += e})",
+    "({'a': {b} = c + d -= e})",
+    "({[k]: [a] = b ?? c ??= d})",
     // A call is only an assignment target for web compatibility, it can't be destructured into
     { code: "({a: async()} = c)", options: { webcompat: true } },
     { code: "({a: f() = 1} = c)", options: { webcompat: true } },

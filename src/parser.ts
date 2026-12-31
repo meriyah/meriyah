@@ -8109,6 +8109,12 @@ function parseArrayOrObjectAssignmentPattern(
     tokenStart,
   );
 
+  // Another assignment operator can only follow an operator, `[[a] = b + c += d]`.
+  // The assignment before it is not a valid target
+  if ((parser.getToken() & Token.IsAssignOp) === Token.IsAssignOp) {
+    throw new ParseError(start, parser.startPosition, Errors.CantAssignTo);
+  }
+
   parser.destructible =
     ((destructible |
       DestructuringKind.SeenProto |

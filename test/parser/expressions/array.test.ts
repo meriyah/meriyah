@@ -743,6 +743,11 @@ describe("Expressions - Array", () => {
     "for ([[] + a] of b);",
     "for ([{} ?? a] in b);",
     "for ([[] | a] = b;;);",
+    // An assignment to a nested pattern is not an assignment target
+    "[[a] = b + c += d]",
+    "[{a} = b ?? c ??= d]",
+    "[a, [b] = c ? d : e + f *= g]",
+    "f([[a] = b + c -= d])",
   ]);
 
   pass("Expressions - Array (pass)", [
@@ -1011,6 +1016,8 @@ describe("Expressions - Array", () => {
     { code: "[async() = 1]", options: { webcompat: true } },
     { code: "[f().x, async().y = 1] = c", options: { webcompat: true } },
     { code: "for (f() of c);", options: { webcompat: true } },
+    "[[a] = b + c, { d } = (e += f)]",
+    "[[a] = b + (c += d)]",
     "[[a] + b, {} - c, [] ? d : e]",
     "[[a] + b].c = d",
     "[[a].b = 1, {}.c = 2, [d] = 3, { e } = 4] = f",
