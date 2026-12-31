@@ -41,3 +41,41 @@ exports[`Statements - await using errors await using ** 2; 1`] = `
 > 1 | await using ** 2;
     |             ^^ Unary expressions as the left operand of an exponentiation expression must be disambiguated with parentheses"
 `;
+
+exports[`Statements - using declarations in a case or default clause switch (value) { case 0: using resource = acquire(); } 1`] = `
+"SyntaxError [1:25-1:52]: Unexpected token: 'using'
+> 1 | switch (value) { case 0: using resource = acquire(); }
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unexpected token: 'using'"
+`;
+
+exports[`Statements - using declarations in a case or default clause switch (value) { case 0: using resource = acquire() } 1`] = `
+"SyntaxError [1:25-1:51]: Unexpected token: 'using'
+> 1 | switch (value) { case 0: using resource = acquire() }
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ Unexpected token: 'using'"
+`;
+
+exports[`Statements - using declarations in a case or default clause switch (value) {
+  default:
+    using resource = acquire();
+    break;
+} 1`] = `
+"SyntaxError [3:4-3:31]: Unexpected token: 'using'
+  1 | switch (value) {
+  2 |   default:
+> 3 |     using resource = acquire();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unexpected token: 'using'
+  4 |     break;
+  5 | }"
+`;
+
+exports[`Statements - using declarations in a case or default clause async function f() { switch (value) { case 0: await using resource = acquire(); } } 1`] = `
+"SyntaxError [1:46-1:79]: Unexpected token: 'await using'
+> 1 | async function f() { switch (value) { case 0: await using resource = acquire(); } }
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unexpected token: 'await using'"
+`;
+
+exports[`Statements - using declarations in a case or default clause switch (value) { default: await using resource = acquire(); } 1`] = `
+"SyntaxError [1:26-1:59]: Unexpected token: 'await using'
+> 1 | switch (value) { default: await using resource = acquire(); }
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unexpected token: 'await using'"
+`;
