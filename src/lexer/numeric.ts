@@ -124,6 +124,12 @@ export function scanNumber(
           value = value * 8 + (char - Chars.Zero);
           char = advanceChar(parser);
         }
+        if (char === Chars.Underscore) {
+          throw separatorErrorAtCurrentChar(
+            parser,
+            Errors.ZeroDigitNumericSeparator,
+          );
+        }
         // Legacy octal integer literals are not permitted in strict mode code
         if (context & Context.Strict && kind & NumberKind.ImplicitOctal) {
           parser.report(Errors.StrictOctalLiteral);
@@ -132,7 +138,10 @@ export function scanNumber(
         parser.flags |= Flags.Octal;
         kind = NumberKind.NonOctalDecimal;
       } else if (char === Chars.Underscore) {
-        parser.report(Errors.Unexpected);
+        throw separatorErrorAtCurrentChar(
+          parser,
+          Errors.ZeroDigitNumericSeparator,
+        );
       }
     }
 
@@ -144,11 +153,14 @@ export function scanNumber(
           CharTypes[char] & (CharFlags.Decimal | CharFlags.Underscore)
         ) {
           if (char === Chars.Underscore) {
+            if (kind & NumberKind.NonOctalDecimal) {
+              throw separatorErrorAtCurrentChar(
+                parser,
+                Errors.ZeroDigitNumericSeparator,
+              );
+            }
             char = advanceChar(parser);
-            if (
-              char === Chars.Underscore ||
-              kind & NumberKind.NonOctalDecimal
-            ) {
+            if (char === Chars.Underscore) {
               throw separatorErrorAtCurrentChar(parser);
             }
             allowSeparator = 1;
@@ -184,6 +196,12 @@ export function scanNumber(
         // A NonOctalDecimalIntegerLiteral (`08`, `0779`) has no numeric separators, and its leading
         // digits may have been read as octal above, so take the integer part from the source.
         while (CharTypes[char] & CharFlags.Decimal) char = advanceChar(parser);
+        if (char === Chars.Underscore) {
+          throw separatorErrorAtCurrentChar(
+            parser,
+            Errors.ZeroDigitNumericSeparator,
+          );
+        }
         // NonOctalDecimalIntegerLiterals are not permitted in strict mode code
         if (context & Context.Strict) {
           parser.report(Errors.StrictDecimalWithLeadingZero);
@@ -320,7 +338,8 @@ function separatorErrorAtCurrentChar(
   parser: Parser,
   type:
     | Errors.ContinuousNumericSeparator
-    | Errors.LeadingNumericSeparator = Errors.ContinuousNumericSeparator,
+    | Errors.LeadingNumericSeparator
+    | Errors.ZeroDigitNumericSeparator = Errors.ContinuousNumericSeparator,
 ): ParseError {
   return new ParseError(
     parser.currentLocation,
