@@ -161,6 +161,7 @@ export const enum Errors {
   ContinuousNumericSeparator,
   TrailingNumericSeparator,
   LeadingNumericSeparator,
+  ZeroDigitNumericSeparator,
   InvalidJSXAttributeValue,
   ExpectedJSXClosingTag,
   AdjacentJSXElements,
@@ -430,6 +431,8 @@ const errorMessages: {
     "Only one underscore is allowed as numeric separator",
   [Errors.LeadingNumericSeparator]:
     "Numeric separators are not allowed before the first digit",
+  [Errors.ZeroDigitNumericSeparator]:
+    "Numeric separator can not be used after leading 0",
   [Errors.InvalidJSXAttributeValue]:
     "JSX value should be either an expression or a quoted JSX text",
   [Errors.ExpectedJSXClosingTag]:

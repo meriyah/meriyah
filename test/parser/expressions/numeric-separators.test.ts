@@ -35,5 +35,10 @@ describe("Numeric separators", () => {
     '"use strict"; 07_7_7_',
     '"use strict"; 0__777',
     '"use strict"; 0_7_7_7',
+    "0_1",
+    "08_1",
+    "07_1",
+    "0778_1",
+    '"use strict"; 08_1',
   ]);
 });
