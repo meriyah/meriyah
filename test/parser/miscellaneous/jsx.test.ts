@@ -38,6 +38,12 @@ describe("Miscellaneous - JSX", () => {
     });
   }
 
+  it("allows literal Unicode in JSX names and escapes in JS expressions", () => {
+    t.doesNotThrow(() =>
+      parseSource("<\u00e9 data-id={\\u0061} />", { jsx: true }),
+    );
+  });
+
   // Line terminators inside a JSX attribute value have to be counted, or every
   // location after the attribute is wrong. https://github.com/meriyah/meriyah/issues/90
   for (const [name, separator] of [
@@ -398,6 +404,14 @@ describe("Miscellaneous - JSX", () => {
     // The error location has to account for the line terminator in the attribute value
     { code: '<a b="x\ny', options: { jsx: true } },
     { code: '<a b="x\r\ny"', options: { jsx: true } },
+    // JSX names cannot contain Unicode escape sequences, unlike JS identifiers.
+    { code: String.raw`<\u0061 />`, options: { jsx: true } },
+    { code: String.raw`<a\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<\u{61} />`, options: { jsx: true } },
+    { code: String.raw`<a \u0062="x" />`, options: { jsx: true } },
+    { code: String.raw`<a.\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<a:\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<a></\u0061>`, options: { jsx: true } },
   ]);
 
   pass("Miscellaneous - JSX (pass)", [

@@ -714,6 +714,48 @@ y" 1`] = `
     | ^^ Expected '>'"
 `;
 
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <\\u0061 /> 1`] = `
+"SyntaxError [1:1-1:7]: Illegal Unicode escape sequence
+> 1 | <\\u0061 />
+    |  ^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <a\\u0062 /> 1`] = `
+"SyntaxError [1:1-1:8]: Illegal Unicode escape sequence
+> 1 | <a\\u0062 />
+    |  ^^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <\\u{61} /> 1`] = `
+"SyntaxError [1:1-1:7]: Illegal Unicode escape sequence
+> 1 | <\\u{61} />
+    |  ^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <a \\u0062="x" /> 1`] = `
+"SyntaxError [1:3-1:9]: Illegal Unicode escape sequence
+> 1 | <a \\u0062="x" />
+    |    ^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <a.\\u0062 /> 1`] = `
+"SyntaxError [1:3-1:9]: Illegal Unicode escape sequence
+> 1 | <a.\\u0062 />
+    |    ^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <a:\\u0062 /> 1`] = `
+"SyntaxError [1:3-1:9]: Illegal Unicode escape sequence
+> 1 | <a:\\u0062 />
+    |    ^^^^^^ Illegal Unicode escape sequence"
+`;
+
+exports[`Miscellaneous - JSX Miscellaneous - JSX (fail) <a></\\u0061> 1`] = `
+"SyntaxError [1:5-1:11]: Illegal Unicode escape sequence
+> 1 | <a></\\u0061>
+    |      ^^^^^^ Illegal Unicode escape sequence"
+`;
+
 exports[`Miscellaneous - JSX Miscellaneous - JSX (pass) <a b=<></>></a> 1`] = `
 {
   "body": [
