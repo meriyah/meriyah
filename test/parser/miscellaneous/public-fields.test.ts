@@ -15,7 +15,6 @@ describe("Public fields", () => {
     "function f() { class C { x = () => arguments; } }",
     "function f() { class C { x = { arguments }; } }",
     "function f() { class C { static { arguments; } } }",
-    "function f() { class C { static { () => arguments; } } }",
     "class C { static { a ? arguments : 1; } }",
     "class C { static { switch (a) { case arguments: } } }",
     "class C { static { arguments: arguments; } }",
@@ -125,6 +124,8 @@ describe("Public fields", () => {
     "#x = false ? {} : arguments;",
     "x = typeof arguments;",
     "x = function (a = class { static { arguments; } }) {};",
+    "x = class { static { () => arguments; } };",
+    "x = function(a = class { static { () => arguments; } }) {};",
     "static { function f(a = class { static { ({ arguments }); } }) {} }",
     "x = {} == arguments;",
     "x = false ? {} : arguments;",
@@ -144,6 +145,14 @@ describe("Public fields", () => {
     "a = (1, 2)",
     "x = function (value, get = () => arguments[0]) { return get(); };",
     "static { function f(get = () => ({ arguments })) {} }",
+    "static { () => arguments; }",
+    "static { async () => arguments; }",
+    "static { () => () => arguments; }",
+    "static { () => ({ arguments }); }",
+    "static { class D { static { () => arguments; } } }",
+    "static { class D { [() => arguments] = 1; } }",
+    "static { class D extends (() => arguments) {} }",
+    "x = function() { class D { static { () => arguments; } } };",
     "a = 0; b;",
     "a = 0; b(){}",
     "a = 0; *b(){}",
@@ -362,6 +371,14 @@ describe("Public fields", () => {
       options: decorators,
     },
   ]);
+
+  it("allows `arguments` in a decorator inside an arrow in a static block", () => {
+    t.doesNotThrow(() => {
+      parseSource("class C { static { () => class D { @arguments y } } }", {
+        features: Features.Decorators,
+      });
+    });
+  });
 
   pass("Public fields - `arguments` in a decorator (pass)", [
     { code: "class C { @arguments x }", options: decorators },

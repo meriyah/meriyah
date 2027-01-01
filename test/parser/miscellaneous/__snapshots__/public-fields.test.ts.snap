@@ -48,12 +48,6 @@ exports[`Public fields Public fields (fail) function f() { class C { static { ar
     |                                   ^^^^^^^^^ A class field initializer or static block may not contain arguments"
 `;
 
-exports[`Public fields Public fields (fail) function f() { class C { static { () => arguments; } } } 1`] = `
-"SyntaxError [1:40-1:49]: A class field initializer or static block may not contain arguments
-> 1 | function f() { class C { static { () => arguments; } } }
-    |                                         ^^^^^^^^^ A class field initializer or static block may not contain arguments"
-`;
-
 exports[`Public fields Public fields (fail) class C { static { a ? arguments : 1; } } 1`] = `
 "SyntaxError [1:23-1:32]: A class field initializer or static block may not contain arguments
 > 1 | class C { static { a ? arguments : 1; } }

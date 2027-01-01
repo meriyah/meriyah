@@ -30,6 +30,7 @@ export const enum Context {
   AllowEscapedKeyword = 1 << 18,
   InStaticBlock = 1 << 19,
   InJSXTag = 1 << 20,
+  InClassFieldInitializer = 1 << 21,
 }
 
 /**

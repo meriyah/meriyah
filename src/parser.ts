@@ -6264,7 +6264,7 @@ function parsePrimaryExpression(
     }
 
     if (
-      context & Context.InClass &&
+      context & (Context.InStaticBlock | Context.InClassFieldInitializer) &&
       !(context & Context.InMethodOrFunction) &&
       // Use tokenValue instead of token === Token.Arguments
       // because "arguments" maybe escaped like argument\u0073.
@@ -7348,7 +7348,8 @@ function parseFunctionDeclaration(
       Context.InYieldContext |
       Context.InAwaitContext |
       Context.InArgumentList |
-      Context.InConstructor;
+      Context.InConstructor |
+      Context.InStaticBlock;
 
     context =
       ((context | modifierFlags) ^ modifierFlags) |
@@ -7372,7 +7373,8 @@ function parseFunctionDeclaration(
     Context.InGlobal |
     Context.InSwitch |
     Context.InIteration |
-    Context.InStaticBlock;
+    Context.InStaticBlock |
+    Context.InClassFieldInitializer;
 
   const body = parseFunctionBody(
     parser,
@@ -7487,7 +7489,8 @@ function parseFunctionExpression(
         Context.InSwitch |
         Context.InGlobal |
         Context.InIteration |
-        Context.InClass
+        Context.InClass |
+        Context.InClassFieldInitializer
       )) |
       Context.InMethodOrFunction |
       Context.InReturnContext,
@@ -8492,6 +8495,7 @@ function parseMethodDefinition(
     Context.InYieldContext |
     Context.InAwaitContext |
     Context.InArgumentList |
+    Context.InStaticBlock |
     ((kind & PropertyKind.Constructor) === 0
       ? Context.SuperCall | Context.InConstructor
       : 0);
@@ -8527,7 +8531,8 @@ function parseMethodDefinition(
         Context.InSwitch |
         Context.InGlobal |
         Context.InIteration |
-        Context.InStaticBlock
+        Context.InStaticBlock |
+        Context.InClassFieldInitializer
       )) |
       Context.InMethodOrFunction |
       Context.InReturnContext,
@@ -8793,7 +8798,8 @@ function parseObjectLiteralOrPattern(
           // `{ arguments }` is a reference to `arguments`, so it has the same restriction
           // in class field initializers and static blocks as a plain identifier
           if (
-            context & Context.InClass &&
+            context &
+              (Context.InStaticBlock | Context.InClassFieldInitializer) &&
             !(context & Context.InMethodOrFunction) &&
             tokenValue === "arguments"
           )
@@ -12358,7 +12364,7 @@ function parseDecorator(
       parseIdentifier(parser, context);
 
     if (
-      context & Context.InClass &&
+      context & (Context.InStaticBlock | Context.InClassFieldInitializer) &&
       !(context & Context.InMethodOrFunction) &&
       memberExpression.name === "arguments"
     ) {
@@ -13029,7 +13035,8 @@ function parsePropertyDefinition(
       (state & PropertyKind.Async ? Context.InAwaitContext : 0) |
       (state & PropertyKind.Constructor ? Context.InConstructor : 0) |
       Context.SuperProperty |
-      Context.AllowNewTarget;
+      Context.AllowNewTarget |
+      Context.InClassFieldInitializer;
 
     // The token after `=` is the first of the initializer, so scan it in the context of the initializer
     nextToken(parser, context | Context.AllowRegExp);
