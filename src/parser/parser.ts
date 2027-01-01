@@ -460,6 +460,7 @@ function pushComment(
     }
     if (options.loc) {
       comment.loc = loc;
+      if (options.source) comment.loc.source = options.source;
     }
     comments.push(comment);
   };
@@ -485,6 +486,7 @@ function pushToken(tokens: Token[], options: NormalizedOptions): OnToken {
 
     if (options.loc) {
       token.loc = loc;
+      if (options.source) token.loc.source = options.source;
     }
     tokens.push(token);
   };
