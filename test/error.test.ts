@@ -59,6 +59,30 @@ describe("ParseError", () => {
     }
   });
 
+  test("deeply nested input throws a parse error instead of a stack overflow", () => {
+    // A flat, long expression must keep working - only nesting recurses deeply.
+    expect(parse("1" + "+1".repeat(20000)).type).toBe("Program");
+
+    for (const [open, close] of [
+      ["(", ")"],
+      ["[", "]"],
+    ]) {
+      const source = open.repeat(100000) + "1" + close.repeat(100000);
+
+      let error: unknown;
+      try {
+        parse(source);
+      } catch (caught) {
+        error = caught;
+      }
+
+      expect(isParseError(error)).toBe(true);
+      expect(error).toMatchObject({
+        description: "Not enough stack space to parse input",
+      });
+    }
+  });
+
   test("`range` and `loc` are the same position", () => {
     for (const [source, range, start, end] of [
       // Identifier escape
