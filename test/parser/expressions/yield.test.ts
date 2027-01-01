@@ -338,6 +338,7 @@ describe("Expressions - Yield", () => {
       column: 27,
     },
     { code: "function* g() { (a = yield) => 1; }", column: 21 },
+    { code: "function* g() { (a = yield async()) => 1; }", column: 21 },
     { code: "function* g() { async (a = 1, b = yield) => 1; }", column: 34 },
     { code: "function* g() { (a = (b = yield) => 1) => 1; }", column: 26 },
     { code: "function* g() { ([a = yield]) => 1; }", column: 22 },
