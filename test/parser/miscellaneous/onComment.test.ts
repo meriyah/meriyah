@@ -749,4 +749,46 @@ describe("Miscellaneous - onComment", () => {
     t.equal(comments[0].end, undefined);
     t.deepEqual(comments[0].range, [0, 10]);
   });
+
+  it("adds the source to the loc of collected comments and tokens", () => {
+    const comments: any[] = [];
+    const tokens: any[] = [];
+    const program = parseSource("/* a */ b; // c", {
+      loc: true,
+      source: "file.js",
+      onComment: comments,
+      onToken: tokens,
+    });
+    t.equal(program.loc!.source, "file.js");
+    t.deepEqual(
+      comments.map((comment) => comment.loc),
+      [
+        {
+          start: { line: 1, column: 0 },
+          end: { line: 1, column: 7 },
+          source: "file.js",
+        },
+        {
+          start: { line: 1, column: 11 },
+          end: { line: 1, column: 15 },
+          source: "file.js",
+        },
+      ],
+    );
+    t.deepEqual(
+      tokens.map((token) => token.loc),
+      [
+        {
+          start: { line: 1, column: 8 },
+          end: { line: 1, column: 9 },
+          source: "file.js",
+        },
+        {
+          start: { line: 1, column: 9 },
+          end: { line: 1, column: 10 },
+          source: "file.js",
+        },
+      ],
+    );
+  });
 });
