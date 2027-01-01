@@ -791,4 +791,25 @@ describe("Miscellaneous - onComment", () => {
       ],
     );
   });
+
+  it("adds the source to the loc passed to callback functions", () => {
+    const locs: any[] = [];
+    const parse = (source?: string) => {
+      locs.length = 0;
+      parseSource("/* a */ b; // c\n<!-- d\n--> e", {
+        source,
+        webcompat: true,
+        onComment: (_type, _value, _start, _end, loc) => locs.push(loc),
+        onToken: (_token, _start, _end, loc) => locs.push(loc),
+      });
+    };
+
+    parse("file.js");
+    t.equal(locs.length, 6);
+    for (const loc of locs) t.equal(loc.source, "file.js");
+
+    parse();
+    t.equal(locs.length, 6);
+    for (const loc of locs) t.equal("source" in loc, false);
+  });
 });

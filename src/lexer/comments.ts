@@ -107,7 +107,7 @@ export function skipSingleLineComment(
       parser.currentChar = source.charCodeAt(++parser.index);
   }
   if (parser.options.onComment) {
-    const loc = {
+    const loc: ESTree.SourceLocation = {
       start: {
         line: start.line,
         column: start.column,
@@ -117,6 +117,7 @@ export function skipSingleLineComment(
         column: parser.tokenColumn,
       },
     };
+    if (parser.options.source) loc.source = parser.options.source;
     // For Single, start before "//",
     // For HTMLOpen, start before "<!--",
     // For HTMLClose, start before "\n-->"
@@ -151,7 +152,7 @@ export function skipMultiLineComment(
         if (advanceChar(parser) === Chars.Slash) {
           advanceChar(parser);
           if (parser.options.onComment) {
-            const loc = {
+            const loc: ESTree.SourceLocation = {
               start: {
                 line: parser.tokenLine,
                 column: parser.tokenColumn,
@@ -161,6 +162,7 @@ export function skipMultiLineComment(
                 column: parser.column,
               },
             };
+            if (parser.options.source) loc.source = parser.options.source;
             parser.options.onComment(
               CommentTypes[CommentType.Multi & 0xff],
               source.slice(index, parser.index - 2),
