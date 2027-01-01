@@ -102,4 +102,26 @@ describe("ParseError", () => {
       });
     }
   });
+
+  test("deeply nested code that runs out of stack", () => {
+    const depth = 100_000;
+    for (const [source, sourceType] of [
+      ["(".repeat(depth) + "1" + ")".repeat(depth), "script"],
+      ["[".repeat(depth) + "]".repeat(depth), "script"],
+      ["{".repeat(depth) + "}".repeat(depth), "script"],
+      ["a(".repeat(depth) + ")".repeat(depth), "module"],
+    ] as const) {
+      let error: unknown;
+      try {
+        parse(source, { sourceType });
+      } catch (caught) {
+        error = caught;
+      }
+      expect(isParseError(error)).toBe(true);
+      const { description, range } = error as ParseError;
+      expect(description).toBe("Not enough stack space to parse input");
+      expect(range[0]).toBeGreaterThan(0);
+      expect(range[1]).toBeLessThan(source.length);
+    }
+  });
 });
