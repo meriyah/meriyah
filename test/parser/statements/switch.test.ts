@@ -5,6 +5,13 @@ import { fail, pass } from "../../test-utils.ts";
 describe("Statements  Switch", () => {
   fail("Statements  Switch (fail)", [
     "switch(x) { default: default: }",
+    outdent`
+      switch (x) {
+        default: break;
+        default
+        : break;
+      }
+    `,
     "switch(x) { default: break; default: break; }",
     "switch(x) { case y: break; case z: break; default: default: }",
     "switch(x) { default: default: case y: break; case z: break; }",
