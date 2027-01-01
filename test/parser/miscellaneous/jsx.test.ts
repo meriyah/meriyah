@@ -38,21 +38,6 @@ describe("Miscellaneous - JSX", () => {
     });
   }
 
-  // JSX names cannot contain Unicode escape sequences, unlike JS identifiers.
-  for (const source of [
-    String.raw`<\u0061 />`,
-    String.raw`<a\u0062 />`,
-    String.raw`<\u{61} />`,
-    String.raw`<a \u0062="x" />`,
-    String.raw`<a.\u0062 />`,
-    String.raw`<a:\u0062 />`,
-    String.raw`<a></\u0061>`,
-  ]) {
-    it(`rejects an escape in a JSX name: ${source}`, () => {
-      t.throws(() => parseSource(source, { jsx: true }));
-    });
-  }
-
   it("allows literal Unicode in JSX names and escapes in JS expressions", () => {
     t.doesNotThrow(() =>
       parseSource("<\u00e9 data-id={\\u0061} />", { jsx: true }),
@@ -419,6 +404,14 @@ describe("Miscellaneous - JSX", () => {
     // The error location has to account for the line terminator in the attribute value
     { code: '<a b="x\ny', options: { jsx: true } },
     { code: '<a b="x\r\ny"', options: { jsx: true } },
+    // JSX names cannot contain Unicode escape sequences, unlike JS identifiers.
+    { code: String.raw`<\u0061 />`, options: { jsx: true } },
+    { code: String.raw`<a\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<\u{61} />`, options: { jsx: true } },
+    { code: String.raw`<a \u0062="x" />`, options: { jsx: true } },
+    { code: String.raw`<a.\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<a:\u0062 />`, options: { jsx: true } },
+    { code: String.raw`<a></\u0061>`, options: { jsx: true } },
   ]);
 
   pass("Miscellaneous - JSX (pass)", [
