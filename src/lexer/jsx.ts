@@ -167,6 +167,8 @@ export function nextJSXToken(parser: Parser) {
  * @param parser The parser instance
  */
 export function rescanJSXIdentifier(parser: Parser): Token {
+  if (parser.getToken() & Token.IsEscaped)
+    parser.report(Errors.InvalidUnicodeEscapeSequence);
   if (parser.getToken() & Token.IsIdentifier) {
     const { index } = parser;
     while (parser.index < parser.end) {
