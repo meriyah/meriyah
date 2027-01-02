@@ -58,6 +58,33 @@ export function parseSource(
   // Initialize parser state
   const parser = new Parser(source, rawOptions);
 
+  try {
+    return parseProgram(parser, context);
+  } catch (error) {
+    if (!isStackOverflowError(error)) throw error;
+
+    // The parser recurses on nested input, so a deeply nested source can
+    // exhaust the engine stack. Report it as a normal parse error instead of
+    // letting the `RangeError` escape.
+    const location = parser.currentLocation;
+    throw new ParseError(location, location, Errors.StackOverflow);
+  }
+}
+
+/**
+ * Whether the error is a stack overflow thrown by the JavaScript engine
+ */
+function isStackOverflowError(error: unknown): error is RangeError {
+  return error instanceof RangeError && /stack|recursion/i.test(error.message);
+}
+
+/**
+ * Parses the entire program
+ *
+ * @param parser  Parser object
+ * @param context Context masks
+ */
+function parseProgram(parser: Parser, context: Context): ESTree.Program {
   if (parser.options.sourceType === "module")
     context |= Context.Module | Context.Strict;
   if (parser.options.sourceType === "commonjs")
