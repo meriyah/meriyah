@@ -190,6 +190,7 @@ export const enum Errors {
   UnexpectedRightBraceInJSXText,
   UnexpectedGreaterThanInJSXText,
   InvalidDecoratedStaticBlock,
+  StackOverflow,
 }
 
 const errorMessages: {
@@ -479,6 +480,7 @@ const errorMessages: {
     "Unexpected token `>`. Did you mean `&gt;` or `{'>'}`?",
   [Errors.InvalidDecoratedStaticBlock]:
     "Decorators can't be used with a static block",
+  [Errors.StackOverflow]: "Not enough stack space to parse input",
 };
 
 export class ParseError extends SyntaxError implements _Node {

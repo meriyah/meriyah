@@ -76,23 +76,29 @@ export function parseSource(
 
   let sourceType: "module" | "script" = "script";
 
-  if (context & Context.Module) {
-    sourceType = "module";
-    body = parseModuleItemList(parser, context | Context.InGlobal, scope);
+  try {
+    if (context & Context.Module) {
+      sourceType = "module";
+      body = parseModuleItemList(parser, context | Context.InGlobal, scope);
 
-    if (scope) {
-      for (const [name, [start, end]] of parser.exportedBindings) {
-        if (!scope.hasVariable(name))
-          throw new ParseError(
-            start,
-            end,
-            Errors.UndeclaredExportedBinding,
-            name,
-          );
+      if (scope) {
+        for (const [name, [start, end]] of parser.exportedBindings) {
+          if (!scope.hasVariable(name))
+            throw new ParseError(
+              start,
+              end,
+              Errors.UndeclaredExportedBinding,
+              name,
+            );
+        }
       }
+    } else {
+      body = parseStatementList(parser, context | Context.InGlobal, scope);
     }
-  } else {
-    body = parseStatementList(parser, context | Context.InGlobal, scope);
+  } catch (error) {
+    // Deeply nested code can run out of stack, report it as a parse error like acorn does
+    if (isStackOverflow(error)) parser.report(Errors.StackOverflow);
+    throw error;
   }
 
   return parser.finishNode<ESTree.Program>(
@@ -103,6 +109,15 @@ export function parseSource(
     },
     { index: 0, line: 1, column: 0 },
     parser.currentLocation,
+  );
+}
+
+function isStackOverflow(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    !(error instanceof ParseError) &&
+    (/\bstack\b.*\b(?:exceeded|overflow)\b/i.test(error.message) ||
+      /\btoo much recursion\b/i.test(error.message))
   );
 }
 
